@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ProgressiveSvgImage from "@/components/common/ProgressiveSvgImage";
 
 const MDXComponents = {
   h1: (props: any) => <h1 className="my-6 text-h1 font-extrabold" {...props} />,
@@ -51,12 +52,11 @@ const MDXComponents = {
   ),
 
   img: (props: any) => (
-    <img
+    <ProgressiveSvgImage
       {...props}
+      src={props.src || ""}
       alt={props.alt || ""}
-      width={1080}
-      height={1080}
-      className="w-auto h-auto"
+      className={props.className || "w-auto h-auto"}
     />
   ),
   Image,

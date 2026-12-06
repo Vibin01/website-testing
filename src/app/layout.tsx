@@ -55,7 +55,7 @@ export default function RootLayout({
     <html lang="en">
       <head>
         {/* Google Tag Manager */}
-        <Script id="gtm-head" strategy="afterInteractive">
+        <Script id="gtm-head" strategy="lazyOnload">
           {`
                   (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
                   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -65,17 +65,6 @@ export default function RootLayout({
                 `}
         </Script>
         {/* End Google Tag Manager */}
-
-        {/* Preload hero actor SVGs for fast loading */}
-        <link rel="preload" as="image" href="/icons/employer-round-icon.svg" type="image/svg+xml" />
-        <link rel="preload" as="image" href="/icons/recruiters-round-icon.svg" type="image/svg+xml" />
-        <link rel="preload" as="image" href="/icons/candidate-round-icon.svg" type="image/svg+xml" />
-        <link rel="preload" as="image" href="/home/employer-thinking.svg" type="image/svg+xml" />
-        <link rel="preload" as="image" href="/home/recruiter-thinking.svg" type="image/svg+xml" />
-        <link rel="preload" as="image" href="/home/candidate-thinking.svg" type="image/svg+xml" />
-        <link rel="preload" as="image" href="/home/alignment-trigger.svg" type="image/svg+xml" />
-        <link rel="preload" as="image" href="/home/alignment-spectrum.svg" type="image/svg+xml" />
-        <link rel="preload" as="image" href="/home/alignment-signal.svg" type="image/svg+xml" />
 
       </head>
       <body

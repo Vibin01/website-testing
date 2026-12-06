@@ -110,9 +110,12 @@ export default function ConnectEcVideo() {
       effectiveType === "slow-2g"
     );
 
+    const isConstrainedNetwork = Boolean(
+      isDataSaverOr2G || effectiveType === "3g"
+    );
+
     const isSlowNetwork = Boolean(
-      isDataSaverOr2G ||
-      effectiveType === "3g" ||
+      isConstrainedNetwork ||
       (typeof downlinkMbps === "number" && downlinkMbps > 0 && downlinkMbps < 2)
     );
 
@@ -140,7 +143,7 @@ export default function ConnectEcVideo() {
 
       // Path A: Native HLS (Safari macOS, iOS Safari, iOS WebKit browsers)
       if (targetVideo.canPlayType("application/vnd.apple.mpegurl")) {
-        targetVideo.preload = isDataSaverOr2G ? "metadata" : "auto";
+        targetVideo.preload = isConstrainedNetwork ? "none" : "auto";
         targetVideo.src = HLS_SRC;
         targetVideo.load();
         return;
@@ -153,7 +156,7 @@ export default function ConnectEcVideo() {
 
         if (HlsClass.isSupported()) {
           const baseConfig = {
-            autoStartLoad: !isDataSaverOr2G,
+            autoStartLoad: !isConstrainedNetwork || isInViewRef.current,
             startLevel: -1,
             capLevelToPlayerSize: true,
             abrEwmaDefaultEstimate: initialBandwidthEstimate,
@@ -180,7 +183,7 @@ export default function ConnectEcVideo() {
 
           localHls = hls;
           hlsRef.current = hls;
-          hasStartedHlsLoadRef.current = !isDataSaverOr2G;
+          hasStartedHlsLoadRef.current = !isConstrainedNetwork || isInViewRef.current;
 
           let networkRetries = 0;
           let mediaRetries = 0;
@@ -391,6 +394,17 @@ export default function ConnectEcVideo() {
 
   return (
     <section className="w-full" aria-label="Connect EC Overview Video">
+
+      <div className="w-full flex flex-col justify-center items-center">
+        <h2 className="text-h2 font-extrabold  ">
+          Connect EC <span className="text-primary">in Action</span>
+        </h2>
+
+        <p className="mx-auto font-medium text-base mt-1">
+          See how <span className="font-bold">Connect EC </span>helps you stay aligned as hiring conditions change.
+        </p>
+      </div>
+
       <div
         ref={containerRef}
         className="

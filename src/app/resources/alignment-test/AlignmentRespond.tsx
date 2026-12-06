@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { AppLinkButton } from "@/components/common/Button/AppLinkButton";
+import ProgressiveSvgImage from "@/components/common/ProgressiveSvgImage";
 
 const bottomCards = [
   {
@@ -108,12 +108,9 @@ export default function AlignmentRespont() {
               // }}
               className="relative"
             >
-              <Image
+              <ProgressiveSvgImage
                 src="/resources/alignment-test/alignment-illustration.svg"
                 alt="Alignment test illustration"
-                width={500}
-                height={400}
-                priority
                 className="h-auto w-[clamp(300px,calc(360_/_var(--width)*100vw),800px)] object-contain"
               />
             </motion.div>

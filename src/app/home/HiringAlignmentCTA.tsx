@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import ProgressiveSvgImage from "@/components/common/ProgressiveSvgImage";
 import { FaArrowRight } from "react-icons/fa6";
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
@@ -26,7 +27,7 @@ const actors: ActorCard[] = [
   {
     id: "employer",
     role: "Employers",
-    title: "Hiring Targets",
+    title: "Hiring Strategy",
     avatar: "/home/icons/right-talent-icon.svg",
     link: "https://employer.connectec.app/register",
 
@@ -34,7 +35,7 @@ const actors: ActorCard[] = [
   {
     id: "recruiter",
     role: "Recruiters",
-    title: "Hiring Delivery",
+    title: "Talent Acquisition",
     avatar: "/home/icons/successful-placements-icon.svg",
     link: "https://play.google.com/store/apps/details?id=com.primethic.connectec",
 
@@ -250,11 +251,9 @@ function ActorCard({ actor }: { actor: ActorCard }) {
 function PhonePreview() {
   return (
     <div className="flex ">
-      <Image
+      <ProgressiveSvgImage
         src="/home/hiring-banner.svg"
         alt="Connect EC mobile application"
-        width={300}
-        height={200}
         className=" w-[600px] h-auto sm:h-[clamp(200px,calc(280_/_var(--width)*100vw),600px)] sm:w-auto object-contain"
       />
     </div>

@@ -1,5 +1,5 @@
-import Image from "next/image";
 import React from "react";
+import ProgressiveSvgImage from "@/components/common/ProgressiveSvgImage";
 
 interface RoleCard {
   role: string;
@@ -59,7 +59,7 @@ export default function OneHiringSystemSection() {
             {/* Role Header Pill */}
             <div className="w-full flex items-center gap-sm rounded-sm border border-[#D9E9FC] bg-white p-xs">
               <div className="relative size-iconsize-md scale-90 flex items-center justify-center">
-                <Image
+                <ProgressiveSvgImage
                   src={card.avatar}
                   alt={card.role}
                   fill

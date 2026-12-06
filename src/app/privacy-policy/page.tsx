@@ -41,9 +41,7 @@ export default function page() {
             protection laws.
           </p>
           <p className="mb-xs text-xl">
-            By accessing or using the Platform, you acknowledge that you have
-            read, understood, and agreed to this Privacy Policy. If you do not
-            agree, you must discontinue use of the Platform.
+            By completing the consent process presented during registration, you acknowledge that you have read and understood this Privacy Policy and consent to the processing of your personal data for the specified purposes you accept. PRIMETHIC may carry out ongoing processing within that scope without requesting confirmation for each individual activity. Your consent remains effective unless withdrawn. Additional consent or permission will be requested only where required by applicable law or where proposed processing falls outside your existing consent. If you do not consent to processing necessary to provide a requested service, we may be unable to provide that service.
           </p>
         </div>
 
@@ -233,6 +231,29 @@ export default function page() {
         </div>
 
 
+        <div className="mb-xl">
+          <h2 className="font-semibold text-base mb-sm">
+            7C. Internal Analytics and Platform Benchmarks</h2>
+          <p className="mb-xs text-xl">
+
+            PRIMETHIC may process relevant profile and job information, compensation information, recruitment activity, feedback and hiring outcomes to prepare organizational analytics, internal averages and cross-organization benchmarks, subject to an applicable lawful basis and necessary organizational authorization. Where processing is covered by consent given during registration, no repeated consent is required for each calculation, report or benchmark update.
+          </p>
+          <p className="mb-xs text-xl">
+            Shared benchmark results are aggregated and anonymised to protect individuals and contributing organizations. They do not disclose identifiable recruitment records or confidential organizational information and may not represent the wider employment market. Statistics that have been irreversibly anonymised may remain after consent withdrawal or account closure. Organizational authorization does not replace individual consent where required.
+          </p></div>
+        <div className="mb-xl">
+          <h2 className="font-semibold text-base mb-sm">
+            7D. Jo and AI-Assisted Features</h2>
+          <p className="mb-xs text-xl">
+
+            Jo and other enabled AI-assisted features may process user questions, conversation content, relevant authorized recruitment records and generated responses to provide explanations, insights and recommendations. Contracted AI service providers may process necessary information subject to the obligations in Section 9.
+          </p>      <p className="mb-xs text-xl">
+
+            Where this processing is covered by your registration acceptance, separate confirmation is not required for each question, response or analysis within that scope. Jo does not expand your access rights or authorize processing another person’s data without an applicable lawful basis.
+          </p>       <p className="mb-xs text-xl">
+
+            AI-generated outputs may be inaccurate or incomplete and remain subject to Section 7A. Users may raise concerns through the contact details in this Policy. Recruitment records and Jo conversations are not used for general-purpose AI model training under this service. Retention is governed by Section 13.
+          </p></div>
 
 
 
@@ -251,6 +272,21 @@ export default function page() {
             withdrawal.
           </p>
         </div>
+        <div className="mb-xl">
+          <h2 className="font-semibold text-base mb-sm">
+            8A. Continuing Consent and Organizational Authorization
+          </h2>
+          <p className="mb-xs text-xl">
+
+            Consent given through your registration acceptance covers ongoing processing for the specified purposes presented to you and accepted at registration. PRIMETHIC will not request repeated consent merely because an activity within that scope recurs. Additional consent will be requested only where required by applicable law.
+          </p>    <p className="mb-xs text-xl">
+            You may withdraw consent through the channels in Section 14, with ease comparable to giving it. We stop the relevant consent-based processing, including by processors, within the applicable period unless continued processing is required or authorized by law. Withdrawal may affect services that depend on that processing.
+          </p>     <p className="mb-xs text-xl">
+            Optional purposes requiring consent remain subject to a voluntary choice and are not a condition of unrelated core services. Refusal or withdrawal of optional benchmarking consent does not itself affect a user’s score or ordinary recruitment participation.
+          </p>   <p className="mb-xs text-xl">
+            Employers and Recruiters supplying another person’s information must have the necessary authority and lawful basis. PRIMETHIC remains responsible for its own processing obligations and may retain necessary records of notices and consent for accountability and legal compliance, subject to Section 13.
+          </p></div>
+
         <div className="mb-xl">
           <h2 className="font-semibold text-base mb-sm">
             9. Sharing of Information
@@ -392,6 +428,13 @@ export default function page() {
             applicable, in accordance with legal requirements.
           </p>
         </div>
+        <div className="mb-xl">
+          <h2 className="font-semibold text-base mb-sm">
+            16A. Applicable Breach Notification Requirements</h2>
+
+          <p className="mb-xs text-xl">
+            Section 16 does not limit mandatory notification obligations to breaches meeting an additional risk threshold. PRIMETHIC will notify affected individuals and competent authorities whenever, and within the timeframes, required by applicable law.
+          </p></div>
 
         <div className="mb-xl">
           <h2 className="font-semibold text-base mb-sm">
@@ -405,6 +448,15 @@ export default function page() {
             acceptance of the revised Privacy Policy.
           </p>
         </div>
+
+        <div className="mb-xl">
+          <h2 className="font-semibold text-base mb-sm">
+            17A. Changes Within and Beyond Existing Consent</h2>
+          <p className="mb-xs text-xl">
+            Routine activities and feature updates within the scope of existing consent do not require repeated consent solely because an activity or update occurs. Where proposed processing falls outside that scope, PRIMETHIC will provide the relevant notice and obtain any additional consent required by law before beginning that processing.
+          </p>   <p className="mb-xs text-xl">
+            This applies equally to additional PRIMETHIC services and any proposed general-purpose AI model training. Continued use under Section 17 does not retrospectively authorize new purposes or replace consent where legally required. References to statutory requirements apply as those requirements come into force.
+          </p></div>
 
         <div className="mb-xl">
           <h2 className="font-semibold text-base mb-sm">

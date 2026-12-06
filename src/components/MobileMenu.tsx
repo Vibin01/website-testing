@@ -6,6 +6,7 @@ import { RiMenu5Fill } from "react-icons/ri";
 import { X } from "lucide-react";
 import Image from "next/image";
 import { FaChevronDown } from "react-icons/fa";
+import ProgressiveSvgImage from "@/components/common/ProgressiveSvgImage";
 
 const authOptions = [
   {
@@ -508,7 +509,7 @@ export default function MobileMenu({
                 aria-label={`Log in as ${item.label}`}
                 className={`flex items-center gap-4 rounded-md border p-4 transition hover:border hover:border-[#B9D8FF] hover:bg-[#F4F8FF]  border-transparent`}
               >
-                <img
+                <ProgressiveSvgImage
                   src={item.icon}
                   alt={item.label}
                   className="size-iconsize-md object-contain"

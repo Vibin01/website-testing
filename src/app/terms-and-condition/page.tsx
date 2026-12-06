@@ -102,7 +102,7 @@ export default function page() {
           or usernames that are inappropriate or violate these Terms.
         </p>
       </div>
-       <div className="mb-xl ">
+      <div className="mb-xl ">
         <h2 className="font-semibold text-base mb-sm">
           4A. User Communications
         </h2>
@@ -111,16 +111,16 @@ export default function page() {
         </p>
         <p className="mb-xs text-xl font-medium">Such communications may include, without limitation:</p>
         <ul className="mb-md text-xl space-y-xs list-disc indent-1 pl-lg">
-          
+
           <li>account verification and authentication; </li>
-<li>password resets and security alerts; </li>
-<li>interview scheduling notifications; </li>
-<li>hiring workflow updates; </li>
-<li>assessment results and Platform outputs; </li>
-<li>system maintenance notices; </li>
-<li>policy updates; </li>
-<li>important service announcements; </li>
-<li>account administration and support communications. </li>
+          <li>password resets and security alerts; </li>
+          <li>interview scheduling notifications; </li>
+          <li>hiring workflow updates; </li>
+          <li>assessment results and Platform outputs; </li>
+          <li>system maintenance notices; </li>
+          <li>policy updates; </li>
+          <li>important service announcements; </li>
+          <li>account administration and support communications. </li>
         </ul>
         <p className="mb-xs text-xl font-medium">
           Where a User has separately provided consent or where otherwise permitted by applicable law, PRIMETHIC may also communicate information relating to:
@@ -179,6 +179,19 @@ export default function page() {
           the Platform before making employment, recruitment, or hiring
           decisions.
         </p>
+      </div>
+      <div className="mb-xl ">
+        <h2 className="font-semibold text-base mb-sm">
+          5A. Organizational Authority and Data Permissions
+        </h2>
+        <p className="mb-xs text-xl ">
+          A person accepting these Terms on behalf of an organization represents that they have authority to bind that organization. Employers must manage authorized access and promptly revoke access when a Recruiter’s authorization ends.
+        </p>
+        <p className="mb-xs text-xl">
+          Users uploading, sharing or otherwise processing another person’s information must have the necessary rights, authority and lawful basis. Organizational authorization does not replace individual consent where required. Users must protect confidential recruitment information and use it only for authorized purposes.
+        </p>
+
+
       </div>
 
       <div className="mb-xl ">
@@ -255,6 +268,29 @@ export default function page() {
           outputs.
         </p>
       </div>
+      <div className="mb-xl ">
+        <h2 className="font-semibold text-base mb-sm">
+          8B. Internal Analytics and Platform Benchmarks</h2>
+        <p className="mb-xs text-xl">
+
+          Connect EC may provide organizational analytics, internal averages and cross-organization benchmarks using information processed in accordance with the Privacy Policy. Once the applicable permissions and lawful basis are established, individual calculations, reports and benchmark updates do not require repeated approval within that scope.
+        </p>     <p className="mb-xs text-xl">
+
+          Benchmarks reflect participating Connect EC records and may not represent the wider employment market. They do not guarantee recruitment performance or business outcomes. Users must not attempt to identify individuals or contributing organizations from anonymised results, reconstruct confidential source records or disclose information they are not authorized to share.
+        </p></div>  <div className="mb-xl ">
+        <h2 className="font-semibold text-base mb-sm">8C. Jo and AI-Assisted Features</h2>
+
+        <p className="mb-xs text-xl">
+          Jo and other enabled AI-assisted features provide explanations, insights and recommendations using user questions and relevant authorized Platform records. Their outputs are included within “Assessment Outputs” and are subject to Sections 2 and 8A.
+        </p>
+        <p className="mb-xs text-xl">
+          Where the relevant processing is covered by registration acceptance, separate confirmation is not required for each question, response or analysis within that scope. Use of Jo does not expand access permissions or authorize actions on another person’s behalf.
+
+        </p>
+        <p className="mb-xs text-xl">
+          AI-generated outputs may be inaccurate, incomplete or unsuitable for a particular situation. Users must review relevant evidence before acting and must not use these outputs as the sole basis for consequential employment decisions. Users must not submit credentials, unlawfully obtained information or unrelated sensitive information. Personal-data processing and retention are governed by the Privacy Policy.
+        </p>
+      </div>
 
       <div className="mb-xl ">
         <h2 className="font-semibold text-base mb-sm">
@@ -276,6 +312,20 @@ export default function page() {
           responsible for the policies or practices of third-party providers.
         </p>
       </div>
+
+      <div className="mb-xl ">
+        <h2 className="font-semibold text-base mb-sm"> 10A. Subscription Plans, Payments and AI Credits
+        </h2>
+        <p className="mb-xs text-xl">
+
+          Paid features may be subject to subscription fees, AI credits, usage limits or other charges disclosed before purchase. The applicable plan or order will specify included features, charges, taxes, billing periods, renewal arrangements, cancellation and refund conditions.
+        </p>
+        <p className="mb-xs text-xl">
+          Users agree to pay authorized charges when due. Recurring billing requires the applicable payment authorization. AI access may be restricted when included credits or usage limits are exhausted; additional charges require an authorized purchase or an agreed billing arrangement.
+        </p>
+        <p className="mb-xs text-xl">
+          Material price changes apply prospectively with appropriate notice. Cancellation does not remove charges already lawfully incurred. Refunds remain subject to the disclosed purchase conditions and applicable law.
+        </p></div>
 
       <div className="mb-xl ">
         <h2 className="font-semibold text-base mb-sm">
@@ -329,6 +379,8 @@ export default function page() {
         </p>
       </div>
 
+
+
       <div className="mb-xl ">
         <h2 className="font-semibold text-base mb-sm">
           14. Dispute Resolution
@@ -341,6 +393,18 @@ export default function page() {
           Chennai shall have jurisdiction for interim relief and enforcement.
         </p>
       </div>
+
+      <div className="mb-xl ">
+        <h2 className="font-semibold text-base mb-sm">
+          14A. Arbitration Procedure and Statutory Remedies
+        </h2>
+        <p className="mb-xs text-xl">
+
+          The sole arbitrator under Section 14 shall be appointed by mutual agreement or, if agreement cannot be reached, through the procedure prescribed by the Arbitration and Conciliation Act, 1996.
+        </p>
+        <p className="mb-xs text-xl">
+          Section 14 applies only to disputes legally capable of arbitration. It does not restrict access to consumer forums, data-protection authorities or other statutory remedies where those rights cannot lawfully be excluded.
+        </p></div>
 
       <div className="mb-xl ">
         <h2 className="font-semibold text-base mb-sm">15. Governing Law</h2>
@@ -356,6 +420,16 @@ export default function page() {
           integral part of these Terms.
         </p>
       </div>
+      <div className="mb-xl ">
+        <h2 className="font-semibold text-base mb-sm">
+          16A. Registration Acceptance and Continuing Processing</h2>
+        <p className="mb-xs text-xl">
+
+          Consent given through registration acceptance applies to ongoing personal-data processing for the specified purposes presented to and accepted by the User, as explained in the Privacy Policy. PRIMETHIC will not request repeated consent merely because an activity within that scope recurs. Additional consent will be requested only where required by applicable law.
+        </p>
+        <p className="mb-xs text-xl">
+          Consent withdrawal and its consequences are governed by the Privacy Policy. Withdrawal of optional consent does not itself constitute a breach of these Terms. Acceptance on behalf of an organization does not supply consent on behalf of individuals where their own consent is required.
+        </p></div>
 
       <div className="mb-xl ">
         <h2 className="font-semibold text-base mb-sm">17. Changes to Terms</h2>
@@ -364,19 +438,30 @@ export default function page() {
           the Platform constitutes acceptance of the revised Terms.
         </p>
       </div>
+      <div className="mb-xl ">
+        <h2 className="font-semibold text-base mb-sm">
+          17A. Notice and Effect of Changes</h2>
+        <p className="mb-xs text-xl">
+
+          PRIMETHIC will communicate material changes to these Terms through an appropriate Platform notice, email or other suitable channel and obtain renewed acceptance where legally required.
+        </p>
+        <p className="mb-xs text-xl">
+          Routine activities and updates within the existing agreement do not require repeated acceptance solely because they occur. Changes do not retrospectively authorize new personal-data purposes or remove accrued rights. Any additional consent required for new processing will be handled in accordance with the Privacy Policy.
+        </p>
+      </div>
 
       <div className="mb-xl ">
         <h2 className="font-semibold text-base mb-sm">
           18. Intellectual Property Rights
         </h2>
         <p className="mb-xs text-xl">
-          All content, materials, and works available on or through the <span className="font-bold">Connect EC</span>
-           platform, including but not limited to software, documentation,
+          All content, materials, and works available on or through the <span className="font-bold">Connect EC </span>
+          platform, including but not limited to software, documentation,
           workflows, user interfaces, text, graphics, icons, status indicators,
           scores, rankings, and visual elements, are the exclusive property of
-          <span className="font-bold">PRIMETHIC</span>
-           or its licensors and are protected under the <span className="font-bold">Copyright Act, 1957,</span>  trademark laws, and other applicable intellectual property laws.
-         
+          <span className="font-bold"> PRIMETHIC </span>
+          or its licensors and are protected under the <span className="font-bold">Copyright Act, 1957,</span>  trademark laws, and other applicable intellectual property laws.
+
         </p>
         <p className="mb-xs text-xl">
           The platform name Connect EC, together with associated EC Score systems, Alignment Score systems, Alignment Status identifiers, Alignment Board systems and identifiers, and related proprietary marks, names, symbols, and identifiers, are owned by PRIMETHIC and protected under applicable intellectual property laws.

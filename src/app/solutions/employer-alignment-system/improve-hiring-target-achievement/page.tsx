@@ -68,14 +68,14 @@ const page = () => {
         </section>
       </div>
 
-      <div
+      {/* <div
         id="easy-calibrator"
         className="py-[5%] md:py-0 scroll-mt-[80px] lg:scroll-mt-[110px]"
       >
         <section className="relative py-[5%] px-[5%]">
           <EasyCalibrator />
         </section>
-      </div>
+      </div> */}
 
       <div className="py-[5%] md:py-0">
         <section className="relative py-[5%] px-[5%]">

@@ -1,3 +1,5 @@
+import ProgressiveSvgImage from "@/components/common/ProgressiveSvgImage";
+
 const meansCards = [
   {
     icon: "/about/icons/candidate-icon.svg",
@@ -43,7 +45,7 @@ export default function WhatThisMeansSection() {
               className="rounded-md border border-[#D0E5FF] bg-white p-md"
             >
               <div className="flex items-center gap-4 rounded-md border border-[#D0E5FF] bg-white px-4 py-3">
-                                <img src={card.icon} alt="" className="size-[30px] md:size-iconsize-md " />
+                <ProgressiveSvgImage src={card.icon} alt="" className="size-[30px] md:size-iconsize-md " />
 
 
                 <h3 className="text-base font-bold text-[#0668E1]">

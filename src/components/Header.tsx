@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { FaChevronDown } from "react-icons/fa6";
 import dynamic from "next/dynamic";
+import ProgressiveSvgImage from "@/components/common/ProgressiveSvgImage";
 
 const SolutionsDropdown = dynamic(() => import("./SolutionsDropdown"));
 
@@ -296,9 +297,10 @@ export const Header = () => {
           hover:text-[#0668E1]
         `}
                             >
-                              <img
+                              <ProgressiveSvgImage
                                 src={item.icon}
                                 alt={item.label}
+                                priority
                                 className="size-iconsize-sm object-contain"
                               />
 
@@ -381,9 +383,10 @@ export const Header = () => {
           hover:text-[#0668E1]
         `}
                             >
-                              <img
+                              <ProgressiveSvgImage
                                 src={item.icon}
                                 alt={item.label}
+                                priority
                                 className="size-iconsize-sm object-contain"
                               />
 

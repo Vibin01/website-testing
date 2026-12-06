@@ -1,5 +1,5 @@
-import Image from "next/image";
 import React from "react";
+import ProgressiveSvgImage from "@/components/common/ProgressiveSvgImage";
 
 export default function BuiltByPrimethicSection() {
   return (
@@ -52,13 +52,10 @@ export default function BuiltByPrimethicSection() {
           {/* Right Column: Phone Mockup */}
           <div className="lg:col-span-5 flex justify-center items-center">
             <div className="relative w-full md:w-[45%]">
-              <Image
+              <ProgressiveSvgImage
                 src="/about/alignment-restore.svg"
                 alt="Connect EC Application Preview"
-                width={360}
-                height={450}
                 className="w-full h-auto drop-shadow-2xl"
-                priority
               />
             </div>
           </div>

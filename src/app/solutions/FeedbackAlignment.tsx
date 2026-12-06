@@ -6,7 +6,7 @@ import {
   ArrowRight,
   ArrowDown,
 } from "lucide-react";
-import Image from "next/image";
+import ProgressiveSvgImage from "@/components/common/ProgressiveSvgImage";
 
 /* ============================================================
    TYPES
@@ -326,20 +326,16 @@ function AlignmentCardItem({
               rounded-full
             "
           >
-            <Image
+            <ProgressiveSvgImage
               src={card.icon}
               alt={card.title}
-              width={100}
-              height={100}
               className="size-iconsize-2xl"
             />
           </div>
         ) : (
-          <Image
+          <ProgressiveSvgImage
             src={card.icon}
             alt={card.title}
-            width={100}
-            height={100}
             className="size-iconsize-2xl"
           />
         )}
@@ -415,11 +411,9 @@ function MobileAlignmentCardItem({
       {/* ICON */}
 
       <div className="mt-md flex items-center justify-center sm:pb-sm">
-        <Image
+        <ProgressiveSvgImage
           src={card.icon}
           alt={card.title}
-          width={100}
-          height={100}
           className="size-iconsize-2xl"
         />
       </div>

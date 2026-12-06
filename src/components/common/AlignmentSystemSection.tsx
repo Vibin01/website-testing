@@ -2,9 +2,9 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import ProgressiveSvgImage from "@/components/common/ProgressiveSvgImage";
 
 
 type ViewLink = {
@@ -159,13 +159,11 @@ export default function AlignmentSystemSection({ data }: { data: RoleData }) {
               <div className="flex flex-col gap-[1.5%] md:flex-row">
                 {/* Illustration */}
                 <div className="mb-2 md:mt-0 flex size-[clamp(60px,calc(120_/_var(--width)*100vw),300px)] shrink-0 items-center justify-center">
-                  <Image
-                  src={activeView.icon}
-                  alt={activeView.title}
-                  width={300}
-                  height={300}
-                  className="h-[clamp(60px,calc(120_/_var(--width)*100vw),300px)] w-[clamp(60px,calc(120_/_var(--width)*100vw),300px)] rounded-md object-contain"
-                />
+                  <ProgressiveSvgImage
+                    src={activeView.icon}
+                    alt={activeView.title}
+                    className="h-[clamp(60px,calc(120_/_var(--width)*100vw),300px)] w-[clamp(60px,calc(120_/_var(--width)*100vw),300px)] rounded-md object-contain"
+                  />
                 </div>
 
                 {/* Title + description */}

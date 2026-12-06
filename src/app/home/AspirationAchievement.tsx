@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import ProgressiveSvgImage from "@/components/common/ProgressiveSvgImage";
 import { motion,useInView } from "framer-motion";
 import { useRef } from "react";
 
@@ -166,7 +167,7 @@ text-center          "
           className="shrink-0"
         >
         
-<Image src={"/home/aspiration-achievement.svg"} alt="aspiration-achievement" height={1000} width={1000}
+<ProgressiveSvgImage src={"/home/aspiration-achievement.svg"} alt="aspiration-achievement"
 className=" object-cover size-[clamp(180px,calc(320_/_var(--width)*100vw),800px)]"/>
          
         </motion.div>

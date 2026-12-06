@@ -1,12 +1,14 @@
+import dynamic from "next/dynamic";
 import { HeroSection } from "./HeroSection";
-import AlignmentEngine from "./AlignmentEngine";
-import AlignmentActors from "./AlignmentActors";
-import AspirationAchievement from "./AspirationAchievement";
-import HiringAlignmentCTA from "./HiringAlignmentCTA";
-import HiringContinuity from "./HiringContinuity";
 import ActorCards from "./ActrosCard";
-import AlignmentSection from "./AlignmentSection";
-import ConnectEcVideo from "./ConnectEcVideo";
+
+const HiringContinuity = dynamic(() => import("./HiringContinuity"));
+const AlignmentSection = dynamic(() => import("./AlignmentSection"));
+const AlignmentEngine = dynamic(() => import("./AlignmentEngine"));
+const AlignmentActors = dynamic(() => import("./AlignmentActors"));
+const AspirationAchievement = dynamic(() => import("./AspirationAchievement"));
+const ConnectEcVideo = dynamic(() => import("./ConnectEcVideo"));
+const HiringAlignmentCTA = dynamic(() => import("./HiringAlignmentCTA"));
 export const HomePage = () => {
   return (
     <>

@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { FaArrowDown } from "react-icons/fa6";
+import ProgressiveSvgImage from "@/components/common/ProgressiveSvgImage";
 
 type SignalFlowCard = {
   top: string;
@@ -149,10 +150,10 @@ export default function SignalFlowSection({
               }}
               className="relative mx-auto flex flex-col justify-evenly items-left w-[40%] md:w-[22%] rounded-md border border-[#D3E6FF] bg-white p-sm text-center shadow-mobile-small md:shadow-web-small"
             >
-              <img
+              <ProgressiveSvgImage
                 src={data.centerImage}
                 alt="Changing Situation Icon"
-                className="mb-sm h-auto"
+                className="mb-sm w-full h-auto"
               />
 
               <div className="flex justify-center items-start w-full">

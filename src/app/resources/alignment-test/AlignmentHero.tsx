@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { motion } from "framer-motion";
 import { AppLinkButton } from "@/components/common/Button/AppLinkButton";
+import ProgressiveSvgImage from "@/components/common/ProgressiveSvgImage";
 
 export default function AlignmentHero() {
   return (
@@ -76,7 +76,12 @@ export default function AlignmentHero() {
             }}
             className="mt-sm  text-xl font-medium flex items-center gap-sm "
           >
-            <Image src={"/resources/alignment-test/three-icon.svg"} alt="three icon" height={100} width={100} className="object-contain w-auto h-xl"/>
+            <ProgressiveSvgImage
+              src={"/resources/alignment-test/three-icon.svg"}
+              alt="three icon"
+              priority
+              className="object-contain w-auto h-xl"
+            />
                 50+ Alignment Tests Completed
           </motion.p>
     
@@ -155,10 +160,11 @@ export default function AlignmentHero() {
     bg-[#B9D8FF]
   "
 >
-  <Image
+  <ProgressiveSvgImage
     src="/resources/alignment-test/alignment-hero.svg"
     alt=""
     fill
+    priority
     className="object-cover"
   />
 </div>

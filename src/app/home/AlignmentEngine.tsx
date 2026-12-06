@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
+import ProgressiveSvgImage from "@/components/common/ProgressiveSvgImage";
 
 type AlignmentItem = {
   id: number;
@@ -176,7 +176,7 @@ export default function AlignmentEngine() {
       ================================================= */}
 
               <div className="w-full overflow-hidden rounded-md">
-                <img
+                <ProgressiveSvgImage
                   src={activeCard.image}
                   alt={activeCard.title}
                   className="

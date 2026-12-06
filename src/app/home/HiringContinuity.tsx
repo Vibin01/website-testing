@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import ProgressiveSvgImage from "@/components/common/ProgressiveSvgImage";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -469,11 +470,10 @@ export default function HiringContinuity() {
         justify-center
       "
                 >
-                  <Image
+                  <ProgressiveSvgImage
                     src={data.image}
                     alt={data.label}
-                    width={400}
-                    height={500}
+                    wrapperClassName="h-full"
                     className="
           h-full
           w-auto

@@ -3,6 +3,7 @@
 import { FaArrowRight } from "react-icons/fa6";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import ProgressiveSvgImage from "@/components/common/ProgressiveSvgImage";
 
 // ============================================================
 // TYPES
@@ -203,7 +204,7 @@ function AlignmentCard({
 
         <div className="flex justify-center">
           <div className="bg-[#CED8F2] rounded-full">
-            <img
+            <ProgressiveSvgImage
               src={actor.avatar}
               alt={actor.role}
               className="size-[60px] md:size-iconsize-xl"

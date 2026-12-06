@@ -1,4 +1,4 @@
-import Image from "next/image";
+import ProgressiveSvgImage from "@/components/common/ProgressiveSvgImage";
 
 const leftPoints = [
   "Interviews and schedules remain coordinated",
@@ -49,11 +49,9 @@ export default function AlignmentRestoreSection() {
 
           {/* Center Phone */}
           <div className="flex justify-center md:w-[40%]">
-            <Image
+            <ProgressiveSvgImage
               src="/about/alignment-restore.svg"
               alt="App Preview"
-              width={260}
-              height={450}
               className="w-full h-auto"
             />
           </div>

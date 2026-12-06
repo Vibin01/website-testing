@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { motion, type Variants } from "framer-motion";
+import ProgressiveSvgImage from "@/components/common/ProgressiveSvgImage";
 
 /* ============================================================
    TYPES
@@ -158,9 +159,10 @@ export function SolutionBannerCard({
           className="flex-center shrink-0 w-[60px] h-[60px] md:w-auto md:h-full aspect-square"
         >
           {typeof item.icon === "string" ? (
-            <img
+            <ProgressiveSvgImage
               src={item.icon}
               alt={item.iconAlt ?? item.title}
+              wrapperClassName="h-full w-full"
               className="h-full w-full object-contain"
             />
           ) : item.icon && (

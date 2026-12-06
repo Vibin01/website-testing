@@ -9,6 +9,7 @@ import {
 
 import { MdGroups } from "react-icons/md";
 import { IoMdPerson } from "react-icons/io";
+import ProgressiveSvgImage from "@/components/common/ProgressiveSvgImage";
 
 const withinRoles = [
   {
@@ -834,10 +835,14 @@ function WithinActor({
 
       <motion.div
         key={`avatar-${animationKey}`}
-        initial={{
-          opacity: 0,
-          y: 30,
-        }}
+        initial={
+          animationKey === 0
+            ? false
+            : {
+                opacity: 0,
+                y: 30,
+              }
+        }
         animate={{
           opacity: 1,
           y: 0,
@@ -1017,11 +1022,13 @@ function WithinActor({
                 />
               </div>
             )}
-            <img
+            <ProgressiveSvgImage
               src={role.img}
               alt={role.role}
+              priority
               loading="eager"
               decoding="async"
+              wrapperClassName="h-full w-full"
               className="
                 relative
                 z-10
@@ -1371,11 +1378,13 @@ function WithinActor({
             bg-white
           "
         >
-          <img
+          <ProgressiveSvgImage
             src={role.img}
             alt={role.role}
+            priority
             loading="eager"
             decoding="async"
+            wrapperClassName="h-full w-full"
             className="
               h-full
               w-full
@@ -1473,19 +1482,23 @@ export default function AlignmentTabs() {
   // RESET WHEN LEAVING VIEWPORT
   // ==========================================================
 
-  // Preload SVG assets immediately on mount
+  // Preload lightweight badge SVG on mount; actor images use ProgressiveSvgImage WebP -> SVG
   useEffect(() => {
-    withinRoles.forEach((role) => {
-      const img = new Image();
-      img.src = role.img;
-    });
     const harmonyBadge = new Image();
     harmonyBadge.src = "/home/icons/harmony-badge.svg";
   }, []);
 
+  const seenInViewOnceRef = React.useRef(false);
+  const leftAfterSeenRef = React.useRef(false);
+
   useEffect(() => {
     if (!isInView) {
+      if (seenInViewOnceRef.current) {
+        leftAfterSeenRef.current = true;
+      }
       setProcessState("within");
+    } else if (!seenInViewOnceRef.current) {
+      seenInViewOnceRef.current = true;
     }
   }, [isInView]);
 
@@ -1494,7 +1507,8 @@ export default function AlignmentTabs() {
   // ==========================================================
 
   useEffect(() => {
-    if (isInView) {
+    if (isInView && leftAfterSeenRef.current) {
+      leftAfterSeenRef.current = false;
       setAnimationKey(
         (value) => value + 1
       );

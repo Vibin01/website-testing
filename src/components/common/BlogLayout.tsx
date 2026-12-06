@@ -1,8 +1,8 @@
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import BlogCard from "@/components/common/BlogCard";
 import { getAllBlogs } from "@/blog_contents";
+import ProgressiveSvgImage from "@/components/common/ProgressiveSvgImage";
 
 export interface BlogLayoutProps {
   title: string;
@@ -31,8 +31,8 @@ export default function BlogLayout({
   const displayBlogs =
     currentIndex !== -1
       ? allBlogs
-          .map((_, i) => allBlogs[(currentIndex + 1 + i) % allBlogs.length])
-          .slice(0, 3)
+        .map((_, i) => allBlogs[(currentIndex + 1 + i) % allBlogs.length])
+        .slice(0, 3)
       : allBlogs.slice(0, 3);
 
   return (
@@ -46,12 +46,12 @@ export default function BlogLayout({
         {/* Hero Featured Image */}
         {imgUrl && (
           <div className="relative w-full aspect-[16/9]">
-            <Image
+            <ProgressiveSvgImage
               src={imgUrl}
               alt={title}
               fill
               priority
-              className="object-contain"
+              className="object-contain rounded-xl"
               sizes="(max-width: 1024px) 100vw, 1024px"
             />
           </div>
