@@ -55,7 +55,7 @@ export default function PredictorHeroSection({
 
   return (
     <>
-    <section className="flex flex-col items-center justify-center py-[5%]">
+    <section className="flex flex-col items-center justify-center py-[clamp(40px,7vw,96px)]">
           <motion.div
             initial="hidden"
             animate="visible"

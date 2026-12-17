@@ -11,8 +11,8 @@ export const BlogSection = ({ blogs }: { blogs: any[] }) => {
   const visibleBlogs = showAll ? blogs : blogs.slice(0, 3);
 
   return (
-    <section className="relative  py-[7%] px-[5%] md:px-[7%]">
-      <h2 className="mb-8 text-h2 font-extrabold text-center md:mb-16 lg:mb-22">
+    <section className="relative py-[clamp(24px,6vw,64px)] px-0 md:px-[4%]">
+      <h2 className="mb-[clamp(24px,5vw,64px)] text-h2 font-extrabold text-center">
         Every article and framework is designed to help you:
       </h2>
       <div className="grid grid-cols-1 gap-xl md:grid-cols-3">
@@ -25,7 +25,7 @@ export const BlogSection = ({ blogs }: { blogs: any[] }) => {
   <div className="mt-7 flex justify-center">
     <button
       onClick={() => setShowAll((prev) => !prev)}
-      className="h-[34px] rounded-[6px] border border-[#0668E1] px-7 text-[14px] font-bold text-[#0668E1]"
+      className="h-[clamp(36px,4vw,42px)] rounded-[6px] border border-[#0668E1] px-lg text-xl font-bold text-[#0668E1]"
     >
       {showAll ? "Show Less" : "See All"}
     </button>

@@ -34,7 +34,7 @@ export default function WhatThisMeansSection() {
   return (
     <section className="w-full">
       <div className="mx-auto">
-        <h2 className="text-center text-h2 font-extrabold leading-[44px] text-[#2C2C2C]">
+        <h2 className="text-center text-h2 font-extrabold leading-snug text-[#2C2C2C]">
           What this means
         </h2>
 
@@ -45,7 +45,7 @@ export default function WhatThisMeansSection() {
               className="rounded-md border border-[#D0E5FF] bg-white p-md"
             >
               <div className="flex items-center gap-4 rounded-md border border-[#D0E5FF] bg-white px-4 py-3">
-                <ProgressiveSvgImage src={card.icon} alt="" className="size-[30px] md:size-iconsize-md " />
+                <ProgressiveSvgImage src={card.icon} alt="" className="size-[clamp(28px,8vw,34px)] md:size-iconsize-md " />
 
 
                 <h3 className="text-base font-bold text-[#0668E1]">

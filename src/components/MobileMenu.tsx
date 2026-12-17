@@ -82,7 +82,7 @@ export default function MobileMenu({
           }`}
       >
         <div
-          className={` flex items-center justify-between border-b border-[#DCEBFF] px-6 py-7`}
+          className={`flex items-center justify-between border-b border-[#DCEBFF] px-[clamp(16px,5vw,24px)] py-[clamp(14px,4vw,24px)]`}
         >
           <div className="flex items-center gap-md">
             <Image
@@ -90,7 +90,7 @@ export default function MobileMenu({
               alt="Logo"
               width={160}
               height={32}
-              className="h-auto w-[160px]"
+              className="h-auto w-[clamp(130px,40vw,170px)]"
               style={{ height: "auto" }}
             />
           </div>
@@ -107,7 +107,7 @@ export default function MobileMenu({
 
         {/* Menu */}
         <div
-          className={`px-lg ${showAuthSheet && "pointer-events-none  bg-black/10 "}`}
+          className={`px-[clamp(16px,5vw,24px)] ${showAuthSheet && "pointer-events-none  bg-black/10 "}`}
         >
           <nav className="flex flex-col">
             {/* Home */}
@@ -472,12 +472,14 @@ export default function MobileMenu({
           </nav>
         </div>
         {!showAuthSheet && (
-          <button
-            onClick={() => setShowAuthSheet(true)}
-            className="mt-xl w-full rounded-md bg-[#0668E1] py-4 text-xl font-semibold text-white"
-          >
-            Log in / Sign up
-          </button>
+          <div className="px-[clamp(16px,5vw,24px)]">
+            <button
+              onClick={() => setShowAuthSheet(true)}
+              className="mt-xl w-full rounded-md bg-[#0668E1] py-sm text-xl font-semibold text-white"
+            >
+              Log in / Sign up
+            </button>
+          </div>
         )}
         {/* Auth Bottom Sheet */}
         <div
@@ -486,7 +488,7 @@ export default function MobileMenu({
               : "hidden! translate-y-full opacity-0"
             }`}
         >
-          <div className="flex items-center justify-between border-b border-[#E5E5E5] px-6 py-5">
+          <div className="flex items-center justify-between border-b border-[#E5E5E5] px-[clamp(16px,5vw,24px)] py-[clamp(14px,4vw,20px)]">
             <h2 className="text-base font-bold text-[#1B1C17]">
               Log in/Sign up
             </h2>
@@ -497,17 +499,17 @@ export default function MobileMenu({
               aria-label="Close login options"
               className="p-1 rounded-sm cursor-pointer text-[#B3B3B3] hover:text-[#1B1C17]"
             >
-              <X className="size-8" />
+              <X className="size-[clamp(24px,6vw,32px)]" />
             </button>
           </div>
 
-          <div className="flex flex-col gap-4 p-md">
+          <div className="flex flex-col gap-sm p-md">
             {authOptions.map((item, index) => (
               <Link
                 key={item.label}
                 href={item.login}
                 aria-label={`Log in as ${item.label}`}
-                className={`flex items-center gap-4 rounded-md border p-4 transition hover:border hover:border-[#B9D8FF] hover:bg-[#F4F8FF]  border-transparent`}
+                className={`flex items-center gap-[clamp(10px,3vw,16px)] rounded-md border p-[clamp(10px,3vw,16px)] transition hover:border hover:border-[#B9D8FF] hover:bg-[#F4F8FF]  border-transparent`}
               >
                 <ProgressiveSvgImage
                   src={item.icon}

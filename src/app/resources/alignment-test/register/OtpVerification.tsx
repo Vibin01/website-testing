@@ -30,17 +30,17 @@ export default function OtpVerification({
   handleResendOtp,
 }: OtpVerificationProps) {
   return (
-    <div className="mt-[20%] w-full md:mt-[5%] flex flex-col md:flex-row items-center justify-around py-[5%]">
-            <div className=" flex justify-center items-center">
+    <div className="mt-[clamp(24px,8vw,64px)] w-full md:mt-[5%] flex flex-col md:flex-row items-center justify-around py-[5%]">
+            <div className="flex justify-center items-center">
               <Image
       src="/verify-image.svg"
       alt="OTP Illustration"
       width={500}
       height={500}
-                className=" md:max-w-full w-[55%] md:w-[80%]"
+                className="md:max-w-full w-[55%] md:w-[80%]"
               />
             </div>
-            <div className="mt-[15%] md:mt-0 rounded-md border border-[#D3E6FF] bg-white p-md shadow-mobile-medium md:shadow-web-medium">
+            <div className="mt-[clamp(20px,6vw,48px)] w-full max-w-[440px] md:mt-0 rounded-md border border-[#D3E6FF] bg-white p-md shadow-mobile-medium md:shadow-web-medium">
               <h2 className="mb-md text-h5 font-bold">OTP Verification</h2>
     
               <p className="mb-xs text-xl font-medium">
@@ -54,7 +54,7 @@ export default function OtpVerification({
               )}
     
               <form onSubmit={handleVerifyOtp} className="space-y-md">
-                <div className="flex justify-between gap-sm">
+                <div className="flex justify-between gap-[clamp(4px,2vw,13px)]">
                   {otpValues.map((value, index) => (
                     <input
                       key={index}
@@ -66,7 +66,7 @@ export default function OtpVerification({
                       value={value}
                       onChange={(e) => handleOtpChange(index, e.target.value)}
                       onKeyDown={(e) => handleOtpKeyDown(index, e)}
-                      className="h-7 w-8 md:h-[46px] md:w-[60px] rounded-full border-2 border-[#9F9F9F] text-center text-xl font-semibold text-primary outline-none focus:border-primary"
+                      className="h-9 w-[clamp(32px,10vw,54px)] md:h-[46px] md:w-[60px] rounded-full border-2 border-[#9F9F9F] text-center text-xl font-semibold text-primary outline-none focus:border-primary"
                     />
                   ))}
                 </div>

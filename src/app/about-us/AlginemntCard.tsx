@@ -84,7 +84,7 @@ export default function AlignmentCards() {
   return (
     <div className="grid  md:grid-cols-[1fr_auto_1fr] gap-xl ">
       {/* ALIGNMENT WITHIN */}
-      <div className="pr-xl">
+      <div className="md:pr-xl">
         <div className="mb-md flex items-center">
           <h3 className="flex items-center text-base font-bold uppercase gap-sm">
             <span
@@ -113,21 +113,22 @@ export default function AlignmentCards() {
           Understand how decisions shift within hiring situations.
         </p>
 
-        <div className="mb-sm flex items-center gap-xs md:gap-sm">
+        <div className="mb-sm flex items-center gap-[clamp(4px,1.5vw,13px)]">
           {withinRoles.map((role, index) => (
-            <div key={role.role} className="flex items-center gap-xs md:gap-sm">
+            <div key={role.role} className="flex flex-1 min-w-0 items-center gap-[clamp(4px,1.5vw,13px)] md:flex-initial">
               <Link
                 href={role.url}
                 className="
                   group
                   flex
-                 flex-col
+                  w-full
+                  flex-col
                   items-start
                   gap-xs
                   rounded-md
                   border
                   border-[#DEEDFF]
-                  p-sm
+                  p-[clamp(6px,2vw,13px)]
                   shadow-mobile-small md:shadow-web-small
                  
                   transition-all
@@ -153,11 +154,11 @@ text-[#0668E1]
                   "
                   />
                 </div>
-                <span className="text-xl font-medium">{role.role}</span>
+                <span className="text-[clamp(11px,calc(16/var(--width)*100vw),17.5px)] font-medium">{role.role}</span>
               </Link>
 
               {index < acrossRoles.length - 1 && (
-                <div className="w-iconsize-sm h-full flex justify-center items-center">
+                <div className="w-[clamp(8px,2.5vw,20px)] h-full flex shrink-0 justify-center items-center">
                   <span className="block bg-[#DEEDFF] h-[50px] md:h-iconsize-2xl w-[2px]" />
                 </div>
               )}
@@ -205,10 +206,10 @@ text-[#0668E1]
           Maintain continuity across hiring interactions.
         </p>
 
-        <div className="mb-sm flex items-center gap-xs md:gap-sm">
-          <div className="flex items-center gap-xs md:gap-sm">
+        <div className="mb-sm flex items-center gap-[clamp(4px,1.5vw,13px)]">
+          <div className="flex w-full items-center gap-[clamp(4px,1.5vw,13px)]">
   {/* Mobile */}
-  <div className="flex md:hidden items-center gap-xs md:gap-sm">
+  <div className="flex w-full md:hidden items-center gap-[clamp(4px,1.5vw,13px)]">
     {mobileAcrossRoles.map((role, index) => (
       <React.Fragment key={role.role}>
         {role.type === "toast" ? (
@@ -218,13 +219,15 @@ text-[#0668E1]
             className={`cursor-pointer
               group
               flex
+              flex-1
+              min-w-0
               flex-col
               items-start
               gap-xs
               rounded-md
               border
               border-[#DEEDFF]
-              p-sm
+              p-[clamp(6px,2vw,13px)]
               shadow-mobile-small md:shadow-web-small
               transition-all
               duration-300
@@ -250,7 +253,7 @@ text-[#0668E1]
               />
             </div>
 
-            <span className="text-xl font-medium">{role.role}</span>
+            <span className="text-[clamp(11px,calc(16/var(--width)*100vw),17.5px)] font-medium">{role.role}</span>
           </button>
         ) : (
           <Link
@@ -259,13 +262,15 @@ text-[#0668E1]
             className={`cursor-pointer
               group
               flex
+              flex-1
+              min-w-0
               flex-col
               items-start
               gap-xs
               rounded-md
               border
               border-[#DEEDFF]
-              p-sm
+              p-[clamp(6px,2vw,13px)]
               shadow-mobile-small md:shadow-web-small
               transition-all
               duration-300
@@ -291,12 +296,12 @@ text-[#0668E1]
               />
             </div>
 
-            <span className="text-xl font-medium">{role.role}</span>
+            <span className="text-[clamp(11px,calc(16/var(--width)*100vw),17.5px)] font-medium">{role.role}</span>
           </Link>
         )}
 
         {index < mobileAcrossRoles.length - 1 && (
-          <PiArrowsLeftRightBold className="size-iconsize-sm my-sm font-medium text-[#B2D0F6]" />
+          <PiArrowsLeftRightBold className="size-[clamp(14px,3.5vw,20px)] shrink-0 my-sm font-medium text-[#B2D0F6]" />
         )}
       </React.Fragment>
     ))}

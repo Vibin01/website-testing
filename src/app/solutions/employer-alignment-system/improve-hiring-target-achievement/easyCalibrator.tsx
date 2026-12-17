@@ -51,13 +51,13 @@ export default function EasyCalibrator({ onClose }: EasyCalibratorProps) {
       </div>
 
       {/* Summary Cards */}
-      <div className="grid grid-cols-3 gap-sm md:gap-md mt-lg">
+      <div className="grid grid-cols-3 gap-[clamp(6px,2vw,20px)] mt-lg">
         {/* Card 1: Quarterly Target */}
-        <div className="bg-[#F0F7FF] border border-[#B2D0F6] rounded-2xl py-6 px-4 flex flex-col items-center justify-center text-center shadow-xs">
+        <div className="bg-[#F0F7FF] border border-[#B2D0F6] rounded-md py-[clamp(12px,3vw,24px)] px-[clamp(6px,2vw,16px)] flex flex-col items-center justify-center text-center shadow-xs">
           <span className="text-h2 font-extrabold text-primary exo-2 leading-none">
             {quarterlyTarget}
           </span>
-          <span className="text-xl md:text-base font-bold text-primary mt-2.5">
+          <span className="text-[clamp(11px,calc(17/var(--width)*100vw),19.5px)] md:text-base font-bold text-primary mt-2.5">
             Quarterly Target
           </span>
         </div>
@@ -68,7 +68,7 @@ export default function EasyCalibrator({ onClose }: EasyCalibratorProps) {
             isTargetReached
               ? "bg-[#EEFDF5] border-[#9ADFA9]"
               : "bg-[#FFF4F2] border-[#FFD3CA]"
-          } border rounded-2xl py-6 px-4 flex flex-col items-center justify-center text-center shadow-xs`}
+          } border rounded-md py-[clamp(12px,3vw,24px)] px-[clamp(6px,2vw,16px)] flex flex-col items-center justify-center text-center shadow-xs`}
         >
           <span
             className={`text-h2 font-extrabold exo-2 leading-none ${
@@ -78,7 +78,7 @@ export default function EasyCalibrator({ onClose }: EasyCalibratorProps) {
             {projectedHires}
           </span>
           <span
-            className={`text-xl md:text-base font-bold mt-2.5 ${
+            className={`text-[clamp(11px,calc(17/var(--width)*100vw),19.5px)] md:text-base font-bold mt-2.5 ${
               isTargetReached ? "text-[#1DB05B]" : "text-[#F0431D]"
             }`}
           >
@@ -92,7 +92,7 @@ export default function EasyCalibrator({ onClose }: EasyCalibratorProps) {
             isTargetReached
               ? "bg-[#EEFDF5] border-[#9ADFA9]"
               : "bg-[#FFF4F2] border-[#FFD3CA]"
-          } border rounded-2xl py-6 px-4 flex flex-col items-center justify-center text-center shadow-xs`}
+          } border rounded-md py-[clamp(12px,3vw,24px)] px-[clamp(6px,2vw,16px)] flex flex-col items-center justify-center text-center shadow-xs`}
         >
           {isTargetReached ? (
             <div className="flex items-center justify-center">
@@ -118,7 +118,7 @@ export default function EasyCalibrator({ onClose }: EasyCalibratorProps) {
             </div>
           )}
           <span
-            className={`text-xl md:text-base font-bold mt-2.5 md:text-nowrap ${
+            className={`text-[clamp(11px,calc(17/var(--width)*100vw),19.5px)] md:text-base font-bold mt-2.5 md:text-nowrap ${
               isTargetReached ? "text-[#1DB05B]" : "text-[#F0431D]"
             }`}
           >

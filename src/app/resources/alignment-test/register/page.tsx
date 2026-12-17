@@ -8,7 +8,7 @@ const RoleSelector = dynamic(
     })),
   {
     loading: () => (
-      <div className="flex items-center justify-center min-h-screen p-6">
+      <div className="flex items-center justify-center p-6">
         <Loader2 className="h-10 w-10 animate-spin text-primary" />
       </div>
     ),
@@ -26,11 +26,13 @@ export default async function Page({ searchParams }: PageProps) {
   const params = await searchParams;
 
   return (
-    <div className="px-[5%] mt-[15%] md:mt-0">
-      <RoleSelector
-        mode={params.mode ?? "single"}
-        phase={params.phase ?? "uncertainty"}
-      />
+    <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+      <div className="px-[5%] mt-[15%] md:mt-0">
+        <RoleSelector
+          mode={params.mode ?? "single"}
+          phase={params.phase ?? "uncertainty"}
+        />
+      </div>
     </div>
   );
 }

@@ -173,7 +173,7 @@ export function MobileRoleDrawer({
             <button
               type="submit"
               disabled={loading}
-              className="mt-2 mb-5 h-12 w-full rounded-2xl bg-primary text-xl font-semibold text-white disabled:opacity-70"
+              className="mt-2 mb-5 h-12 w-full rounded-md bg-primary text-xl font-semibold text-white disabled:opacity-70"
             >
               {loading
                 ? "Please wait..."

@@ -129,7 +129,8 @@ export default function SolutionsDropdown({ onClose }: SolutionsDropdownProps) {
     solutionGroups.find((group) => group.key === activeTab) || solutionGroups[0];
 
   return (
-    <div className="absolute left-0 top-full z-[9999] w-[100vw] -translate-x-1/2- rounded-b-[8px] border border-[#D3E6FF] bg-white p-[18px] shadow-mobile-small md:shadow-web-small">
+    <div className="absolute left-0 top-full z-[9999] w-full rounded-b-[8px] border border-[#D3E6FF] bg-white p-[clamp(14px,1.5vw,22px)] shadow-mobile-small md:shadow-web-small">
+      <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
       <div className="grid grid-cols-[0.3fr_0.7fr] gap-md">
         {/* Left Menu */}
         <div className="border-r border-[#E5EEF9] pr-sm">
@@ -188,6 +189,7 @@ export default function SolutionsDropdown({ onClose }: SolutionsDropdownProps) {
             </Link>
           ))}
         </div>
+      </div>
       </div>
     </div>
   );

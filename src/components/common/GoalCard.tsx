@@ -30,17 +30,17 @@ const remainingText = words.join(" ");
     <div
       className="
         relative
-        h-[clamp(125px,calc(210/1280*100vw),440px)]
-        w-[clamp(125px,calc(220/1280*100vw),440px)]
+        h-[clamp(125px,calc(210/1280*100vw),250px)]
+        w-[clamp(120px,calc(220/1280*100vw),260px)]
         rounded-md
         bg-[#0668E1]
       "
     >
       <h3
         className="
-          pt-[clamp(8px,calc(16/1280*100vw),32px)]
+          pt-[clamp(8px,calc(16/1280*100vw),20px)]
           text-center
-          text-[clamp(12px,calc(18/1280*100vw),36px)]
+          text-[clamp(12px,calc(20/1280*100vw),21.5px)]
           font-semibold
           text-white
         "
@@ -54,11 +54,11 @@ const remainingText = words.join(" ");
     bottom-0
     z-10
     flex
-    w-[clamp(125px,calc(220/1280*100vw),440px)]
+    w-[clamp(120px,calc(220/1280*100vw),260px)]
     flex-col
-    rounded-2xl
+    rounded-md
     bg-white
-    p-[clamp(12px,calc(20/1280*100vw),40px)]
+    p-[clamp(10px,calc(20/1280*100vw),24px)]
     shadow-sm
 
     ${
@@ -97,14 +97,14 @@ const remainingText = words.join(" ");
 >
         <div
           className="
-            mb-[clamp(10px,calc(20/1280*100vw),40px)]
+            mb-[clamp(10px,calc(20/1280*100vw),24px)]
             flex
-            size-[clamp(28px,calc(42/1280*100vw),80px)]
+            size-[clamp(28px,calc(42/1280*100vw),50px)]
             items-center
             justify-center
             rounded-full
             bg-blue-100
-             p-[clamp(2px,calc(5/1280*100vw),10px)]
+             p-[clamp(2px,calc(5/1280*100vw),8px)]
 
           "
         >
@@ -115,7 +115,7 @@ const remainingText = words.join(" ");
           />
         </div>
 
-<p className="text-[clamp(12px,calc(18/1280*100vw),36px)] font-medium md:pl-3">
+<p className="text-[clamp(12px,calc(20/1280*100vw),21.5px)] font-medium md:pl-3">
   {remainingText}{" "}
   <span className="font-bold">{lastWord}</span>
 </p>

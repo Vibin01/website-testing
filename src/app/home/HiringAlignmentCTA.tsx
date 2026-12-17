@@ -58,7 +58,7 @@ const actors: ActorCard[] = [
 
 export default function HiringAlignmentCTA() {
   return (
-    <section className="w-full py-[3]">
+    <section className="w-full py-[clamp(12px,2.5vw,32px)]">
       <div
         className="
           relative
@@ -159,7 +159,7 @@ function ActorCard({ actor }: { actor: ActorCard }) {
         flex
         flex-row
         items-center
-        md:min-h-[152px]
+        md:min-h-[clamp(128px,12vw,152px)]
         md:flex-col
         md:items-start
         rounded-md
@@ -254,7 +254,7 @@ function PhonePreview() {
       <ProgressiveSvgImage
         src="/home/hiring-banner.svg"
         alt="Connect EC mobile application"
-        className=" w-[600px] h-auto sm:h-[clamp(200px,calc(280_/_var(--width)*100vw),600px)] sm:w-auto object-contain"
+        className="w-full max-w-[360px] h-auto sm:h-[clamp(200px,calc(280_/_var(--width)*100vw),380px)] sm:w-auto object-contain"
       />
     </div>
   );

@@ -25,8 +25,9 @@ type ImpactSectionProps = {
 
 export default function ImpactSection({ data }: ImpactSectionProps) {
   return (
-    <section className="w-full overflow-hidden bg-[#0868E1] px-[5%] py-[10%] text-white md:py-[6%]">
-      <div className="mx-auto">
+    <section className="w-full overflow-hidden bg-[#0868E1] py-[clamp(32px,7vw,76px)] text-white md:py-[6%]">
+      <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+      <div className="mx-auto px-[clamp(16px,5vw,64px)]">
         {/* Eyebrow */}
         <motion.p
           initial={{ opacity: 0, y: -10 }}
@@ -179,7 +180,7 @@ export default function ImpactSection({ data }: ImpactSectionProps) {
                 }}
                 className="
                   flex
-                  min-h-[92px]
+                  min-h-[clamp(64px,7vw,92px)]
                   flex-col
                   items-center
                   justify-center
@@ -321,6 +322,7 @@ export default function ImpactSection({ data }: ImpactSectionProps) {
     </motion.div>
   ))}
 </div>
+      </div>
       </div>
     </section>
   );

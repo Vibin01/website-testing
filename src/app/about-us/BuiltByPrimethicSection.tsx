@@ -7,6 +7,7 @@ export default function BuiltByPrimethicSection() {
       id="built-by-primethic"
       className="w-full bg-[#0668E1] text-white overflow-hidden"
     >
+      <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
       <div className="mx-auto px-[5%] py-[10%] md:py-[6%]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Text & Information */}
@@ -60,6 +61,7 @@ export default function BuiltByPrimethicSection() {
             </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

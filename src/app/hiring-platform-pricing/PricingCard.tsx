@@ -281,11 +281,11 @@ export default function PricingCardsSection() {
                 {/* Bottom */}
                 <div className="mt-md">
                   <div
-                    className={`text-center text-[13px] md:text-md font-medium px-2 min-h-[44px] flex flex-col items-center justify-center leading-snug ${
+                    className={`text-center text-md font-medium px-2 min-h-[44px] flex flex-col items-center justify-center leading-snug ${
                       card.active ? "text-white" : "text-[#1B1C17]"
                     }`}
                   >
-                    <div className="inline-flex">
+                    <div className="inline-flex flex-wrap items-center justify-center">
                       <span className="font-bold">Outcome: &nbsp;</span>
                       <span className="font-medium">{card.outcome.line1}</span>
                     </div>
@@ -301,7 +301,7 @@ export default function PricingCardsSection() {
                   </div>
 
                   <p
-                    className={`mt-xs text-center text-[13px] md:text-md font-medium ${
+                    className={`mt-xs text-center text-md font-medium ${
                       card.active ? "text-white" : "text-[#1B1C17]"
                     } md:min-h-[24px]`}
                   >

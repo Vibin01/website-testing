@@ -17,21 +17,21 @@ export default function GoalsDiagramDesktop() {
         className="
           rounded-lg
           bg-[#F1F7FF]
-          pt-[clamp(40px,10vw,200px)]
-          pb-[clamp(16px,3vw,60px)]
-          px-[clamp(16px,calc(56/1280*100vw),112px)]
+          pt-[clamp(40px,10vw,140px)]
+          pb-[clamp(16px,3vw,40px)]
+          px-[clamp(16px,calc(56/1280*100vw),68px)]
         "
       >
   
 {/* web version */}
         <div
           className="
-            mb-[clamp(40px,calc(80/1280*100vw),160px)]
+            mb-[clamp(40px,calc(80/1280*100vw),96px)]
             hidden
             sm:flex
             flex-col
             items-center
-            gap-[clamp(16px,calc(40/1280*100vw),80px)]
+            gap-[clamp(16px,calc(40/1280*100vw),48px)]
             sm:flex-row
             sm:justify-between
           "
@@ -60,7 +60,7 @@ export default function GoalsDiagramDesktop() {
               },
             ]}
           >
-            <div className="w-[clamp(130px,calc(220/1280*100vw),440px)]">
+            <div className="w-[clamp(130px,calc(220/1280*100vw),260px)]">
               <GoalCard
                 title="Candidates"
                 position="left"
@@ -85,7 +85,7 @@ export default function GoalsDiagramDesktop() {
               },
             ]}
           >
-            <div className="w-[clamp(130px,calc(220/1280*100vw),440px)] sm:-mt-[clamp(80px,calc(160/1280*100vw),320px)]">
+            <div className="w-[clamp(130px,calc(220/1280*100vw),260px)] sm:-mt-[clamp(80px,calc(160/1280*100vw),190px)]">
               <GoalCard
                 title="Recruiters"
                 position="middle"
@@ -110,7 +110,7 @@ export default function GoalsDiagramDesktop() {
               },
             ]}
           >
-            <div className="w-[clamp(130px,calc(220/1280*100vw),440px)]">
+            <div className="w-[clamp(130px,calc(220/1280*100vw),260px)]">
               <GoalCard
                 title="Employers"
                 position="right"
@@ -122,9 +122,9 @@ export default function GoalsDiagramDesktop() {
         </div>
 
         {/* Bottom Pill */}
-        <div className="mt-10 sm:mt-0 relative sm:absolute left-0 -bottom-[clamp(16px,calc(32/1280*100vw),64px)] flex w-full items-center justify-center sm:justify-between">
+        <div className="mt-10 sm:mt-0 relative sm:absolute left-0 -bottom-[clamp(16px,calc(32/1280*100vw),40px)] flex w-full items-center justify-center sm:justify-between">
           <div className="hidden sm:flex">
-            <div className="mr-[clamp(16px,calc(56/1280*100vw),112px)] h-[10px] w-[clamp(40px,calc(110/1280*100vw),220px)]" />
+            <div className="mr-[clamp(16px,calc(56/1280*100vw),68px)] h-[10px] w-[clamp(40px,calc(110/1280*100vw),130px)]" />
 
             <ArcherElement
               id="leftLine"
@@ -170,7 +170,7 @@ export default function GoalsDiagramDesktop() {
               <div className="h-[1px] w-[1px]" />
             </ArcherElement>
 
-            <div className="ml-[clamp(16px,calc(56/1280*100vw),112px)] h-[10px] w-[clamp(40px,calc(110/1280*100vw),220px)]" />
+            <div className="ml-[clamp(16px,calc(56/1280*100vw),68px)] h-[10px] w-[clamp(40px,calc(110/1280*100vw),130px)]" />
           </div>
         </div>
       </div>

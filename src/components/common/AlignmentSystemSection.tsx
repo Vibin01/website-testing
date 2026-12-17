@@ -50,7 +50,7 @@ export default function AlignmentSystemSection({ data }: { data: RoleData }) {
 
   const router=useRouter()
   return (
-    <main className="min-h-screen">
+    <main>
       <div className="mx-auto ">
         {/* Eyebrow */}
         <motion.p
@@ -129,7 +129,7 @@ export default function AlignmentSystemSection({ data }: { data: RoleData }) {
     }
   }
 }}
-        className={`relative h-btn-h w-[clamp(110px,calc(172_/_var(--width)*100vw),330px)] shrink-0 cursor-pointer rounded-md border text-xl transition-all duration-200 ${
+        className={`relative h-btn-h w-[clamp(110px,calc(172_/_var(--width)*100vw),210px)] shrink-0 cursor-pointer rounded-md border text-xl transition-all duration-200 ${
           active
             ? "border-[#086be3] bg-primary font-bold text-white"
             : "border-[#DEEDFF] bg-white font-medium hover:border-[#086be3] hover:text-primary"
@@ -158,11 +158,11 @@ export default function AlignmentSystemSection({ data }: { data: RoleData }) {
               {/* Top area */}
               <div className="flex flex-col gap-[1.5%] md:flex-row">
                 {/* Illustration */}
-                <div className="mb-2 md:mt-0 flex size-[clamp(60px,calc(120_/_var(--width)*100vw),300px)] shrink-0 items-center justify-center">
+                <div className="mb-2 md:mt-0 flex size-[clamp(60px,calc(120_/_var(--width)*100vw),145px)] shrink-0 items-center justify-center">
                   <ProgressiveSvgImage
                     src={activeView.icon}
                     alt={activeView.title}
-                    className="h-[clamp(60px,calc(120_/_var(--width)*100vw),300px)] w-[clamp(60px,calc(120_/_var(--width)*100vw),300px)] rounded-md object-contain"
+                    className="h-[clamp(60px,calc(120_/_var(--width)*100vw),145px)] w-[clamp(60px,calc(120_/_var(--width)*100vw),145px)] rounded-md object-contain"
                   />
                 </div>
 
@@ -210,7 +210,7 @@ export default function AlignmentSystemSection({ data }: { data: RoleData }) {
               </div>
 
               {/* Details */}
-              <div className="mt-md grid gap-y-sm gap-x-[1.5%] md:grid-cols-[clamp(60px,calc(120_/_var(--width)*100vw),300px)_1fr]">
+              <div className="mt-md grid gap-y-sm gap-x-[1.5%] md:grid-cols-[clamp(60px,calc(120_/_var(--width)*100vw),145px)_1fr]">
                 <div className="text-xl font-bold">Answers:</div>
 
                 <div className="space-y-xs text-xl font-medium">
@@ -292,7 +292,7 @@ export default function AlignmentSystemSection({ data }: { data: RoleData }) {
                 className="
                 cursor-pointer
     group
-    min-h-[75px]
+    min-h-[clamp(56px,6vw,75px)]
     w-full
     rounded-md
     bg-white
@@ -330,7 +330,6 @@ export default function AlignmentSystemSection({ data }: { data: RoleData }) {
         transition-transform
         duration-700
         group-hover:translate-x-2
-        mr-md md:mr-0
       "
                 />
               </button>

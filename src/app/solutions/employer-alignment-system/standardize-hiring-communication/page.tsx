@@ -16,10 +16,10 @@ export const metadata = {
 
 const page = () => {
   return (
-    <section className="relative">
-      <div className="pt-[10%] md:pt-0">
+    <section className="relative overflow-x-hidden">
+      <div className="pt-[clamp(20px,6vw,48px)] md:pt-0">
         <div className="relative">
-          <section className="relative mt-[5%] md:mt-0 flex items-center justify-center py-[10%] md:py-[5%] px-[5%] md:px-[7%] bg-transparent">
+          <section className="relative mt-[5%] md:mt-0 flex items-center justify-center py-[clamp(24px,6vw,48px)] md:py-[5%] px-[clamp(16px,5vw,64px)] md:px-[7%] bg-transparent">
             {/* Background */}
             <div
               className="
@@ -32,44 +32,54 @@ const page = () => {
                 rounded-t-[50%]
               "
             />
-            <HeroSection
-              title={easyEvalutor.title}
-              description={easyEvalutor.description}
-              subTitle={easyEvalutor.subTitle}
-            />
+            <div className="relative mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+              <HeroSection
+                title={easyEvalutor.title}
+                description={easyEvalutor.description}
+                subTitle={easyEvalutor.subTitle}
+              />
+            </div>
           </section>
         </div>
-        <div className="bg-[#F2F8FF]">
-          <section className="relative py-[10%] md:py-[5%] px-[5%] md:px-[7%] bg-transparent">
-            <FeedbackChallenge data={easyEvalutor.feedbackChallengeData} />
+        <div className="w-full bg-[#F2F8FF]">
+          <section className="relative mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px] py-[10%] md:py-[5%] bg-transparent">
+            <div className="px-[5%] md:px-[7%]">
+              <FeedbackChallenge data={easyEvalutor.feedbackChallengeData} />
+            </div>
           </section>
         </div>
       </div>
 
-      <div className="py-[5%] md:py-0 bg-[#F2F8FF]">
-        <section className="relative py-[5%] px-[5%]">
-          <FeedbackAlignment data={easyEvalutor.feedbackAlignmentData} />
-          <section className="relative py-[3%]">
-            <SolutionBannerSection data={easyEvalutor.bannerData} />
-          </section>
+      <div className="w-full py-[5%] md:py-0 bg-[#F2F8FF]">
+        <section className="relative mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px] py-[5%]">
+          <div className="px-[5%]">
+            <FeedbackAlignment data={easyEvalutor.feedbackAlignmentData} />
+            <section className="relative py-[3%]">
+              <SolutionBannerSection data={easyEvalutor.bannerData} />
+            </section>
+          </div>
         </section>
       </div>
 
-      <div className="py-[5%] md:py-0 bg-[#F2F8FF]">
-        <section className="relative py-[5%] px-[5%]">
-          <FeedbackFlow data={easyEvalutor.feedbackFlowData} />
+      <div className="w-full py-[5%] md:py-0 bg-[#F2F8FF]">
+        <section className="relative mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px] py-[5%]">
+          <div className="px-[5%]">
+            <FeedbackFlow data={easyEvalutor.feedbackFlowData} />
+          </div>
         </section>
       </div>
 
-      <div>
+      <div className="w-full">
         <section className="relative">
           <ImpactSection data={easyEvalutor.impactData} />
         </section>
       </div>
 
-      <div className="py-[5%] md:py-0">
-        <section className="relative py-[5%] px-[5%]">
-          <OutcomeHighlightSection data={easyEvalutor.outcomeHighlightData} />
+      <div className="w-full py-[5%] md:py-0">
+        <section className="relative mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px] py-[5%]">
+          <div className="px-[5%]">
+            <OutcomeHighlightSection data={easyEvalutor.outcomeHighlightData} />
+          </div>
         </section>
       </div>
     </section>

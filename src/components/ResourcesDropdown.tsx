@@ -28,8 +28,8 @@ export default function ResourcesDropdown({onClose}:ResourcesDropdownProps) {
   
   
   return (
-    <div className="absolute left-0  top-full z-[9999] w-[100vw] -translate-x-1/2- rounded-b-[8px] border border-[#D3E6FF] bg-white p-md shadow-mobile-small md:shadow-web-small">
-      <div className="flex gap-md pl-[5%]">
+    <div className="absolute left-0 top-full z-[9999] w-full rounded-b-[8px] border border-[#D3E6FF] bg-white p-md shadow-mobile-small md:shadow-web-small">
+      <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px] flex gap-md px-[5%]">
       
 
         {/* Right Content */}

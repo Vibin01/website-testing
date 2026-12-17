@@ -84,7 +84,7 @@ export default function Page() {
                 <div
                   key={`first-${index}`}
                   className={`
-                    w-[clamp(180px,calc(400_/_var(--width)*100vw),600px)]
+                    w-[clamp(220px,calc(400_/_var(--width)*100vw),460px)]
                     shrink-0
                     rounded-md
                     border
@@ -128,7 +128,7 @@ export default function Page() {
                 <div
                   key={`second-${index}`}
                   className={`
-                    w-[clamp(180px,calc(400_/_var(--width)*100vw),600px)]
+                    w-[clamp(220px,calc(400_/_var(--width)*100vw),460px)]
                     shrink-0
                     rounded-md
                     border

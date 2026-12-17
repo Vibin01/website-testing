@@ -99,7 +99,7 @@ const isEmployer = pathname.includes("employer");
           <div className="mt-md">
             <p
               className={`text-base font-medium ${
-                showBottomBlock ? "mt-1" : "mt-"
+                showBottomBlock ? "mt-1" : "mt-0"
               }`}
             >
 <span dangerouslySetInnerHTML={{ __html: footerText }} />

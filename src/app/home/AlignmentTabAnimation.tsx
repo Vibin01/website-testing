@@ -191,8 +191,7 @@ function TabButton({
         justify-center
         gap-[clamp(4px,0.4vw,8px)]
         py-sm
-        text-[12px]
-        sm:text-xl
+        text-[clamp(12px,calc(16/var(--width)*100vw),17.5px)]
         md:text-base
         font-bold
       "
@@ -438,9 +437,9 @@ function AcrossTextBox({ animationKey }: { animationKey: number }) {
         absolute
         left-0
         right-0
-        top-[clamp(75px,calc(100_/_var(--width)*100vw),405px)]
+        top-[clamp(68px,calc(100_/_var(--width)*100vw),120px)]
         z-30
-        h-[clamp(39px,calc(95_/_var(--width)*100vw),95px)]
+        h-[clamp(36px,calc(95_/_var(--width)*100vw),110px)]
         w-full
       "
     >
@@ -457,10 +456,10 @@ function AcrossTextBox({ animationKey }: { animationKey: number }) {
           "
           style={{
             left: isMobile
-              ? "clamp(-20px, -4.5vw, -14px)"
+              ? "clamp(-12px, -3vw, -8px)"
               : "calc(23.5% - clamp(65px, 6vw, 95px))",
             right: isMobile
-              ? "clamp(-20px, -4.5vw, -14px)"
+              ? "clamp(-12px, -3vw, -8px)"
               : "calc(23.5% - clamp(65px, 6vw, 95px))",
           }}
         >
@@ -743,11 +742,11 @@ function WithinActor({
 
   const finalSize =
     index === 1
-      ? "clamp(65px, calc(85 / var(--width) * 100vw), 400px)"
-      : "clamp(55px, calc(70 / var(--width) * 100vw), 380px)";
+      ? "clamp(62px, calc(85 / var(--width) * 100vw), 110px)"
+      : "clamp(52px, calc(70 / var(--width) * 100vw), 96px)";
 
   const initialSize =
-    "clamp(65px, calc(85 / var(--width) * 100vw), 400px)";
+    "clamp(62px, calc(85 / var(--width) * 100vw), 110px)";
 
   return (
     <motion.div
@@ -1052,7 +1051,7 @@ function WithinActor({
             pointer-events-none
             absolute
             left-1/2
-            top-[clamp(70px,calc(120_/_var(--width)*100vw),400px)]
+            top-[clamp(66px,calc(120_/_var(--width)*100vw),140px)]
             z-30
             flex
             w-[clamp(200px,26vw,360px)]
@@ -1673,7 +1672,7 @@ export default function AlignmentTabs() {
         key={animationKey}
         className="
           relative
-          px-[clamp(0px,8%,8%)]
+          px-[clamp(0px,4vw,64px)]
         "
       >
         {/* ==================================================
@@ -1694,10 +1693,10 @@ export default function AlignmentTabs() {
               w-full
               grid-cols-3
               p-md
-              px-[clamp(3%,10%,10%)]
+              px-[clamp(8px,5vw,80px)]
               ${isAligned
-                ? "h-[clamp(70px,calc(105_/_var(--width)*100vw),320px)]"
-                : "h-[clamp(90px,calc(140_/_var(--width)*100vw),500px)]"
+                ? "h-[clamp(68px,calc(105_/_var(--width)*100vw),140px)]"
+                : "h-[clamp(88px,calc(140_/_var(--width)*100vw),180px)]"
               }
             `}
           >

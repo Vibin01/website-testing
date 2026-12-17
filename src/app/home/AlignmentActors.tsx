@@ -95,10 +95,11 @@ export default function AlignmentActors() {
         ==================================================== */}
 
         <div className="hidden md:block">
-          <div className="grid grid-cols-3 gap-md">
+          <div className="grid grid-cols-3 gap-md items-stretch">
             {actors.map((actor, index) => (
               <motion.div
                 key={actor.id}
+                className="h-full"
                 initial={{
                   opacity: 0,
                   y: 40,
@@ -131,6 +132,7 @@ export default function AlignmentActors() {
           {actors.map((actor, index) => (
             <motion.div
               key={actor.id}
+              className="h-full"
               initial={{
                 opacity: 0,
                 y: 40,
@@ -172,10 +174,12 @@ function AlignmentCard({
     <article
       className="
         relative
-        min-h-[260px]
+        flex
+        h-full
+        flex-col
+        min-h-[clamp(200px,22vw,260px)]
         overflow-hidden
         rounded-md
-        mx-1
         border
         border-[#dce9f8]
         bg-white
@@ -191,6 +195,8 @@ function AlignmentCard({
         className="
           relative
           flex
+          flex-1
+          h-full
           flex-col
           rounded-md
           bg-white
@@ -282,7 +288,7 @@ function AlignmentCard({
               md:border-2
               border-[#0668E1]
               bg-transparent
-              pl-sm
+              px-sm
               md:shadow-web-mini
             "
           >

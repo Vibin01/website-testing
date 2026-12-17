@@ -359,7 +359,7 @@ export default function HiringContinuity() {
     justify-center
     
     md:w-[35%]
-    p-xl
+    p-lg
     md:p-0
   "
           >
@@ -376,9 +376,9 @@ export default function HiringContinuity() {
     pointer-events-none
     absolute
     z-[5]
-    size-[clamp(310px,calc(410_/_var(--width)*100vw),630px)]
-    max-w-[90vw]
-    max-h-[90vw]
+    size-[clamp(260px,calc(410_/_var(--width)*100vw),490px)]
+    max-w-[85vw]
+    max-h-[85vw]
   "
               >
                 <svg
@@ -464,8 +464,8 @@ export default function HiringContinuity() {
         relative
         z-10
         flex
-        size-[clamp(240px,calc(310_/_var(--width)*100vw),500px)]
-        max-w-[90vw]
+        size-[clamp(200px,calc(310_/_var(--width)*100vw),380px)]
+        max-w-[75vw]
         items-end
         justify-center
       "
@@ -663,7 +663,7 @@ export default function HiringContinuity() {
               RIGHT SIDE
           =================================================== */}
 
-          <div className="w-[90%] md:w-[60%] relative flex items-center gap-sm">
+          <div className="w-full md:w-[60%] relative flex items-center gap-sm px-sm md:px-0">
 
             {/* =================================================
                 PREVIOUS
@@ -678,7 +678,7 @@ export default function HiringContinuity() {
                 absolute
 md:relative
 z-10
--left-[5%]
+left-0
 md:left-0
                 size-iconsize-lg
                 shrink-0
@@ -801,7 +801,7 @@ md:left-0
               className={`
                 absolute
                 md:relative
-                -right-[5%]
+                right-0
                 md:right-0
                 z-10
                 size-iconsize-lg

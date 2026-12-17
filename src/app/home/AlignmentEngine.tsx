@@ -45,8 +45,9 @@ export default function AlignmentEngine() {
   const activeCard = alignmentData[activeIndex];
 
   return (
-    <section className="w-full px-[5%] py-[10%] md:py-[5%]">
-      <div className="mx-auto grid grid-cols-1 gap-md md:grid-cols-[1.1fr_0.6fr_1fr] md:items-center">
+    <section className="w-full py-[clamp(32px,6vw,72px)]">
+      <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+      <div className="px-[clamp(16px,5vw,64px)] mx-auto grid grid-cols-1 gap-md md:grid-cols-[1.1fr_0.6fr_1fr] md:items-center">
         {/* =====================================================
             LEFT CONTENT
         ===================================================== */}
@@ -91,7 +92,7 @@ export default function AlignmentEngine() {
 
                   md:items-start
                   md:justify-center
-                  gap-xl
+                  gap-[clamp(12px,4vw,24px)]
                   md:gap-0
                   rounded-md
                   border
@@ -162,7 +163,7 @@ export default function AlignmentEngine() {
                 ease: [0.22, 1, 0.36, 1],
               }}
               className="
-      md:h-[clamp(300px,calc(360_/_var(--width)*100vw),1900px)]
+      md:h-[clamp(300px,calc(360_/_var(--width)*100vw),440px)]
         w-full
         rounded-md
         bg-white
@@ -182,7 +183,7 @@ export default function AlignmentEngine() {
                   className="
       block
       w-full
-      lg:h-[clamp(160px,calc(220_/_var(--width)*100vw),800px)]
+      lg:h-[clamp(160px,calc(220_/_var(--width)*100vw),280px)]
       rounded-md
       object-cover
     "
@@ -205,6 +206,7 @@ export default function AlignmentEngine() {
             </motion.article>
           </AnimatePresence>
         </div>
+      </div>
       </div>
     </section>
   );

@@ -7,7 +7,7 @@ import ProgressiveSvgImage from "@/components/common/ProgressiveSvgImage";
 export default function AlignmentHero() {
   return (
     <section className="relative w-full   ">
-      <div className="mx-auto pt-[5%] flex flex-col md:flex-row gap-xl items-center justify-between">
+      <div className="mx-auto py-[clamp(40px,7vw,96px)] flex flex-col md:flex-row gap-xl items-center justify-between">
         
         {/* ================= LEFT CONTENT ================= */}
         <motion.div
@@ -131,7 +131,8 @@ export default function AlignmentHero() {
       relative
       aspect-square
       p-md
-      w-[clamp(250px,calc(380_/_var(--width)*100vw),1200px)]
+      w-[clamp(230px,calc(380_/_var(--width)*100vw),460px)]
+      max-w-full
     "
   >
 
@@ -189,7 +190,7 @@ export default function AlignmentHero() {
         left-1/2
         top-[0%]
         z-30
-        size-[clamp(50px,calc(82_/_var(--width)*100vw),260px)]
+        size-[clamp(50px,calc(82_/_var(--width)*100vw),110px)]
         -translate-x-1/2
       "
     >
@@ -208,7 +209,7 @@ export default function AlignmentHero() {
           className="
             mb-[clamp(5px,0.6vw,9px)]
             whitespace-nowrap
-            text-[clamp(6.5px,calc(10_/_var(--width)*100vw),14px)]
+            text-[clamp(10px,calc(12_/_var(--width)*100vw),13.5px)]
             font-bold
             text-[#E57C00]
           "
@@ -243,9 +244,10 @@ export default function AlignmentHero() {
       className="
         absolute
         top-[30%]
-        left-[-7%]
+        left-0
+        sm:left-[-5%]
         z-40
-        size-[clamp(70px,calc(120_/_var(--width)*100vw),380px)]
+        size-[clamp(70px,calc(120_/_var(--width)*100vw),150px)]
       "
     >
       <div
@@ -266,7 +268,7 @@ export default function AlignmentHero() {
           className="
             mb-[clamp(8px,1vw,14px)]
             whitespace-nowrap
-            text-[clamp(14px,calc(22_/_var(--width)*100vw),28px)]
+            text-[clamp(14px,calc(24_/_var(--width)*100vw),25.5px)]
             font-bold
             text-[#0668E1]
           "
@@ -302,7 +304,7 @@ export default function AlignmentHero() {
         bottom-[5%]
         left-1/3
         z-30
-        size-[clamp(56px,calc(80_/_var(--width)*100vw),260px)]
+        size-[clamp(56px,calc(80_/_var(--width)*100vw),110px)]
         -translate-x-1/2
       "
     >
@@ -322,7 +324,7 @@ export default function AlignmentHero() {
           className="
             mb-[clamp(5px,0.6vw,9px)]
             whitespace-nowrap
-             text-[clamp(6.5px,calc(10_/_var(--width)*100vw),12px)]
+             text-[clamp(10px,calc(12_/_var(--width)*100vw),13.5px)]
             font-bold
             text-[#0668E1]
           "
@@ -393,7 +395,7 @@ function ProgressCircle({
         <span
           className={`
             font-bold
-            ${large ? "text-[clamp(6.5px,calc(10_/_var(--width)*100vw),14px)]" : "text-[clamp(5px,calc(8_/_var(--width)*100vw),10px)]"}
+            ${large ? "text-[clamp(10px,calc(12_/_var(--width)*100vw),13.5px)]" : "text-[clamp(9px,calc(12_/_var(--width)*100vw),13.5px)]"}
           `}
           style={{
             color,

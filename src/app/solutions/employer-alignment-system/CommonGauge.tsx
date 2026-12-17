@@ -112,7 +112,7 @@ export default function CommonGauge({ value, mode }: CommonGaugeProps) {
   return (
     <EChartGauge
       option={option}
-      className="md:!h-[25vw] !-my-[30px]"
+      className="md:!h-[clamp(220px,25vw,340px)] max-h-[340px] !-my-[30px]"
     />
   );
 }

@@ -580,8 +580,8 @@ export const FeedbackAlignment = ({
                 w-full
                 flex-col
                 items-center
-                space-y-xl
-                px-[10%]
+                space-y-lg
+                px-[clamp(8px,4vw,24px)]
                 md:px-0
               "
             >

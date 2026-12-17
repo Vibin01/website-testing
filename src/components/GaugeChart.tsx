@@ -55,7 +55,7 @@ export default function EChartGauge({
   return (
     <div
       ref={chartRef}
-      className={`w-full h-[250px] md:h-[25vw] ${className ?? ""}`}
+      className={`w-full h-[clamp(200px,55vw,250px)] md:h-[clamp(220px,25vw,340px)] max-h-[340px] ${className ?? ""}`}
     />
   );
 }

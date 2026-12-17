@@ -53,7 +53,7 @@ export default function AlignmentSection() {
   ];
 
   return (
-    <section className="py-[5%] md:px-[5%]">
+    <section className="py-[clamp(24px,5vw,60px)] md:px-[5%]">
       <div className="mx-auto w-full ">
         {/* Header */}
         <div className="text-center">
@@ -80,8 +80,8 @@ export default function AlignmentSection() {
                 key={card.id}
                 className={
                   isCenter
-                    ? "flex md:-mt-md flex-col items-center rounded-md bg-[linear-gradient(193.87deg,#0075FF_25.37%,#004BA6_81.69%)] p-lg md:p-md text-center text-white shadow-web-medium"
-                    : "flex flex-col items-center justify-between rounded-md border border-[#DEEDFF] bg-white p-lg md:p-md text-center shadow-web-medium"
+                    ? "flex md:-mt-md flex-col items-center rounded-md bg-[linear-gradient(193.87deg,#0075FF_25.37%,#004BA6_81.69%)] p-md text-center text-white shadow-web-medium"
+                    : "flex flex-col items-center justify-between rounded-md border border-[#DEEDFF] bg-white p-md text-center shadow-web-medium"
                 }
               >
                 {/* Icon */}
@@ -98,7 +98,7 @@ export default function AlignmentSection() {
                     width={58}
                     height={58}
                     className={isCenter
-                      ? "object-contain size-[80px] md:size-iconsize-xl" : "object-contain size-[52px] md:size-iconsize-md"}
+                      ? "object-contain size-[clamp(56px,16vw,80px)] md:size-iconsize-xl" : "object-contain size-[clamp(44px,12vw,56px)] md:size-iconsize-md"}
                   />
                 </div>
 
@@ -128,8 +128,8 @@ export default function AlignmentSection() {
                 <p
                   className={
                     isCenter
-                      ? "mt-sm text-xl font-medium px-md"
-                      : "mt-sm text-xl font-medium px-[8%]"
+                      ? "mt-sm text-xl font-medium px-[clamp(8px,3vw,20px)]"
+                      : "mt-sm text-xl font-medium px-[clamp(8px,4vw,24px)]"
                   }
                 >
                   {card.description}

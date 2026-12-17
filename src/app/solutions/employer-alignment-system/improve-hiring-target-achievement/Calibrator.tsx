@@ -230,9 +230,9 @@ export default function Calibrator({ ranges, setRanges }: CalibratorProps) {
             {/* Tooltip */}
             <div
               className={`
-      absolute bottom-[140%] -left-[6%] z-50
-      rounded-[18px] border border-[#9EC5FF]
-      bg-[#EAF4FF] px-5 py-4
+      absolute bottom-[140%] left-0 max-w-full z-50
+      rounded-md border border-[#9EC5FF]
+      bg-[#EAF4FF] px-md py-sm
       shadow-mobile-small md:shadow-web-small
       transition-all duration-300
       ${showTooltip ? "opacity-100 visible" : "opacity-0 invisible"}

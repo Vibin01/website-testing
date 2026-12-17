@@ -182,7 +182,7 @@ const goPrevious = () => {
                 {/* CONNECTING LINE */}
 
                 {!isLast && (
-                  <div className="relative mx-2 h-[2px] flex-1 overflow-hidden bg-[#D7E5F8]- sm:mx-xs">
+                  <div className="relative mx-2 h-[2px] flex-1 overflow-hidden bg-[#D7E5F8] sm:mx-xs">
 
                     <motion.div
                       className="absolute left-0 top-0 h-full bg-[#B2D0F6]"
@@ -214,7 +214,7 @@ const goPrevious = () => {
             MAIN CONTENT AREA
         ====================================================== */}
 
-        <div className="relative mx-auto mt-xl w-[95%] md:w-[75%] ">
+        <div className="relative mx-auto mt-xl w-[90%] md:w-[75%] ">
 
           {/* LEFT ARROW */}
 
@@ -225,11 +225,11 @@ const goPrevious = () => {
             aria-label="Previous step"
             className="
               absolute
-              -left-3
+              -left-2
               md:left-[-75px]
               top-1/2
               z-20
-              size-iconsize-2xl
+              size-iconsize-xl
               md:size-iconsize-md
               -translate-y-1/2
               items-center
@@ -256,11 +256,11 @@ const goPrevious = () => {
             aria-label="Next step"
             className="
               absolute
-              -right-3
+              -right-2
               md:right-[-75px]
               top-1/2
               z-20
-              size-iconsize-2xl
+              size-iconsize-xl
               md:size-iconsize-md
               -translate-y-1/2
               items-center
@@ -302,7 +302,7 @@ const goPrevious = () => {
                   ease: [0.16, 1, 0.3, 1],
                 }}
             className="
-               min-h-[450px]
+               min-h-[clamp(260px,45vh,340px)]
                md:min-h-0
               rounded-lg
               bg-white

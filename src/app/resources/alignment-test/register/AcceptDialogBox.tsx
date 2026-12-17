@@ -62,7 +62,7 @@ export default function ScrollAcceptDialog({
 
   return (
   <Dialog open={open} onOpenChange={onOpenChange}>
-    <DialogContent className="max-w-[90%] sm:max-w-[70%] lg:max-w-[50%] h-[85vh] bg-white border-none rounded-md p-0 gap-0 flex flex-col">
+    <DialogContent className="max-w-[90%] sm:max-w-[70%] lg:max-w-[50%] h-[clamp(420px,80vh,680px)] max-h-[680px] bg-white border-none rounded-md p-0 gap-0 flex flex-col">
 
       {/* Header */}
       <DialogHeader  className="border-b p-md flex-shrink-0">
@@ -82,7 +82,7 @@ export default function ScrollAcceptDialog({
       </div>
 
       {/* Footer */}
-      <DialogFooter className="border-t w-full px-6 py-md flex-shrink-0- flex justify-center items-center gap-xl">
+      <DialogFooter className="border-t w-full px-6 py-md shrink-0 flex justify-center items-center gap-xl">
 
         <button
           type="button"

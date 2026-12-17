@@ -395,7 +395,7 @@ export default function ConnectEcVideo() {
   return (
     <section className="w-full" aria-label="Connect EC Overview Video">
 
-      <div className="w-full flex flex-col justify-center items-center">
+      <div className="w-full flex flex-col justify-center items-center text-center">
         <h2 className="text-h2 font-extrabold  ">
           Connect EC <span className="text-primary">in Action</span>
         </h2>
@@ -408,11 +408,12 @@ export default function ConnectEcVideo() {
       <div
         ref={containerRef}
         className="
-        my-[5%]
+        my-[clamp(20px,4vw,48px)]
           relative
           mx-auto
           w-full
-          max-w-[calc(75vh*16/9)]
+          max-w-[min(calc(75vh*16/9),1200px)]
+          max-h-[min(75vh,675px)]
           aspect-video
           overflow-hidden
           rounded-lg

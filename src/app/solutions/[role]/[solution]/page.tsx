@@ -67,11 +67,11 @@ const data = roleData?.[
   }
 
   return (
-    <section className="relative ">
-      <div className="pt-[10%] md:pt-0">
+    <section className="relative overflow-x-hidden">
+      <div className="pt-[clamp(20px,6vw,48px)] md:pt-0">
         <div className="relative">
     
-          <section className="relative mt-[5%] md:mt-0 relative flex items-center justify-center py-[10%] md:py-[5%] px-[5%] md:px-[7%] bg-transparent">
+          <section className="relative mt-[5%] md:mt-0 flex items-center justify-center py-[clamp(24px,6vw,48px)] md:py-[5%] px-[clamp(16px,5vw,64px)] md:px-[7%] bg-transparent">
                    {/* Background */}
     <div
       className="
@@ -84,35 +84,45 @@ const data = roleData?.[
         rounded-t-[50%]
       "
     />
-            <HeroSection title={data.title} description={data.description} subTitle={data.subTitle}/>
+            <div className="relative mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+              <HeroSection title={data.title} description={data.description} subTitle={data.subTitle}/>
+            </div>
           </section>
         </div>
-        <div className="bg-[#F2F8FF]">
-          <section className="relative py-[10%] md:py-[5%] px-[5%] md:px-[7%] bg-transparent">
-           <FeedbackChallenge data={data.feedbackChallengeData}/>
+        <div className="w-full bg-[#F2F8FF]">
+          <section className="relative mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px] py-[10%] md:py-[5%] bg-transparent">
+            <div className="px-[5%] md:px-[7%]">
+              <FeedbackChallenge data={data.feedbackChallengeData}/>
+            </div>
           </section>
         </div>
       </div>
 
-      <div className="py-[5%] md:py-0 bg-[#F2F8FF]">
-        <section className="relative py-[5%] px-[5%]">
-          <FeedbackAlignment data={data.feedbackAlignmentData}/>
+      <div className="w-full py-[5%] md:py-0 bg-[#F2F8FF]">
+        <section className="relative mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px] py-[5%]">
+          <div className="px-[5%]">
+            <FeedbackAlignment data={data.feedbackAlignmentData}/>
+          </div>
         </section>
       </div>
-      <div className="py-[5%] md:py-0 bg-[#F2F8FF]">
-        <section className=" relative py-[5%] px-[5%] ">
-        <FeedbackFlow data={data.feedbackFlowData}/>
+      <div className="w-full py-[5%] md:py-0 bg-[#F2F8FF]">
+        <section className="relative mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px] py-[5%]">
+          <div className="px-[5%]">
+            <FeedbackFlow data={data.feedbackFlowData}/>
+          </div>
         </section>
       </div>
-      <div className="">
+      <div className="w-full">
                 <section className="relative">
                   <ImpactSection data={data.impactData} />
                 </section>
               </div>
 
-      <div className="py-[5%] md:py-0">
-        <section className=" relative py-[5%] px-[5%] ">
-          <OutcomeHighlightSection data={data.outcomeHighlightData} />
+      <div className="w-full py-[5%] md:py-0">
+        <section className="relative mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px] py-[5%]">
+          <div className="px-[5%]">
+            <OutcomeHighlightSection data={data.outcomeHighlightData} />
+          </div>
         </section>
       </div>
     </section>

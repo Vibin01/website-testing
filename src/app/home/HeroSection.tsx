@@ -2,8 +2,8 @@ import AlignmentTabs from "./AlignmentTabAnimation";
 
 export const HeroSection = () => {
   return (
-    <section className="flex items-center justify-center px-[5%] sm:px-0 pb-[4%]">
-      <div className="mt-[13%] flex w-full flex-col items-center justify-center text-center md:mt-[3%]">
+    <section className="flex items-center justify-center px-0 pt-[clamp(36px,6vw,76px)] pb-[clamp(36px,6vw,76px)]">
+      <div className="mt-[clamp(12px,2.5vw,28px)] flex w-full flex-col items-center justify-center text-center">
         <p className="font-extrabold text-h5 text-[#0668E1]">
           Hiring Alignment{" "}
           <span className="inline-flex  gap-xs">

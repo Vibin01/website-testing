@@ -34,10 +34,11 @@ export default function FooterClient({
         !pathname.includes("forgot-password") &&
         !pathname.includes("otp-verify") &&
         !pathname.includes("account-verify") && (
-          <footer className="overflow-x-hidden no-print bg-[#0668E1] text-[16px] xl:text-[18px] 2xl:text-[20px]  text-white pt-[2%]  px-[3%]">
-            <div className="flex flex-col  justify-center items-center xl:justify-between pb-10  mx-auto">
-              <div className=" w-[100%]  flex flex-col lg:flex-row justify-center  md:justify-between  lg:items-end gap-6">
-                <div className=" mt-10 lg:mt-0 px-[2%]- mb-2 lg:mb-0">
+          <footer className="overflow-x-hidden no-print w-full bg-[#0668E1] text-base text-white pt-[clamp(20px,3vw,40px)]">
+            <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+            <div className="flex flex-col justify-center items-center xl:justify-between pb-lg px-[clamp(16px,4vw,48px)] mx-auto">
+              <div className=" w-[100%]  flex flex-col lg:flex-row justify-center  md:justify-between  lg:items-end gap-md">
+                <div className=" mt-lg lg:mt-0 mb-2 lg:mb-0">
                   <div className="flex justify-center lg:justify-start mb-4">
                     <Link href={"https://connectec.app/"} aria-label="Connect EC Homepage">
                       <Image
@@ -60,7 +61,7 @@ export default function FooterClient({
                     <a href="mailto:hello@connectec.app">hello@connectec.app</a>
                   </p>
                 </div>
-                <div className="flex flex-col lg:flex-row h-full gap-3 lg:gap-14 items-start lg:justify-between lg:items-center px-[2%] ">
+                <div className="flex flex-col lg:flex-row h-full gap-sm lg:gap-xl items-start lg:justify-between lg:items-center lg:px-[2%] ">
                   <Link
                     href={
                       "https://play.google.com/store/apps/details?id=com.primethic.connectec"
@@ -156,7 +157,9 @@ export default function FooterClient({
                 </div>
               </div>
             </div>
-            <div className="bg-[#FFFFFF1A] -mx-[8%] md:-mx-[5%] flex flex-col items-center justify-center py-4 md:py-[2%] px-[4%]">
+            </div>
+            <div className="bg-[#FFFFFF1A] w-full py-[clamp(16px,2.5vw,32px)]">
+              <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px] px-[clamp(16px,4vw,48px)] flex flex-col items-center justify-center">
               <p className="text-lg font-normal flex flex-col justify-center items-center">
                 <span>
                   <Link href="https://primethic.com/" target="_blank" aria-label="Primethic Private Limited" className="hover:underline">
@@ -164,10 +167,11 @@ export default function FooterClient({
                   </Link>
                 </span>
               </p>
-              <p className="font-normal md:font-medium text-lg mt-[1%] text-center px-[5%] leading-relaxed">
+              <p className="font-normal md:font-medium text-lg mt-[1%] text-center px-[clamp(4px,3vw,48px)] leading-relaxed">
                 Alignment Continuity, the Theory of Alignment Continuity, and the proprietary Alignment Architecture—as expressed and implemented through the original definitions, frameworks, models, methodologies, assessment logic, visual representations, and associated content presented on this website—were developed by Primethic Private Limited. Unauthorized reproduction, adaptation, distribution, or commercial exploitation of these protected materials is prohibited.
               </p>
-              <p className="text-[5px] lg:text-[9px] mt-[1%] text-white/90"> {children}</p>
+              <p className="text-[clamp(10px,calc(12/var(--width)*100vw),13.5px)] mt-[1%] text-white/90"> {children}</p>
+              </div>
             </div>
           </footer>
         )}

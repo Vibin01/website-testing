@@ -14,7 +14,7 @@ export const ShowDesktopWarning = ({toastId}:{toastId:string|number}) => {
              Desktop browser recommended
            </p>
    
-           <p className="mt-1 text-[13px] font-medium leading-5 text-[#666]">
+           <p className="mt-1 text-xl font-medium leading-5 text-[#666]">
              For the best experience, please use a desktop browser to access the
              dashboard.
            </p>

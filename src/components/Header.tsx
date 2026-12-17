@@ -114,14 +114,15 @@ export const Header = () => {
   return (
     <>
       <div
-        className={`${isMenuOpen ? "hidden" : ""} overflow-x-hidden no-print h-[60px] lg:h-[100px] max-h-[100px]`}
+        className={`${isMenuOpen ? "hidden" : ""} overflow-x-hidden no-print h-[clamp(60px,calc(92/var(--width)*100vw),100px)] max-h-[100px]`}
       />
 
       <div
-        className={`${isMenuOpen ? "h-0" : "h-[60px]"} no-print fixed left-0 top-0 z-50 flex w-full max-h-[100px] bg-cover bg-no-repeat transition-transform duration-300 lg:h-[100px] ${show ? "translate-y-0 bg-white" : "-translate-y-full"
+        className={`${isMenuOpen ? "h-0" : "h-[clamp(60px,calc(92/var(--width)*100vw),100px)]"} no-print fixed left-0 top-0 z-50 flex w-full max-h-[100px] bg-cover bg-no-repeat transition-transform duration-300 ${show ? "translate-y-0 bg-white" : "-translate-y-full"
           }`}
       >
-        <nav className="relative z-[9999] flex w-full items-center justify-between border-b border-[#D1E5FF] bg-[#FFFFFF33] px-3 py-6 md:border-[#E5E5E5] md:bg-[#FFFFFF66] md:py-4 lg:px-4 lg:text-[14px] xl:px-6 xl:text-[18px] 2xl:px-8 2xl:text-[24px]">
+        <nav className="relative z-[9999] flex w-full items-center justify-center border-b border-[#D1E5FF] bg-[#FFFFFF33] px-[clamp(14px,3vw,32px)] py-[clamp(10px,1.4vw,16px)] md:border-[#E5E5E5] md:bg-[#FFFFFF66] lg:text-[clamp(14px,calc(18/var(--width)*100vw),19.5px)]">
+          <div className="mx-auto flex w-full max-w-[1900px] min-[1900px]:px-[60px] items-center justify-between">
           <div className="flex items-center lg:w-1/5">
             <Link href="https://connectec.app/" aria-label="Connect EC Home">
               <Image
@@ -130,7 +131,7 @@ export const Header = () => {
                 width={280}
                 height={56}
                 priority
-                className="h-auto w-[65%] cursor-pointer object-contain md:w-full xl:min-w-[200px] 2xl:min-w-[280px]"
+                className="h-auto w-[clamp(130px,36vw,190px)] cursor-pointer object-contain md:w-[clamp(160px,16vw,220px)]"
                 style={{ height: "auto" }}
               />
             </Link>
@@ -246,7 +247,7 @@ export const Header = () => {
                   })}
                 </ul>
 
-                <div className=" md:flex md:w-[30%] gap-lg items-center justify-end lg:justify-center relative">
+                <div className="flex md:w-[30%] gap-lg items-center justify-end lg:justify-center relative">
                   {/* Login */}
                   <div
                     className="relative hidden md:flex"
@@ -271,7 +272,7 @@ export const Header = () => {
                           prev === "login" ? null : "login",
                         )
                       }
-                      className="w-[clamp(80px,calc(120/var(--width)*100vw),220px)] py-xs cursor-pointer border border-[#0668E1] text-[#0668E1] rounded-sm"
+                      className="w-[clamp(80px,calc(120/var(--width)*100vw),140px)] py-xs cursor-pointer border border-[#0668E1] text-[#0668E1] rounded-sm"
                     >
                       Login
                     </button>
@@ -355,7 +356,7 @@ export const Header = () => {
                           prev === "register" ? null : "register",
                         )
                       }
-                      className="w-[clamp(80px,calc(120/var(--width)*100vw),220px)] py-xs cursor-pointer bg-[#0668E1] rounded-sm text-white"
+                      className="w-[clamp(80px,calc(120/var(--width)*100vw),140px)] py-xs cursor-pointer bg-[#0668E1] rounded-sm text-white"
                     >
                       Register
                     </button>
@@ -424,6 +425,7 @@ export const Header = () => {
                 </div>
               </>
             )}
+          </div>
         </nav>
       </div>
     </>

@@ -5,16 +5,16 @@ import Link from "next/link";
 const ChroniclesPage = () => {
   return (
     <>
-      <section className="py-14 lg:py-[5%] flex flex-col md:items-center">
-        <h2 className="text-[20px] md:text-[26px] lg:text-[30px] xl:text-[38px] 2xl:text-[48px] font-bold text-center mb-6 md:mb-8 ">
+      <section className="py-[clamp(28px,6vw,64px)] lg:py-[5%] px-[clamp(16px,5vw,64px)] flex flex-col md:items-center">
+        <h2 className="text-[clamp(20px,calc(38/var(--width)*100vw),39.5px)] font-bold text-center mb-6 md:mb-8">
           Curated content Tailored to your role
         </h2>
-        <p className="text-center mb-5 md:mb-0 md:px-[20%] text-[15px] lg:text-[16px] xl:text-[20px] 2xl:text-[24px] font-medium">
+        <p className="text-center mb-5 md:mb-0 md:px-[20%] text-base font-medium">
           Behind-the-scenes stories of the challenges that sparked EC. Honest
           problems. Honest solutions. One platform built to transform hiring and
           make it EASY.
         </p>
-        <div className="mt-[7%] grid md:grid-cols-2  !justify-center lg:grid-cols-3 mx-auto gap-3 md:gap-2 ">
+        <div className="mt-[clamp(24px,5vw,56px)] grid md:grid-cols-2 !justify-center lg:grid-cols-3 mx-auto gap-md md:gap-sm">
           {ChroniclesData.map((item, index) => (
             <Link
               key={index}
@@ -25,12 +25,12 @@ const ChroniclesPage = () => {
               }`}
             >
               <div className="flex flex-col h-full px-1 cursor-pointer">
-                <h3 className="mb-2 lg:mb-5 text-[18px] md:text-[20px] lg:text-[24px] xl:text-[28px] 2xl:text-[32px] font-semibold">
+                <h3 className="mb-2 lg:mb-5 text-[clamp(18px,calc(26/var(--width)*100vw),27.5px)] font-semibold">
                   {item.role}
                 </h3>
 
                 {/* Card content */}
-                <div data-card-role={item.role} className="solution-card group flex p-3 xl:p-4  bg-[#FFFFFF] rounded-[12px] h-full">
+                <div data-card-role={item.role} className="solution-card group flex p-3 xl:p-4 bg-[#FFFFFF] rounded-[12px] h-full">
                   <div className="w-[26%] flex items-center mr-3">
                     <Image
                       src={item.icon}
@@ -41,11 +41,11 @@ const ChroniclesPage = () => {
                     />
                   </div>
                   <div className="w-[74%] flex flex-col justify-center">
-                    <h4 className= "mb-2 lg:mb-3 text-[#0668E1] text-[13px] md:text-[14px] lg:text-[15px] xl:text-[17px] 2xl:text-[20px] font-bold">
+                    <h4 className="mb-2 lg:mb-3 text-[#0668E1] text-[clamp(13.5px,calc(18/var(--width)*100vw),19.5px)] font-bold">
                       {item.title}
                     </h4>
 
-                    <p className="text-start text-[12px] md:text-[13px] lg:text-[14px] xl:text-[17px] 2xl:text-[20px]">
+                    <p className="text-start text-xl">
                       {item.description}
                     </p>
                   </div>

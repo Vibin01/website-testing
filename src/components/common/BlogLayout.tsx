@@ -36,10 +36,11 @@ export default function BlogLayout({
       : allBlogs.slice(0, 3);
 
   return (
-    <article className="min-h-screen bg-white">
-      <div className="mx-auto px-[5%] md:px-[10%] py-[5%]">
+    <article className="bg-white">
+      <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+      <div className="mx-auto px-[clamp(16px,5vw,64px)] md:px-[10%] py-[clamp(24px,5vw,60px)]">
         {/* Main Heading */}
-        <h1 className="text-h2 font-extrabold tracking-tight leading-tight mb-8">
+        <h1 className="text-h2 font-extrabold tracking-tight leading-tight mb-lg">
           {title}
         </h1>
 
@@ -58,14 +59,14 @@ export default function BlogLayout({
         )}
 
         {/* Article Body */}
-        <div className="leading-relaxed space-y-6">
+        <div className="leading-relaxed space-y-md">
           {children}
         </div>
 
         {/* Recent Blogs (Circular Next Blogs) */}
         {displayBlogs.length > 0 && (
-          <section className="mt-xl mb-xl pt-12 md:-mx-[5%]">
-            <h3 className="text-h4 font-bold text-[#2C2C2C] mb-8">
+          <section className="mt-xl mb-xl pt-lg md:mx-0">
+            <h3 className="text-h4 font-bold text-[#2C2C2C] mb-lg">
               Recent Blogs
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-xl">
@@ -75,6 +76,7 @@ export default function BlogLayout({
             </div>
           </section>
         )}
+      </div>
       </div>
     </article>
   );

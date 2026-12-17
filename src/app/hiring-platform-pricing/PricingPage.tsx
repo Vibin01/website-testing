@@ -5,8 +5,9 @@ import { GradientButton } from "@/components/common/Button/GradientButton";
 export default function PricingPage() {
   // const [yearlyPlan, setYearlyPlan] = useState(false);
   return (
-    <main className=" py-[10%] md:py-0 flex flex-col items-center justify-center ">
-      <div className="px-[5%] mt-[5%] py-[5%] md:w-[80%]  text-center">
+    <main className="py-[clamp(20px,5vw,40px)] md:py-0 flex flex-col items-center justify-center overflow-x-hidden">
+      <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px] flex flex-col items-center">
+      <div className="px-[clamp(16px,5vw,64px)] mt-md py-[clamp(40px,7vw,96px)] md:w-[80%] text-center">
         <h1 className="text-center text-h1 font-extrabold text-[#0668E1] leading-tight">
           Choose How Early You Want to
           <span className="block">See—and Act.</span>
@@ -17,7 +18,7 @@ export default function PricingPage() {
           as your organization&rsquo;s needs evolve.
         </p>
 
-        <div className="mt-xl flex items-center justify-center gap-md  text-h5 font-bold text-[#1B1C17]">
+        <div className="mt-xl flex flex-wrap items-center justify-center gap-[clamp(8px,3vw,28px)] text-h5 font-bold text-[#1B1C17]">
           <span>See</span>
           <span className="font-medium text-[#1B1C17]"><GoArrowRight className="size-iconsize-sm stroke-1"/></span>
           <span>Understand</span>
@@ -25,19 +26,21 @@ export default function PricingPage() {
           <span>Act</span>
         </div>
       </div>
-      <div className="w-full px-[5%]">
-        <div className="pt-[10%] lg:pt-[4%] w-full">
+      <div className="w-full px-[clamp(16px,5vw,64px)]">
+        <div className="pt-[clamp(20px,5vw,44px)] lg:pt-[4%] w-full">
           <div className="flex flex-col gap-sm lg:gap-px lg:flex-row items-center lg:items-stretch lg:justify-around">
             <PricingCard />
           </div>
           <InterventionTimeSection />
         </div>
       </div>
-      <div className="w-full border border-[#0668E1] my-[7%]" />
+      </div>
+      <div className="w-full border border-[#0668E1] my-[clamp(28px,6vw,72px)]" />
 
 
       {/* Bottom CTA Banner */}
-      <div className="w-full px-[5%] pb-[8%]">
+      <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+      <div className="w-full px-[clamp(16px,5vw,64px)] pb-[clamp(24px,6vw,64px)]">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
             <h3 className="text-h5 font-bold text-[#1B1C17] leading-tight">
@@ -52,6 +55,7 @@ export default function PricingPage() {
 
           <GradientButton text="Unlock Connect EC for Free"/> 
         </div>
+      </div>
       </div>
     </main>
   );

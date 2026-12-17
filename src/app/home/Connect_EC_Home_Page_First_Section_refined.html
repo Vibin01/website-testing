@@ -1,0 +1,1500 @@
+/
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connect EC® — The Hiring Alignment System™</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Exo+2:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --blue: #0668e1;
+      --blue-bright: #4da3ff;
+      --blue-soft: #edf5ff;
+      --navy: #0f1d33;
+      --navy-card: #132440;
+      --ink: #0f1d33;
+      --muted: #5a6a80;
+      --line: #dbe6f5;
+      --surface: #f5f9ff;
+      --white: #ffffff;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--white);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1,
+    h2,
+    h3,
+    .font-display {
+      font-family: "Exo 2", sans-serif;
+    }
+
+    button,
+    a {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #7ab3ff;
+      outline-offset: 3px;
+    }
+
+    /* ==================== SECTION 1: HERO ==================== */
+    .hero {
+      position: relative;
+      padding: 52px 24px 64px;
+      text-align: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(6, 104, 225, 0.06) 0%, transparent 55%),
+        linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .hero-kicker {
+      font-family: "Exo 2", sans-serif;
+      color: var(--blue);
+      font-weight: 700;
+      font-size: clamp(16px, 2vw, 20px);
+      letter-spacing: 0.01em;
+      margin-bottom: 14px;
+    }
+
+    .hero-kicker sup,
+    .brand-wordmark sup {
+      font-size: 0.48em;
+      vertical-align: super;
+      font-weight: 700;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5.2vw, 62px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin: 0 auto 24px;
+      color: var(--navy);
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--blue);
+    }
+
+    /* Horizontal Hero Actor Strip */
+    .hero-actors-row {
+      min-height: 118px;
+      max-width: 540px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 24px;
+      margin: 0 auto 14px;
+    }
+
+    .hero-actor-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 108px;
+      flex: 0 1 108px;
+      color: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .hero-actor-link:hover .portrait-ring {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px var(--ring-glow);
+    }
+
+    .hero-actor-link:hover .portrait-label {
+      border-color: var(--ring-color);
+      color: var(--ring-color);
+    }
+
+    .hero-actor-link:focus-visible {
+      outline: 3px solid var(--ring-color);
+      outline-offset: 5px;
+      border-radius: 12px;
+    }
+
+    .portrait-ring {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      padding: 4px;
+      background: var(--white);
+      border: 2.5px solid var(--ring-color);
+      box-shadow: 0 10px 26px rgba(15, 29, 51, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .portrait-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+      display: block;
+      background: #f8fbff;
+    }
+
+    .portrait-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      background: var(--ring-soft);
+      color: var(--ring-color);
+    }
+
+    .portrait-label {
+      margin-top: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      background: rgba(255, 255, 255, 0.92);
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      white-space: nowrap;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    /* Hero Status, Brand & CTA */
+    .hero-aligned-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Exo 2", sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--blue);
+      margin: 2px 0 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10a37f;
+      box-shadow: 0 0 0 4px rgba(16, 163, 127, 0.18);
+    }
+
+    .powered-by {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .brand-wordmark {
+      font-family: "Exo 2", sans-serif;
+      font-size: clamp(36px, 4.5vw, 46px);
+      font-weight: 800;
+      color: var(--blue);
+      line-height: 1.12;
+      margin: 2px 0 24px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      background: var(--blue);
+      color: var(--white);
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      box-shadow: 0 10px 26px rgba(6, 104, 225, 0.24);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .hero-cta:hover {
+      background: #0558c2;
+      transform: translateY(-1px);
+      box-shadow: 0 14px 32px rgba(6, 104, 225, 0.32);
+    }
+
+    /* ==================== SECTION 2: CONTINUITY & INTERACTIVE TRIAD ==================== */
+    .continuity-section {
+      padding: 76px 24px 80px;
+      background: var(--surface);
+    }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      max-width: 780px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid #cce0fa;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(28px, 3.8vw, 42px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--navy);
+      margin: 0;
+    }
+
+    .section-intro {
+      position: relative;
+      max-width: 100%;
+      margin: 0 0 16px;
+      padding: 18px 20px 19px 22px;
+      border: 1.5px solid #b8d4fa;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #eaf3ff 0%, #f7faff 100%);
+      color: var(--navy);
+      box-shadow: 0 10px 26px rgba(6, 104, 225, 0.09);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    .section-intro::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      border-radius: 18px 0 0 18px;
+      background: var(--blue);
+    }
+
+    .definition-label {
+      display: inline-block;
+      margin: 0 0 9px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: var(--white);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+
+    .section-intro p {
+      margin: 0;
+    }
+
+    /* Interactive Two-Column Layout */
+    .alignment-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.1fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    /* Left Column: 3 Interactive Pillar Cards */
+    .pillars-column {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .pillar-card {
+      width: 100%;
+      text-align: left;
+      background: var(--white);
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 22px 24px;
+      transition: transform 0.2s ease, border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pillar-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: transparent;
+      transition: background 0.22s ease;
+    }
+
+    .pillar-card:hover {
+      border-color: #b2cff6;
+      box-shadow: 0 10px 26px rgba(15, 29, 51, 0.06);
+      transform: translateY(-1px);
+    }
+
+    .pillar-card.active {
+      border-color: var(--blue);
+      background: linear-gradient(135deg, #ffffff 0%, #f3f8ff 100%);
+      box-shadow: 0 14px 34px rgba(6, 104, 225, 0.12);
+    }
+
+    .pillar-card.active::before {
+      background: var(--blue);
+    }
+
+    .pillar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .pillar-badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .pillar-card.active .pillar-badge {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .pillar-card h3 {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 0 0 4px;
+      letter-spacing: -0.015em;
+    }
+
+    .pillar-subhead {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--blue);
+      margin: 0 0 8px;
+    }
+
+    .pillar-copy {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Right Column: Interactive Triangle Alignment Lens (Deep Navy Architectural Card) */
+    .lens-card {
+      background:
+        radial-gradient(circle at 50% 38%, rgba(6, 104, 225, 0.22) 0%, transparent 56%),
+        radial-gradient(circle at 85% 80%, rgba(124, 92, 255, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 15% 80%, rgba(16, 163, 127, 0.12) 0%, transparent 45%),
+        var(--navy);
+      color: #f4f7fc;
+      border-radius: 24px;
+      padding: 24px;
+      border: 1px solid rgba(148, 179, 224, 0.2);
+      box-shadow: 0 24px 60px rgba(15, 29, 51, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lens-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    .lens-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Segmented Mode Toggle */
+    .segmented-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .segmented-toggle {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(8, 15, 28, 0.72);
+      border: 1px solid rgba(148, 179, 224, 0.2);
+    }
+
+    .segmented-toggle button {
+      border: 0;
+      background: transparent;
+      color: #9cb0cc;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background 0.22s ease, color 0.22s ease;
+    }
+
+    .segmented-toggle button:hover {
+      color: #ffffff;
+    }
+
+    .segmented-toggle button.active {
+      background: var(--blue);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(6, 104, 225, 0.4);
+    }
+
+    /* Live Drift Signal Pill (Intelligence Mode) */
+    .drift-pill-row {
+      display: flex;
+      justify-content: center;
+      min-height: 28px;
+      margin-bottom: 4px;
+    }
+
+    .drift-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(16, 163, 127, 0.16);
+      border: 1px solid rgba(52, 211, 168, 0.38);
+      color: #7bf0cc;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translateY(-4px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .drift-pill.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .drift-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34d3a8;
+      animation: pulseDot 1.6s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.45;
+        transform: scale(1.35);
+      }
+    }
+
+    /* SVG + HTML Triangle Canvas */
+    .lens-canvas {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      aspect-ratio: 1.28;
+      margin: 0 auto 14px;
+    }
+
+    .lens-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .triad-edge {
+      transition: opacity 0.4s ease, stroke-width 0.4s ease;
+    }
+
+    .triad-edge.flowing {
+      stroke-dasharray: 10 8;
+      animation: lensDashFlow 1.5s linear infinite;
+    }
+
+    @keyframes lensDashFlow {
+      to {
+        stroke-dashoffset: -36;
+      }
+    }
+
+    .orbit-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: orbitSpin 13s linear infinite;
+      transition: opacity 0.35s ease;
+    }
+
+    @keyframes orbitSpin {
+      from {
+        transform: rotate(0deg);
+      }
+
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Actor Vertices */
+    .vertex {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+    }
+
+    .vertex--employer {
+      left: 50%;
+      top: 17%;
+    }
+
+    .vertex--recruiter {
+      left: 17%;
+      top: 80%;
+    }
+
+    .vertex--candidate {
+      left: 83%;
+      top: 80%;
+    }
+
+    .actor-chip {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 13px;
+      border-radius: 14px;
+      background: rgba(15, 29, 51, 0.92);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, opacity 0.3s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .actor-chip:hover {
+      transform: scale(1.05);
+    }
+
+    .actor-chip.dimmed {
+      opacity: 0.56;
+    }
+
+    .actor-chip.dimmed:hover {
+      opacity: 0.95;
+    }
+
+    .actor-chip-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .actor-chip-text {
+      text-align: left;
+    }
+
+    .actor-chip-text strong {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .actor-chip-text small {
+      display: block;
+      font-size: 10px;
+      color: #9cb0cc;
+      white-space: nowrap;
+    }
+
+    /* Center Hub */
+    .lens-center {
+      position: absolute;
+      left: 50%;
+      top: 54%;
+      transform: translate(-50%, -50%);
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(24, 54, 96, 0.96) 0%, rgba(13, 25, 45, 0.96) 76%);
+      border: 1.5px solid rgba(77, 163, 255, 0.5);
+      box-shadow: 0 0 36px rgba(6, 104, 225, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px;
+      z-index: 2;
+      transition: border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .lens-center span {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #7ab8ff;
+    }
+
+    .lens-center strong {
+      font-family: "Exo 2", sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      margin-top: 2px;
+      color: #ffffff;
+    }
+
+    .lens-center em {
+      font-style: normal;
+      font-size: 10px;
+      color: #a8bbd6;
+      margin-top: 2px;
+      line-height: 1.25;
+    }
+
+    /* Inspector Card Below Triangle */
+    .inspector-card {
+      background: rgba(11, 22, 40, 0.82);
+      border: 1px solid rgba(148, 179, 224, 0.2);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+
+    .inspector-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 11px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+    }
+
+    .inspector-focus {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .focus-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .inspector-sub {
+      color: #9cb0cc;
+      font-size: 11.5px;
+      text-align: right;
+    }
+
+    .step-track {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .step-btn {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.03);
+      color: #e4edf9;
+      text-align: left;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .step-btn:hover {
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .step-btn.active {
+      background: rgba(6, 104, 225, 0.24);
+      border-color: var(--blue-bright);
+    }
+
+    .step-num {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--blue-bright);
+      margin-bottom: 2px;
+    }
+
+    .step-btn strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .inspector-readout {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #c8d7ec;
+      min-height: 42px;
+    }
+
+    .inspector-readout strong {
+      color: #ffffff;
+    }
+
+    .inspector-hint {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: #8ea6c8;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 980px) {
+      .alignment-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero {
+        padding: 36px 16px 48px;
+      }
+
+      .hero-actors-row {
+        min-height: 102px;
+        gap: 8px;
+      }
+
+      .hero-actor-link {
+        width: 90px;
+        flex-basis: 90px;
+      }
+
+      .portrait-ring {
+        width: 70px;
+        height: 70px;
+      }
+
+      .portrait-label {
+        font-size: 12px;
+      }
+
+      .lens-card {
+        padding: 18px 14px;
+      }
+
+      .actor-chip {
+        padding: 6px 9px;
+        gap: 6px;
+      }
+
+      .actor-chip-text small {
+        display: none;
+      }
+
+      .lens-center {
+        width: 96px;
+        height: 96px;
+      }
+
+      .inspector-bar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .inspector-sub {
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <!-- ==================== SECTION 1: HERO ==================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-kicker">The Hiring Alignment System<sup>™</sup></div>
+
+        <h1 id="hero-title">
+          Alignment Preserves
+          <span>Hiring Continuity.</span>
+        </h1>
+
+        <!-- Horizontal Actor Strip -->
+        <div class="hero-actors-row" aria-label="Employer, Recruiter, and Candidate portals">
+          <a class="hero-actor-link" href="https://employer.connectec.app/login" target="_blank"
+            rel="noopener noreferrer" aria-label="Continue to employer login (opens in a new tab)"
+            style="--ring-color:#0668e1; --ring-soft:#edf5ff; --ring-glow:rgba(6,104,225,0.22);">
+            <div class="portrait-ring">
+              <img src="https://connectec.app/icons/employer-round-icon.svg" alt="Employer"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="portrait-fallback" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+                  <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+                  <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+                  <path d="M10 6h4" />
+                  <path d="M10 10h4" />
+                  <path d="M10 14h4" />
+                  <path d="M10 18h4" />
+                </svg>
+              </div>
+            </div>
+            <span class="portrait-label">Employer ↗</span>
+          </a>
+
+          <a class="hero-actor-link" href="https://play.google.com/store/apps/details?id=com.primethic.connectec"
+            target="_blank" rel="noopener noreferrer"
+            aria-label="Continue to recruiter app on Google Play (opens in a new tab)"
+            style="--ring-color:#10a37f; --ring-soft:#eafaf5; --ring-glow:rgba(16,163,127,0.22);">
+            <div class="portrait-ring">
+              <img src="https://connectec.app/icons/recruiters-round-icon.svg" alt="Recruiter"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="portrait-fallback" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </div>
+            </div>
+            <span class="portrait-label">Recruiter ↗</span>
+          </a>
+
+          <a class="hero-actor-link" href="https://play.google.com/store/apps/details?id=com.primethic.connectec"
+            target="_blank" rel="noopener noreferrer"
+            aria-label="Continue to candidate app on Google Play (opens in a new tab)"
+            style="--ring-color:#7c5cff; --ring-soft:#f3f0ff; --ring-glow:rgba(124,92,255,0.22);">
+            <div class="portrait-ring">
+              <img src="https://connectec.app/icons/candidate-round-icon.svg" alt="Candidate"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="portrait-fallback" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                  stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="8" r="5" />
+                  <path d="M20 21a8 8 0 0 0-16 0" />
+                </svg>
+              </div>
+            </div>
+            <span class="portrait-label">Candidate ↗</span>
+          </a>
+        </div>
+
+        <div class="hero-aligned-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Aligned</span>
+        </div>
+
+        <p class="powered-by">Powered by</p>
+        <div class="brand-wordmark">Connect EC<sup>®</sup></div>
+
+        <a class="hero-cta" href="#continuity-section">Explore Your Alignment ↓</a>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: CONTINUITY & INTERACTIVE TRIAD ==================== -->
+    <section class="continuity-section" id="continuity-section" aria-labelledby="continuity-title">
+      <div class="section-inner">
+        <div class="section-header">
+          <div class="eyebrow">HOW ALIGNMENT PRESERVES CONTINUITY</div>
+          <h2 id="continuity-title">Begins Within. Continues Across. Actively Sustained.</h2>
+        </div>
+
+        <div class="alignment-grid">
+          <!-- LEFT COLUMN: 3 INTERACTIVE PILLAR CARDS -->
+          <div class="pillars-column" role="tablist" aria-label="Alignment Pillars">
+            <div class="section-intro">
+              <span class="definition-label">The Alignment Definition</span>
+              <p>Alignment is the structural condition that enables behavioural continuity to remain coherent through
+                change.</p>
+            </div>
+
+            <button type="button" class="pillar-card active" id="pillar-within" data-mode="within" role="tab"
+              aria-selected="true">
+              <div class="pillar-top">
+                <span class="pillar-badge">Alignment Within</span>
+              </div>
+              <h3>Alignment Within</h3>
+              <p class="pillar-subhead">Head, Heart, Hand. In Harmony.</p>
+              <p class="pillar-copy">
+                Understanding, intention, and action remain coherent as conditions change.
+              </p>
+            </button>
+
+            <button type="button" class="pillar-card" id="pillar-across" data-mode="across" role="tab"
+              aria-selected="false">
+              <div class="pillar-top">
+                <span class="pillar-badge">Alignment Across</span>
+              </div>
+              <h3>Alignment Across</h3>
+              <p class="pillar-subhead">Employers. Recruiters. Candidates. In Sync.</p>
+              <p class="pillar-copy">
+                Expectations, priorities, and actions stay coordinated across candidates, recruiters, and employers.
+              </p>
+            </button>
+
+            <button type="button" class="pillar-card" id="pillar-intelligence" data-mode="intelligence" role="tab"
+              aria-selected="false">
+              <div class="pillar-top">
+                <span class="pillar-badge">Alignment Intelligence</span>
+              </div>
+              <h3>Alignment Intelligence</h3>
+              <p class="pillar-subhead">Alignment Within. Alignment Across. Actively Sustained.</p>
+              <p class="pillar-copy">
+                Recognizes shifts in alignment, evaluates coherence, and enables timely adaptation before continuity
+                breaks.
+              </p>
+            </button>
+          </div>
+
+          <!-- RIGHT COLUMN: INTERACTIVE TRIANGLE ALIGNMENT LENS -->
+          <div class="lens-card" aria-live="polite">
+            <div class="lens-content">
+              <!-- Segmented Mode Toggle -->
+              <div class="segmented-wrap">
+                <div class="segmented-toggle" role="tablist" aria-label="Triangle Lens Mode">
+                  <button type="button" role="tab" data-mode="within" class="active" aria-selected="true">Alignment
+                    Within</button>
+                  <button type="button" role="tab" data-mode="across" aria-selected="false">Alignment Across</button>
+                  <button type="button" role="tab" data-mode="intelligence" aria-selected="false">Alignment
+                    Intelligence</button>
+                </div>
+              </div>
+
+              <!-- Drift Signal / Adaptation Indicator (Visible in Intelligence Mode) -->
+              <div class="drift-pill-row">
+                <div class="drift-pill" id="drift-pill">
+                  <span class="drift-dot" aria-hidden="true"></span>
+                  <span>Drift Signal Monitoring · Active Adaptation</span>
+                </div>
+              </div>
+
+              <!-- SVG + HTML Triangle Canvas -->
+              <div class="lens-canvas">
+                <svg class="lens-svg" viewBox="0 0 600 470" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="lensTriGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#4da3ff" />
+                      <stop offset="50%" stop-color="#34d3a8" />
+                      <stop offset="100%" stop-color="#a78bfa" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Outer Triad Connecting Employer, Recruiter, Candidate -->
+                  <path id="lens-triad-path" class="triad-edge" d="M300 80 L102 376 L498 376 Z" fill="none"
+                    stroke="url(#lensTriGrad)" stroke-width="2" opacity="0.28" />
+
+                  <!-- Spokes from each actor to center hub -->
+                  <line id="spoke-employer" x1="300" y1="80" x2="300" y2="254" stroke="#4da3ff" stroke-width="1.5"
+                    stroke-dasharray="4 5" opacity="0.6" />
+                  <line id="spoke-recruiter" x1="102" y1="376" x2="300" y2="254" stroke="#34d3a8" stroke-width="1.5"
+                    stroke-dasharray="4 5" opacity="0.18" />
+                  <line id="spoke-candidate" x1="498" y1="376" x2="300" y2="254" stroke="#a78bfa" stroke-width="1.5"
+                    stroke-dasharray="4 5" opacity="0.18" />
+
+                  <!-- Orbiting Dashed Rings around each actor -->
+                  <circle id="ring-employer" class="orbit-ring" cx="300" cy="80" r="60" fill="none" stroke="#4da3ff"
+                    stroke-width="2" stroke-dasharray="16 10" opacity="0.9" />
+                  <circle id="ring-recruiter" class="orbit-ring" cx="102" cy="376" r="60" fill="none" stroke="#34d3a8"
+                    stroke-width="2" stroke-dasharray="16 10" opacity="0" />
+                  <circle id="ring-candidate" class="orbit-ring" cx="498" cy="376" r="60" fill="none" stroke="#a78bfa"
+                    stroke-width="2" stroke-dasharray="16 10" opacity="0" />
+                </svg>
+
+                <!-- Actor Vertices -->
+                <div class="vertex vertex--employer">
+                  <button type="button" class="actor-chip" data-actor="employer" aria-pressed="true">
+                    <span class="actor-chip-dot" style="background:rgba(6,104,225,0.22); color:#4da3ff;">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2">
+                        <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+                        <path d="M10 6h4" />
+                        <path d="M10 10h4" />
+                        <path d="M10 14h4" />
+                      </svg>
+                    </span>
+                    <span class="actor-chip-text">
+                      <strong>Employer</strong>
+                      <small>Hiring Strategy</small>
+                    </span>
+                  </button>
+                </div>
+
+                <div class="vertex vertex--recruiter">
+                  <button type="button" class="actor-chip dimmed" data-actor="recruiter" aria-pressed="false">
+                    <span class="actor-chip-dot" style="background:rgba(16,163,127,0.22); color:#34d3a8;">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                      </svg>
+                    </span>
+                    <span class="actor-chip-text">
+                      <strong>Recruiter</strong>
+                      <small>Talent Acquisition</small>
+                    </span>
+                  </button>
+                </div>
+
+                <div class="vertex vertex--candidate">
+                  <button type="button" class="actor-chip dimmed" data-actor="candidate" aria-pressed="false">
+                    <span class="actor-chip-dot" style="background:rgba(124,92,255,0.22); color:#a78bfa;">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2">
+                        <circle cx="12" cy="8" r="5" />
+                        <path d="M20 21a8 8 0 0 0-16 0" />
+                      </svg>
+                    </span>
+                    <span class="actor-chip-text">
+                      <strong>Candidate</strong>
+                      <small>Career Progress</small>
+                    </span>
+                  </button>
+                </div>
+
+                <!-- Center Hub -->
+                <div class="lens-center" id="lens-center">
+                  <span id="hub-top">Individual</span>
+                  <strong id="hub-main">Coherence</strong>
+                  <em id="hub-sub">Inside each actor</em>
+                </div>
+              </div>
+
+              <!-- Inspector Card Directly Below Triangle -->
+              <div class="inspector-card">
+                <div class="inspector-bar">
+                  <div class="inspector-focus">
+                    <span class="focus-dot" id="inspector-dot" style="background:#4da3ff;"></span>
+                    <span id="inspector-title">Employer Focus</span>
+                  </div>
+                  <span class="inspector-sub" id="inspector-sub">Anchors business need, role scope &amp; hiring
+                    outcome.</span>
+                </div>
+
+                <div class="step-track" id="step-track" role="group" aria-label="Alignment progression steps">
+                  <!-- Populated dynamically by JS -->
+                </div>
+
+                <div class="inspector-readout" id="inspector-readout">
+                  <!-- Populated dynamically by JS -->
+                </div>
+
+                <div class="inspector-hint" id="inspector-hint"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      /* ==================== INTERACTIVE TRIANGLE ALIGNMENT LENS ==================== */
+      const ACTORS = {
+        employer: {
+          name: "Employer",
+          color: "#4da3ff",
+          summary: "Anchors business need, role scope & hiring outcome.",
+          withinSteps: [
+            {
+              title: "Understanding",
+              question: "Do leadership and hiring managers share a clear, current understanding of role scope and operating conditions?"
+            },
+            {
+              title: "Intention",
+              question: "Are hiring priorities, policies, and work arrangements genuinely consistent with business strategy?"
+            },
+            {
+              title: "Action",
+              question: "Do communicated requirements, offers, and timelines reflect what the organization can reliably sustain?"
+            }
+          ]
+        },
+        recruiter: {
+          name: "Recruiter",
+          color: "#34d3a8",
+          summary: "Translates requirements into a coherent search strategy.",
+          withinSteps: [
+            {
+              title: "Understanding",
+              question: "Does the recruitment team accurately understand both employer priorities and candidate motivations?"
+            },
+            {
+              title: "Intention",
+              question: "Are ownership, response standards, and evaluation commitments clearly held across the team?"
+            },
+            {
+              title: "Action",
+              question: "Do outreach, scheduling, and follow-through remain coherent as hiring conditions evolve?"
+            }
+          ]
+        },
+        candidate: {
+          name: "Candidate",
+          color: "#a78bfa",
+          summary: "Weighs the opportunity against career goals & expectations.",
+          withinSteps: [
+            {
+              title: "Understanding",
+              question: "Do I clearly understand the role's realities, expectations, and long-term trajectory?"
+            },
+            {
+              title: "Intention",
+              question: "Does this opportunity remain compatible with my career direction, values, and personal commitments?"
+            },
+            {
+              title: "Action",
+              question: "Do my communicated decisions and follow-through accurately reflect my current priorities?"
+            }
+          ]
+        }
+      };
+
+      const MODES = {
+        within: {
+          hubTop: "Within",
+          hubMain: "Coherence",
+          hubSub: "Inside each actor",
+          borderColor: "rgba(77, 163, 255, 0.55)",
+          hint: "Select Employer, Recruiter, or Candidate in the triangle to inspect internal coherence."
+        },
+        intelligence: {
+          hubTop: "Intelligence",
+          hubMain: "Continuity",
+          hubSub: "Early drift detection",
+          borderColor: "rgba(52, 211, 168, 0.6)",
+          focusColor: "#34d3a8",
+          hint: "Click Employer, Recruiter, or Candidate in the triangle to switch scenarios."
+        },
+        across: {
+          hubTop: "Across",
+          hubMain: "Coordination",
+          hubSub: "Across all three",
+          borderColor: "rgba(167, 139, 250, 0.6)",
+          focusTitle: "All Three Actors",
+          focusSub: "Employer, Recruiter & Candidate in sync.",
+          focusColor: "#a78bfa",
+          hint: "Shows shared alignment across Employer, Recruiter, and Candidate.",
+          steps: [
+            {
+              title: "Expectations",
+              question: "Are Employer, Recruiter, and Candidate aligned on role realities, timelines, and mutual commitments?"
+            },
+            {
+              title: "Priorities",
+              question: "Do all three participants recognize what matters most to one another without hidden assumptions?"
+            },
+            {
+              title: "Actions",
+              question: "Are decisions, updates, and next steps coordinated toward a durable, shared hiring outcome?"
+            }
+          ]
+        }
+      };
+
+      const INTELLIGENCE_EXAMPLES = {
+        candidate: {
+          title: "For Candidates",
+          summary: "An interview is complete, but feedback or the status is delayed or unclear.",
+          steps: [
+            { title: "Change detected", question: "The interview has taken place, but the candidate has not received a clear outcome or update." },
+            { title: "Implications assessed", question: "Without a clear status, the candidate cannot tell whether to prepare for a next stage or redirect attention to other opportunities." },
+            { title: "Connect EC Intervention", question: "Make the decision status visible and communicate the available feedback and next step." }
+          ]
+        },
+        recruiter: {
+          title: "For Recruiters",
+          summary: "Candidate responses or commitment change as the interview approaches.",
+          steps: [
+            { title: "Change detected", question: "The candidate’s response pattern or engagement has shifted before the scheduled interview." },
+            { title: "Implications assessed", question: "Participation is at risk, and the time available to confirm or adjust the interview is narrowing." },
+            { title: "Connect EC Intervention", question: "Show the intervention window so the recruiter can follow up while there is still time to adjust the schedule." }
+          ]
+        },
+        employer: {
+          title: "For Employers",
+          summary: "Hiring progress or joining commitments shift against the target.",
+          steps: [
+            { title: "Change detected", question: "Current hiring progress is moving away from the target, or an accepted offer shows a change in joining intent." },
+            { title: "Implications assessed", question: "The target may be affected, and specific roles or joining commitments may need timely attention." },
+            { title: "Connect EC Intervention", question: "Show target progress and roles needing attention so priorities or recruiter follow-up can be adjusted." }
+          ]
+        }
+      };
+
+      let currentMode = "within";
+      let currentActor = "employer";
+      let currentStep = 0;
+
+      const pillarCards = document.querySelectorAll(".pillar-card");
+      const modeButtons = document.querySelectorAll(".segmented-toggle button");
+      const actorChips = document.querySelectorAll(".actor-chip");
+      const triadPath = document.getElementById("lens-triad-path");
+      const driftPill = document.getElementById("drift-pill");
+      const lensCenter = document.getElementById("lens-center");
+      const hubTop = document.getElementById("hub-top");
+      const hubMain = document.getElementById("hub-main");
+      const hubSub = document.getElementById("hub-sub");
+      const inspectorDot = document.getElementById("inspector-dot");
+      const inspectorTitle = document.getElementById("inspector-title");
+      const inspectorSub = document.getElementById("inspector-sub");
+      const stepTrack = document.getElementById("step-track");
+      const inspectorReadout = document.getElementById("inspector-readout");
+      const inspectorHint = document.getElementById("inspector-hint");
+
+      function renderLens() {
+        const modeCfg = MODES[currentMode];
+
+        // 1. Sync Pillar Cards & Segmented Toggle
+        pillarCards.forEach((card) => {
+          const isActive = card.dataset.mode === currentMode;
+          card.classList.toggle("active", isActive);
+          card.setAttribute("aria-selected", String(isActive));
+        });
+
+        modeButtons.forEach((btn) => {
+          const isActive = btn.dataset.mode === currentMode;
+          btn.classList.toggle("active", isActive);
+          btn.setAttribute("aria-selected", String(isActive));
+        });
+
+        // 2. Center Hub & Drift Pill
+        hubTop.textContent = modeCfg.hubTop;
+        hubMain.textContent = modeCfg.hubMain;
+        hubSub.textContent = modeCfg.hubSub;
+        lensCenter.style.borderColor = modeCfg.borderColor;
+        driftPill.classList.toggle("visible", currentMode === "intelligence");
+
+        // 3. Triangle Edges & Orbiting Rings & Spokes
+        const showFlowEdges = currentMode === "across" || currentMode === "intelligence";
+        triadPath.setAttribute("stroke-width", showFlowEdges ? "3.2" : "1.8");
+        triadPath.setAttribute("opacity", showFlowEdges ? "0.95" : "0.26");
+        triadPath.classList.toggle("flowing", showFlowEdges);
+
+        Object.keys(ACTORS).forEach((id) => {
+          const ring = document.getElementById(`ring-${id}`);
+          const spoke = document.getElementById(`spoke-${id}`);
+          const chip = document.querySelector(`.actor-chip[data-actor="${id}"]`);
+          const actorData = ACTORS[id];
+
+          const isSelectedActor = id === currentActor;
+          const showRing =
+            (currentMode === "within" && isSelectedActor) ||
+            currentMode === "intelligence";
+
+          ring.setAttribute("opacity", showRing ? (currentMode === "intelligence" ? "0.65" : "0.9") : "0");
+
+          const spokeOpacity =
+            currentMode === "within"
+              ? isSelectedActor
+                ? "0.7"
+                : "0.14"
+              : currentMode === "intelligence"
+                ? "0.45"
+                : "0.2";
+          spoke.setAttribute("opacity", spokeOpacity);
+
+          const isDimmed = (currentMode === "within" || currentMode === "intelligence") && !isSelectedActor;
+          chip.classList.toggle("dimmed", isDimmed);
+          chip.setAttribute("aria-pressed", String(isSelectedActor));
+
+          if ((currentMode === "within" || currentMode === "intelligence") && isSelectedActor) {
+            chip.style.borderColor = actorData.color;
+            chip.style.boxShadow = `0 0 24px ${actorData.color}44`;
+          } else if (currentMode === "across") {
+            chip.style.borderColor = `${actorData.color}88`;
+            chip.style.boxShadow = `0 0 16px ${actorData.color}22`;
+          } else {
+            chip.style.borderColor = "rgba(255,255,255,0.14)";
+            chip.style.boxShadow = "none";
+          }
+        });
+
+        // 4. Inspector Bar & 3-Step Progression
+        let steps;
+        if (currentMode === "within") {
+          const a = ACTORS[currentActor];
+          inspectorDot.style.background = a.color;
+          inspectorTitle.textContent = `${a.name} Focus`;
+          inspectorSub.textContent = a.summary;
+          steps = a.withinSteps;
+        } else if (currentMode === "intelligence") {
+          const example = INTELLIGENCE_EXAMPLES[currentActor];
+          inspectorDot.style.background = modeCfg.focusColor;
+          inspectorTitle.textContent = example.title;
+          inspectorSub.textContent = example.summary;
+          steps = example.steps;
+        } else {
+          inspectorDot.style.background = modeCfg.focusColor;
+          inspectorTitle.textContent = modeCfg.focusTitle;
+          inspectorSub.textContent = modeCfg.focusSub;
+          steps = modeCfg.steps;
+        }
+
+        inspectorHint.textContent = modeCfg.hint;
+
+        stepTrack.innerHTML = steps
+          .map(
+            (s, i) => `
+            <button type="button" class="step-btn ${currentStep === i ? "active" : ""}" data-step="${i}" aria-pressed="${currentStep === i}">
+              <div class="step-num"><span>0${i + 1}</span>${i < 2 ? "<span>→</span>" : ""}</div>
+              <strong>${s.title}</strong>
+            </button>
+          `
+          )
+          .join("");
+
+        const activeStep = steps[currentStep] || steps[0];
+        inspectorReadout.innerHTML = `<strong>${activeStep.title}:</strong> ${activeStep.question}`;
+
+        stepTrack.querySelectorAll(".step-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            currentStep = Number(btn.dataset.step);
+            renderLens();
+          });
+        });
+      }
+
+      // Bind Pillar Cards
+      pillarCards.forEach((card) => {
+        card.addEventListener("click", () => {
+          currentMode = card.dataset.mode;
+          currentStep = 0;
+          renderLens();
+        });
+      });
+
+      // Bind Segmented Mode Toggle
+      modeButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          currentMode = btn.dataset.mode;
+          currentStep = 0;
+          renderLens();
+        });
+      });
+
+      // Bind Actor Vertices
+      actorChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          currentActor = chip.dataset.actor;
+          if (currentMode !== "within" && currentMode !== "intelligence") {
+            currentMode = "within";
+          }
+          currentStep = 0;
+          renderLens();
+        });
+      });
+
+      // Initial render
+      renderLens();
+    })();
+  </script>
+</body>
+
+</html>

@@ -111,7 +111,7 @@ export default function AlignmentRespont() {
               <ProgressiveSvgImage
                 src="/resources/alignment-test/alignment-illustration.svg"
                 alt="Alignment test illustration"
-                className="h-auto w-[clamp(300px,calc(360_/_var(--width)*100vw),800px)] object-contain"
+                className="h-auto w-[clamp(260px,calc(360_/_var(--width)*100vw),460px)] max-w-full object-contain"
               />
             </motion.div>
           </motion.div>

@@ -76,8 +76,8 @@ export default function DownloadPdfButton({
       onClick={handleDownload}
       disabled={loading}
 
-      className={action==="download" ?"flex h-[54px] cursor-pointer items-center justify-center gap-sm rounded-[8px] md:rounded-[12px]  bg-[#0668E1] w-[200px] text-xl font-medium text-white disabled:opacity-50"
-        :"flex items-center cursor-pointer gap-2 text-[16px] font-bold"}
+      className={action==="download" ?"flex h-[clamp(44px,calc(54/var(--width)*100vw),58px)] cursor-pointer items-center justify-center gap-sm rounded-[8px] md:rounded-[12px] bg-[#0668E1] w-[clamp(160px,45vw,200px)] text-xl font-medium text-white disabled:opacity-50"
+        :"flex items-center cursor-pointer gap-2 text-base font-bold"}
     >
        {action === "download" ? (
         <>

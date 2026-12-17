@@ -6,7 +6,7 @@ import { IoAlertCircleSharp } from "react-icons/io5";
 export const showErrorToast = (messages: string[]) => {
   toast.custom(
     (id) => (
-      <div className="relative w-[400px]- p-sm rounded-md border-2 border-red-500 bg-red-50  shadow-xl">
+      <div className="relative w-full max-w-[400px] p-sm rounded-md border-2 border-red-500 bg-red-50 shadow-xl">
 
         {/* Close Button */}
         <button

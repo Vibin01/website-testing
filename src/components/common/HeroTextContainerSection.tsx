@@ -14,7 +14,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export default function HeroTextContainerSection({data}:{data:HeroDataType}) {
  const [activeCard, setActiveCard] = useState<number | null>(null);
   return (
-    <section className="w-full bg-white">
+    <section className="w-full bg-white py-[clamp(20px,3.5vw,44px)]">
       <div className="mx-auto w-full">
 
         {/* =====================================================
@@ -168,15 +168,13 @@ function ProcessCard({
       className="
         relative
         min-w-0
-        w-[256px]-
         shrink-0
-        -ml-[70px]
+        -ml-[clamp(44px,13vw,60px)]
         sm:-ml-[clamp(20px,calc(30_/_var(--width)*100vw),40px)]
-        md:first:-ml-0
-        first:ml-[10px]
+        first:ml-0
       "
     >
-      <div className="relative aspect-[256/174]- w-full max-w-[256px]-">
+      <div className="relative w-full">
         <svg
           viewBox="0 0 256 174"
           className="absolute inset-0 h-full w-full"
@@ -305,7 +303,7 @@ function ProcessCard({
         {/* Content */}
         <div
           className="
-            size-[clamp(140px,calc(220_/_var(--width)*100vw),600px)]
+            size-[clamp(102px,calc(220_/_var(--width)*100vw),260px)]
           "
         ></div>
 

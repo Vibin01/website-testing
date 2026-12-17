@@ -405,7 +405,7 @@ if (!agree) {
 
   return (
     <div className="flex items-center justify-center py-[5%]">
-      <div className="flex-1 pl-[5%]">
+      <div className="flex-1 px-[clamp(16px,5vw,64px)] md:pl-[5%] md:pr-0">
         <h3 className="text-base font-bold ">Start Your</h3>
         <h2 className="mb-md text-h2 font-extrabold text-primary">
           Alignment Journey
@@ -512,7 +512,7 @@ const isLocked =
                 placeholder="Name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full rounded-sm border border-[#C5C4C4] px-sm py-xs text-[15px] font-medium outline-none focus:border-primary placeholder:text-[#9F9F9F] placeholder:opacity-100"
+                className="w-full rounded-sm border border-[#C5C4C4] px-sm py-xs text-xl font-medium outline-none focus:border-primary placeholder:text-[#9F9F9F] placeholder:opacity-100"
                 required
               />
 
@@ -523,7 +523,7 @@ const isLocked =
                 }
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-sm border border-[#C5C4C4] px-sm py-xs text-[15px] font-medium outline-none focus:border-primary placeholder:text-[#9F9F9F] placeholder:opacity-100"
+                className="w-full rounded-sm border border-[#C5C4C4] px-sm py-xs text-xl font-medium outline-none focus:border-primary placeholder:text-[#9F9F9F] placeholder:opacity-100"
                 required
               />
 

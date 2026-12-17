@@ -121,13 +121,13 @@ export default function MailSendClient() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50/60 py-10 px-4 sm:px-6 lg:px-8">
+    <div className="bg-slate-50/60 py-10 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto space-y-8">
         {/* Top Header with Private Route & Logout Controls */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-slate-200/80 pb-6">
           <div className="space-y-1">
 
-            <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+            <h1 className="text-[clamp(22px,calc(30/var(--width)*100vw),31.5px)] font-bold text-slate-900 tracking-tight">
               Mail Send System
             </h1>
           </div>
@@ -176,7 +176,7 @@ export default function MailSendClient() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Name"
-                    className="w-full pl-10 pr-3.5 py-2.5 bg-slate-50/50 border border-slate-300 rounded-[6px] text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0668E1]/20 focus:border-[#0668E1] transition-all"
+                    className="w-full pl-10 pr-3.5 py-2.5 bg-slate-50/50 border border-slate-300 rounded-[6px] text-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0668E1]/20 focus:border-[#0668E1] transition-all"
                   />
                 </div>
               </div>
@@ -200,7 +200,7 @@ export default function MailSendClient() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="Mail"
-                    className="w-full pl-10 pr-3.5 py-2.5 bg-slate-50/50 border border-slate-300 rounded-[6px] text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0668E1]/20 focus:border-[#0668E1] transition-all"
+                    className="w-full pl-10 pr-3.5 py-2.5 bg-slate-50/50 border border-slate-300 rounded-[6px] text-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0668E1]/20 focus:border-[#0668E1] transition-all"
                   />
                 </div>
               </div>
@@ -223,7 +223,7 @@ export default function MailSendClient() {
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
                     placeholder="Enter email subject..."
-                    className="w-full pl-10 pr-3.5 py-2.5 bg-slate-50/50 border border-slate-300 rounded-[6px] text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0668E1]/20 focus:border-[#0668E1] transition-all"
+                    className="w-full pl-10 pr-3.5 py-2.5 bg-slate-50/50 border border-slate-300 rounded-[6px] text-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0668E1]/20 focus:border-[#0668E1] transition-all"
                   />
                 </div>
               </div>
@@ -233,7 +233,7 @@ export default function MailSendClient() {
                 <button
                   type="submit"
                   disabled={isLoading}
-                  className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-[#0668E1] hover:bg-[#0557bf] disabled:bg-blue-300 text-white font-medium text-sm rounded-[6px] shadow-sm hover:shadow transition-all cursor-pointer disabled:cursor-not-allowed"
+                  className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-[#0668E1] hover:bg-[#0557bf] disabled:bg-blue-300 text-white font-medium text-xl rounded-[6px] shadow-sm hover:shadow transition-all cursor-pointer disabled:cursor-not-allowed"
                 >
                   {isLoading ? (
                     <>
@@ -252,7 +252,7 @@ export default function MailSendClient() {
           </div>
 
           {/* Right Column: Live Template Preview */}
-          <div className="lg:col-span-7 bg-white border border-slate-200 rounded-[10px] shadow-sm overflow-hidden flex flex-col h-[740px]">
+          <div className="lg:col-span-7 bg-white border border-slate-200 rounded-[10px] shadow-sm overflow-hidden flex flex-col h-[clamp(420px,65vh,640px)] max-h-[640px]">
             {/* Simulated Email Browser Header */}
             <div className="px-5 py-2.5 bg-white border-b border-slate-150 text-xs text-slate-500 flex flex-col gap-1">
               <div>

@@ -23,7 +23,7 @@ function ChevronStepCard({
 }) {
   return (
     <div
-      className={`relative py-sm w-[clamp(225px,calc(290/var(--width)*100vw),370px)] flex items-center select-none ${className}`}
+      className={`relative py-sm w-[clamp(205px,calc(290/var(--width)*100vw),350px)] flex items-center select-none ${className}`}
     >
       {/* Background SVG with left-pointing rounded chevron matching reference image, rounded right corners, white fill, and crisp 2px blue stroke */}
       <svg
@@ -56,7 +56,7 @@ function ChevronStepCard({
       </svg>
 
       {/* Card Content */}
-      <div className="relative z-10 flex items-center gap-sm pl-[clamp(42px,calc(52/var(--width)*100vw),66px)] pr-lg w-full">
+      <div className="relative z-10 flex items-center gap-sm pl-[clamp(36px,calc(52/var(--width)*100vw),62px)] pr-md w-full">
         <span className="text-base font-bold text-[#0668E1] tracking-tight">
           {number}
         </span>
@@ -108,16 +108,16 @@ export default function ChangeIsInevitableSection() {
         <div className="w-full lg:w-[46%] flex justify-center lg:justify-end">
           <div className="relative flex flex-col gap-md py-2">
             {/* Continuous vertical connecting line passing behind cards */}
-            <div className="absolute left-[clamp(135px,calc(175/var(--width)*100vw),235px)] top-[clamp(16px,calc(24/var(--width)*100vw),36px)] bottom-[clamp(16px,calc(24/var(--width)*100vw),36px)] w-[2px] bg-[#C2DCFF] z-0" />
+            <div className="absolute left-[clamp(115px,calc(175/var(--width)*100vw),220px)] top-[clamp(16px,calc(24/var(--width)*100vw),36px)] bottom-[clamp(16px,calc(24/var(--width)*100vw),36px)] w-[2px] bg-[#C2DCFF] z-0" />
 
             {/* Staggered Cards */}
             {steps.map((step, index) => {
               // Stagger offsets using clamp (+5px step increment: 30px step)
               const offsetStyles = [
                 "ml-0",
-                "ml-[clamp(20px,calc(30/var(--width)*100vw),45px)]",
-                "ml-[clamp(40px,calc(60/var(--width)*100vw),90px)]",
-                "ml-[clamp(60px,calc(90/var(--width)*100vw),135px)]",
+                "ml-[clamp(16px,calc(30/var(--width)*100vw),42px)]",
+                "ml-[clamp(32px,calc(60/var(--width)*100vw),84px)]",
+                "ml-[clamp(48px,calc(90/var(--width)*100vw),126px)]",
               ];
 
               return (

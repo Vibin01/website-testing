@@ -166,16 +166,16 @@ function HeaderBlock({
       <div className="-mx-[6%] border-b border-[#D1E5FF] bg-white px-[6%] py-5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-sm">
-            <div className="flex h-10 w-10 items-center justify-center rounded-[8px] bg-[#E6F0FC] text-[18px] font-bold text-[#0668E1]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-[8px] bg-[#E6F0FC] text-h6 font-bold text-[#0668E1]">
               {firstLetter}
             </div>
 
             <div>
-              <p className="text-[18px] font-extrabold text-[#2C2C2C]">
+              <p className="text-h6 font-extrabold text-[#2C2C2C]">
                 {user?.name}
               </p>
 
-              <p className="text-[14px] font-medium capitalize text-[#2C2C2C]">
+              <p className="text-xl font-medium capitalize text-[#2C2C2C]">
                 {user?.role}
               </p>
             </div>
@@ -477,7 +477,7 @@ function PhaseReport({
               ? router.back()
               : router.push(`/resources/alignment-test`)
           }
-          className="h-[54px] cursor-pointer rounded-[8px] md:rounded-[12px] border border-[#0668E1] px-8 text-xl font-medium text-[#0668E1]"
+          className="h-btn-h cursor-pointer rounded-[8px] md:rounded-[12px] border border-[#0668E1] px-lg text-xl font-medium text-[#0668E1]"
         >
           Back
         </button>
@@ -489,7 +489,7 @@ function PhaseReport({
             onClick={() =>
               router.push(`/resources/alignment-test/${role}?mode=full`)
             }
-            className="flex h-[54px] cursor-pointer items-center gap-sm rounded-[8px] md:rounded-[12px] bg-[#0668E1] px-8 text-xl font-medium text-white"
+            className="flex h-btn-h cursor-pointer items-center gap-sm rounded-[8px] md:rounded-[12px] bg-[#0668E1] px-lg text-xl font-medium text-white"
           >
             Continue Full Test
             <ArrowRight size={20} />
@@ -558,7 +558,7 @@ function OverallReport({
 
   if (report === null) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center">
+      <div className="flex min-h-[clamp(240px,40vh,360px)] items-center justify-center">
         <div className="flex flex-col items-center gap-sm">
           <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#D3E6FF] border-t-[#0668E1]" />
 
@@ -570,7 +570,7 @@ function OverallReport({
 
   if (!overall || !phaseResults?.length) {
     return (
-      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-sm">
+      <div className="flex min-h-[clamp(240px,40vh,360px)] flex-col items-center justify-center gap-sm">
         <p className="text-xl font-bold">Overall data incomplete.</p>
 
         <button
@@ -838,7 +838,7 @@ function OverallReport({
       <div className="mt-md flex justify-between md:justify-end gap-md">
         <button
           onClick={() => router.push("/resources/alignment-test")}
-          className="h-[54px] cursor-pointer rounded-[8px] md:rounded-[12px] border border-[#0668E1] px-8 text-xl font-medium text-[#0668E1]"
+          className="h-btn-h cursor-pointer rounded-[8px] md:rounded-[12px] border border-[#0668E1] px-lg text-xl font-medium text-[#0668E1]"
         >
           Back
         </button>
@@ -925,7 +925,7 @@ export default function ReportClient({ role }: { role: Role }) {
   }, [report, invalidReport]);
   if (report === null) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center">
+      <div className="flex min-h-[clamp(240px,40vh,360px)] items-center justify-center">
         <div className="flex flex-col items-center gap-sm">
           <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#D3E6FF] border-t-[#0668E1]" />
 
@@ -938,7 +938,7 @@ export default function ReportClient({ role }: { role: Role }) {
   if (invalidReport) {
     if (!showRetake) {
       return (
-        <div className="flex min-h-[60vh] items-center justify-center">
+        <div className="flex min-h-[clamp(240px,40vh,360px)] items-center justify-center">
           <div className="flex flex-col items-center gap-sm">
             <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#D3E6FF] border-t-[#0668E1]" />
 
@@ -951,7 +951,7 @@ export default function ReportClient({ role }: { role: Role }) {
     }
 
     return (
-      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-sm">
+      <div className="flex min-h-[clamp(240px,40vh,360px)] flex-col items-center justify-center gap-sm">
         <p className="text-xl font-bold text-[#2C2C2C]">
           Report data incomplete. Please retake assessment.
         </p>
@@ -971,6 +971,7 @@ export default function ReportClient({ role }: { role: Role }) {
   }
   return (
     <>
+      <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
       <div className="no-print">
         {report.type === "phase" ? (
           <PhaseReport
@@ -989,6 +990,7 @@ export default function ReportClient({ role }: { role: Role }) {
             phase={phase}
           />
         )}
+      </div>
       </div>
 
       <div id="print-root" className="print-report overflow-x-hidden ">

@@ -390,8 +390,7 @@ function AlignmentConnectsCard({
         items-center
         justify-center
         py-sm
-        pr-lg
-        pl-sm
+        px-md
       "
     >
       {/* =====================================================
@@ -991,8 +990,7 @@ function AlignmentContinuityCard({
             border
             border-white
             bg-white/15
-            pl-sm
-            pr-md
+            px-md
             py-sm
             text-xl
             font-bold
@@ -1064,7 +1062,7 @@ export default function ContinuityBreaksSection({
 
         <div className="hidden sm:flex flex-col">
           <div className="relative w-full gap-xl mt-xl">
-            <div className="mx-auto w-full rounded-lg bg-white px-lg pt-lg pb-[10%] md:pb-xl shadow-web-medium">
+            <div className="mx-auto w-full rounded-lg bg-white px-lg pt-lg pb-[clamp(28px,6vw,48px)] md:pb-xl shadow-web-medium">
 
               {/* ====================================================
                   TITLE

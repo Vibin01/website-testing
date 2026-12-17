@@ -12,20 +12,20 @@ const achievementSteps = [
     icon: "/home/icons/aspire.svg",
     text: (
      <>
-        <span className="font-bold text-[12px] sm:text-xl md:text-base">E</span>veryone
+        <span className="font-bold text-[clamp(11px,calc(16/var(--width)*100vw),17.5px)] md:text-base">E</span>veryone
         <br />
-        <span className="font-bold text-[12px] sm:text-xl md:text-base">A</span>spires
+        <span className="font-bold text-[clamp(11px,calc(16/var(--width)*100vw),17.5px)] md:text-base">A</span>spires
         <br />
-        <span className="font-bold text-[12px] sm:text-xl md:text-base">S</span>eamless
+        <span className="font-bold text-[clamp(11px,calc(16/var(--width)*100vw),17.5px)] md:text-base">S</span>eamless
         <br />
         <span className="inline-flex items-center gap-xs">
           <span>
-            <span className="font-bold text-[12px] sm:text-xl md:text-base">Y</span>ield
+            <span className="font-bold text-[clamp(11px,calc(16/var(--width)*100vw),17.5px)] md:text-base">Y</span>ield
           </span>
           <img
             src="/icons/tm-badge-black.svg"
             alt="tm-badge"
-            className="size-[12px] sm:size-[15px] md:size-[18px] -mt-1 inline"
+            className="size-[clamp(10px,3vw,18px)] -mt-1 inline"
           />
         </span>
       </>
@@ -37,13 +37,13 @@ const achievementSteps = [
     icon: "/home/icons/align.svg",
     text: (
       <>
-        <span className="text-[#0668E1] font-bold text-[12px] sm:text-xl md:text-base">E</span>veryone
+        <span className="text-[#0668E1] font-bold text-[clamp(11px,calc(16/var(--width)*100vw),17.5px)] md:text-base">E</span>veryone
         <br />
-        <span className="text-[#0668E1] font-bold text-[12px] sm:text-xl md:text-base">A</span>ligns for
+        <span className="text-[#0668E1] font-bold text-[clamp(11px,calc(16/var(--width)*100vw),17.5px)] md:text-base">A</span>ligns for
         <br />
-        <span className="text-[#0668E1] font-bold text-[12px] sm:text-xl md:text-base">S</span>eamless
+        <span className="text-[#0668E1] font-bold text-[clamp(11px,calc(16/var(--width)*100vw),17.5px)] md:text-base">S</span>eamless
         <br />
-        <span className="text-[#0668E1] font-bold text-[12px] sm:text-xl md:text-base">Y</span>ield
+        <span className="text-[#0668E1] font-bold text-[clamp(11px,calc(16/var(--width)*100vw),17.5px)] md:text-base">Y</span>ield
       </>
     ),
   },
@@ -53,20 +53,20 @@ const achievementSteps = [
     icon: "/home/icons/achieve.svg",
   text: (
       <>
-        <span className="font-bold text-[12px] sm:text-xl md:text-base">E</span>veryone
+        <span className="font-bold text-[clamp(11px,calc(16/var(--width)*100vw),17.5px)] md:text-base">E</span>veryone
         <br />
-        <span className="font-bold text-[12px] sm:text-xl md:text-base">A</span>chieves
+        <span className="font-bold text-[clamp(11px,calc(16/var(--width)*100vw),17.5px)] md:text-base">A</span>chieves
         <br />
-        <span className="font-bold text-[12px] sm:text-xl md:text-base">S</span>eamless
+        <span className="font-bold text-[clamp(11px,calc(16/var(--width)*100vw),17.5px)] md:text-base">S</span>eamless
         <br />
         <span className="inline-flex items-center gap-xs">
           <span>
-            <span className="font-bold text-[12px] sm:text-xl md:text-base">Y</span>ield
+            <span className="font-bold text-[clamp(11px,calc(16/var(--width)*100vw),17.5px)] md:text-base">Y</span>ield
           </span>
           <img
             src="/icons/tm-badge-black.svg"
             alt="tm-badge"
-            className="size-[12px] sm:size-[15px] md:size-[18px] -mt-1 inline brightness-0 invert"
+            className="size-[clamp(10px,3vw,18px)] -mt-1 inline brightness-0 invert"
           />
         </span>
       </>
@@ -168,7 +168,7 @@ text-center          "
         >
         
 <ProgressiveSvgImage src={"/home/aspiration-achievement.svg"} alt="aspiration-achievement"
-className=" object-cover size-[clamp(180px,calc(320_/_var(--width)*100vw),800px)]"/>
+className=" object-cover size-[clamp(180px,calc(320_/_var(--width)*100vw),420px)]"/>
          
         </motion.div>
 
@@ -183,11 +183,8 @@ className=" object-cover size-[clamp(180px,calc(320_/_var(--width)*100vw),800px)
     grid
     w-full
     grid-cols-3
-    gap-sm
-    md:gap-md
+    gap-[clamp(6px,2vw,20px)]
     md:w-[55%]
-    scale-95
-    md:scale-100
   "
 >
   {achievementSteps.map((step, index) => {
@@ -227,7 +224,7 @@ className=" object-cover size-[clamp(180px,calc(320_/_var(--width)*100vw),800px)
   flex-col
   rounded-md
   items-center
-  p-md
+  p-[clamp(8px,2.5vw,20px)]
  
   shadow-web-medium
 
@@ -241,7 +238,6 @@ className=" object-cover size-[clamp(180px,calc(320_/_var(--width)*100vw),800px)
       `
       : index === 1
         ? `
-        scale-x-90
           md:scale-x-95
           border-2
           border-[#FFFFFF]
@@ -254,12 +250,11 @@ className=" object-cover size-[clamp(180px,calc(320_/_var(--width)*100vw),800px)
           bg-[#F6FAFF33]
         `
         : `
-        
-        scale-x-110
+          md:scale-x-110
           bg-[linear-gradient(203.87deg,#0075FF_15.37%,#004BA6_84.69%)]
           border-[#0668E1]
           border-4
-          ml-xs
+          md:ml-xs
           text-white
         `
   }
@@ -293,7 +288,7 @@ className=" object-cover size-[clamp(180px,calc(320_/_var(--width)*100vw),800px)
                   index === 2
                     ? "size-iconsize-md "
                     : " size-iconsize-sm scale-130 "
-                }"object-contain-"` }
+                } object-contain` }
               />
             </div>
           </div>
@@ -304,8 +299,7 @@ className=" object-cover size-[clamp(180px,calc(320_/_var(--width)*100vw),800px)
 
           <h3
             className={`
-              text-[11px]
-              sm:text-xl
+              text-[clamp(11px,calc(17/var(--width)*100vw),19.5px)]
               md:text-base
               font-bold
               ${
@@ -325,8 +319,7 @@ className=" object-cover size-[clamp(180px,calc(320_/_var(--width)*100vw),800px)
           <div
             className={`
               mt-xs
-              text-[10px]
-              sm:text-lg
+              text-[clamp(10px,calc(15/var(--width)*100vw),17.5px)]
               md:text-xl
               font-medium
               ${

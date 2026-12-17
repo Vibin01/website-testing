@@ -152,7 +152,7 @@ export default function ButtonDialog({
     <>
       <button
         onClick={handleClick}
-        className={`w-full h-[44px] md:h-[50px] lg:h-[60px] text-xl cursor-pointer font-semibold rounded-[12px] ${
+        className={`w-full h-btn-h text-xl cursor-pointer font-semibold rounded-[12px] ${
           active == true
             ? "text-[#0668E1]  bg-white"
             : "text-[#0668E1] border border-[#0668E1]"

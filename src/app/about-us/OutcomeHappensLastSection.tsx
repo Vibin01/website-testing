@@ -214,7 +214,7 @@ export default function OutcomeHappensLastSection() {
                       alt={step.title}
                       width={32}
                       height={32}
-                      className="size-icon-lg"
+                      className="size-iconsize-lg"
                     />
                   </div>
                   <h3 className="mb-xs text-base font-bold text-white tracking-wide">

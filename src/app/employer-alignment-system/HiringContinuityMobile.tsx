@@ -120,7 +120,7 @@ function MobileStage({
         -mt-1
           whitespace-nowrap
           text-center
-          text-[12px]
+          text-[clamp(11px,calc(14/var(--width)*100vw),15.5px)]
           font-medium
           leading-tight
           text-[#171717]
@@ -292,7 +292,7 @@ function MobileBrokenConnection({
           flex
           flex-1
           items-center
-          mr-[5%]
+          mr-[clamp(8px,3vw,18px)]
         "
       >
         <motion.div
@@ -565,8 +565,8 @@ function AlignmentConnectsPill({data}: {data: ContinuityData}) {
         left-1/2
         z-40
         flex
-        min-h-[58px]
-        min-w-[238px]
+        min-h-[54px]
+        min-w-[clamp(200px,68vw,248px)]
         -translate-x-1/2
         items-center
         gap-2
@@ -574,7 +574,7 @@ function AlignmentConnectsPill({data}: {data: ContinuityData}) {
         border
         border-[#B2D0F6]
         bg-[#EEF6FF]
-        px-4
+        px-sm
         py-2
         shadow-[0_5px_20px_rgba(6,104,225,0.08)]
       "
@@ -668,7 +668,7 @@ function ContinuityStage({
           z-20
           flex
           flex-col
-          w-[92px]
+          w-[62px]
           shrink-0
           items-center
           justify-center
@@ -728,7 +728,7 @@ function ContinuityStage({
         }}
         className="
          
-          text-[12px]
+          text-[clamp(11px,calc(14/var(--width)*100vw),15.5px)]
           font-medium
           leading-none
           text-white
@@ -822,7 +822,7 @@ function ContinuityAction({
           ease,
         }}
         className="
-          text-[13px]
+          text-[clamp(12px,calc(15/var(--width)*100vw),16.5px)]
           font-bold
           leading-none
           text-white
@@ -850,7 +850,7 @@ function ContinuityAction({
           }}
           className="
             mt-[32px]
-            text-[17px]
+            text-[clamp(15px,calc(19/var(--width)*100vw),20.5px)]
             font-light
             leading-none
             text-white
@@ -994,17 +994,17 @@ function AlignmentContinuityMobile({data}: {data: ContinuityData}) {
                 }}
                 className="
                   mx-auto
-                  mt-10
+                  mt-lg
                   flex
-                  w-[90%]
+                  w-[92%]
                   items-center
-                  gap-3
+                  gap-sm
                   rounded-full
                   border
                   border-white
                   bg-white/15
-                  px-7
-                  py-4
+                  px-[clamp(14px,5vw,28px)]
+                  py-sm
                   text-xl
                   font-bold
                   backdrop-blur-sm

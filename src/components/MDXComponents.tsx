@@ -34,7 +34,7 @@ const MDXComponents = {
   ul: (props: any) => (
     <ul
       {...props}
-      className="my-4 lg:my-7 list-disc lg:pl-sm  space-y-3 text-[15px] md:text-[16px] lg:text-[18px] xl:text-[20px] 2xl:text-[24px] "
+      className="my-md lg:my-lg list-disc pl-sm space-y-sm text-base"
     ></ul>
   ),
 

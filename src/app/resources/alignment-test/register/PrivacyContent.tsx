@@ -5,14 +5,14 @@ import Link from "next/link";
 export default function PrivacyContent() {
   return (
     <div className="text-base py-[3%]">
-        <div className="flex justify-between items-center ">
-          <h1 className="font-bold  text-h5 mb-xl ">
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-sm mb-lg">
+          <h1 className="font-bold text-h5 sm:mb-xl">
             <span className="text-base">
               CONNECT <span className="text-[#0668E1]">EC</span>
             </span>{" "}
             <br /> <span className="text-h2">PRIVACY POLICY</span>
           </h1>
-          <h2 className="text-xl text-[#505050] space-y-4">
+          <h2 className="text-xl text-[#505050] space-y-2 sm:space-y-4">
             Effective Date: 10 December 2025 <span className="block mt-2" />
             Last Updated: 10 December 2025
           </h2>

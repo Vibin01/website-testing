@@ -51,6 +51,7 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 }
+
 :root {
   --width: 1280;
 }
@@ -59,74 +60,91 @@
 
 @theme {
   --color-primary: #0668E1;
- --font-heading: var(--font-exo2);
+  --font-heading: var(--font-exo2);
   --font-body: var(--font-ibm-plex-sans);
-  
-  --text-h1: clamp(25px, calc(52 / var(--width) * 100vw), 180px);       /* 56 */
---text-h2: clamp(21px, calc(36 / var(--width) * 100vw), 150px);        
---text-h3: clamp(21px, calc(32 / var(--width) * 100vw), 130px);         
---text-h4: clamp(21px, calc(26 / var(--width) * 100vw), 120px);        
---text-h5: clamp(17px, calc(20 / var(--width) * 100vw), 100px);       
---text-h6: clamp(17px, calc(18 / var(--width) * 100vw), 90px); /* 20 */
---text-base: clamp(16px, calc(16 / var(--width) * 100vw), 60px); /* 18 */
---text-xl: clamp(14px, calc(14 / var(--width) * 100vw), 80px);      /* 16 */
---text-lg: clamp(11px, calc(12 / var(--width) * 100vw), 70px);              /* 14 */
+
+  --text-h1: clamp(26px, calc(54 / var(--width) * 100vw), 55.5px);
+  /* 54 */
+  --text-h2: clamp(22px, calc(38 / var(--width) * 100vw), 39.5px);
+  --text-h3: clamp(20px, calc(34 / var(--width) * 100vw), 35.5px);
+  --text-h4: clamp(19px, calc(28 / var(--width) * 100vw), 29.5px);
+  --text-h5: clamp(17px, calc(22 / var(--width) * 100vw), 23.5px);
+  --text-h6: clamp(16px, calc(20 / var(--width) * 100vw), 21.5px);
+  /* 20 */
+  --text-base: clamp(15px, calc(18 / var(--width) * 100vw), 19.5px);
+  /* 18 */
+  --text-xl: clamp(13.5px, calc(16 / var(--width) * 100vw), 17.5px);
+  /* 16 */
+  --text-lg: clamp(11.5px, calc(14 / var(--width) * 100vw), 15.5px);
+  /* 14 */
+  --text-md: clamp(11px, calc(14 / var(--width) * 100vw), 15.5px);
+  --text-sm: clamp(10px, calc(12 / var(--width) * 100vw), 13.5px);
+  --text-xs: clamp(11px, calc(14 / var(--width) * 100vw), 15.5px);
+  --text-2xs: clamp(10px, calc(13 / var(--width) * 100vw), 14.5px);
+  --text-3xs: clamp(9.5px, calc(12 / var(--width) * 100vw), 13.5px);
+  --text-4xs: clamp(8.5px, calc(10.5 / var(--width) * 100vw), 12.5px);
+  --text-5xs: clamp(8.5px, calc(10.5 / var(--width) * 100vw), 12.5px);
 
 
---text-md: clamp(10px, calc(12 / var(--width) * 100vw), 65px); 
---text-sm: clamp(8px, calc(10 / var(--width) * 100vw), 55px);     
 
+  --spacing-iconsize-sm: clamp(16px, calc(20 / var(--width) * 100vw), 24px);
+  --spacing-iconsize-md: clamp(24px, calc(36 / var(--width) * 100vw), 42px);
+  --spacing-iconsize-lg: clamp(28px, calc(46 / var(--width) * 100vw), 54px);
+  --spacing-iconsize-xl: clamp(32px, calc(48 / var(--width) * 100vw), 58px);
+  --spacing-iconsize-2xl: clamp(36px, calc(60 / var(--width) * 100vw), 72px);
 
+  --spacing-img-lg: clamp(36px, calc(60 / var(--width) * 100vw), 72px);
 
-  --spacing-iconsize-sm: clamp(17px, calc(20 / var(--width) * 100vw), 40px);
-  --spacing-iconsize-md: clamp(24px, calc(36 / var(--width) * 100vw), 80px);
-  --spacing-iconsize-lg: clamp(26px, calc(46 / var(--width) * 100vw), 100px);
-  --spacing-iconsize-xl: clamp(28px, calc(48 / var(--width) * 100vw), 120px);
-  --spacing-iconsize-2xl:clamp(30px, calc(60 / var(--width) * 100vw), 160px);
+  --spacing-xs: clamp(5px, calc(8 / var(--width) * 100vw), 10px);
+  --spacing-sm: clamp(8px, calc(13 / var(--width) * 100vw), 16px);
+  --spacing-md: clamp(12px, calc(20 / var(--width) * 100vw), 24px);
+  --spacing-lg: clamp(16px, calc(28 / var(--width) * 100vw), 34px);
+  --spacing-xl: clamp(20px, calc(36 / var(--width) * 100vw), 44px);
 
-  --spacing-img-lg: clamp(32px, calc(60 / var(--width) * 100vw), 150px);
-  
-  --spacing-xs:clamp(6px, calc(8 / var(--width) * 100vw), 44px);
-  --spacing-sm:clamp(9px, calc(13 / var(--width) * 100vw), 62px);
-  --spacing-md:clamp(14px, calc(20 / var(--width) * 100vw), 70px);
-  --spacing-lg:clamp(24px, calc(28 / var(--width) * 100vw), 84px);
-  --spacing-xl:clamp(28px, calc(36 / var(--width) * 100vw), 104px);
+  --spacing-btn-h: clamp(42px, calc(56 / var(--width) * 100vw), 60px);
 
-  --spacing-btn-h: clamp(44px, calc(56 / var(--width) * 100vw), 100px);
+  --spacing-div-xl: 6%;
 
-  --spacing-div-xl:6%;
-
-  --spacing-gap-xs:0.5%;
-  --spacing-gap-sm:1%;
-  --spacing-gap-md:2%;
-  --spacing-gap-lg:3%;
-  --spacing-gap-xl:4%;
-  --spacing-gap-2xl:5%;
+  --spacing-gap-xs: 0.5%;
+  --spacing-gap-sm: 1%;
+  --spacing-gap-md: 2%;
+  --spacing-gap-lg: 3%;
+  --spacing-gap-xl: 4%;
+  --spacing-gap-2xl: 5%;
 
   --shadow-mobile-mini: 1px 2px 10px 2px #0668E11A;
   --shadow-web-mini: 1px 2px 10px 2px #0668E11A;
   --shadow-web-small: 0px 0px 40px 5px #0668E11A;
---shadow-mobile-small: 0px 2px 10px 2px #0668E10D;
+  --shadow-mobile-small: 0px 2px 10px 2px #0668E10D;
   --shadow-mobile-medium: 0px 2px 20px 2px #0668E10D;
   --shadow-web-medium: 0px 4px 40px 5px #0668E11A;
 
   --shadow-lg: 5px 6px 16px 0px #0668E10A, 18px 23px 29px 0px #0668E108, 41px 51px 39px 0px #0668E105, 72px 91px 46px 0px #0668E103, 113px 142px 51px 0px #0668E100;
   /* -2px 2px 6px 0px #0668E10F, -8px 7px 11px 0px #0668E10D, -18px 16px 15px 0px #0668E108, -32px 29px 17px 0px #0668E103, -51px 45px 19px 0px #0668E100; */
 
-  --radius-xl: clamp(24px, calc(32 / var(--width) * 100vw), 48px); /* 32 */
-  --radius-lg: clamp(16px, calc(24 / var(--width) * 100vw), 36px); /* 24 */
-  --radius-md: clamp(12px, calc(16 / var(--width) * 100vw), 26px); /* 16 */
-  --radius-sm: clamp(8px, calc(12 / var(--width) * 100vw), 22px); /* 12 */
-  --radius-xs:clamp(4px, calc(8 / var(--width) * 100vw), 12px); /* 8 icon */
+  --radius-xl: clamp(16px, calc(22 / var(--width) * 100vw), 23.5px);
+  --radius-lg: clamp(12px, calc(18 / var(--width) * 100vw), 19.5px);
+  --radius-md: clamp(8px, calc(12 / var(--width) * 100vw), 13.5px);
+  --radius-sm: clamp(6px, calc(8 / var(--width) * 100vw), 9.5px);
+  --radius-xs: clamp(4px, calc(5 / var(--width) * 100vw), 6.5px);
 
 
 }
+
 @layer base {
-  h3, h4, h5, h6 , body, .exo-2 {
+
+  h3,
+  h4,
+  h5,
+  h6,
+  body,
+  .exo-2 {
     font-family: var(--font-ibm), sans-serif;
   }
 
-  h1, h2, .exo-2 {
+  h1,
+  h2,
+  .exo-2 {
     font-family: var(--font-exo2), sans-serif;
   }
 }
@@ -135,8 +153,9 @@
 
   /* basics text */
   .text-h1 {
-    @apply text-[var(--text-h1)] ;
+    @apply text-[var(--text-h1)];
   }
+
   .text-h2 {
     @apply text-[var(--text-h2)];
   }
@@ -156,6 +175,7 @@
   .text-h6 {
     @apply text-[var(--text-h6)] font-medium;
   }
+
   .text-base {
     @apply text-[var(--text-base)] font-normal;
   }
@@ -167,20 +187,23 @@
   .text-xs {
     @apply text-[var(--text-xs)] font-normal;
   }
-.text-2xs{
-  @apply text-[var(--text-2xs)] font-normal;
-}
- .text-3xs {
-    @apply text-[var(--text-3sm)] font-normal;
+
+  .text-2xs {
+    @apply text-[var(--text-2xs)] font-normal;
   }
 
-.rounded-md {
-      @apply rounded-[var(--rounded-md)];
+  .text-3xs {
+    @apply text-[var(--text-3xs)] font-normal;
   }
+
+  .rounded-md {
+    @apply rounded-[var(--radius-md)];
+  }
+
   .icon-size {
     @apply size-[var(--icon-size)];
   }
-  
+
 
   .flex-center {
     @apply flex items-center justify-center;
@@ -205,19 +228,21 @@
   /* Button with Icon */
 
   .btn-with-icon {
-    @apply flex items-center  gap-2 min-w-fit px-[var(--btn-padding-x)] py-[var(--btn-padding-y)] rounded-[var(--btn-rounded)] font-medium transition-all bg-white shadow-sm;
-    @apply text-gray-600 ;
+    @apply flex items-center gap-2 min-w-fit px-[var(--btn-padding-x)] py-[var(--btn-padding-y)] rounded-[var(--btn-rounded)] font-medium transition-all bg-white shadow-sm;
+    @apply text-gray-600;
   }
 
   .is-active {
     @apply bg-[var(--primary)] text-white;
   }
 
-    .container-navbar {
-    @apply fixed w-full top-0 left-0 max-h-[15vh] py-[1%] z-[10000] px-[5%]  flex justify-between items-center bg-[#F6F6F61A] bg-[linear-gradient(270deg,#006AE9_0%,#0052BA_100%)] transition-transform duration-300;
+  .container-navbar {
+    @apply fixed w-full top-0 left-0 py-[1%] z-[10000] px-[5%] flex justify-between items-center bg-[#F6F6F61A] transition-transform duration-300;
+    max-height: min(15vh, 100px);
+    background-image: linear-gradient(270deg, #006AE9 0%, #0052BA 100%);
   }
 
- 
+
 
 }
 
@@ -229,32 +254,42 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   html {
     scrollbar-gutter: stable;
   }
-  html,body {
+
+  html,
+  body {
     @apply bg-white text-[#1B1C17] !m-0 !p-0;
+    overflow-x: clip;
   }
+
   body[data-scroll-locked],
   body[data-scroll-locked] * {
     --removed-body-scroll-bar-size: 0px !important;
     margin-right: 0px !important;
   }
+
   body[data-scroll-locked] {
     padding-right: 0px !important;
   }
+
   p {
-    @apply lg:text-[16px] xl:text-[20px] 2xl:text-[24px];
+    font-size: var(--text-base);
   }
 }
 
 .scrollbar-hidden {
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+  -ms-overflow-style: none;
+  /* IE and Edge */
 }
 
 .scrollbar-hidden::-webkit-scrollbar {
-  display: none; /* Chrome, Safari, Opera */
+  display: none;
+  /* Chrome, Safari, Opera */
 }
 
 @keyframes marquee {
@@ -265,10 +300,105 @@
   100% {
     transform: translateX(-50%);
   }
-} 
+}
 
 .animate-marquee {
   animation: marquee 20s linear infinite;
+}
+
+@keyframes triadDashFlow {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+.animate-triad-flow {
+  animation: triadDashFlow 1.4s linear infinite;
+}
+
+@keyframes stepProgress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-step-progress {
+  transform-origin: left center;
+  animation: stepProgress 4.5s linear forwards;
+}
+
+@keyframes circleGrowRipple {
+  0% {
+    transform: scale(1);
+    opacity: 0.42;
+  }
+
+  100% {
+    transform: scale(1.36);
+    opacity: 0;
+  }
+}
+
+.animate-circle-grow {
+  animation: circleGrowRipple 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-circle-grow-delay {
+  animation: circleGrowRipple 2.8s cubic-bezier(0.22, 1, 0.36, 1) 1.4s infinite;
+}
+
+@keyframes circleGlowBreath {
+
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow:
+      0 8px 22px rgba(6, 104, 225, 0.2),
+      0 0 16px rgba(0, 117, 255, 0.14);
+  }
+
+  50% {
+    opacity: 0.88;
+    box-shadow:
+      0 10px 28px rgba(6, 104, 225, 0.32),
+      0 0 28px rgba(0, 117, 255, 0.24);
+  }
+}
+
+.animate-circle-glow {
+  animation: circleGlowBreath 2.4s ease-in-out infinite;
+}
+
+@keyframes circleHaloBlink {
+
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 0.75;
+  }
+}
+
+.animate-circle-blink {
+  animation: circleHaloBlink 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .animate-triad-flow,
+  .animate-step-progress,
+  .animate-circle-grow,
+  .animate-circle-grow-delay,
+  .animate-circle-glow,
+  .animate-circle-blink {
+    animation: none;
+  }
 }
 
 input::placeholder {

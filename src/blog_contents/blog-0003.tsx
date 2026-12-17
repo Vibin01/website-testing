@@ -307,7 +307,7 @@ export default function Blog0003() {
         </p>
       </div>
 
-      <p className="mt-xl font-medium">
+      <p className="mt-xl text-xl font-medium">
         If the approach worked before, what has changed between then and now?
       </p>
 
@@ -582,7 +582,7 @@ export default function Blog0003() {
           <h5 className="text-base font-bold uppercase tracking-wider text-[#0668E1]">
             RECRUITER
           </h5>
-          <p className="font-medium leading-relaxed">
+          <p className="text-xl font-medium leading-relaxed">
             Keeps sourcing and engagement approaches connected to current role requirements, candidate responses, and hiring priorities.
           </p>
         </div>

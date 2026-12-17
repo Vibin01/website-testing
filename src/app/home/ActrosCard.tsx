@@ -35,7 +35,7 @@ export default function ActorCards() {
   };
 
   return (
-    <section className="w-full pt-[8%] pb-[3%] md:pt-[1%] md:pb-[5%] mt-xl md:mt-0">
+    <section className="w-full pt-[clamp(20px,5vw,40px)] pb-[clamp(16px,3vw,36px)] md:pt-[1%] md:pb-[5%] mt-lg md:mt-0">
       <div className="bg-white p-md rounded-md shadow-mobile-medium md:shadow-web-medium">
         <div className="mb-lg text-center">
           <p className="mt-sm mb-xs text-xl font-bold uppercase tracking-wide text-[#0668E1]">
@@ -78,7 +78,7 @@ export default function ActorCards() {
                 relative
                 flex
                 size-iconsize-2xl
-                scale-120
+                scale-110
                 md:scale-100
                 items-center
                 justify-center

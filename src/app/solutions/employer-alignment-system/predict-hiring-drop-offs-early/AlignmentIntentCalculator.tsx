@@ -282,7 +282,7 @@ export default function AlignmentIntentCalculator({
                 <div
                   className="absolute top-0 whitespace-nowrap text-lg sm:text-xl font-bold text-[#0668E1] transition-all duration-300"
                   style={
-                    activeTierConfig.percent <= 15
+                    activeTierConfig.percent <= 25
                       ? { right: 0 }
                       : {
                         left: `${100 - activeTierConfig.percent}%`,

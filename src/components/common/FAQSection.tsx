@@ -35,7 +35,7 @@ export default function FAQSection({ data }: FAQSectionProps) {
   return (
     <section
       ref={faqRef}
-      className="w-full bg-white pb-[10%] md:px-[15%] md:pb-[2%]"
+      className="w-full bg-white pb-[clamp(24px,6vw,48px)] md:px-[15%] md:pb-[2%]"
     >
       <div className="mx-auto">
         <h2 className="text-center text-h2 font-extrabold text-[#1B1C17]">

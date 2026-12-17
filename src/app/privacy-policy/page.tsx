@@ -10,15 +10,16 @@ export const metadata = {
 export default function page() {
   return (
     <>
-      <div className="text-base py-[6%] px-[5%] md:px-[15%]">
-        <div className="flex justify-between items-center ">
-          <h1 className="font-bold  text-h5 mb-xl ">
+      <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+      <div className="text-base py-[clamp(24px,5vw,60px)] px-[clamp(16px,5vw,64px)] md:px-[15%]">
+        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-sm mb-lg">
+          <h1 className="font-bold text-h5 sm:mb-xl">
             <span className="text-base">
               CONNECT <span className="text-[#0668E1]">EC</span>
             </span>{" "}
             <br /> <span className="text-h2">PRIVACY POLICY</span>
           </h1>
-          <h2 className="text-xl text-[#505050] space-y-4">
+          <h2 className="text-xl text-[#505050] space-y-2 sm:space-y-4">
             Effective Date: 10 December 2025 <span className="block mt-2" />
             Last Updated: 10 December 2025
           </h2>
@@ -489,6 +490,7 @@ export default function page() {
             applicable legal requirements.
           </p>
         </div>
+      </div>
       </div>
     </>
   );

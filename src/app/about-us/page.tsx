@@ -17,57 +17,61 @@ export const metadata = {
 const Page = () => {
   return (
     <>
-      <section className="relative">
-        <div className="py-[10%] md:py-[8%] px-[5%]">
-          <AboutUsHeroSection />
-        </div>
-        <div className="bg-[#F2F8FF]">
-          <div className="py-[5%] md:py-0">
-            <section className="relative py-[5%] px-[5%] md:px-[7%] bg-transparent">
-              <UnseenMovementSection />
-            </section>
-          </div>
-          <div className="py-[5%] md:py-0">
-            <section className="relative py-[5%] px-[5%] md:px-[7%] bg-transparent">
-              <OutcomeHappensLastSection />
-            </section>
+      <section className="relative overflow-x-hidden">
+        <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+          <div className="py-[clamp(40px,8vw,96px)] md:py-[9%] px-[clamp(16px,5vw,64px)]">
+            <AboutUsHeroSection />
           </div>
         </div>
-
-        <div className="py-[5%] md:py-0">
-          <section className="relative py-[5%] px-[5%] md:px-[7%] bg-transparent">
-            <ChangeIsInevitableSection />
-          </section>
+        <div className="w-full bg-[#F2F8FF]">
+          <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+            <div className="py-[clamp(16px,4vw,32px)] md:py-0">
+              <section className="relative py-[clamp(16px,4vw,40px)] md:py-[5%] px-[clamp(16px,5vw,64px)] md:px-[7%] bg-transparent">
+                <UnseenMovementSection />
+              </section>
+            </div>
+            <div className="py-[clamp(16px,4vw,32px)] md:py-0">
+              <section className="relative py-[clamp(16px,4vw,40px)] md:py-[5%] px-[clamp(16px,5vw,64px)] md:px-[7%] bg-transparent">
+                <OutcomeHappensLastSection />
+              </section>
+            </div>
+          </div>
         </div>
 
-        <div className="py-[5%] md:py-0">
-          <section className="relative py-[5%] px-[5%] md:px-[7%] bg-transparent">
-            <WhyConnectECExistsSection />
-          </section>
+        <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+          <div className="py-[clamp(16px,4vw,32px)] md:py-0">
+            <section className="relative py-[clamp(16px,4vw,40px)] md:py-[5%] px-[clamp(16px,5vw,64px)] md:px-[7%] bg-transparent">
+              <ChangeIsInevitableSection />
+            </section>
+          </div>
+
+          <div className="py-[clamp(16px,4vw,32px)] md:py-0">
+            <section className="relative py-[clamp(16px,4vw,40px)] md:py-[5%] px-[clamp(16px,5vw,64px)] md:px-[7%] bg-transparent">
+              <WhyConnectECExistsSection />
+            </section>
+          </div>
+
+          <div className="py-[clamp(16px,4vw,32px)] md:py-0">
+            <section className="relative py-[clamp(16px,4vw,40px)] md:py-[5%] px-[clamp(16px,5vw,64px)] md:px-[7%] bg-transparent">
+              <OneHiringSystemSection />
+            </section>
+          </div>
         </div>
 
-        <div className="py-[5%] md:py-0">
-          <section className="relative py-[5%] px-[5%] md:px-[7%] bg-transparent">
-            <OneHiringSystemSection />
-          </section>
-        </div>
-
-
-        <div className="pt-[5%] md:pt-0">
+        <div className="pt-[clamp(16px,4vw,32px)] md:pt-0">
           <BuiltByPrimethicSection />
         </div>
 
-        <div className="bg-[#F2F8FF]">
-          <div className="py-[5%] md:py-0">
-            <section className="relative py-[5%] px-[5%] md:px-[7%] bg-transparent">
-              <SystemsRespondWhenPeopleChangeSection />
+        <div className="w-full bg-[#F2F8FF]">
+          <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+            <div className="py-[clamp(16px,4vw,32px)] md:py-0">
+              <section className="relative py-[clamp(16px,4vw,40px)] md:py-[5%] px-[clamp(16px,5vw,64px)] md:px-[7%] bg-transparent">
+                <SystemsRespondWhenPeopleChangeSection />
 
-            </section>
+              </section>
+            </div>
           </div>
         </div>
-
-
-
       </section>
     </>
   );

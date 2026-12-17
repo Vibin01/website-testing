@@ -15,7 +15,7 @@ export default function GoalsDiagramMobile() {
       strokeWidth={3}
       endMarker={false}
     >
-      <div className="rounded-lg bg-[#F1F7FF] px-4 py-8">
+      <div className="overflow-hidden rounded-lg bg-[#F1F7FF] px-[clamp(12px,4vw,24px)] py-[clamp(20px,6vw,36px)]">
         <div className="flex flex-col items-center">
           {/* Recruiter */}
           <ArcherElement
@@ -52,7 +52,7 @@ export default function GoalsDiagramMobile() {
           </ArcherElement>
 
           {/* Row */}
-          <div className="flex w-full justify-between mt-5">
+          <div className="flex w-full justify-between gap-xs mt-5">
             <ArcherElement
               id="candidate-mobile"
               relations={[
@@ -122,7 +122,7 @@ export default function GoalsDiagramMobile() {
               </div>
             </ArcherElement>
             <ArcherElement id="goals-mobile">
-              <div className="flex py-md min-w-[140px] items-center justify-center rounded-full bg-white text-[13px] font-bold border border-[#DEEDFF] shadow-mobile-medium">
+              <div className="flex py-md min-w-[140px] px-sm items-center justify-center rounded-full bg-white text-[clamp(12px,calc(16/var(--width)*100vw),17.5px)] font-bold border border-[#DEEDFF] shadow-mobile-medium">
                 Different goals
               </div>
               

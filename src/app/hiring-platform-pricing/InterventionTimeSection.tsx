@@ -19,7 +19,7 @@ export default function InterventionTimeSection() {
   ];
 
   return (
-    <section className="w-full mt-xl pt-xl">
+    <section className="w-full mt-lg pt-lg md:mt-xl md:pt-xl">
       {/* Blue Feature Card */}
       <div
         style={{
@@ -27,7 +27,7 @@ export default function InterventionTimeSection() {
             "linear-gradient(203.87deg, #0075FF 15.37%, #004BA6 84.69%)",
           border: "1px solid #0668E1",
         }}
-        className="w-full rounded-lg p-lg text-white"
+        className="w-full rounded-lg p-[clamp(16px,4vw,34px)] text-white"
       >
         <div className="grid grid-cols-1 md:grid-cols-12 gap-md items-start">
           {/* Left Column */}
@@ -39,7 +39,7 @@ export default function InterventionTimeSection() {
                 mean?
               </h2>
 
-              <p className="mt-xl text-white text-base font-medium">
+              <p className="mt-md md:mt-xl text-white text-base font-medium">
                 Intervention time represents the window between initiation and the scheduled interview or joining outcome during which recruiters can take action.
               </p>
             </div>

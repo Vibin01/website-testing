@@ -53,7 +53,7 @@ export default function SignalFlowSection({
         duration: 0.6,
         ease: "easeOut",
       }}
-      className="relative overflow-hidden py-[10%] md:py-[5%]"
+      className="relative overflow-hidden py-[clamp(28px,6vw,60px)] md:py-[5%]"
     >
       <div className="mx-auto">
         <motion.h2
@@ -64,7 +64,7 @@ export default function SignalFlowSection({
             duration: 0.6,
             ease: "easeOut",
           }}
-          className="text-center text-h2 font-extrabold px-[4%] md:px-0"
+          className="text-center text-h2 font-extrabold px-[clamp(12px,4vw,24px)] md:px-0"
         >
           {data.title}
           <br />
@@ -72,7 +72,7 @@ export default function SignalFlowSection({
         </motion.h2>
 
         <div className="relative mt-lg">
-          <div className="flex items-center md:items-end px-md relative h-[40vh]- sm:h-[60vh] bg-[url('/background/lines-bg-mobile.svg')] md:bg-[url('/background/lines-bg.svg')] bg-no-repeat bg-center sm:bg-center bg-[length:100%_auto]">
+          <div className="flex items-center md:items-end justify-between gap-xs px-[clamp(8px,3vw,20px)] relative min-h-[clamp(260px,42vh,360px)] sm:h-[clamp(320px,52vh,460px)] max-h-[460px] bg-[url('/background/lines-bg-mobile.svg')] md:bg-[url('/background/lines-bg.svg')] bg-no-repeat bg-center sm:bg-center bg-[length:100%_auto]">
 
 <div className=" flex flex-col items-center justify-center gap-y-sm">
             {/* left cards */}
@@ -96,7 +96,7 @@ export default function SignalFlowSection({
                   delay: index * 0.15,
                   ease: "easeOut",
                 }}
-                className={`sm:absolute left-0 sm:left-auto p-sm w-[85px] sm:w-[10vw] rounded-md border border-[#e5e7eb] bg-white shadow-mobile-small md:shadow-web-small`}
+                className={`sm:absolute left-0 sm:left-auto p-[clamp(6px,2vw,13px)] w-[clamp(78px,24vw,108px)] sm:w-[clamp(100px,10vw,150px)] rounded-md border border-[#e5e7eb] bg-white shadow-mobile-small md:shadow-web-small`}
                 style={{
                   top: isMobile ? card.mobile_top : card.top,
                   left: isMobile ? card.mobile_left : card.left,
@@ -148,7 +148,7 @@ export default function SignalFlowSection({
                 duration: 0.7,
                 ease: "easeOut",
               }}
-              className="relative mx-auto flex flex-col justify-evenly items-left w-[40%] md:w-[22%] rounded-md border border-[#D3E6FF] bg-white p-sm text-center shadow-mobile-small md:shadow-web-small"
+              className="relative mx-auto flex flex-col justify-evenly items-left w-[clamp(112px,38vw,170px)] md:w-[22%] rounded-md border border-[#D3E6FF] bg-white p-sm text-center shadow-mobile-small md:shadow-web-small"
             >
               <ProgressiveSvgImage
                 src={data.centerImage}
@@ -184,7 +184,7 @@ export default function SignalFlowSection({
                   delay: index * 0.15,
                   ease: "easeOut",
                 }}
-                className="sm:absolute p-sm w-[85px] sm:w-[10vw] rounded-md border border-[#e5e7eb] bg-white shadow-mobile-small md:shadow-web-small"
+                className="sm:absolute p-[clamp(6px,2vw,13px)] w-[clamp(78px,24vw,108px)] sm:w-[clamp(100px,10vw,150px)] rounded-md border border-[#e5e7eb] bg-white shadow-mobile-small md:shadow-web-small"
                 style={{
                   top: isMobile ? card.mobile_top : card.top,
                   right: isMobile ? card.mobile_right : card.right,

@@ -152,7 +152,7 @@ export default function Blog0001() {
       </div>
 
       {/* Employer Example */}
-      <h4 className="text-xl sm:text-2xl font-bold  mt-xl mb-md">
+      <h4 className="text-h5 font-bold mt-xl mb-md">
         Employer — When a Hiring Decision Remains on Hold
       </h4>
 
