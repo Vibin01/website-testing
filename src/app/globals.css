@@ -313,7 +313,7 @@
 }
 
 .animate-triad-flow {
-  animation: triadDashFlow 1.4s linear infinite;
+  animation: triadDashFlow 2.2s linear infinite;
 }
 
 @keyframes stepProgress {
@@ -328,6 +328,7 @@
 
 .animate-step-progress {
   transform-origin: left center;
+  will-change: transform;
   animation: stepProgress 4.5s linear forwards;
 }
 
@@ -357,20 +358,20 @@
   100% {
     opacity: 1;
     box-shadow:
-      0 8px 22px rgba(6, 104, 225, 0.2),
-      0 0 16px rgba(0, 117, 255, 0.14);
+      0 8px 22px rgba(6, 104, 225, 0.18),
+      0 0 16px rgba(0, 117, 255, 0.12);
   }
 
   50% {
-    opacity: 0.88;
+    opacity: 0.94;
     box-shadow:
-      0 10px 28px rgba(6, 104, 225, 0.32),
-      0 0 28px rgba(0, 117, 255, 0.24);
+      0 10px 28px rgba(6, 104, 225, 0.28),
+      0 0 26px rgba(0, 117, 255, 0.2);
   }
 }
 
 .animate-circle-glow {
-  animation: circleGlowBreath 2.4s ease-in-out infinite;
+  animation: circleGlowBreath 3.6s ease-in-out infinite;
 }
 
 @keyframes circleHaloBlink {
