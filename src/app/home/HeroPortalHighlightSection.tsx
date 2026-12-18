@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import ProgressiveSvgImage from "@/components/common/ProgressiveSvgImage";
+import { GradientButton } from "@/components/common/Button/GradientButton";
 import { Reveal } from "./MotionReveal";
 
 type PortalActor = {
@@ -23,9 +23,9 @@ const portalActors: PortalActor[] = [
     href: "https://employer.connectec.app/login",
     ariaLabel: "Continue to employer login (opens in a new tab)",
     avatar: "/icons/employer-round-icon.svg",
-    ringClass: "border-[#0668E1]",
-    pillHoverClass: "group-hover:border-[#0668E1] group-hover:text-[#0668E1]",
-    arrowClass: "text-[#0668E1]",
+    ringClass: "border-[#004BA6]",
+    pillHoverClass: "group-hover:border-[#004BA6] group-hover:text-[#004BA6]",
+    arrowClass: "text-[#004BA6]",
   },
   {
     id: "recruiter",
@@ -33,9 +33,9 @@ const portalActors: PortalActor[] = [
     href: "https://play.google.com/store/apps/details?id=com.primethic.connectec",
     ariaLabel: "Continue to recruiter app on Google Play (opens in a new tab)",
     avatar: "/icons/recruiters-round-icon.svg",
-    ringClass: "border-[#0F9D8A]",
-    pillHoverClass: "group-hover:border-[#0F9D8A] group-hover:text-[#047857]",
-    arrowClass: "text-[#0F9D8A]",
+    ringClass: "border-[#0668E1]",
+    pillHoverClass: "group-hover:border-[#0668E1] group-hover:text-[#0668E1]",
+    arrowClass: "text-[#0668E1]",
   },
   {
     id: "candidate",
@@ -43,9 +43,9 @@ const portalActors: PortalActor[] = [
     href: "https://play.google.com/store/apps/details?id=com.primethic.connectec",
     ariaLabel: "Continue to candidate app on Google Play (opens in a new tab)",
     avatar: "/icons/candidate-round-icon.svg",
-    ringClass: "border-[#6D5DF6]",
-    pillHoverClass: "group-hover:border-[#6D5DF6] group-hover:text-[#5B4AE6]",
-    arrowClass: "text-[#6D5DF6]",
+    ringClass: "border-[#3D94FF]",
+    pillHoverClass: "group-hover:border-[#3D94FF] group-hover:text-[#0668E1]",
+    arrowClass: "text-[#3D94FF]",
   },
 ];
 
@@ -80,7 +80,7 @@ export default function HeroPortalHighlightSection() {
           {/* Horizontal Actor Portal Strip */}
           <div
             aria-label="Employer, Recruiter, and Candidate portals"
-            className="mx-auto mb-[clamp(14px,2.5vw,20px)] flex max-w-[540px] items-start justify-center gap-[clamp(10px,3vw,24px)]"
+            className="mx-auto mb-[clamp(14px,2.5vw,20px)] flex max-w-[540px] items-start justify-center gap-[clamp(8px,2.5vw,24px)]"
           >
             {portalActors.map((actor, index) => (
               <Reveal
@@ -88,17 +88,17 @@ export default function HeroPortalHighlightSection() {
                 immediate
                 delay={0.08 + index * 0.08}
                 y={14}
-                className="flex w-[clamp(86px,22vw,108px)] flex-[0_1_clamp(86px,22vw,108px)] justify-center"
+                className="flex min-w-0 flex-1 max-w-[108px] justify-center"
               >
                 <a
                   href={actor.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={actor.ariaLabel}
-                  className="group flex w-full flex-col items-center rounded-md text-[#1B1C17] no-underline transition-transform focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0668E1]"
+                  className="group flex w-full min-w-0 flex-col items-center rounded-md text-[#1B1C17] no-underline transition-transform focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0668E1]"
                 >
                   <div
-                    className={`relative flex size-[clamp(68px,14vw,84px)] items-center justify-center rounded-full border-2 bg-white p-1 shadow-web-mini transition-all duration-200 group-hover:-translate-y-0.5 group-hover:shadow-web-small ${actor.ringClass}`}
+                    className={`relative flex size-[clamp(62px,15vw,84px)] items-center justify-center rounded-full border-2 bg-white p-1 shadow-web-mini transition-all duration-200 group-hover:-translate-y-0.5 group-hover:shadow-web-small ${actor.ringClass}`}
                   >
                     <ProgressiveSvgImage
                       src={actor.avatar}
@@ -108,10 +108,10 @@ export default function HeroPortalHighlightSection() {
                   </div>
 
                   <span
-                    className={`mt-2 inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-[#DEEDFF] bg-white px-3 py-0.5 text-lg font-bold text-[#1B1C17] shadow-xs transition-colors duration-200 ${actor.pillHoverClass}`}
+                    className={`mt-2 inline-flex max-w-full items-center gap-0.5 whitespace-nowrap rounded-full border border-[#DEEDFF] bg-white px-[clamp(6px,1.8vw,12px)] py-0.5 text-sm font-bold text-[#1B1C17] shadow-xs transition-colors duration-200 sm:gap-1 sm:text-lg ${actor.pillHoverClass}`}
                   >
                     <span>{actor.label}</span>
-                    <ArrowUpRight className={`size-3.5 ${actor.arrowClass}`} aria-hidden="true" />
+                    <ArrowUpRight className={`size-3 shrink-0 sm:size-3.5 ${actor.arrowClass}`} aria-hidden="true" />
                   </span>
                 </a>
               </Reveal>
@@ -122,7 +122,7 @@ export default function HeroPortalHighlightSection() {
             {/* Aligned Status */}
             <div className="my-1 inline-flex items-center gap-2 text-h3 font-extrabold tracking-tight text-[#0668E1]">
               <span
-                className="size-2.5 rounded-full bg-[#10A37F] shadow-[0_0_0_4px_rgba(16,163,127,0.18)]"
+                className="size-2.5 rounded-full bg-[#0668E1] shadow-[0_0_0_4px_rgba(6,104,225,0.18)]"
                 aria-hidden="true"
               />
               <span>Aligned</span>
@@ -137,13 +137,10 @@ export default function HeroPortalHighlightSection() {
 
             {/* Anchor CTA */}
             <div className="flex justify-center">
-              <Link
-                href="#continuity-triad-section"
-                className="group inline-flex h-btn-h items-center justify-center gap-2 rounded-md border-2 border-[#0668E1] bg-[linear-gradient(203.87deg,#0075FF_15.37%,#004BA6_84.69%)] px-[clamp(18px,3vw,30px)] text-base font-bold text-white shadow-web-small transition-all duration-300 hover:-translate-y-0.5 hover:brightness-105"
-              >
-                <span>Explore Your Alignment</span>
-                <ArrowDown className="size-4 transition-transform duration-200 group-hover:translate-y-0.5" aria-hidden="true" />
-              </Link>
+              <GradientButton
+                text="Explore Your Alignment"
+                link="#continuity-triad-section"
+              />
             </div>
           </Reveal>
         </div>

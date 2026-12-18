@@ -19,35 +19,23 @@ const MECHANISM_PALETTE: Record<
   {
     tabActive: string;
     tabIdleHover: string;
-    badgeActive: string;
-    badgeIdle: string;
     headingText: string;
-    diagramBox: string;
   }
 > = {
   1: {
-    tabActive: "border-[#0668E1] bg-[#0668E1] text-white shadow-web-mini",
-    tabIdleHover: "hover:border-[#B2D0F6] hover:bg-[#EEF6FF]",
-    badgeActive: "bg-white text-[#0668E1]",
-    badgeIdle: "bg-[#EEF6FF] text-[#0668E1]",
+    tabActive: "border-[#3D94FF] bg-[#2585FF] text-white shadow-web-mini",
+    tabIdleHover: "hover:border-[#B2D0F6] hover:bg-[#F2F8FF]",
     headingText: "text-[#0668E1]",
-    diagramBox: "border-[#DEEDFF] bg-[linear-gradient(135deg,#F2F8FF_0%,#EEF6FF_100%)]",
   },
   2: {
-    tabActive: "border-[#0F9D8A] bg-[#0F9D8A] text-white shadow-web-mini",
-    tabIdleHover: "hover:border-[#99E2D4] hover:bg-[#ECFDF8]",
-    badgeActive: "bg-white text-[#047857]",
-    badgeIdle: "bg-[#ECFDF8] text-[#047857]",
-    headingText: "text-[#047857]",
-    diagramBox: "border-[#99E2D4] bg-[linear-gradient(135deg,#F2FBF9_0%,#ECFDF8_100%)]",
+    tabActive: "border-[#0668E1] bg-[#0668E1] text-white shadow-web-mini",
+    tabIdleHover: "hover:border-[#8FC0FA] hover:bg-[#EEF6FF]",
+    headingText: "text-[#0668E1]",
   },
   3: {
-    tabActive: "border-[#6D5DF6] bg-[#6D5DF6] text-white shadow-web-mini",
-    tabIdleHover: "hover:border-[#C8C1FB] hover:bg-[#F3F1FF]",
-    badgeActive: "bg-white text-[#5B4AE6]",
-    badgeIdle: "bg-[#F3F1FF] text-[#5B4AE6]",
-    headingText: "text-[#5B4AE6]",
-    diagramBox: "border-[#C8C1FB] bg-[linear-gradient(135deg,#F7F5FF_0%,#F3F1FF_100%)]",
+    tabActive: "border-[#004BA6] bg-[#004BA6] text-white shadow-web-mini",
+    tabIdleHover: "hover:border-[#74ACEF] hover:bg-[#E6F0FD]",
+    headingText: "text-[#004BA6]",
   },
 };
 
@@ -102,10 +90,10 @@ export default function AlignmentEngineShowcase() {
   return (
     <section
       aria-labelledby="engine-title"
-      className="w-full border-y border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(36px,6vw,76px)]"
+      className="w-full border-y border-[#DEEDFF] bg-white py-[clamp(36px,4.5vw,84px)]"
     >
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-        <div className="grid grid-cols-1 items-center gap-[clamp(24px,4vw,56px)] px-[clamp(16px,5vw,64px)] lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="grid grid-cols-1 items-center gap-[clamp(24px,4vw,64px)] px-[clamp(16px,5vw,64px)] lg:grid-cols-[0.9fr_1.1fr]">
           {/* Left Column: Intro */}
           <Reveal className="min-w-0">
             <span className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
@@ -123,7 +111,7 @@ export default function AlignmentEngineShowcase() {
               Intelligence actionable through three connected behavioural
               mechanisms.
             </p>
-            <p className="mt-4 border-l-[3px] border-[#0668E1] pl-3.5 text-xl font-medium leading-relaxed text-[#525252]">
+            <p className="mt-4 rounded-r-md border-l-[2px] border-[#0668E1] bg-[#F2F8FF] px-md py-sm text-xl font-medium leading-relaxed text-[#525252]">
               These scenarios show why follow-through matters. The Engine
               connects expected actions with recorded responses. Candidate
               participation and recruiter updates can then inform employer
@@ -132,11 +120,11 @@ export default function AlignmentEngineShowcase() {
           </Reveal>
 
           {/* Right Column: Interactive Mechanism Showcase */}
-          <Reveal delay={0.12} className="min-w-0 rounded-md border border-[#B2D0F6] bg-white p-[clamp(14px,2vw,24px)] shadow-web-medium">
+          <Reveal delay={0.12} className="min-w-0 rounded-md border border-[#B2D0F6] bg-white p-[clamp(14px,1.88vw,34px)] shadow-web-medium">
             <div
               role="tablist"
               aria-label="Alignment Engine mechanisms"
-              className="mb-3.5 grid grid-cols-1 gap-2 sm:grid-cols-3"
+              className="mb-3.5 grid grid-cols-1 gap-2 sm:grid-cols-3 min-[1281px]:mb-[clamp(14px,1.1vw,20px)] min-[1281px]:gap-[clamp(8px,0.7vw,12px)]"
             >
               {MECHANISMS.map((item, index) => {
                 const isSelected = activeIndex === index;
@@ -156,19 +144,11 @@ export default function AlignmentEngineShowcase() {
                     tabIndex={isSelected ? 0 : -1}
                     onClick={() => setActiveIndex(index)}
                     onKeyDown={(e) => handleKeyDown(e, index)}
-                    className={`flex min-w-0 cursor-pointer items-center justify-start gap-2 rounded-md border px-3 py-2.5 text-left text-lg font-bold transition-all duration-200 sm:justify-center ${isSelected
+                    className={`flex min-w-0 cursor-pointer items-center justify-center rounded-md border px-2.5 py-2.5 text-center text-xl font-bold transition-all duration-200 ${isSelected
                       ? mechTheme.tabActive
-                      : `border-[#DEEDFF] bg-[#F2F8FF] text-[#1B1C17] ${mechTheme.tabIdleHover}`
+                      : `border-[#DEEDFF] bg-white text-[#1B1C17] ${mechTheme.tabIdleHover}`
                       }`}
                   >
-                    <span
-                      className={`flex size-6 shrink-0 items-center justify-center rounded-full text-md font-bold ${isSelected
-                        ? mechTheme.badgeActive
-                        : mechTheme.badgeIdle
-                        }`}
-                    >
-                      {item.id}
-                    </span>
                     <span className="leading-tight">{item.tabLabel}</span>
                   </button>
                 );
@@ -180,12 +160,7 @@ export default function AlignmentEngineShowcase() {
               role="tabpanel"
               aria-labelledby={`mechanism-tab-${activeIndex}`}
             >
-              <div
-                className={`overflow-hidden rounded-md border p-[clamp(12px,2vw,18px)] transition-colors duration-300 ${
-                  (MECHANISM_PALETTE[activeMechanism.id] || MECHANISM_PALETTE[1])
-                    .diagramBox
-                }`}
-              >
+              <div className="overflow-hidden rounded-md">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeMechanism.id}
@@ -193,12 +168,13 @@ export default function AlignmentEngineShowcase() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                    className="flex items-center justify-center"
+                    className="relative aspect-[348/204] w-full"
                   >
                     <ProgressiveSvgImage
                       src={activeMechanism.image}
                       alt={activeMechanism.alt}
-                      className="block h-auto max-h-[260px] w-full rounded-md object-contain"
+                      fill
+                      className="object-cover"
                     />
                   </motion.div>
                 </AnimatePresence>
@@ -212,13 +188,12 @@ export default function AlignmentEngineShowcase() {
                   exit={{ opacity: 0, y: -4 }}
                   transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                   aria-live="polite"
-                  className="mt-4 border-t border-[#DEEDFF] pt-3.5"
+                  className="mt-4 pt-3.5"
                 >
                   <h3
-                    className={`text-h5 font-bold transition-colors duration-300 ${
-                      (MECHANISM_PALETTE[activeMechanism.id] || MECHANISM_PALETTE[1])
-                        .headingText
-                    }`}
+                    className={`text-h5 font-bold transition-colors duration-300 ${(MECHANISM_PALETTE[activeMechanism.id] || MECHANISM_PALETTE[1])
+                      .headingText
+                      }`}
                   >
                     {activeMechanism.heading}
                   </h3>

@@ -2,6 +2,7 @@ import dynamic from "next/dynamic";
 import HeroPortalHighlightSection from "./HeroPortalHighlightSection";
 import ContinuityTriadSection from "./ContinuityTriadSection";
 import { HomeMotionConfig, Reveal } from "./MotionReveal";
+import ContinuityTriadSectionClone from "@/public/html-page/ContinuityTriadSection";
 
 const AlignmentInPracticeSection = dynamic(
   () => import("./AlignmentInPracticeSection")
@@ -24,6 +25,8 @@ export const HomePage = () => {
 
         {/* Section 2: How Alignment Preserves Continuity + Interactive Triad */}
         <ContinuityTriadSection />
+        <ContinuityTriadSectionClone />
+
 
         {/* Section 3: Alignment in Practice */}
         <AlignmentInPracticeSection />

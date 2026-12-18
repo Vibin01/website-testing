@@ -28,40 +28,40 @@ const ROLE_THEME: Record<
   }
 > = {
   candidate: {
-    tabActive: "border-[#6D5DF6] bg-[#6D5DF6] text-white shadow-web-mini",
-    tabHover: "hover:border-[#6D5DF6] hover:text-[#5B4AE6]",
-    banner: "bg-[linear-gradient(193.87deg,#7C6DF8_25.37%,#4F46E5_81.69%)]",
-    panelBorder: "border-[#C8C1FB]",
-    eyebrowText: "text-[#E0DCFF]",
+    tabActive: "border-[#3D94FF] bg-[#2585FF] text-white shadow-web-mini",
+    tabHover: "hover:border-[#3D94FF] hover:text-[#0668E1]",
+    banner: "bg-[linear-gradient(193.87deg,#5AA7FF_25.37%,#0668E1_81.69%)]",
+    panelBorder: "border-[#B2D0F6]",
+    eyebrowText: "text-[#EEF6FF]",
   },
   recruiter: {
-    tabActive: "border-[#0F9D8A] bg-[#0F9D8A] text-white shadow-web-mini",
-    tabHover: "hover:border-[#0F9D8A] hover:text-[#047857]",
-    banner: "bg-[linear-gradient(193.87deg,#14B8A6_25.37%,#047857_81.69%)]",
-    panelBorder: "border-[#99E2D4]",
-    eyebrowText: "text-[#CCFBF1]",
-  },
-  employer: {
     tabActive: "border-[#0668E1] bg-[#0668E1] text-white shadow-web-mini",
     tabHover: "hover:border-[#0668E1] hover:text-[#0668E1]",
-    banner: "bg-[linear-gradient(193.87deg,#0075FF_25.37%,#004BA6_81.69%)]",
-    panelBorder: "border-[#B2D0F6]",
+    banner: "bg-[linear-gradient(193.87deg,#0075FF_25.37%,#0056C4_81.69%)]",
+    panelBorder: "border-[#8FC0FA]",
+    eyebrowText: "text-[#DEEDFF]",
+  },
+  employer: {
+    tabActive: "border-[#004BA6] bg-[#004BA6] text-white shadow-web-mini",
+    tabHover: "hover:border-[#004BA6] hover:text-[#004BA6]",
+    banner: "bg-[linear-gradient(193.87deg,#0668E1_25.37%,#003A85_81.69%)]",
+    panelBorder: "border-[#74ACEF]",
     eyebrowText: "text-[#DEEDFF]",
   },
 };
 
 const STEP_THEME = [
   {
-    card: "border-[#DEEDFF] bg-[#F2F8FF]",
+    card: "border-[#DEEDFF] bg-[#F8FBFF]",
     num: "text-[#0668E1]",
   },
   {
-    card: "border-[#FDE68A] bg-[#FFFBEB] shadow-web-mini",
-    num: "text-[#B45309]",
+    card: "border-[#B2D0F6] bg-[#EEF6FF] shadow-web-mini",
+    num: "text-[#0668E1]",
   },
   {
-    card: "border-[#A7F3D0] bg-[#ECFDF5]",
-    num: "text-[#047857]",
+    card: "border-[#8FC0FA] bg-[#E6F0FD]",
+    num: "text-[#004BA6]",
   },
 ];
 
@@ -243,7 +243,7 @@ export default function AlignmentInPracticeSection() {
                     <h3 className="mt-1 text-h4 font-extrabold leading-snug text-white">
                       {activeRole.title}
                     </h3>
-                    <p className="mt-1.5 text-base font-medium text-[#EEF6FF]">
+                    <p className="mt-1.5 text-xl font-medium text-[#EEF6FF]">
                       {activeRole.hook}
                     </p>
                   </motion.div>

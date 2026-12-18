@@ -1,0 +1,1036 @@
+"use client";
+
+import { KeyboardEvent, useRef, useState } from "react";
+import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
+import {
+  ArrowDown,
+  ArrowRight,
+  ArrowUpRight,
+  BarChart3,
+  Briefcase,
+  CalendarClock,
+  Check,
+  ChevronDown,
+  Compass,
+  FileText,
+  GitBranch,
+  ListChecks,
+  TrendingUp,
+  Users,
+} from "lucide-react";
+import { GradientButton } from "@/components/common/Button/GradientButton";
+import { HomeMotionConfig, Reveal } from "@/app/home/MotionReveal";
+import type {
+  RoleAlignmentPageData,
+  RolePressureIconKey,
+} from "./types";
+
+const SMOOTH_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+/** Sequential primary blue shades (light -> base -> dark) matching project tokens. */
+const STAGE_SHADES = [
+  {
+    activePill: "border-[#3D94FF] bg-[#2585FF] text-white shadow-web-mini",
+    badge: "bg-[#F2F8FF] text-[#0668E1] border-[#DEEDFF]",
+    bar: "bg-[#3D94FF]",
+  },
+  {
+    activePill: "border-[#0668E1] bg-[#0668E1] text-white shadow-web-mini",
+    badge: "bg-[#EEF6FF] text-[#0668E1] border-[#B2D0F6]",
+    bar: "bg-[#0668E1]",
+  },
+  {
+    activePill: "border-[#0056C4] bg-[#0056C4] text-white shadow-web-mini",
+    badge: "bg-[#E9F2FE] text-[#004BA6] border-[#99C3F7]",
+    bar: "bg-[#0056C4]",
+  },
+  {
+    activePill: "border-[#004BA6] bg-[#004BA6] text-white shadow-web-mini",
+    badge: "bg-[#E6F0FD] text-[#004BA6] border-[#8BB9F4]",
+    bar: "bg-[#004BA6]",
+  },
+];
+
+function PressureIcon({ icon }: { icon: RolePressureIconKey }) {
+  const cls = "size-5";
+  switch (icon) {
+    case "conversations":
+      return <FileText className={cls} aria-hidden="true" />;
+    case "interviews":
+    case "schedules":
+      return <CalendarClock className={cls} aria-hidden="true" />;
+    case "opportunities":
+      return <ListChecks className={cls} aria-hidden="true" />;
+    case "positions":
+      return <Briefcase className={cls} aria-hidden="true" />;
+    case "panels":
+      return <Users className={cls} aria-hidden="true" />;
+    case "market":
+      return <TrendingUp className={cls} aria-hidden="true" />;
+    case "direction":
+      return <GitBranch className={cls} aria-hidden="true" />;
+    case "execution":
+      return <BarChart3 className={cls} aria-hidden="true" />;
+    default:
+      return <Compass className={cls} aria-hidden="true" />;
+  }
+}
+
+function ActionAnchor({
+  label,
+  href,
+  external,
+  className,
+}: {
+  label: string;
+  href: string;
+  external?: boolean;
+  className: string;
+}) {
+  const content = (
+    <>
+      <span>{label}</span>
+      <ArrowUpRight className="size-4 shrink-0" aria-hidden="true" />
+    </>
+  );
+
+  if (external || href.startsWith("http")) {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={className}
+      >
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <Link href={href} className={className}>
+      {content}
+    </Link>
+  );
+}
+
+export default function RoleAlignmentPageView({
+  data,
+}: {
+  data: RoleAlignmentPageData;
+}) {
+  const [heroStageIndex, setHeroStageIndex] = useState(0);
+  const [continuityIndex, setContinuityIndex] = useState(0);
+  const [expandedCards, setExpandedCards] = useState<Record<string, boolean>>(
+    {}
+  );
+  const [highlightedCardId, setHighlightedCardId] = useState<string | null>(
+    null
+  );
+  const continuityTabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const activeStage =
+    data.hero.stages[heroStageIndex] || data.hero.stages[0];
+  const activeContinuity =
+    data.continuity.tabs[continuityIndex] || data.continuity.tabs[0];
+
+  const progressWidthPercent =
+    data.hero.stages.length > 1
+      ? (heroStageIndex / (data.hero.stages.length - 1)) * 75
+      : 0;
+
+  const handleContinuityKeyDown = (
+    event: KeyboardEvent<HTMLButtonElement>,
+    index: number
+  ) => {
+    const count = data.continuity.tabs.length;
+    let next = -1;
+    if (event.key === "ArrowRight") next = (index + 1) % count;
+    else if (event.key === "ArrowLeft") next = (index - 1 + count) % count;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = count - 1;
+    if (next < 0) return;
+    event.preventDefault();
+    setContinuityIndex(next);
+    continuityTabRefs.current[next]?.focus();
+  };
+
+  const toggleCardDetails = (cardId: string) => {
+    setExpandedCards((prev) => ({ ...prev, [cardId]: !prev[cardId] }));
+  };
+
+  const focusSolutionCard = (href: string) => {
+    if (!href.startsWith("#")) return;
+    const targetId = href.slice(1);
+    setHighlightedCardId(targetId);
+    window.setTimeout(() => {
+      setHighlightedCardId((prev) => (prev === targetId ? null : prev));
+    }, 2200);
+  };
+
+  return (
+    <HomeMotionConfig>
+      <main className="overflow-x-clip bg-white text-[#1B1C17]">
+        {/* Section 1: Hero + Interactive Stage Continuity Widget */}
+        <section
+          aria-labelledby="role-hero-title"
+          className="relative w-full overflow-hidden border-b border-[#DEEDFF] bg-[radial-gradient(circle_at_86%_16%,rgba(6,104,225,0.08)_0%,transparent_44%),linear-gradient(180deg,#FFFFFF_0%,#F2F8FF_100%)] py-[clamp(44px,6.5vw,84px)]"
+        >
+          <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+            <div className="grid grid-cols-1 items-center gap-[clamp(24px,4vw,52px)] px-[clamp(16px,5vw,64px)] lg:grid-cols-[1.02fr_0.98fr]">
+              {/* Left Copy Column (Outside Box -> larger text-base / text-xl eyebrow) */}
+              <Reveal immediate y={14}>
+                <p className="mb-md inline-flex items-center gap-2 rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                  {data.hero.eyebrow}
+                </p>
+
+                <h1
+                  id="role-hero-title"
+                  className="text-h1 font-extrabold leading-[1.06] tracking-tight text-[#1B1C17]"
+                >
+                  {data.hero.titleLine1}
+                  <span className="block text-[#0668E1]">
+                    {data.hero.titleAccent}
+                  </span>
+                </h1>
+
+                <p className="mt-4 max-w-[560px] text-base font-medium leading-relaxed text-[#525252]">
+                  {data.hero.lead}
+                </p>
+
+                <div className="mt-[clamp(20px,3vw,30px)] flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                  <GradientButton
+                    text={data.hero.primaryCta.label}
+                    link={data.hero.primaryCta.href}
+                    className="w-full sm:w-fit"
+                  />
+
+                  <GradientButton
+                    text={data.hero.secondaryCtaLabel}
+                    link="#solutions"
+                    variant="outline"
+                    className="w-full sm:w-fit"
+                  />
+                </div>
+
+                <p className="mt-3 text-xl font-medium text-[#727272]">
+                  {data.hero.trust}
+                </p>
+              </Reveal>
+
+              {/* Right Interactive Continuity Box (Inside Box -> text-xl body / text-lg meta) */}
+              <Reveal immediate delay={0.12} y={14} className="min-w-0">
+                <aside
+                  aria-label={data.hero.journeyAriaLabel}
+                  className="relative overflow-hidden rounded-md border border-[#B2D0F6] bg-[radial-gradient(circle_at_85%_15%,rgba(6,104,225,0.05),transparent_58%),#FFFFFF] p-[clamp(16px,2.4vw,26px)] shadow-web-medium"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-[linear-gradient(90deg,#3D94FF_0%,#0668E1_50%,#004BA6_100%)]"
+                  />
+
+                  <div className="mb-4 flex items-center justify-between gap-3">
+                    <h2 className="exo-2 text-h5 font-bold text-[#1B1C17]">
+                      {data.hero.journeyHeading}
+                    </h2>
+                    <span className="inline-flex items-center gap-1.5 rounded-sm border border-[#B2D0F6] bg-[#EEF6FF] px-2.5 py-0.5 text-sm font-bold text-[#0668E1]">
+                      <span
+                        aria-hidden="true"
+                        className="size-2 rounded-full bg-[#0668E1]"
+                      />
+                      <span>
+                        0{heroStageIndex + 1} / 0{data.hero.stages.length}
+                      </span>
+                    </span>
+                  </div>
+
+                  {/* Interactive 4-Stage Rail */}
+                  <div
+                    role="group"
+                    aria-label={data.hero.journeyGroupAriaLabel}
+                    className="relative mb-4 grid grid-cols-4 gap-1.5 sm:gap-2"
+                  >
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-[19px] right-[12.5%] left-[12.5%] h-[2px] bg-[#DEEDFF]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-[19px] left-[12.5%] h-[2px] bg-[#0668E1] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                      style={{ width: `${progressWidthPercent}%` }}
+                    />
+
+                    {data.hero.stages.map((stage, index) => {
+                      const isActive = index === heroStageIndex;
+                      const isCompleted = index < heroStageIndex;
+                      const shade = STAGE_SHADES[index] || STAGE_SHADES[1];
+                      return (
+                        <button
+                          key={stage.index}
+                          type="button"
+                          aria-pressed={isActive}
+                          onClick={() => setHeroStageIndex(index)}
+                          className="relative z-10 flex min-w-0 cursor-pointer flex-col items-center px-0.5 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0668E1]"
+                        >
+                          <span
+                            className={`mb-1.5 flex size-9 items-center justify-center rounded-full border-2 text-lg font-bold transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:size-10 ${
+                              isActive
+                                ? `${shade.activePill} scale-105`
+                                : isCompleted
+                                  ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
+                                  : "border-[#B2D0F6] bg-white text-[#525252] hover:border-[#0668E1] hover:text-[#0668E1]"
+                            }`}
+                          >
+                            {stage.index}
+                          </span>
+                          <span
+                            className={`w-full break-words text-[10.5px] font-bold leading-tight transition-colors duration-200 min-[360px]:text-xs sm:text-lg ${
+                              isActive ? "text-[#0668E1]" : "text-[#525252]"
+                            }`}
+                          >
+                            {stage.label}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Active Stage Detail Box */}
+                  <div
+                    aria-live="polite"
+                    className="min-h-[146px] rounded-md border border-[#DEEDFF] bg-[linear-gradient(135deg,#F2F8FF_0%,#EEF6FF_100%)] p-[clamp(14px,2vw,18px)]"
+                  >
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={activeStage.index}
+                        initial={{ opacity: 0, y: 5 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -4 }}
+                        transition={{ duration: 0.24, ease: SMOOTH_EASE }}
+                      >
+                        <span className="block text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                          {activeStage.kicker}
+                        </span>
+                        <h3 className="mt-1 text-h5 font-bold leading-snug text-[#1B1C17]">
+                          {activeStage.title}
+                        </h3>
+                        <p className="mt-1.5 text-xl font-medium leading-relaxed text-[#525252]">
+                          {activeStage.description}
+                        </p>
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
+
+                  <div className="mt-3 rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] px-3.5 py-2.5 text-lg font-bold text-[#004BA6]">
+                    {data.hero.journeyFooter}
+                  </div>
+                </aside>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 2: Changing Reality & 3 Pressure Cards */}
+        <section
+          id="challenges"
+          aria-labelledby="reality-title"
+          className="w-full bg-white py-[clamp(36px,6vw,76px)]"
+        >
+          <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+            <div className="px-[clamp(16px,5vw,64px)]">
+              <Reveal className="max-w-[820px]">
+                <span className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                  {data.reality.eyebrow}
+                </span>
+                <h2
+                  id="reality-title"
+                  className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]"
+                >
+                  {data.reality.title}
+                </h2>
+                <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
+                  {data.reality.lead}
+                </p>
+              </Reveal>
+
+              <div className="mt-[clamp(22px,3.5vw,32px)] grid grid-cols-1 gap-md md:grid-cols-3">
+                {data.reality.cards.map((card, index) => {
+                  const shade = STAGE_SHADES[index] || STAGE_SHADES[0];
+                  return (
+                    <Reveal key={card.id} delay={index * 0.08} className="h-full">
+                      <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,2.4vw,26px)] shadow-web-mini transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#B2D0F6] hover:shadow-web-medium">
+                        <span
+                          aria-hidden="true"
+                          className={`pointer-events-none absolute inset-x-0 top-0 h-[3px] ${shade.bar}`}
+                        />
+                        <div className="mb-4 flex items-center justify-between gap-2">
+                          <span
+                            className={`flex size-10 items-center justify-center rounded-sm border ${shade.badge}`}
+                          >
+                            <PressureIcon icon={card.icon} />
+                          </span>
+                          <span className="text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                            {card.badge}
+                          </span>
+                        </div>
+                        <h3 className="text-h5 font-bold text-[#1B1C17]">
+                          {card.title}
+                        </h3>
+                        <p className="mt-2 text-xl font-medium leading-relaxed text-[#525252]">
+                          {card.description}
+                        </p>
+                      </article>
+                    </Reveal>
+                  );
+                })}
+              </div>
+
+              <Reveal delay={0.14}>
+                <div className="mt-6 flex items-start gap-3 rounded-md border border-[#B2D0F6] border-l-[4px] border-l-[#0668E1] bg-[#EEF6FF] p-[clamp(14px,2vw,20px)] sm:items-center">
+                  <span
+                    aria-hidden="true"
+                    className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#0668E1] text-white"
+                  >
+                    <ArrowUpRight className="size-4" />
+                  </span>
+                  <p className="text-xl font-semibold leading-relaxed text-[#1B1C17]">
+                    {data.reality.bridge}
+                  </p>
+                </div>
+
+                {data.reality.changeStrip && (
+                  <div
+                    aria-label={data.reality.changeStrip.ariaLabel}
+                    className="mt-4 flex flex-col items-start justify-between gap-3 rounded-md border border-[#DEEDFF] bg-[#F2F8FF] px-[clamp(14px,2vw,20px)] py-3.5 sm:flex-row sm:items-center"
+                  >
+                    <span className="text-sm font-bold uppercase tracking-widest text-[#004BA6]">
+                      {data.reality.changeStrip.label}
+                    </span>
+                    <div className="flex flex-wrap gap-2">
+                      {data.reality.changeStrip.values.map((val) => (
+                        <span
+                          key={val}
+                          className="rounded-sm border border-[#B2D0F6] bg-white px-3 py-1 text-lg font-bold text-[#0668E1]"
+                        >
+                          {val}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 3: Continuity Comparison + 4 Connected Priorities */}
+        <section
+          id="system"
+          aria-labelledby="continuity-section-title"
+          className="w-full border-y border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(36px,6vw,76px)]"
+        >
+          <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+            <div className="px-[clamp(16px,5vw,64px)]">
+              <Reveal className="max-w-[840px]">
+                <span className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                  {data.continuity.eyebrow}
+                </span>
+                <h2
+                  id="continuity-section-title"
+                  className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]"
+                >
+                  {data.continuity.titleLine1}{" "}
+                  <span className="text-[#0668E1]">
+                    {data.continuity.titleAccent}
+                  </span>
+                </h2>
+                <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
+                  {data.continuity.lead}
+                </p>
+              </Reveal>
+
+              {/* Interactive 3-State Continuity Comparison Box */}
+              <Reveal delay={0.1}>
+                <div
+                  aria-label={data.continuity.experienceAriaLabel}
+                  className="mt-[clamp(22px,3.5vw,32px)] overflow-hidden rounded-md border border-[#B2D0F6] bg-white shadow-web-medium"
+                >
+                  {/* 3 State Selector Tabs */}
+                  <div
+                    role="tablist"
+                    aria-label="Explore continuity states"
+                    className="grid grid-cols-1 gap-2 border-b border-[#DEEDFF] bg-[#EEF6FF] p-2 sm:grid-cols-3"
+                  >
+                    {data.continuity.tabs.map((tab, index) => {
+                      const isSelected = continuityIndex === index;
+                      const shade = STAGE_SHADES[index] || STAGE_SHADES[0];
+                      return (
+                        <button
+                          key={tab.id}
+                          ref={(el) => {
+                            continuityTabRefs.current[index] = el;
+                          }}
+                          type="button"
+                          role="tab"
+                          id={`continuity-tab-${tab.id}`}
+                          aria-controls="continuity-stage-panel"
+                          aria-selected={isSelected}
+                          tabIndex={isSelected ? 0 : -1}
+                          onClick={() => setContinuityIndex(index)}
+                          onKeyDown={(e) => handleContinuityKeyDown(e, index)}
+                          className={`relative flex cursor-pointer flex-col items-start rounded-sm border p-3.5 text-left transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                            isSelected
+                              ? "border-[#0668E1] bg-white text-[#1B1C17] shadow-web-mini"
+                              : "border-transparent bg-transparent text-[#525252] hover:bg-white/75"
+                          }`}
+                        >
+                          {isSelected && (
+                            <span
+                              aria-hidden="true"
+                              className={`absolute inset-x-3 bottom-0 h-[3px] rounded-full ${shade.bar}`}
+                            />
+                          )}
+                          <span className="text-sm font-bold tracking-widest text-[#0668E1]">
+                            {tab.tabNumber}
+                          </span>
+                          <span className="mt-0.5 text-base font-bold text-[#1B1C17]">
+                            {tab.tabTitle}
+                          </span>
+                          <span className="text-lg font-medium text-[#525252]">
+                            {tab.tabSubtitle}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Active State Canvas */}
+                  <div
+                    id="continuity-stage-panel"
+                    role="tabpanel"
+                    aria-labelledby={`continuity-tab-${activeContinuity.id}`}
+                    aria-live="polite"
+                    className="p-[clamp(18px,3vw,36px)]"
+                  >
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={activeContinuity.id}
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -6 }}
+                        transition={{ duration: 0.28, ease: SMOOTH_EASE }}
+                        className="grid grid-cols-1 items-center gap-[clamp(20px,3.5vw,44px)] lg:grid-cols-[0.88fr_1.12fr]"
+                      >
+                        <div>
+                          <span className="text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                            {activeContinuity.stateOverline}
+                          </span>
+                          <h3 className="mt-2 text-h4 font-extrabold leading-tight text-[#1B1C17]">
+                            {activeContinuity.title}
+                          </h3>
+                          <p className="mt-3 text-xl font-medium leading-relaxed text-[#525252]">
+                            {activeContinuity.description}
+                          </p>
+                          <div className="mt-5 flex items-center gap-2.5 text-lg font-bold text-[#004BA6]">
+                            <span
+                              aria-hidden="true"
+                              className={`size-2.5 shrink-0 rounded-full ${
+                                activeContinuity.id === "connected"
+                                  ? "bg-[#0668E1] shadow-[0_0_0_4px_rgba(6,104,225,0.16)]"
+                                  : activeContinuity.id === "vulnerable"
+                                    ? "bg-[#004BA6]"
+                                    : "bg-[#3D94FF]"
+                              }`}
+                            />
+                            <span>{activeContinuity.note}</span>
+                          </div>
+                        </div>
+
+                        {/* Diagram Frame */}
+                        <div className="min-w-0 rounded-md border border-[#DEEDFF] bg-[radial-gradient(circle_at_85%_15%,rgba(6,104,225,0.06),transparent_60%),#F2F8FF] p-[clamp(16px,2.4vw,24px)]">
+                          <span className="mb-4 block text-sm font-bold uppercase tracking-widest text-[#004BA6]">
+                            {activeContinuity.diagramLabel}
+                          </span>
+
+                          {activeContinuity.kind === "risk-rows" ? (
+                            <div className="space-y-2.5">
+                              {activeContinuity.rows.map((row) => (
+                                <div
+                                  key={row.step}
+                                  className="grid grid-cols-[24px_1fr] items-center gap-x-2.5 gap-y-1.5 rounded-sm border border-[#B2D0F6] bg-white p-3 shadow-web-mini sm:grid-cols-[28px_1fr_auto] sm:gap-3"
+                                >
+                                  <span className="text-sm font-bold text-[#0668E1]">
+                                    {row.step}
+                                  </span>
+                                  <div className="min-w-0">
+                                    <strong className="block text-xl font-bold text-[#1B1C17]">
+                                      {row.transition}
+                                    </strong>
+                                    <span className="block text-lg font-medium text-[#525252]">
+                                      {row.detail}
+                                    </span>
+                                  </div>
+                                  <span className="col-start-2 justify-self-start rounded-sm border border-[#B2D0F6] bg-[#EEF6FF] px-2.5 py-1 text-sm font-bold text-[#004BA6] sm:col-start-auto sm:justify-self-end">
+                                    {row.tag}
+                                  </span>
+                                </div>
+                              ))}
+                            </div>
+                          ) : (
+                            <>
+                              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-2.5">
+                                {activeContinuity.nodes.map((node, i) => {
+                                  const isConnected =
+                                    activeContinuity.kind === "flow-connected";
+                                  return (
+                                    <div
+                                      key={node.step}
+                                      className={`relative flex flex-col justify-center rounded-sm border p-3 ${
+                                        isConnected
+                                          ? "border-[#0668E1]/60 bg-white shadow-web-mini"
+                                          : "border-[#DEEDFF] bg-white/90"
+                                      }`}
+                                    >
+                                      <div className="mb-1 flex items-center justify-between">
+                                        <span className="text-sm font-bold text-[#0668E1]">
+                                          {node.step}
+                                        </span>
+                                        {i < 3 && (
+                                          <span
+                                            aria-hidden="true"
+                                            className={`text-lg font-bold ${
+                                              isConnected
+                                                ? "text-[#0668E1]"
+                                                : "text-[#8BB9F4]"
+                                            }`}
+                                          >
+                                            {isConnected ? "→" : "···"}
+                                          </span>
+                                        )}
+                                      </div>
+                                      <strong className="text-lg font-bold text-[#1B1C17]">
+                                        {node.title}
+                                      </strong>
+                                      <span className="mt-0.5 text-sm font-medium text-[#525252]">
+                                        {node.meta}
+                                      </span>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+
+                              <div className="mt-4 flex flex-wrap items-center justify-center gap-2 border-t border-[#DEEDFF] pt-3 text-lg font-bold text-[#004BA6]">
+                                {activeContinuity.kind === "flow-connected" ? (
+                                  <>
+                                    <span
+                                      aria-hidden="true"
+                                      className="size-2 rounded-full bg-[#0668E1]"
+                                    />
+                                    <span>
+                                      {activeContinuity.diagramFooterSteps[0]}
+                                    </span>
+                                    <ArrowRight
+                                      className="size-4 text-[#0668E1]"
+                                      aria-hidden="true"
+                                    />
+                                    <span>
+                                      {activeContinuity.diagramFooterSteps[1]}
+                                    </span>
+                                    <ArrowRight
+                                      className="size-4 text-[#0668E1]"
+                                      aria-hidden="true"
+                                    />
+                                    <span>
+                                      {activeContinuity.diagramFooterSteps[2]}
+                                    </span>
+                                  </>
+                                ) : (
+                                  <span className="text-[#525252]">
+                                    {activeContinuity.diagramFooter}
+                                  </span>
+                                )}
+                              </div>
+                            </>
+                          )}
+                        </div>
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
+                </div>
+              </Reveal>
+
+              {/* Four Connected Priorities Rail (Outside -> Heading H3 exo-2 + Lead text-base; Cards Inside -> text-h5 + text-xl) */}
+              <Reveal delay={0.14}>
+                <div className="mt-[clamp(28px,4vw,44px)] flex flex-col items-start justify-between gap-3 md:flex-row md:items-end">
+                  <div>
+                    <span className="mb-1.5 inline-block text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                      {data.continuity.prioritiesEyebrow}
+                    </span>
+                    <h3 className="exo-2 text-h3 font-extrabold leading-tight text-[#1B1C17]">
+                      {data.continuity.prioritiesTitle}
+                    </h3>
+                  </div>
+                  <p className="max-w-[380px] text-base font-medium text-[#525252]">
+                    {data.continuity.prioritiesLead}
+                  </p>
+                </div>
+
+                <div
+                  aria-label={data.continuity.prioritiesAriaLabel}
+                  className="mt-5 grid grid-cols-1 gap-md sm:grid-cols-2 lg:grid-cols-4"
+                >
+                  {data.continuity.priorities.map((item, idx) => {
+                    const shade = STAGE_SHADES[idx] || STAGE_SHADES[0];
+                    return (
+                      <a
+                        key={item.index}
+                        href={item.href}
+                        onClick={() => focusSolutionCard(item.href)}
+                        className="group flex h-full flex-col rounded-md border border-[#B2D0F6] bg-white p-[clamp(16px,2vw,22px)] shadow-web-mini transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-[#0668E1] hover:shadow-web-medium"
+                      >
+                        <div className="mb-4 flex items-center justify-between">
+                          <span
+                            className={`flex size-9 items-center justify-center rounded-sm border text-lg font-bold ${shade.badge}`}
+                          >
+                            {item.index}
+                          </span>
+                          {item.isFinal ? (
+                            <Check
+                              className="size-4 text-[#004BA6]"
+                              aria-hidden="true"
+                            />
+                          ) : (
+                            <ArrowRight
+                              className="size-4 text-[#0668E1] transition-transform duration-200 group-hover:translate-x-0.5"
+                              aria-hidden="true"
+                            />
+                          )}
+                        </div>
+                        <span className="text-sm font-bold uppercase tracking-wider text-[#0668E1]">
+                          {item.stage}
+                        </span>
+                        <h4 className="mt-1 text-h4 font-extrabold text-[#1B1C17]">
+                          {item.title}
+                        </h4>
+                        <p className="mt-1.5 mb-4 text-xl font-medium leading-relaxed text-[#525252]">
+                          {item.description}
+                        </p>
+                        <span className="mt-auto flex items-center justify-between border-t border-[#DEEDFF] pt-3 text-lg font-bold text-[#0668E1]">
+                          <span>{item.result}</span>
+                          <ArrowUpRight className="size-4" aria-hidden="true" />
+                        </span>
+                      </a>
+                    );
+                  })}
+                </div>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 4: Four Solutions / Capabilities Cards */}
+        <section
+          id="solutions"
+          aria-labelledby="solutions-section-title"
+          aria-label={data.solutions.regionAriaLabel}
+          className="w-full bg-white py-[clamp(36px,6vw,76px)]"
+        >
+          <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+            <div className="px-[clamp(16px,5vw,64px)]">
+              <Reveal className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+                <div className="max-w-[720px]">
+                  <span className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                    {data.solutions.eyebrow}
+                  </span>
+                  <h2
+                    id="solutions-section-title"
+                    className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]"
+                  >
+                    {data.solutions.title}
+                  </h2>
+                  <p className="mt-2.5 text-base font-medium leading-relaxed text-[#525252]">
+                    {data.solutions.lead}
+                  </p>
+                </div>
+
+                <a
+                  href="#start"
+                  className="inline-flex shrink-0 items-center gap-1.5 text-base font-bold text-[#0668E1] hover:underline"
+                >
+                  <span>{data.solutions.jumpLabel}</span>
+                  <ArrowDown className="size-4" aria-hidden="true" />
+                </a>
+              </Reveal>
+
+              <div className="mt-[clamp(22px,3.5vw,32px)] grid grid-cols-1 gap-md md:grid-cols-2 xl:grid-cols-4">
+                {data.solutions.cards.map((card, index) => {
+                  const isOpen = Boolean(expandedCards[card.id]);
+                  const isTarget = highlightedCardId === card.id;
+                  const shade = STAGE_SHADES[index] || STAGE_SHADES[0];
+                  return (
+                    <Reveal key={card.id} delay={index * 0.08} className="h-full">
+                      <article
+                        id={card.id}
+                        className={`flex h-full scroll-mt-24 flex-col rounded-md border bg-white p-[clamp(16px,2vw,22px)] shadow-web-mini transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-web-medium ${
+                          isTarget
+                            ? "border-[#0668E1] ring-2 ring-[#0668E1]/25 shadow-web-medium"
+                            : "border-[#DEEDFF] hover:border-[#B2D0F6]"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                            {card.category}
+                          </span>
+                          <span
+                            aria-hidden="true"
+                            className={`flex size-9 items-center justify-center rounded-sm border text-h5 font-bold ${shade.badge}`}
+                          >
+                            {card.symbol}
+                          </span>
+                        </div>
+
+                        <h3 className="mt-3 text-h4 font-extrabold text-[#1B1C17]">
+                          {card.title}
+                        </h3>
+                        <h4 className="mt-1 text-h6 font-bold leading-snug text-[#004BA6]">
+                          {card.headline}
+                        </h4>
+                        <span className="mt-1 block text-sm font-bold tracking-wide text-[#727272]">
+                          {card.dimension}
+                        </span>
+
+                        <p className="mt-2.5 mb-4 text-xl font-medium leading-relaxed text-[#525252]">
+                          {card.description}
+                        </p>
+
+                        {/* Expandable How-It-Works Accordion */}
+                        <div className="border-t border-[#DEEDFF] pt-3">
+                          <button
+                            type="button"
+                            aria-expanded={isOpen}
+                            onClick={() => toggleCardDetails(card.id)}
+                            className="flex w-full cursor-pointer items-center justify-between text-left text-lg font-bold text-[#0668E1] hover:text-[#004BA6]"
+                          >
+                            <span>See how it works</span>
+                            <ChevronDown
+                              className={`size-4 transition-transform duration-200 ${
+                                isOpen ? "rotate-180" : ""
+                              }`}
+                              aria-hidden="true"
+                            />
+                          </button>
+
+                          <AnimatePresence initial={false}>
+                            {isOpen && (
+                              <motion.div
+                                initial={{ opacity: 0, height: 0 }}
+                                animate={{ opacity: 1, height: "auto" }}
+                                exit={{ opacity: 0, height: 0 }}
+                                transition={{ duration: 0.24, ease: SMOOTH_EASE }}
+                                className="overflow-hidden"
+                              >
+                                <div className="mt-3 space-y-2 text-lg leading-relaxed text-[#525252]">
+                                  {card.answersRow && (
+                                    <div className="grid grid-cols-[68px_1fr] gap-2 border-b border-dashed border-[#DEEDFF] pb-2">
+                                      <strong className="text-[#004BA6]">
+                                        Answers
+                                      </strong>
+                                      <span>{card.answersRow}</span>
+                                    </div>
+                                  )}
+                                  <div className="grid grid-cols-[68px_1fr] gap-2">
+                                    <strong className="text-[#0668E1]">
+                                      See
+                                    </strong>
+                                    <span>{card.seeRow}</span>
+                                  </div>
+                                  <div className="grid grid-cols-[68px_1fr] gap-2">
+                                    <strong className="text-[#0668E1]">
+                                      Act
+                                    </strong>
+                                    <span>{card.actRow}</span>
+                                  </div>
+                                  <div className="grid grid-cols-[68px_1fr] gap-2 border-t border-dashed border-[#DEEDFF] pt-2">
+                                    <strong className="text-[#004BA6]">
+                                      Outcome
+                                    </strong>
+                                    <span>{card.outcomeRow}</span>
+                                  </div>
+                                </div>
+                              </motion.div>
+                            )}
+                          </AnimatePresence>
+                        </div>
+
+                        {/* Card Footer Action(s) */}
+                        {card.ctaLink && (
+                          <div className="mt-auto pt-4">
+                            <ActionAnchor
+                              label={card.ctaLink.label}
+                              href={card.ctaLink.href}
+                              external={card.ctaLink.external}
+                              className="inline-flex items-center gap-1.5 text-lg font-bold text-[#0668E1] hover:underline"
+                            />
+                          </div>
+                        )}
+
+                        {card.connectedLinks && card.connectedLinks.length > 0 && (
+                          <div className="mt-auto border-t border-[#DEEDFF] pt-3.5">
+                            <span className="mb-2 block text-sm font-bold uppercase tracking-widest text-[#727272]">
+                              {card.connectedLinksTitle || "Connected solutions"}
+                            </span>
+                            <div className="grid gap-1.5">
+                              {card.connectedLinks.map((solLink) => (
+                                <Link
+                                  key={solLink.href}
+                                  href={solLink.href}
+                                  className="flex items-center justify-between gap-2 rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] px-3 py-2 text-lg font-bold text-[#0668E1] transition-colors hover:border-[#B2D0F6] hover:bg-[#EEF6FF]"
+                                >
+                                  <span>{solLink.label}</span>
+                                  <ArrowUpRight
+                                    className="size-3.5 shrink-0"
+                                    aria-hidden="true"
+                                  />
+                                </Link>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+                      </article>
+                    </Reveal>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 5: Choose Your Starting Point (Outside Heading/Lead text-base vs Inside Cards text-xl/text-lg) */}
+        <section
+          id="start"
+          aria-labelledby="questions-section-title"
+          className="w-full border-t border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(36px,6vw,76px)]"
+        >
+          <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+            <div className="grid grid-cols-1 items-start gap-[clamp(24px,4vw,52px)] px-[clamp(16px,5vw,64px)] lg:grid-cols-[0.88fr_1.12fr]">
+              <Reveal>
+                <span className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                  {data.questions.eyebrow}
+                </span>
+                <h2
+                  id="questions-section-title"
+                  className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]"
+                >
+                  {data.questions.title}
+                </h2>
+                <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
+                  {data.questions.lead}
+                </p>
+              </Reveal>
+
+              <Reveal delay={0.1}>
+                <div className="grid gap-3">
+                  {data.questions.items.map((item) => (
+                    <a
+                      key={item.num}
+                      href={item.href}
+                      onClick={() => focusSolutionCard(item.href)}
+                      className="group grid grid-cols-[34px_1fr_20px] items-center gap-3 rounded-md border border-[#DEEDFF] bg-white px-4 py-4 shadow-web-mini transition-all duration-200 hover:translate-x-1 hover:border-[#0668E1] hover:bg-[#EEF6FF]/40"
+                    >
+                      <span className="text-lg font-bold text-[#0668E1]">
+                        {item.num}
+                      </span>
+                      <div>
+                        <strong className="block text-xl font-bold leading-snug text-[#1B1C17]">
+                          {item.question}
+                        </strong>
+                        <span className="mt-0.5 block text-lg font-bold text-[#004BA6]">
+                          {item.productLabel}
+                        </span>
+                      </div>
+                      <ArrowUpRight
+                        className="size-4 text-[#0668E1] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  ))}
+                </div>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 6: Closing Continuity CTA */}
+        <section
+          id="get-started"
+          aria-labelledby="role-closing-title"
+          className="w-full border-t border-white/20 bg-[linear-gradient(190.87deg,#0075FF_15.37%,#004BA6_84.69%)] py-[clamp(44px,6.5vw,84px)] text-center text-white"
+        >
+          <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+            <div className="px-[clamp(16px,5vw,64px)]">
+              <Reveal>
+                <span className="mb-md inline-block rounded-full border border-white/30 bg-white/15 px-md py-1 text-xl font-bold uppercase tracking-widest text-white">
+                  {data.closing.eyebrow}
+                </span>
+
+                <h2
+                  id="role-closing-title"
+                  className="mx-auto max-w-[820px] text-h2 font-extrabold leading-tight tracking-tight text-white"
+                >
+                  {data.closing.title}
+                </h2>
+
+                <p className="mx-auto mt-3 max-w-[680px] text-base font-medium text-[#EEF6FF]">
+                  {data.closing.lead}
+                </p>
+
+                <div
+                  aria-hidden="true"
+                  className="mx-auto my-6 h-px w-[min(420px,80%)] bg-white/25"
+                />
+
+                <div aria-label={data.closing.highlightAriaLabel}>
+                  <h3 className="text-h4 font-extrabold text-white">
+                    {data.closing.highlightTop}
+                  </h3>
+                  <strong className="mt-1 block text-h4 font-extrabold text-[#DEEDFF]">
+                    {data.closing.highlightBottom}
+                  </strong>
+                </div>
+
+                <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                  <GradientButton
+                    text={data.closing.primaryCta.label}
+                    link={data.closing.primaryCta.href}
+                    variant="white"
+                    className="w-full sm:w-fit"
+                  />
+
+                  <GradientButton
+                    text={data.closing.secondaryCtaLabel}
+                    link="#solutions"
+                    variant="ghostDark"
+                    className="w-full sm:w-fit"
+                  />
+                </div>
+
+                <p className="mt-4 text-xl font-medium text-[#DEEDFF]">
+                  {data.closing.trustText}{" "}
+                  {data.closing.trustLink && (
+                    <Link
+                      href={data.closing.trustLink.href}
+                      className="font-bold text-white underline underline-offset-4 hover:text-[#DEEDFF]"
+                    >
+                      {data.closing.trustLink.label}
+                    </Link>
+                  )}
+                </p>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+      </main>
+    </HomeMotionConfig>
+  );
+}

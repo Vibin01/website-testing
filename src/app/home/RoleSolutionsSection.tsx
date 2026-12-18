@@ -1,7 +1,7 @@
 "use client";
 
-import Link from "next/link";
 import ProgressiveSvgImage from "@/components/common/ProgressiveSvgImage";
+import { GradientButton } from "@/components/common/Button/GradientButton";
 import { Reveal } from "./MotionReveal";
 
 type SolutionRole = {
@@ -24,19 +24,19 @@ const SOLUTION_PALETTE: Record<
   }
 > = {
   candidate: {
-    cardHover: "border-[#DDD8FC] hover:border-[#6D5DF6]",
-    iconRing: "border-[#DDD8FC] bg-[#F3F1FF]",
-    accentText: "text-[#5B4AE6]",
-  },
-  recruiter: {
-    cardHover: "border-[#BCECE2] hover:border-[#0F9D8A]",
-    iconRing: "border-[#BCECE2] bg-[#ECFDF8]",
-    accentText: "text-[#047857]",
-  },
-  employer: {
-    cardHover: "border-[#DEEDFF] hover:border-[#0668E1]",
+    cardHover: "border-[#DEEDFF]",
     iconRing: "border-[#DEEDFF] bg-[#F2F8FF]",
     accentText: "text-[#0668E1]",
+  },
+  recruiter: {
+    cardHover: "border-[#C9E0FC]",
+    iconRing: "border-[#B2D0F6] bg-[#EEF6FF]",
+    accentText: "text-[#0668E1]",
+  },
+  employer: {
+    cardHover: "border-[#B2D0F6]",
+    iconRing: "border-[#8BB9F4] bg-[#E6F0FD]",
+    accentText: "text-[#004BA6]",
   },
 };
 
@@ -109,7 +109,7 @@ export default function RoleSolutionsSection() {
               return (
                 <Reveal key={item.id} delay={index * 0.1} className="h-full">
                   <article
-                    className={`flex h-full flex-col items-start rounded-md border bg-white p-[clamp(18px,2.2vw,26px)] shadow-web-mini transition-all duration-200 hover:-translate-y-0.5 hover:shadow-web-medium ${roleTheme.cardHover}`}
+                    className={`flex h-full flex-col items-start rounded-md border bg-white p-[clamp(18px,2.2vw,26px)] shadow-web-mini ${roleTheme.cardHover}`}
                   >
                     <div className="mb-3 flex items-center gap-2.5">
                       <span
@@ -138,13 +138,13 @@ export default function RoleSolutionsSection() {
                       {item.description}
                     </p>
 
-                    <Link
-                      href={item.href}
-                      className={`mt-auto inline-flex items-center gap-1 pt-2 text-xl font-bold hover:underline ${roleTheme.accentText}`}
-                    >
-                      <span>{item.cta}</span>
-                      <span aria-hidden="true">→</span>
-                    </Link>
+                    <GradientButton
+                      text={item.cta}
+                      link={item.href}
+                      variant="outline"
+                      className="mt-auto w-full md:px-sm lg:px-md"
+                      textClassName="min-[360px]:whitespace-normal xl:whitespace-nowrap"
+                    />
                   </article>
                 </Reveal>
               );

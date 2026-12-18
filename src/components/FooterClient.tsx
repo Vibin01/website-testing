@@ -34,7 +34,14 @@ export default function FooterClient({
         !pathname.includes("forgot-password") &&
         !pathname.includes("otp-verify") &&
         !pathname.includes("account-verify") && (
-          <footer className="overflow-x-hidden no-print w-full bg-[#0668E1] text-base text-white pt-[clamp(20px,3vw,40px)]">
+          <footer
+            className="overflow-x-hidden no-print w-full text-base text-white pt-[clamp(20px,3vw,40px)]"
+            style={{
+              backgroundColor: "#006AE9",
+              backgroundImage:
+                "linear-gradient(298.92deg, #000689 -1.59%, #0074FF 90.12%)",
+            }}
+          >
             <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="flex flex-col justify-center items-center xl:justify-between pb-lg px-[clamp(16px,4vw,48px)] mx-auto">
               <div className=" w-[100%]  flex flex-col lg:flex-row justify-center  md:justify-between  lg:items-end gap-md">
