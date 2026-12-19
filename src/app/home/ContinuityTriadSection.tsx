@@ -460,35 +460,35 @@ export default function ContinuityTriadSection() {
     <section
       id="continuity-triad-section"
       aria-labelledby="continuity-triad-title"
-      className="w-full overflow-x-clip bg-[#F2F8FF] py-[clamp(36px,6vw,76px)]"
+      className="w-full overflow-x-clip bg-[#F2F8FF] py-[18px] sm:py-[20px] min-[1400px]:py-[clamp(36px,6vw,76px)]"
     >
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
         <div className="px-[clamp(16px,5vw,64px)]">
           {/* Centered Section Header */}
-          <Reveal className="mx-auto mb-[clamp(24px,4vw,40px)] max-w-[1220px] text-center">
-            <span className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+          <Reveal className="mx-auto mb-3 max-w-[1220px] text-center min-[1400px]:mb-[clamp(24px,4vw,40px)]">
+            <span className="mb-1.5 inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-3 py-0.5 text-[11px] font-bold uppercase tracking-widest text-[#0668E1] min-[1400px]:mb-md min-[1400px]:px-md min-[1400px]:py-1 min-[1400px]:text-xl">
               HOW ALIGNMENT PRESERVES CONTINUITY
             </span>
             <h2
               id="continuity-triad-title"
-              className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]"
+              className="text-[22px] font-extrabold leading-tight tracking-tight text-[#1B1C17] sm:text-[26px] min-[1400px]:text-h2"
             >
               Begins Within. Continues Across. Actively Sustained.
             </h2>
-            <p className="mx-auto mt-3 max-w-[740px] text-base font-medium leading-relaxed text-[#1B1C17]">
+            <p className="mx-auto mt-1.5 max-w-[740px] text-[13.5px] font-medium leading-snug text-[#1B1C17] min-[1400px]:mt-3 min-[1400px]:text-base min-[1400px]:leading-relaxed">
               Alignment is the structural condition that enables behavioural
               continuity to remain coherent through change.
             </p>
           </Reveal>
 
           {/* Two-Column HTML Section 2 Layout */}
-          <div className="grid grid-cols-1 items-start gap-lg lg:grid-cols-[35fr_65fr]">
+          <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[40fr_60fr] min-[1400px]:gap-lg">
             {/* Left Column: 3 Static Pillar Cards (Click selects mode, no animation) */}
             <div className="min-w-0">
               <div
                 role="tablist"
                 aria-label="Alignment Pillars"
-                className="flex w-full min-w-0 flex-col gap-md"
+                className="flex w-full min-w-0 flex-col gap-3 min-[1400px]:gap-md"
               >
                 {/* 3 Interactive Pillar Cards */}
                 {PILLAR_CARDS.map((card) => {
@@ -502,7 +502,7 @@ export default function ContinuityTriadSection() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => handleSelectMode(card.mode)}
-                      className={`relative flex w-full cursor-pointer flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-md text-left ${isActive ? "shadow-web-medium" : "shadow-web-mini"
+                      className={`relative flex w-full cursor-pointer flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-3 text-left min-[1400px]:p-md ${isActive ? "shadow-web-medium" : "shadow-web-mini"
                         }`}
                     >
                       <span
@@ -510,13 +510,13 @@ export default function ContinuityTriadSection() {
                         className={`absolute inset-y-0 left-0 w-[4px] ${isActive ? modeStyle.accentBar : "bg-transparent"
                           }`}
                       />
-                      <h3 className="mb-1.5 text-h5 font-bold tracking-tight text-[#0668E1]">
+                      <h3 className="mb-1 text-[16px] font-bold tracking-tight text-[#0668E1] min-[1400px]:mb-1.5 min-[1400px]:text-h5">
                         {card.title}
                       </h3>
-                      <p className="mb-2 text-base font-bold text-[#1B1C17]">
+                      <p className="mb-1 text-[13.5px] font-bold text-[#1B1C17] min-[1400px]:mb-2 min-[1400px]:text-base">
                         {card.subhead}
                       </p>
-                      <p className="text-xl font-medium leading-relaxed text-[#525252]">
+                      <p className="text-[12.5px] font-medium leading-snug text-[#525252] min-[1400px]:text-xl min-[1400px]:leading-relaxed">
                         {card.copy}
                       </p>
                     </button>
@@ -529,7 +529,7 @@ export default function ContinuityTriadSection() {
             <Reveal delay={0.14} className="min-w-0">
               <div
                 aria-live="polite"
-                className="relative w-full min-w-0 overflow-hidden rounded-md border border-[#0046C7]/45 p-md text-white shadow-web-medium"
+                className="relative w-full min-w-0 overflow-hidden rounded-md border border-[#0046C7]/45 p-3 text-white shadow-web-medium min-[1400px]:p-md"
                 style={{
                   background:
                     "radial-gradient(49% 52.4% at 50% 41.04%, #0074FF 0%, #000689 100%)",
@@ -537,11 +537,11 @@ export default function ContinuityTriadSection() {
               >
                 <div className="relative z-10">
                   {/* White Segmented Mode Toggle Bar */}
-                  <div className="mb-xs">
+                  <div className="mb-1.5 min-[1400px]:mb-xs">
                     <div
                       role="tablist"
                       aria-label="Triangle Lens Mode"
-                      className="grid w-full grid-cols-1 gap-xs rounded-md bg-white p-xs shadow-web-mini sm:grid-cols-3"
+                      className="grid w-full grid-cols-1 gap-1 rounded-md bg-white p-1 shadow-web-mini sm:grid-cols-3 min-[1400px]:gap-xs min-[1400px]:p-xs"
                     >
                       {PILLAR_CARDS.map((card) => {
                         const isActive = currentMode === card.mode;
@@ -552,7 +552,7 @@ export default function ContinuityTriadSection() {
                             role="tab"
                             aria-selected={isActive}
                             onClick={() => handleSelectMode(card.mode)}
-                            className={`cursor-pointer rounded-sm px-sm py-xs text-center text-lg min-[1600px]:text-xl font-bold transition-all duration-200 ${isActive
+                            className={`cursor-pointer rounded-sm px-2 py-1 text-center text-[12px] font-bold transition-all duration-200 min-[1400px]:px-sm min-[1400px]:py-xs min-[1400px]:text-lg min-[1600px]:text-xl ${isActive
                               ? "bg-[#0668E1] text-white shadow-xs"
                               : "bg-transparent text-[#1B1C17] hover:bg-[#F2F8FF] hover:text-[#0668E1]"
                               }`}
@@ -565,23 +565,23 @@ export default function ContinuityTriadSection() {
                   </div>
 
                   {/* Live Drift Signal Pill (Intelligence Mode) */}
-                  <div className="flex min-h-[24px] justify-center">
+                  <div className="flex min-h-[18px] justify-center min-[1400px]:min-h-[24px]">
                     <div
-                      className={`inline-flex items-center gap-2 rounded-full border border-[#00FFC8]/65 bg-[#00165A]/80 px-3 py-0.5 text-sm font-bold uppercase tracking-wider text-[#00FFC8] transition-all duration-300 ${currentMode === "intelligence"
+                      className={`inline-flex items-center gap-1.5 rounded-full border border-[#00FFC8]/65 bg-[#00165A]/80 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#00FFC8] transition-all duration-300 min-[1400px]:gap-2 min-[1400px]:px-3 min-[1400px]:text-sm ${currentMode === "intelligence"
                         ? "translate-y-0 opacity-100"
                         : "pointer-events-none -translate-y-1 opacity-0"
                         }`}
                     >
                       <span
                         aria-hidden="true"
-                        className="size-2 rounded-full bg-[#00FFC8] animate-pulse"
+                        className="size-1.5 rounded-full bg-[#00FFC8] animate-pulse min-[1400px]:size-2"
                       />
                       <span>Drift Signal Monitoring · Active Adaptation</span>
                     </div>
                   </div>
 
                   {/* SVG + Rectangular Actor Vertices Triangle Canvas */}
-                  <div className="relative mx-auto my-xs aspect-[600/470] w-full max-w-[560px] sm:aspect-[600/420]">
+                  <div className="relative mx-auto my-1 aspect-[600/470] w-full max-w-[420px] sm:aspect-[600/420] min-[1400px]:my-xs min-[1400px]:max-w-[560px]">
                     <svg
                       viewBox="0 0 600 420"
                       aria-hidden="true"
@@ -654,7 +654,7 @@ export default function ContinuityTriadSection() {
                           className={`absolute z-20 -translate-x-1/2 -translate-y-1/2 ${actor.vertexPosition}`}
                         >
                           <div
-                            className="relative rounded-md p-2 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                            className="relative rounded-md p-1.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] min-[1400px]:p-2"
 
                           >
                             {(isHighlighted || isIntelligenceIdle) && (
@@ -689,7 +689,7 @@ export default function ContinuityTriadSection() {
                               type="button"
                               aria-pressed={isSelected}
                               onClick={() => handleSelectActor(actor.id)}
-                              className={`flex w-[clamp(74px,23vw,98px)] cursor-pointer items-center gap-1 rounded-sm border px-1.5 py-1 text-left text-[#1B1C17] shadow-web-mini sm:w-[clamp(158px,13.5vw,184px)] sm:gap-2 sm:px-2.5 sm:py-1.5 ${isIntelligenceIdle
+                              className={`flex w-[clamp(74px,23vw,98px)] cursor-pointer items-center gap-1 rounded-sm border px-1.5 py-1 text-left text-[#1B1C17] shadow-web-mini sm:w-[154px] sm:gap-1.5 sm:px-2 sm:py-1 min-[1400px]:w-[clamp(158px,13.5vw,184px)] min-[1400px]:gap-2 min-[1400px]:px-2.5 min-[1400px]:py-1.5 ${isIntelligenceIdle
                                 ? "border-[#FFFFFF33] bg-[#FFFFFFCC] backdrop-blur-[4px]"
                                 : "border-[#00FFC8] bg-white"
                                 }`}
@@ -701,14 +701,14 @@ export default function ContinuityTriadSection() {
                                     : undefined,
                               }}
                             >
-                              <span className="flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] sm:size-9">
+                              <span className="flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] sm:size-7 min-[1400px]:size-9">
                                 <ActorChipIcon actor={actor.id} />
                               </span>
                               <span className="min-w-0">
-                                <strong className="block truncate text-xs font-bold leading-tight text-[#0668E1] sm:text-base">
+                                <strong className="block truncate text-xs font-bold leading-tight text-[#0668E1] sm:text-[12px] min-[1400px]:text-base">
                                   {actor.name}
                                 </strong>
-                                <small className="hidden whitespace-nowrap text-sm font-medium text-[#525252] sm:block">
+                                <small className="hidden truncate font-medium text-[#525252] sm:block sm:text-[9px] min-[1400px]:whitespace-nowrap min-[1400px]:text-sm">
                                   {actor.subtitle}
                                 </small>
                               </span>
@@ -720,7 +720,7 @@ export default function ContinuityTriadSection() {
 
                     {/* Pure White Center Circle with #00FFC866 Cyan Glow */}
                     <div
-                      className="absolute left-1/2 top-[57%] z-10 flex size-[clamp(72px,18vw,96px)] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border-2 border-white bg-white p-1.5 text-center transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:size-[clamp(108px,14vw,148px)] sm:p-3"
+                      className="absolute left-1/2 top-[57%] z-10 flex size-[clamp(72px,18vw,96px)] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border-2 border-white bg-white p-1.5 text-center transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:size-[100px] sm:p-2 min-[1400px]:size-[clamp(108px,14vw,148px)] min-[1400px]:p-3"
                       style={{
                         boxShadow:
                           currentMode === "within"
@@ -737,13 +737,13 @@ export default function ContinuityTriadSection() {
                           transition={{ duration: 0.22, ease: SMOOTH_EASE }}
                           className="flex flex-col items-center"
                         >
-                          <span className="text-4xs font-bold uppercase tracking-wider text-[#1B1C17] sm:text-sm">
+                          <span className="text-4xs font-bold uppercase tracking-wider text-[#1B1C17] sm:text-[9.5px] min-[1400px]:text-sm">
                             {hubMeta.top}
                           </span>
-                          <strong className="mt-0.5 text-sm font-extrabold leading-tight text-[#0668E1] sm:text-h6">
+                          <strong className="mt-0.5 text-sm font-extrabold leading-tight text-[#0668E1] sm:text-[13.5px] min-[1400px]:text-h6">
                             {hubMeta.main}
                           </strong>
-                          <em className="mt-0.5 text-5xs font-medium not-italic leading-tight text-[#525252] sm:text-xs">
+                          <em className="mt-0.5 text-5xs font-medium not-italic leading-tight text-[#525252] sm:text-[9px] min-[1400px]:text-xs">
                             {hubMeta.sub}
                           </em>
                         </motion.div>
@@ -752,43 +752,43 @@ export default function ContinuityTriadSection() {
                   </div>
 
                   {/* Crisp White Inspector Card Directly Below Triangle */}
-                  <div className="rounded-md border border-[#DEEDFF] bg-white p-md text-[#1B1C17] shadow-web-medium">
+                  <div className="rounded-md border border-[#DEEDFF] bg-white p-2.5 text-[#1B1C17] shadow-web-medium min-[1400px]:p-md">
                     <div className="grid">
                       {/* Invisible full-height sizer so switching actors/modes keeps card height locked */}
                       <div
                         aria-hidden="true"
                         className="pointer-events-none invisible col-start-1 row-start-1 select-none"
                       >
-                        <div className="mb-sm grid border-b border-transparent pb-xs">
+                        <div className="mb-1.5 grid border-b border-transparent pb-1 min-[1400px]:mb-sm min-[1400px]:pb-xs">
                           {ALL_INSPECTOR_STATES.map((state) => (
                             <div
                               key={`sizer-${state.title}-${state.summary}`}
-                              className="col-start-1 row-start-1 flex flex-col items-start justify-between gap-xs sm:flex-row sm:items-center"
+                              className="col-start-1 row-start-1 flex flex-col items-start justify-between gap-1 sm:flex-row sm:items-center min-[1400px]:gap-xs"
                             >
-                              <div className="inline-flex items-center gap-xs text-lg font-extrabold uppercase tracking-wider sm:text-xl ">
+                              <div className="inline-flex items-center gap-xs text-[12px] font-extrabold uppercase tracking-wider sm:text-[12.5px] min-[1400px]:text-xl">
                                 <span>{state.title}</span>
                               </div>
-                              <span className="text-lg font-medium sm:text-right min-[1600px]:text-xl">
+                              <span className="text-[11.5px] font-medium sm:text-right sm:text-[12px] min-[1400px]:text-lg min-[1600px]:text-xl">
                                 {state.summary}
                               </span>
                             </div>
                           ))}
                         </div>
 
-                        <div className="mb-sm grid grid-cols-1 gap-xs sm:grid-cols-3">
+                        <div className="mb-1.5 grid grid-cols-1 gap-1.5 sm:grid-cols-3 min-[1400px]:mb-sm min-[1400px]:gap-xs">
                           {[0, 1, 2].map((index) => (
                             <div
                               key={`sizer-step-${index}`}
-                              className="rounded-sm border border-transparent px-sm py-xs"
+                              className="rounded-sm border border-transparent px-2 py-1 min-[1400px]:px-sm min-[1400px]:py-xs"
                             >
-                              <div className="mb-0.5 text-lg font-bold">
+                              <div className="mb-0.5 text-[11.5px] font-bold min-[1400px]:text-lg">
                                 <span>{index + 1}</span>
                               </div>
                               <span className="grid">
                                 {ALL_INSPECTOR_STATES.map((state) => (
                                   <strong
                                     key={`sizer-${state.title}-step-${index}`}
-                                    className="col-start-1 row-start-1 block text-lg font-bold leading-snug min-[1600px]:text-xl"
+                                    className="col-start-1 row-start-1 block text-[12px] font-bold leading-snug min-[1400px]:text-lg min-[1600px]:text-xl"
                                   >
                                     {state.steps[index]?.title}
                                   </strong>
@@ -802,7 +802,7 @@ export default function ContinuityTriadSection() {
                           {ALL_STEP_ITEMS.map((item, idx) => (
                             <div
                               key={`sizer-${item.title}-${idx}`}
-                              className="col-start-1 row-start-1 text-lg leading-relaxed min-[1600px]:text-xl"
+                              className="col-start-1 row-start-1 text-[12px] leading-snug min-[1400px]:text-lg min-[1400px]:leading-relaxed min-[1600px]:text-xl"
                             >
                               <strong>{item.title}:</strong> {item.question}
                             </div>
@@ -824,11 +824,11 @@ export default function ContinuityTriadSection() {
                           transition={{ duration: 0.2, ease: SMOOTH_EASE }}
                           className="col-start-1 row-start-1"
                         >
-                          <div className="mb-sm flex flex-col items-start justify-between gap-xs border-b border-[#DEEDFF] pb-xs sm:flex-row sm:items-center">
-                            <div className="inline-flex items-center gap-xs text-lg font-extrabold uppercase tracking-wider text-[#0668E1] sm:text-xl">
+                          <div className="mb-1.5 flex flex-col items-start justify-between gap-1 border-b border-[#DEEDFF] pb-1 sm:flex-row sm:items-center min-[1400px]:mb-sm min-[1400px]:gap-xs min-[1400px]:pb-xs">
+                            <div className="inline-flex items-center gap-xs text-[12px] font-extrabold uppercase tracking-wider text-[#0668E1] sm:text-[12.5px] min-[1400px]:text-xl">
                               <span>{inspector.title}</span>
                             </div>
-                            <span className="text-lg font-medium text-[#525252] sm:text-right min-[1600px]:text-xl">
+                            <span className="text-[11.5px] font-medium text-[#525252] sm:text-right sm:text-[12px] min-[1400px]:text-lg min-[1600px]:text-xl">
                               {inspector.summary}
                             </span>
                           </div>
@@ -836,7 +836,7 @@ export default function ContinuityTriadSection() {
                           <div
                             role="group"
                             aria-label="Alignment progression steps"
-                            className="mb-sm grid grid-cols-1 gap-xs sm:grid-cols-3"
+                            className="mb-1.5 grid grid-cols-1 gap-1.5 sm:grid-cols-3 min-[1400px]:mb-sm min-[1400px]:gap-xs"
                           >
                             {inspector.steps.map((step, index) => {
                               const isActiveStep = currentStep === index;
@@ -846,13 +846,13 @@ export default function ContinuityTriadSection() {
                                   type="button"
                                   aria-pressed={isActiveStep}
                                   onClick={() => setCurrentStep(index)}
-                                  className={`relative cursor-pointer overflow-hidden rounded-sm border border-[#DEEDFF] px-sm py-xs text-left transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${isActiveStep
+                                  className={`relative cursor-pointer overflow-hidden rounded-sm border border-[#DEEDFF] px-2 py-1 text-left transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] min-[1400px]:px-sm min-[1400px]:py-xs ${isActiveStep
                                     ? "bg-[#EEF6FF]/70 text-[#0668E1] shadow-web-mini"
                                     : "bg-[#F8FBFF] text-[#1B1C17] hover:border-[#B2D0F6] hover:bg-white"
                                     }`}
                                 >
                                   <div
-                                    className={`mb-0.5 text-lg font-bold ${isActiveStep ? "text-[#0668E1]" : "text-[#1B1C17]"
+                                    className={`mb-0.5 text-[11.5px] font-bold min-[1400px]:text-lg ${isActiveStep ? "text-[#0668E1]" : "text-[#1B1C17]"
                                       }`}
                                   >
                                     <span>{index + 1}</span>
@@ -862,13 +862,13 @@ export default function ContinuityTriadSection() {
                                       <strong
                                         key={`${state.title}-step-${index}`}
                                         aria-hidden="true"
-                                        className="pointer-events-none invisible col-start-1 row-start-1 block select-none text-lg font-bold leading-snug min-[1600px]:text-xl"
+                                        className="pointer-events-none invisible col-start-1 row-start-1 block select-none text-[12px] font-bold leading-snug min-[1400px]:text-lg min-[1600px]:text-xl"
                                       >
                                         {state.steps[index]?.title}
                                       </strong>
                                     ))}
                                     <strong
-                                      className={`col-start-1 row-start-1 block text-lg font-bold leading-snug min-[1600px]:text-xl ${isActiveStep ? "text-[#0668E1]" : "text-[#1B1C17]"
+                                      className={`col-start-1 row-start-1 block text-[12px] font-bold leading-snug min-[1400px]:text-lg min-[1600px]:text-xl ${isActiveStep ? "text-[#0668E1]" : "text-[#1B1C17]"
                                         }`}
                                     >
                                       {step.title}
@@ -884,7 +884,7 @@ export default function ContinuityTriadSection() {
                               <div
                                 key={`${item.title}-${idx}`}
                                 aria-hidden="true"
-                                className="pointer-events-none invisible col-start-1 row-start-1 select-none text-lg leading-relaxed min-[1600px]:text-xl"
+                                className="pointer-events-none invisible col-start-1 row-start-1 select-none text-[12px] leading-snug min-[1400px]:text-lg min-[1400px]:leading-relaxed min-[1600px]:text-xl"
                               >
                                 <strong>{item.title}:</strong> {item.question}
                               </div>
@@ -896,7 +896,7 @@ export default function ContinuityTriadSection() {
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0, y: -4 }}
                                 transition={{ duration: 0.22, ease: SMOOTH_EASE }}
-                                className="col-start-1 row-start-1 text-lg leading-relaxed text-[#303030] min-[1600px]:text-xl"
+                                className="col-start-1 row-start-1 text-[12px] leading-snug text-[#303030] min-[1400px]:text-lg min-[1400px]:leading-relaxed min-[1600px]:text-xl"
                               >
                                 <strong className="text-[#1B1C17]">
                                   {activeStep.title}:
@@ -911,17 +911,17 @@ export default function ContinuityTriadSection() {
                   </div>
 
                   {/* Subtle Guidance Line on Dark Cobalt Base */}
-                  <div className="mt-sm grid">
+                  <div className="mt-1.5 grid min-[1400px]:mt-sm">
                     {HUB_HINTS.map((hintText) => (
                       <p
                         key={hintText}
                         aria-hidden="true"
-                        className="pointer-events-none invisible col-start-1 row-start-1 select-none text-sm font-medium sm:text-lg min-[1600px]:text-xl"
+                        className="pointer-events-none invisible col-start-1 row-start-1 select-none text-[11.5px] font-medium sm:text-[12px] min-[1400px]:text-lg min-[1600px]:text-xl"
                       >
                         {hintText}
                       </p>
                     ))}
-                    <p className="col-start-1 row-start-1 text-sm font-medium text-[#DEEDFF] sm:text-lg min-[1600px]:text-xl">
+                    <p className="col-start-1 row-start-1 text-[11.5px] font-medium text-[#DEEDFF] sm:text-[12px] min-[1400px]:text-lg min-[1600px]:text-xl">
                       {hubMeta.hint}
                     </p>
                   </div>
