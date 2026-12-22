@@ -87,11 +87,6 @@ export const employerAlignmentPageData: RoleAlignmentPageData = {
     ],
     bridge:
       "Hiring continuity is tested when business priorities, execution conditions and hiring decisions begin to drift apart.",
-    changeStrip: {
-      ariaLabel: "Signals changing across employer hiring",
-      label: "Across hiring",
-      values: ["Roles Open", "Recruiters Pursue", "Pipelines Move"],
-    },
   },
   continuity: {
     eyebrow: "EMPLOYER CONTINUITY",
@@ -233,8 +228,6 @@ export const employerAlignmentPageData: RoleAlignmentPageData = {
         dimension: "Target & Exploration Alignment",
         description:
           "Compare hiring targets, forecasts and execution conditions to identify where adjustments may improve target achievement.",
-        answersRow:
-          "Are we on track to meet our hiring targets? What can close the gap?",
         seeRow:
           "Target–forecast gap · Hiring pressure · Position load · Conversion strength · Hiring velocity.",
         actRow:
@@ -262,8 +255,6 @@ export const employerAlignmentPageData: RoleAlignmentPageData = {
         dimension: "Signal & Momentum Alignment",
         description:
           "Identify the drivers behind changing hiring outcomes and the roles losing momentum.",
-        answersRow:
-          "What is driving hiring friction? Which roles need attention now?",
         seeRow:
           "Decline reasons · Compensation and process signals · Active and stalled roles · Timelines and ownership.",
         actRow:
@@ -291,15 +282,13 @@ export const employerAlignmentPageData: RoleAlignmentPageData = {
         dimension: "Evaluation & Communication Alignment",
         description:
           "Review evaluation patterns and support consistent recruiter communication across hiring stages.",
-        answersRow:
-          "Are evaluation outcomes and candidate updates consistent across stages?",
         seeRow:
           "Resume and interview outcomes · Feedback patterns · Decision status · Communication templates.",
         actRow:
           "Review inconsistencies · Support standardized communication · Strengthen decision follow-through.",
         outcomeRow:
           "More consistent evaluations, clearer decisions and candidate communication.",
-        connectedLinksTitle: "Connected solutions",
+        connectedLinksTitle: "Connected solution",
         connectedLinks: [
           {
             label: "Easy Evaluator",
@@ -313,11 +302,9 @@ export const employerAlignmentPageData: RoleAlignmentPageData = {
         symbol: "◇",
         title: "Protect",
         headline: "Protect Every Critical Hiring Transition.",
-        dimension: "Predictive & Engagement Alignment",
+        dimension: "Predictive & Facilitation Alignment",
         description:
           "Recognize participation and commitment risks while supporting engagement from offer acceptance through joining.",
-        answersRow:
-          "Which interviews or offers need attention? Are accepted candidates staying engaged?",
         seeRow:
           "Participation risk · Intervention windows · Commitment signals · Post-offer engagement.",
         actRow:

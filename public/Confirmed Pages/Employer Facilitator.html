@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Easy Facilitator — Facilitation Alignment for Employers | Connect EC</title>
+<meta content="Connect offer risk, joining windows, recruiter ownership, candidate context, and approved employer content in one post-offer workspace." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      /* Brand Palette */
+      --blue: #0668e1;
+      --blue-dark: #065fc9;
+      --blue-hover: #054ea6;
+      --teal-link: #175989;
+
+      /* Surfaces */
+      --bg-page: #ffffff;
+      --bg-tint: #f1f6fb;
+      --bg-soft: #f4f8ff;
+      --navy: #112f4f;
+      --navy-panel: #122e4c;
+      --navy-deep: #0b2138;
+
+      /* Typography & Borders */
+      --ink: #152e48;
+      --muted: #3b5266;
+      --muted-light: #52697a;
+      --inverse: #ffffff;
+      --inverse-muted: #c7dcf0;
+      --line: #dbe6ef;
+      --line-card: #c5dced;
+
+      /* Semantic Status Tokens */
+      --ok-bg: #e5f6ef;
+      --ok-fg: #126e4b;
+      --ok-bd: #b7e6d2;
+      --warn-bg: #fff3df;
+      --warn-fg: #9a5200;
+      --warn-bd: #f7d6a1;
+      --risk-bg: #ffecef;
+      --risk-fg: #b82935;
+      --risk-bd: #f7c2c7;
+      --info-bg: #e6f0fc;
+      --info-fg: #065fc9;
+      --info-bd: #bfd7f7;
+
+      --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg-page);
+      font: 1rem/1.6 var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1180px, 91%); margin: auto; }
+    .mini { font-size: .85rem; }
+
+    /* ==========================================================================
+       SHARED HEADER (Aligned with connectec.app)
+       ========================================================================== */
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    nav, .row, .actions, .nav-links, .nav-auth {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    nav { min-height: 72px; }
+    .nav-links { gap: 22px; }
+    .nav-auth { gap: 10px; }
+    .brand {
+      font-size: 1.42rem;
+      font-weight: 800;
+      letter-spacing: -.04em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand span, .blue { color: var(--blue); }
+    .nav-link {
+      font-size: .94rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      transition: color .15s ease;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--blue); }
+    .btn-outline {
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--blue-dark);
+      border: 1px solid #b8d3f2;
+      background: #f5f9ff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background .15s ease, border-color .15s ease;
+    }
+    .btn-outline:hover { background: #e6f0fc; border-color: var(--blue); }
+    .btn-nav-cta {
+      font-size: .88rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--blue-dark);
+      padding: 9px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .btn-nav-cta:hover { background: var(--blue-hover); }
+
+    /* ==========================================================================
+       TYPOGRAPHY, PILLS & BUTTONS
+       ========================================================================== */
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.1; letter-spacing: -.025em; }
+    h1 {
+      font-size: clamp(2.8rem, 5vw, 4.9rem);
+      font-weight: 800;
+      letter-spacing: -.035em;
+      margin: 16px 0 20px;
+    }
+    h2 {
+      font-size: clamp(1.95rem, 3.2vw, 3rem);
+      font-weight: 800;
+      margin: 10px 0 24px;
+    }
+    h3 { font-size: 1.28rem; font-weight: 700; }
+    .lead {
+      font-size: 1.12rem;
+      max-width: 52ch;
+      color: var(--muted);
+    }
+    .tag {
+      font-size: .78rem;
+      font-weight: 700;
+      color: #285a86;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .eyebrow-pill {
+      display: inline-block;
+      background: var(--info-bg);
+      color: var(--info-fg);
+      border: 1px solid var(--info-bd);
+      padding: 5px 13px;
+      border-radius: 99px;
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    /* Status Pills */
+    .pill {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .pill-warn { background: var(--warn-bg); color: var(--warn-fg); border: 1px solid var(--warn-bd); }
+    .pill-info { background: var(--info-bg); color: var(--info-fg); border: 1px solid var(--info-bd); }
+
+    /* CTAs */
+    .actions {
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 26px 0 12px;
+    }
+    .cta {
+      display: inline-block;
+      background: var(--blue-dark);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 9px;
+      padding: 14px 22px;
+      box-shadow: 0 4px 14px rgba(6, 95, 201, 0.24);
+      transition: background .15s ease, transform .15s ease;
+    }
+    .cta:hover { background: var(--blue-hover); transform: translateY(-1px); }
+    .textlink {
+      font-weight: 650;
+      color: var(--teal-link);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+    .textlink:hover { color: var(--blue-dark); }
+    .trust-note {
+      font-size: .83rem;
+      color: var(--muted-light);
+      display: block;
+    }
+
+    /* ==========================================================================
+       SECTION 1: HERO + ILLUSTRATIVE SNAPSHOT
+       ========================================================================== */
+    .hero {
+      background:
+        radial-gradient(#cfe0f0 1px, transparent 1px),
+        linear-gradient(125deg, #fff 30%, #ebf5ff);
+      background-size: 22px 22px, 100% 100%;
+      padding: 72px 0;
+      border-bottom: 1px solid #e3edf5;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: clamp(32px, 5vw, 80px);
+    }
+    .panel {
+      background: #fff;
+      border: 1px solid var(--line-card);
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(18, 46, 76, 0.11);
+      overflow: hidden;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .hero .panel:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 24px 56px rgba(18, 46, 76, 0.14);
+    }
+    .panelhead {
+      background: var(--navy-panel);
+      color: #fff;
+      padding: 15px 22px;
+    }
+    .panelhead small {
+      color: #d8eaff;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: .76rem;
+    }
+    .inside { padding: 24px; }
+    .finding-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .hero-metric {
+      font-size: clamp(1.5rem, 2.2vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: -.03em;
+      color: var(--ink);
+      margin: 4px 0 12px;
+    }
+    .context-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 4px;
+    }
+    .context-chip {
+      background: var(--bg-soft);
+      border: 1px solid #d5e4f2;
+      color: var(--ink);
+      font-size: .82rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+    .rule { margin: 18px 0; border: 0; border-top: 1px solid #dae4ed; }
+    .rec {
+      background: #edf5ff;
+      border-left: 3px solid var(--blue);
+      border-radius: 0 8px 8px 0;
+      padding: 13px 16px;
+      margin-top: 16px;
+      font-size: .94rem;
+      color: #264159;
+    }
+    .rec p { margin-top: 4px; }
+
+    /* ==========================================================================
+       SECTION 2–4: CHALLENGE, WORKFLOW & DASHBOARD DETAIL
+       ========================================================================== */
+    .block { padding: 72px 0; }
+    .block > .lead { margin-bottom: 28px; max-width: 70ch; }
+    .context { background: var(--bg-tint); }
+    .context p { max-width: 65ch; color: var(--muted); }
+    .context p + p { margin-top: .75rem; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .moments-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      border-top: 3px solid var(--blue);
+      background: #fafcff;
+      border-radius: 0 0 12px 12px;
+      padding: 22px 20px;
+      border-right: 1px solid #e4eef7;
+      border-bottom: 1px solid #e4eef7;
+      border-left: 1px solid #e4eef7;
+    }
+    .context .card { background: #ffffff; }
+    .card h3 { margin: 8px 0 10px; }
+    .card p { color: var(--muted); font-size: .96rem; }
+    .card-why {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #e4eef7;
+      font-size: .9rem;
+      color: var(--ink);
+    }
+
+    .scope {
+      font-size: .92rem;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+
+    /* Mid-Page Conversion Bar */
+    .mid-cta {
+      margin-top: 32px;
+      background: var(--bg-tint);
+      border: 1px solid #cfe0f0;
+      border-radius: 14px;
+      padding: 22px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .mid-cta p { font-weight: 600; color: var(--ink); max-width: 56ch; }
+    .mid-cta span { display: block; font-weight: 400; font-size: .92rem; color: var(--muted); margin-top: 2px; }
+
+
+    .snapshot-stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:12px 0 18px; }
+    .snapshot-stat { background:#f7faff; border:1px solid #dce8f3; border-radius:10px; padding:13px 15px; }
+    .snapshot-stat strong { display:block; font-size:1.55rem; line-height:1.1; color:var(--ink); }
+    .snapshot-stat span { display:block; margin-top:5px; font-size:.86rem; color:var(--muted); }
+    .snapshot-stat.moderate { border-left:4px solid #e5a52f; }
+    .snapshot-stat.stable { border-left:4px solid #35a776; }
+    .queue-box { background:#f5f9ff; border:1px solid #d7e5f4; border-radius:12px; padding:16px; }
+    .queue-box h3 { margin:7px 0 12px; font-size:1.12rem; }
+    .queue-fields { display:flex; flex-wrap:wrap; gap:7px; }
+    .queue-fields span { background:#fff; border:1px solid #dce8f3; border-radius:7px; padding:6px 9px; font-size:.79rem; color:var(--muted); }
+    .flowline { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:28px; }
+    .flowstep { background:#fff; border:1px solid #dce8f3; border-radius:10px; padding:15px; text-align:center; font-weight:700; color:var(--ink); }
+    .flowstep span { display:block; color:var(--blue-dark); font-size:.75rem; margin-bottom:5px; letter-spacing:.06em; text-transform:uppercase; }
+    .detail-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:1fr; gap:20px; }
+    .detail-card { background:#fff; border:1px solid #dce8f3; border-radius:14px; padding:22px; height:100%; }
+    .detail-card h3 { margin:7px 0 12px; min-height:2.4em; }
+    .detail-card p { color:var(--muted); }
+    .detail-card p + p { margin-top:10px; }
+    .detail-label { color:var(--ink); font-size:.83rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; }
+    @media (max-width:760px) { .flowline,.detail-grid { grid-template-columns:1fr 1fr; } }
+    @media (max-width:520px) { .flowline,.detail-grid { grid-template-columns:1fr; grid-auto-rows:auto; } }
+
+
+    /* Interactive employer content vault preview */
+    .hero .grid { grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr); align-items:start; }
+    .hero .grid > div { grid-column:1; grid-row:1; }
+    .hero .grid > .fac-preview { grid-column:2; grid-row:1; }
+    .fac-preview { width:100%; border:1px solid #d5e4f2; border-radius:18px; background:#fff; box-shadow:0 16px 42px rgba(18,46,76,.1); overflow:hidden; }
+    .vault-head { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; padding:24px 28px 20px; background:linear-gradient(120deg,#f2f8ff,#fff 70%); border-bottom:1px solid var(--line); }
+    .vault-head h3 { margin:5px 0 7px; font-size:1.35rem; }
+    .vault-head p:not(.tag) { max-width:72ch; color:var(--muted); font-size:.94rem; }
+    .vault-safe { flex:none; display:inline-flex; align-items:center; gap:7px; padding:7px 11px; color:var(--ok-fg); background:var(--ok-bg); border:1px solid var(--ok-bd); border-radius:99px; font-size:.74rem; font-weight:700; }
+    .vault-safe::before { content:""; width:7px; height:7px; border-radius:50%; background:#35a776; }
+    .vault-toolbar { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:16px 24px; border-bottom:1px solid #e8eff6; }
+    .vault-tabs { display:flex; gap:8px; flex-wrap:wrap; }
+    .vault-tab { display:flex; align-items:center; gap:8px; border:1px solid #d4e2f0; border-radius:10px; background:#fff; color:var(--ink); padding:8px 13px; font:650 .86rem var(--font-sans); cursor:pointer; transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease; }
+    .vault-tab:hover { transform:translateY(-1px); border-color:var(--blue); }
+    .vault-tab[aria-pressed="true"] { color:#fff; background:var(--blue-dark); border-color:var(--blue-dark); box-shadow:0 4px 12px rgba(6,95,201,.18); }
+    .vault-tab-icon { display:inline-grid; place-items:center; width:22px; height:22px; border-radius:6px; background:#edf5ff; color:var(--blue-dark); font-size:.64rem; font-weight:800; }
+    .vault-tab[aria-pressed="true"] .vault-tab-icon { background:rgba(255,255,255,.18); color:#fff; }
+    .vault-toolbar-note { color:var(--muted-light); font-size:.78rem; }
+    .vault-workspace { display:grid; grid-template-columns:minmax(180px,.72fr) minmax(0,1.8fr); min-height:380px; }
+    .vault-files { padding:20px 18px; background:#f8fbff; border-right:1px solid #e2ebf4; }
+    .vault-files-head { display:flex; justify-content:space-between; align-items:center; margin:0 2px 12px; }
+    .vault-files-head h4 { font-size:.92rem; margin:0; }
+    .vault-count { color:var(--muted-light); font-size:.72rem; }
+    .vault-file-list { display:grid; gap:8px; }
+    .vault-file-row { display:grid; grid-template-columns:38px minmax(0,1fr); align-items:center; gap:10px; width:100%; padding:10px; text-align:left; border:1px solid #e0e9f2; border-radius:10px; background:#fff; color:var(--ink); cursor:pointer; transition:transform .17s ease,border-color .17s ease,box-shadow .17s ease; }
+    .vault-file-row:hover { transform:translateY(-1px); border-color:#a9c9ee; }
+    .vault-file-row[aria-pressed="true"] { border-color:var(--blue); box-shadow:0 0 0 2px rgba(6,104,225,.1); background:#fff; }
+    .file-indicator { display:grid; place-items:center; width:36px; height:42px; border-radius:8px; background:#eef5ff; color:var(--blue-dark); font-size:.58rem; font-weight:800; letter-spacing:.02em; }
+    .file-indicator[data-type="JPG"],.file-indicator[data-type="PNG"] { background:#e7f7f1; color:#14805a; }
+    .file-indicator[data-type="MP4"] { background:#fff0e8; color:#bf5427; }
+    .vault-file-name { display:block; font-size:.76rem; font-weight:700; line-height:1.35; overflow-wrap:anywhere; }
+    .vault-file-sub { display:block; margin-top:3px; color:var(--muted-light); font-size:.68rem; }
+    .vault-preview-pane { min-width:0; padding:20px 22px 22px; }
+    .vault-preview-top { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; margin-bottom:14px; }
+    .vault-preview-top h4 { margin:3px 0 0; font-size:1rem; overflow-wrap:anywhere; }
+    .vault-status { flex:none; padding:4px 9px; color:var(--ok-fg); background:var(--ok-bg); border:1px solid var(--ok-bd); border-radius:99px; font-size:.68rem; font-weight:700; }
+    .vault-preview-layout { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:16px; align-items:stretch; }
+    .vault-art-wrap { display:grid; place-items:center; min-height:228px; overflow:hidden; border:1px solid #e0e9f2; border-radius:13px; background:radial-gradient(circle at 20% 12%,#f3f8ff,transparent 38%),#f6f9fc; }
+    .vault-preview-art { width:100%; height:100%; min-height:228px; display:grid; place-items:center; padding:18px; }
+    .vault-preview-art.is-entering { animation:vaultIn .28s ease both; }
+    @keyframes vaultIn { from { opacity:.4; transform:translateY(6px) scale(.99); } to { opacity:1; transform:translateY(0) scale(1); } }
+    .doc-sheet { position:relative; width:min(178px,82%); min-height:188px; padding:20px 17px; border:1px solid #d8e1eb; border-radius:5px; background:#fff; box-shadow:0 10px 24px rgba(29,61,91,.14); transform:rotate(-2deg); }
+    .doc-brand { color:var(--blue-dark); font-size:.58rem; font-weight:800; letter-spacing:.08em; }
+    .doc-sheet small { display:block; margin-top:19px; color:#7790a8; font-size:.48rem; font-weight:700; letter-spacing:.1em; }
+    .doc-sheet h5 { margin:7px 0 13px; color:#153d65; font-size:.88rem; line-height:1.2; }
+    .doc-line { height:4px; margin-top:7px; border-radius:5px; background:#e4edf5; }
+    .doc-line.short { width:62%; }
+    .doc-stamp { position:absolute; right:12px; bottom:13px; padding:4px 6px; border:1px solid #b8e2d1; border-radius:4px; color:#16805a; font-size:.43rem; font-weight:800; letter-spacing:.07em; }
+    .culture-art { position:relative; width:100%; max-width:300px; height:190px; overflow:hidden; border-radius:10px; background:linear-gradient(155deg,#bfe9f4 0 48%,#e6f4dc 48% 68%,#8fc99c 68% 100%); box-shadow:0 8px 20px rgba(18,46,76,.13); }
+    .culture-sun { position:absolute; top:20px; right:28px; width:35px; height:35px; border-radius:50%; background:#ffd67a; box-shadow:0 0 0 10px rgba(255,214,122,.2); }
+    .culture-building { position:absolute; left:12%; bottom:26px; width:55%; height:89px; border-radius:7px 7px 0 0; background:#f6fbff; box-shadow:inset 0 -9px #d9e8f1; }
+    .culture-building::before { content:""; position:absolute; left:13px; right:13px; top:18px; height:29px; background:repeating-linear-gradient(90deg,#6ca6d8 0 20px,#edf6ff 20px 28px); border-radius:3px; }
+    .culture-building::after { content:""; position:absolute; left:42%; bottom:0; width:25px; height:44px; border-radius:12px 12px 0 0; background:#9ac7df; }
+    .culture-person { position:absolute; right:17%; bottom:23px; width:22px; height:53px; border-radius:14px 14px 4px 4px; background:#ef9d70; }
+    .culture-person::before { content:""; position:absolute; left:3px; top:-15px; width:16px; height:16px; border-radius:50%; background:#bd7958; }
+    .culture-person::after { content:""; position:absolute; left:-11px; top:22px; width:44px; height:7px; border-radius:8px; background:#ef9d70; transform:rotate(-18deg); }
+    .culture-label { position:absolute; left:13px; bottom:10px; color:#fff; font-size:.53rem; font-weight:800; letter-spacing:.12em; text-shadow:0 1px 4px rgba(20,53,76,.5); }
+    .video-poster { position:relative; display:grid; place-items:center; width:100%; max-width:300px; height:190px; overflow:hidden; border-radius:10px; background:linear-gradient(135deg,#102d50,#1767a1 58%,#5aa4cb); box-shadow:0 8px 20px rgba(18,46,76,.16); }
+    .video-poster::before,.video-poster::after { content:""; position:absolute; border-radius:50%; background:rgba(255,255,255,.12); }
+    .video-poster::before { width:190px; height:190px; right:-55px; top:-65px; }
+    .video-poster::after { width:150px; height:150px; left:-55px; bottom:-85px; }
+    .video-screen { position:absolute; inset:22px 25px; border:1px solid rgba(255,255,255,.36); border-radius:8px; background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.02)); }
+    .video-screen::before { content:"CONNECT EC"; position:absolute; top:16px; left:16px; color:#fff; font-size:.56rem; font-weight:800; letter-spacing:.13em; }
+    .video-screen::after { content:"WELCOME"; position:absolute; left:16px; bottom:15px; color:#fff; font-size:.9rem; font-weight:800; letter-spacing:.07em; }
+    .video-play { z-index:1; display:grid; place-items:center; width:48px; height:48px; padding-left:3px; border:1px solid rgba(255,255,255,.65); border-radius:50%; background:rgba(255,255,255,.9); color:var(--blue-dark); font-size:1rem; box-shadow:0 4px 16px rgba(0,0,0,.18); }
+    .vault-copy { display:flex; flex-direction:column; align-items:flex-start; }
+    .vault-copy h5 { margin:0 0 8px; font-size:1.04rem; color:var(--ink); }
+    .vault-copy p { color:var(--muted); font-size:.88rem; }
+    .vault-copy p + p { margin-top:9px; }
+    .vault-copy strong { color:var(--ink); }
+    .vault-meta-row { display:flex; flex-wrap:wrap; gap:6px; margin:14px 0 12px; }
+    .vault-meta-chip { display:inline-flex; align-items:center; gap:5px; padding:4px 7px; border:1px solid #e0e9f2; border-radius:6px; background:#fbfdff; color:var(--muted); font-size:.68rem; font-weight:650; }
+    .vault-meta-chip .meta-dot { width:6px; height:6px; border-radius:50%; background:#3ca879; }
+    .vault-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:auto; padding-top:4px; }
+    .vault-action { display:inline-flex; align-items:center; gap:7px; border:1px solid #cbdced; border-radius:8px; padding:8px 11px; background:#fff; color:var(--blue-dark); font:650 .78rem var(--font-sans); cursor:pointer; transition:background .16s ease,border-color .16s ease,transform .16s ease; }
+    .vault-action:hover { background:#f1f7ff; border-color:var(--blue); transform:translateY(-1px); }
+    .vault-action.primary { background:var(--blue-dark); border-color:var(--blue-dark); color:#fff; }
+    .vault-action.primary:hover { background:var(--blue-hover); }
+    .vault-details { margin-top:12px; padding:11px 12px; border:1px solid #dfe9f2; border-radius:9px; background:#f8fbff; color:var(--muted); font-size:.76rem; animation:vaultIn .2s ease both; }
+    .vault-preview-note { padding:0 28px 17px; color:var(--muted-light); font-size:.76rem; }
+    .vault-dialog { width:min(620px,calc(100% - 28px)); max-height:90vh; padding:0; border:1px solid #cbdced; border-radius:16px; color:var(--ink); box-shadow:0 24px 80px rgba(13,39,66,.3); }
+    .vault-dialog::backdrop { background:rgba(11,33,56,.56); backdrop-filter:blur(3px); }
+    .vault-dialog-head { display:flex; align-items:center; justify-content:space-between; padding:15px 18px; border-bottom:1px solid #e1eaf3; }
+    .vault-dialog-head h4 { margin:0; font-size:1rem; }
+    .vault-dialog-close { width:34px; height:34px; border:1px solid #d5e2ee; border-radius:8px; background:#fff; color:var(--ink); font-size:1.15rem; cursor:pointer; }
+    .vault-dialog-body { display:grid; place-items:center; min-height:290px; padding:22px; background:#f6f9fc; }
+    .vault-dialog-body .vault-preview-art { min-height:270px; }
+    .vault-dialog-note { padding:0 20px 18px; color:var(--muted-light); font-size:.78rem; }
+    @media(max-width:1050px) { .hero .grid { grid-template-columns:1fr; } .hero .grid > div,.hero .grid > .fac-preview { grid-column:1; grid-row:auto; } .vault-workspace { grid-template-columns:1fr; } .vault-files { border-right:0; border-bottom:1px solid #e2ebf4; } .vault-file-list { grid-template-columns:1fr 1fr; } }
+    @media(max-width:600px) { .vault-head { padding:20px; } .vault-safe { display:none; } .vault-toolbar { align-items:flex-start; flex-direction:column; padding:14px 18px; } .vault-files,.vault-preview-pane { padding:17px; } .vault-file-list { grid-template-columns:1fr; } .vault-preview-layout { grid-template-columns:1fr; } .vault-art-wrap { min-height:210px; } .vault-preview-art { min-height:210px; } .vault-preview-note { padding:0 18px 15px; } }
+    @media(prefers-reduced-motion:reduce) { .vault-preview-art.is-entering,.vault-details { animation:none; } .vault-tab,.vault-file-row,.vault-action { transition:none; } }
+
+    /* ==========================================================================
+       SECTION 6: EMPLOYER SUITE CROSS-NAVIGATION
+       ========================================================================== */
+    .suite-bar {
+      background: var(--bg-tint);
+      border-top: 1px solid var(--line);
+      padding: 48px 0;
+    }
+    .suite-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .suite-head h3 { font-size: 1.2rem; }
+    .suite-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .suite-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid #c9dced;
+      border-radius: 99px;
+      padding: 9px 16px;
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      transition: border-color .15s ease, background .15s ease, color .15s ease;
+    }
+    .suite-pill:hover {
+      border-color: var(--blue);
+      color: var(--blue-dark);
+      background: #f5f9ff;
+    }
+    .suite-pill.active {
+      background: var(--navy-panel);
+      border-color: var(--navy-panel);
+      color: #fff;
+    }
+    .suite-pill small {
+      font-size: .76rem;
+      font-weight: 500;
+      opacity: .78;
+    }
+
+    /* ==========================================================================
+       SECTION 7: DARK CLOSING CTA BANNER & SHARED FOOTER
+       ========================================================================== */
+    .end { background: var(--navy); color: #fff; }
+    .end .tag { color: #afd2ff; }
+    .end p { color: #dbe9f8; max-width: 60ch; }
+    .end p + p { margin-top: .75rem; }
+    .end .actions { margin-top: 26px; }
+    .end .textlink { color: #afd2ff; }
+    .end .textlink:hover { color: #fff; }
+    .end .trust-note { color: #9ec0e6; }
+
+    footer {
+      background: var(--navy-deep);
+      color: #a3bdd6;
+      border-top: 1px solid #1b3b5e;
+      padding: 42px 0 32px;
+      font-size: .9rem;
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #1b3b5e;
+    }
+    .footer-brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -.04em;
+      color: #fff;
+      text-decoration: none;
+    }
+    .footer-brand span { color: #5ca4ff; }
+    .footer-contact { margin-top: 8px; font-size: .88rem; color: var(--inverse-muted); }
+    .footer-contact a { text-decoration: none; }
+    .footer-contact a:hover { text-decoration: underline; color: #fff; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-links a { text-decoration: none; color: var(--inverse-muted); font-weight: 500; }
+    .footer-links a:hover { color: #fff; text-decoration: underline; }
+    .footer-bottom { padding-top: 20px; font-size: .82rem; color: #88a7c4; line-height: 1.55; }
+    .footer-legal { margin-top: 8px; font-size: .78rem; color: #6f90b0; }
+
+    :focus-visible { outline: 3px solid #f09523; outline-offset: 3px; }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+    }
+    @media (max-width: 850px) {
+      .grid, .cards { grid-template-columns: 1fr; }
+      .hero, .block { padding: 48px 0; }
+      .inside { padding: 20px; }
+      .panelhead { padding: 14px 18px; }
+    }
+    @media (max-width: 680px) {
+      .nav-links { gap: 14px; font-size: .92rem; }
+    }
+  
+:root{--navy:#0e1c32;--navy-panel:#132440;--navy-deep:#0b2138;--font-sans:"IBM Plex Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--bg-tint:#f5f9ff;--bg-soft:#f5f9ff;--ink:#0e1c32;--blue-dark:#0758ad}
+h1,h2,h3,.brand,.footer-brand,.panelhead strong{font-family:"Exo 2",system-ui,sans-serif}
+h1,h2,h3{letter-spacing:-.04em}
+header{background:rgba(255,255,255,.94);box-shadow:0 1px 0 rgba(12,34,58,.02)}
+.brand{color:#0668e1;font-size:1.5rem}.brand span{color:#0668e1}
+.btn-nav-cta,.cta{background:#0668e1}.btn-nav-cta:hover,.cta:hover{background:#0054ba}
+.hero{background:radial-gradient(ellipse at 87% 20%,#dcecff,transparent 40%),linear-gradient(135deg,#fff 22%,#f5f9ff 100%);padding:clamp(72px,8vw,104px) 0}
+.hero .eyebrow-pill{border-radius:6px;background:#eaf3ff}
+.panel{border:1px solid #b9d2ec;border-radius:21px;box-shadow:0 22px 58px rgba(17,40,69,.14)}
+.panelhead{background:linear-gradient(145deg,#132440,#0f1d33);padding:17px 23px}
+.hero .panel .inside{padding:23px}
+.cal-demo-range{accent-color:#0668e1;min-height:24px}
+.cal-demo-result{min-height:87px}
+.cal-demo-results{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cal-demo-result.recommendation{grid-column:1/-1;min-height:76px}
+.cal-demo-result b:not(.cal-demo-status){font:800 1.5rem/1.2 "Exo 2",sans-serif;color:#0758ad}
+.cal-demo-result span{font-size:.75rem}
+.cal-demo-progress{margin:18px 0 10px}
+.cal-demo-progress-head{display:flex;justify-content:space-between;gap:10px;font-size:.78rem;font-weight:700;color:#385876}
+.cal-demo-progress-track{height:10px;background:#e2edf9;border-radius:999px;overflow:hidden;margin-top:8px}
+.cal-demo-progress-fill{width:40%;height:100%;background:#0668e1;border-radius:999px;transition:width .15s}
+.cal-demo-progress-foot{display:flex;justify-content:space-between;font-size:.7rem;color:#647990;margin-top:5px}
+.cal-demo-focus{display:flex;gap:10px;align-items:flex-start;margin-top:13px;padding:13px 14px;background:#edf5ff;border-left:3px solid #0668e1;border-radius:0 9px 9px 0}
+.cal-demo-focus strong{font-size:.83rem;display:block;color:#183c60}
+.cal-demo-focus p{font-size:.78rem;color:#425d79;line-height:1.5;margin:2px 0 0}
+.cal-demo-foot{font-size:.72rem;line-height:1.6;margin-top:13px}
+.block{padding:clamp(65px,7vw,95px) 0}
+.context{background:#f5f9ff}
+.card{border:1px solid #dce7f4;border-radius:16px;background:#fff;box-shadow:0 8px 26px rgba(16,40,64,.045);padding:26px}
+.card h3{font-family:"Exo 2",sans-serif;font-size:1.4rem}
+#deep-dive details{border-color:#dce7f4}
+#deep-dive details[open]{background:#f6faff}
+#deep-dive summary{grid-template-columns:minmax(135px,22%) 1fr auto auto}
+#deep-dive .lead{margin:0 0 26px}
+.mid-cta{background:#edf5ff;border-color:#d6e7ff}
+.suite-bar{background:#f5f9ff}
+.end{background:radial-gradient(circle at 15% 20%,#203e65,transparent 40%),#0e1c32}
+.end .wrap{max-width:900px;text-align:center}
+.end p{margin-left:auto;margin-right:auto}
+.end .actions{justify-content:center}
+.end h2{font-size:clamp(2.2rem,4.7vw,3.6rem)}
+.end .cta{box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.end .end-divider{height:1px;width:min(440px,80%);margin:27px auto 22px;background:linear-gradient(90deg,transparent,#4c698a,transparent)}
+.end .end-principle{font:800 clamp(1.35rem,2.5vw,2.1rem)/1.18 "Exo 2",sans-serif;color:#8fc5ff;margin-bottom:0}
+.end .trust-note a{color:#c8e2ff}
+footer{background:#0b2138}
+@media(max-width:960px){.nav-links{display:flex;flex-wrap:wrap;gap:12px}.nav-auth{display:flex}}
+@media(max-width:680px){nav.wrap{flex-wrap:wrap;padding:12px 0;gap:8px}.nav-links{order:3;width:100%;justify-content:flex-start;font-size:.8rem;gap:12px}.nav-link{font-size:.81rem}.nav-auth{margin-left:auto}.btn-outline,.btn-nav-cta{padding:7px 10px;font-size:.77rem}#deep-dive summary{grid-template-columns:1fr auto}.hero{padding:52px 0}.cal-demo-panel .inside{padding:17px}.cal-demo-results{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.cal-demo-progress-fill{transition:none}}
+
+
+
+/* Facilitator-specific: preserve vault interactions and use shared Employer system */
+.hero .grid{grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);gap:clamp(28px,4vw,55px)}
+.hero .grid>div:last-child{grid-column:1;grid-row:1}
+.hero .grid>.fac-preview{grid-column:2;grid-row:1;min-width:0}
+.fac-preview{border-color:#bed7f1;border-radius:21px;box-shadow:0 22px 58px rgba(17,40,69,.14)}
+.vault-head{background:linear-gradient(135deg,#152945,#0f1d33);color:#fff;border-color:#284365;padding:19px 20px}
+.vault-head h3{font-family:'Exo 2',sans-serif;font-size:1.25rem;color:#fff}
+.vault-head .tag{color:#8fc5ff}.vault-head p:not(.tag){color:#d1e2f5;font-size:.82rem;line-height:1.5}
+.vault-safe{background:#203f63!important;color:#e8f5ff!important;border-color:#416891!important;white-space:nowrap}
+.vault-toolbar{padding:14px 18px}
+.vault-workspace{grid-template-columns:minmax(130px,.77fr) minmax(0,1.3fr);min-height:350px}
+.vault-files{padding:15px}.vault-preview-pane{padding:15px}.vault-file-list{gap:8px}
+.vault-preview-layout{gap:11px}.vault-art-wrap,.vault-preview-art{min-height:175px}
+.vault-preview-note{line-height:1.5}
+.block{padding:clamp(65px,7vw,95px) 0}
+.context{background:#f5f9ff}
+.card{border:1px solid #dce7f4;border-radius:16px;background:#fff;box-shadow:0 8px 26px rgba(16,40,64,.045);padding:26px}
+.card h3{font-family:'Exo 2',sans-serif;font-size:1.4rem}
+#dashboard .lead{max-width:830px}
+.end{background:radial-gradient(circle at 15% 20%,#203e65,transparent 40%),#0e1c32}
+.end .wrap{max-width:900px;text-align:center}
+.end p{margin-left:auto;margin-right:auto}.end .actions{justify-content:center}
+.end h2{font-size:clamp(2.2rem,4.7vw,3.6rem)}
+.end .end-divider{height:1px;width:min(440px,80%);margin:27px auto 22px;background:linear-gradient(90deg,transparent,#4c698a,transparent)}
+.end .end-principle{font:800 clamp(1.35rem,2.5vw,2.1rem)/1.18 'Exo 2',sans-serif;color:#8fc5ff;margin-bottom:0}
+.end .tag{color:#9ac9ff}
+footer{background:#0b2138}
+@media(max-width:1100px){.hero .grid{grid-template-columns:1fr}.hero .grid>div:last-child,.hero .grid>.fac-preview{grid-column:1;grid-row:auto}.hero .grid>div:last-child{order:0}.hero .grid>.fac-preview{order:1}.vault-workspace{grid-template-columns:minmax(165px,.75fr) minmax(0,1.5fr)}}
+@media(max-width:680px){.hero{padding:52px 0}.vault-workspace{grid-template-columns:1fr}.vault-head{padding:18px}.vault-toolbar{padding:13px}.vault-files,.vault-preview-pane{padding:15px}.vault-preview-layout{grid-template-columns:1fr}.vault-file-list{grid-template-columns:1fr}.vault-art-wrap,.vault-preview-art{min-height:185px}}
+</style>
+</head>
+<body>
+<!-- ========================================================================
+       SHARED HEADER
+       ======================================================================== -->
+<header>
+<nav aria-label="Primary" class="wrap">
+<a class="brand" href="https://connectec.app/">Connect EC®</a>
+<div class="nav-links">
+<a class="nav-link" href="https://connectec.app/">Home</a>
+<a aria-current="page" class="nav-link active" href="https://connectec.app/employer-alignment-system">Employers</a>
+<a class="nav-link" href="https://connectec.app/recruiter-alignment-system">Recruiters</a>
+<a class="nav-link" href="https://connectec.app/candidate-alignment-system">Candidates</a>
+<a class="nav-link" href="https://connectec.app/hiring-platform-pricing">Pricing</a>
+</div>
+<div class="nav-auth">
+<a class="btn-outline" href="https://employer.connectec.app/login">Log in</a>
+<a class="btn-nav-cta" href="https://employer.connectec.app/register">Register</a>
+</div>
+</nav>
+</header>
+<main>
+<!-- SECTION 1: HERO AND DASHBOARD SNAPSHOT -->
+<section class="hero">
+<div class="wrap grid">
+<section aria-labelledby="vault-widget-title" class="fac-preview" id="facilitator-preview">
+<div class="vault-head">
+<div><p class="tag">Easy Facilitator · Interactive preview</p><h3 id="vault-widget-title">Employer Content Vaults</h3><p>Explore how approved employer content supports relevant recruiter-led communication during the joining window.</p></div>
+<span class="vault-safe">Employer-approved content</span>
+</div>
+<div class="vault-toolbar">
+<div aria-label="Choose an employer content vault" class="vault-tabs" role="group">
+<button aria-pressed="true" class="vault-tab" data-vault="doc" id="vault-tab-doc" type="button"><span class="vault-tab-icon">DOC</span>Documents</button>
+<button aria-pressed="false" class="vault-tab" data-vault="pix" id="vault-tab-pix" type="button"><span class="vault-tab-icon">PIX</span>Images</button>
+<button aria-pressed="false" class="vault-tab" data-vault="vid" id="vault-tab-vid" type="button"><span class="vault-tab-icon">VID</span>Videos</button>
+</div>
+<span class="vault-toolbar-note">Illustrative files · Preview the vault experience</span>
+</div>
+<div class="vault-workspace" id="vault-panel">
+<aside aria-label="Sample vault files" class="vault-files">
+<div class="vault-files-head"><h4 id="vault-list-title">Recently added</h4><span class="vault-count" id="vault-count">2 sample files</span></div>
+<div class="vault-file-list" id="vault-file-list"></div>
+</aside>
+<div aria-live="polite" class="vault-preview-pane">
+<div class="vault-preview-top"><div><p class="tag" id="vault-category">DOC Vault · Joining information</p><h4 id="vault-file-title">Joining_Guide_Sample.pdf</h4></div><span class="vault-status">Approved sample</span></div>
+<div class="vault-preview-layout">
+<div class="vault-art-wrap"><div aria-hidden="true" class="vault-preview-art" id="vault-art"></div></div>
+<div class="vault-copy" id="vault-copy"></div>
+</div>
+<div class="vault-details" hidden="" id="vault-details"></div>
+</div>
+</div>
+<p class="vault-preview-note">File names, previews, formats, sizes and added dates are illustrative. The buttons demonstrate preview interactions; they do not share or send files.</p>
+</section>
+<dialog aria-labelledby="vault-dialog-title" class="vault-dialog" id="vault-dialog">
+<div class="vault-dialog-head"><h4 id="vault-dialog-title">Sample file preview</h4><button aria-label="Close preview" class="vault-dialog-close" type="button">×</button></div>
+<div class="vault-dialog-body"><div aria-hidden="true" class="vault-preview-art" id="vault-dialog-art"></div></div>
+<p class="vault-dialog-note">Illustrative preview only · The file shown is a sample representation.</p>
+</dialog>
+<div>
+<span class="eyebrow-pill">Easy Facilitator · Facilitation Alignment for Employers</span>
+<h1>Offer-to-Joining,<br/><span class="blue">Aligned.</span></h1>
+<p class="lead">Keep employer-approved content, recruiter ownership and candidate communication connected from offer acceptance to joining.</p>
+<p class="lead" style="margin-top:.65rem">Easy Facilitator equips recruiters with relevant documents, images and videos for candidate engagement, while employers retain visibility into post-offer priorities and joining transitions.</p>
+<div class="actions">
+<a class="cta" href="https://employer.connectec.app/register">Create an Employer Account</a>
+<a class="textlink" href="#how">Explore facilitation in action →</a>
+</div>
+<small class="trust-note">Free account registration · Feature access depends on your plan.</small>
+</div>
+</div>
+</section>
+<!-- SECTION 2: THE COMMITMENT CHALLENGE -->
+<section class="block context">
+<div class="wrap grid">
+<div><p class="tag">The commitment challenge</p><h2>The offer is accepted.<br/>The transition is still active.</h2></div>
+<div>
+<p class="lead">Acceptance records a decision at one point in time. The joining date may still be days or weeks away, while questions, circumstances and engagement continue to change.</p>
+<p>When the offer status stays accepted but candidate questions, recruiter follow-up and joining conditions change, the transition needs active coordination. Easy Facilitator supports recruiter-led engagement with approved employer content and clear ownership.</p>
+</div>
+</div>
+</section>
+<!-- SECTION 3: HOW FACILITATION ALIGNMENT WORKS -->
+<section class="block wrap" id="how">
+<p class="tag">Facilitation Alignment</p>
+<h2>Equip Recruiters. Sustain Engagement. Support Joining.</h2>
+<p class="lead">Keep the accepted offer connected to relevant employer communication, focused recruiter follow-up and the joining commitment throughout the post-offer window.</p>
+<div class="cards">
+<article class="card"><p class="tag">01 · Read</p><h3>Review the joining context</h3><p>Review accepted offers, joining dates and the recruiter responsible for the transition.</p></article>
+<article class="card"><p class="tag">02 · Prioritize</p><h3>Prioritize relevant follow-up</h3><p>Consider active-offer risk signals and approaching joining dates to decide which candidates need a timely conversation.</p></article>
+<article class="card"><p class="tag">03 · Equip</p><h3>Equip recruiter communication</h3><p>Make employer-approved documents, workplace images and videos available to support relevant recruiter-led communication.</p></article>
+</div>
+</section>
+<!-- SECTION 4: WHAT THE DASHBOARD REVEALS -->
+<section class="block context" id="dashboard">
+<div class="wrap">
+<p class="tag">What the Dashboard Reveals</p>
+<h2>Four Views. One Connected Post-Offer Picture.</h2>
+<p class="lead" style="margin-bottom:28px">Each view connects a practical follow-up need to the information and resources available to the employer and recruiter.</p>
+<div class="detail-grid">
+<article class="detail-card">
+<p class="tag">Offer Risk Distribution</p>
+<h3>Where should attention be concentrated?</h3>
+<p class="detail-label">Makes visible</p>
+<p>Active offers grouped by recorded risk levels, providing context for post-offer attention.</p>
+<p class="detail-label">Enables</p>
+<p>Focus post-offer attention on current exposure instead of treating every accepted candidate alike.</p>
+</article>
+<article class="detail-card">
+<p class="tag">Early Intervention Queue</p>
+<h3>Which joining windows need attention?</h3>
+<p class="detail-label">Makes visible</p>
+<p>Candidates approaching joining, time remaining, offered date, joining date and assigned recruiter.</p>
+<p class="detail-label">Enables</p>
+<p>Prioritize transitions where timely recruiter action still fits within the available joining window.</p>
+</article>
+<article class="detail-card">
+<p class="tag">Recruiter Ownership</p>
+<h3>Who is responsible for follow-up?</h3>
+<p class="detail-label">Makes visible</p>
+<p>The recruiter assigned to each candidate alongside the candidate’s joining context and transition details.</p>
+<p class="detail-label">Enables</p>
+<p>Keep responsibility connected to each transition and direct leadership attention where support is needed.</p>
+</article>
+<article class="detail-card">
+<p class="tag">Content Vaults</p>
+<h3>What can recruiters use to continue engagement?</h3>
+<p class="detail-label">Makes visible</p>
+<p>DOC, PIX and VID vaults, along with recent file names and the dates they were added.</p>
+<p class="detail-label">Enables</p>
+<p>Find approved content for recruiter-led communication in one employer-controlled location.</p>
+</article>
+</div>
+</div>
+</section>
+<!-- SECTION 5: SHARED EMPLOYER CONTENT -->
+<section class="block wrap" id="shared-content">
+<p class="tag">Shared Employer Content</p>
+<h2>Approved Employer Content. Relevant Recruiter Follow-Through.</h2>
+<div class="cards">
+<article class="card">
+<p class="tag">DOC Vault</p>
+<h3>Documents for the joining window</h3>
+<p>Employer-uploaded documents recruiters can share with candidates during or after the offer stage.</p>
+</article>
+<article class="card">
+<p class="tag">PIX Vault</p>
+<h3>Workplace and culture imagery</h3>
+<p>Organize approved workplace, team and culture imagery that helps candidates build familiarity with the employer.</p>
+</article>
+<article class="card">
+<p class="tag">VID Vault</p>
+<h3>Video for richer context</h3>
+<p>Provide leadership, culture, workplace or onboarding videos that can support richer post-offer communication.</p>
+</article>
+</div>
+<p class="scope">Vault content supports recruiter-led engagement. The value comes from choosing content relevant to the candidate and the transition—not from sending more material indiscriminately.</p>
+</section>
+<!-- ======================================================================
+         SECTION 6: EMPLOYER SUITE CROSS-NAVIGATION
+         ====================================================================== -->
+<section aria-label="Employer Alignment System solutions" class="suite-bar">
+<div class="wrap">
+<div class="suite-head">
+<div>
+<p class="tag">Connect EC® · Employer Alignment System</p>
+<h3>Seven connected solutions across your hiring lifecycle</h3>
+</div>
+<a class="textlink" href="https://connectec.app/employer-alignment-system">Explore full system overview →</a>
+</div>
+<div class="suite-grid">
+<a class="suite-pill" href="https://connectec.app/solutions/employer-alignment-system/improve-hiring-target-achievement">Easy Calibrator <small>· Targets</small></a>
+<a class="suite-pill" href="https://connectec.app/solutions/employer-alignment-system/analyze-hiring-workload-and-velocity">Easy Explorer <small>· Conditions</small></a>
+<a class="suite-pill" href="https://connectec.app/solutions/employer-alignment-system/track-hiring-progress-and-bottlenecks">Easy Role Tracker <small>· Momentum</small></a>
+<a class="suite-pill" href="https://connectec.app/solutions/employer-alignment-system/standardize-hiring-communication">Easy Evaluator <small>· Feedback</small></a>
+<a class="suite-pill" href="https://connectec.app/solutions/employer-alignment-system/identify-hiring-misalignment-signals">Easy Navigator <small>· Declines</small></a>
+<a class="suite-pill" href="https://connectec.app/solutions/employer-alignment-system/predict-hiring-drop-offs-early">Easy Predictor <small>· Risk Window</small></a>
+<a class="suite-pill active" href="https://connectec.app/solutions/employer-alignment-system/improve-offer-acceptance-to-joining">Easy Facilitator <small>· Offer-to-Join</small></a>
+</div>
+</div>
+</section>
+<!-- ======================================================================
+         SECTION 7: DARK CLOSING CTA BANNER
+         ====================================================================== -->
+<section class="block end"><div class="wrap"><p class="tag">FACILITATION ALIGNMENT · EASY FACILITATOR</p><h2>Keep the Joining Journey Connected.</h2><p>Give recruiters approved content to address candidate questions, sustain relevant communication and support the transition from acceptance to Day One.</p><div class="end-divider"></div><p class="end-principle">Equip the Conversation. Protect the Transition.</p><div class="actions"><a class="cta" href="https://employer.connectec.app/register">Create an Employer Account</a><a class="textlink" href="https://connectec.app/employer-alignment-system">Explore all seven Employer solutions →</a></div><small class="trust-note">Free account registration · Feature access depends on your plan.</small></div></section>
+</main>
+<!-- ========================================================================
+       SHARED FOOTER (Aligned with connectec.app)
+       ======================================================================== -->
+<footer>
+<div class="wrap">
+<div class="footer-top">
+<div>
+<a class="footer-brand" href="https://connectec.app/">Connect <span>EC</span><sup class="mini">®</sup></a>
+<p class="footer-contact">
+            Phone: <a href="tel:+919499045851">+91 9499045851</a> · Email: <a href="mailto:hello@connectec.app">hello@connectec.app</a>
+</p>
+</div>
+<div class="footer-links">
+<a href="https://connectec.app/employer-alignment-system">Employer solutions</a>
+<a href="https://connectec.app/hiring-platform-pricing">Pricing</a>
+<a href="https://connectec.app/about">About us</a>
+<a href="https://connectec.app/terms">Terms &amp; Conditions</a>
+<a href="https://connectec.app/privacy">Privacy Policy</a>
+</div>
+</div>
+<div class="footer-bottom">
+<p>Connect EC® · The Hiring Alignment System™ · A product of Primethic Private Limited. © 2026 Primethic Private Limited.</p>
+<p class="footer-legal">Alignment Continuity, the Theory of Alignment Continuity, and the proprietary Alignment Architecture—as expressed and implemented through the original definitions, frameworks, models, methodologies, assessment logic, visual representations, and associated content presented on this website—were developed by Primethic Private Limited. Unauthorized reproduction, adaptation, distribution, or commercial exploitation of these protected materials is prohibited.</p>
+</div>
+</div>
+</footer>
+<script>
+  (() => {
+    const vaultData = {
+      doc: {
+        label: 'DOC Vault', category: 'Joining information', description: 'Employer-uploaded documents recruiters can share with candidates during or after the offer stage.', emphasis: 'Give recruiters approved content that sustains meaningful candidate interaction throughout the joining window.',
+        files: [
+          { name:'Joining_Guide_Sample.pdf', type:'PDF', size:'1.8 MB', added:'Added 2 days ago', title:'Joining information', details:'A sample document preview for employer-provided joining guidance.', art:'doc' },
+          { name:'Offer_Overview_Sample.pdf', type:'PDF', size:'940 KB', added:'Added 5 days ago', title:'Offer overview', details:'A sample document preview for clear offer-stage information.', art:'doc' }
+        ]
+      },
+      pix: {
+        label:'PIX Vault', category:'Sample preview', title:'Workplace imagery', description:'Approved workplace, team and culture imagery for recruiter-led candidate communication.',
+        files:[
+          { name:'Workplace_Overview_Sample.jpg', type:'JPG', size:'3.2 MB', added:'Added yesterday', title:'Workplace overview', details:'A sample image preview introducing the workplace and its environment.', art:'pix' },
+          { name:'Team_Culture_Sample.png', type:'PNG', size:'2.4 MB', added:'Added 4 days ago', title:'Team and culture', details:'A sample image preview for employer culture and team context.', art:'pix' }
+        ]
+      },
+      vid: {
+        label:'VID Vault', category:'Sample preview', title:'Employer video', description:'Approved leadership, culture or onboarding videos available to recruiters.',
+        files:[
+          { name:'Welcome_to_Our_Team_Sample.mp4', type:'MP4', size:'24 MB', added:'Added 3 days ago', title:'Welcome to our team', details:'A sample video poster for employer welcome or onboarding content.', art:'vid' },
+          { name:'Leadership_Message_Sample.mp4', type:'MP4', size:'31 MB', added:'Added 6 days ago', title:'A message from leadership', details:'A sample video poster for leadership context recruiters may share.', art:'vid' }
+        ]
+      }
+    };
+    let activeVault = 'doc';
+    let activeFileIndex = 0;
+    const list = document.getElementById('vault-file-list');
+    const details = document.getElementById('vault-details');
+    const artNode = document.getElementById('vault-art');
+    const dialog = document.getElementById('vault-dialog');
+    const artMarkup = (type,title='Joining information') => {
+      if (type === 'pix') return '<div class="culture-art"><span class="culture-sun"></span><span class="culture-building"></span><span class="culture-person"></span><span class="culture-label">TEAM · WORKPLACE · CULTURE</span></div>';
+      if (type === 'vid') return '<div class="video-poster"><span class="video-screen"></span><span class="video-play">▶</span></div>';
+      return `<div class="doc-sheet"><span class="doc-brand">CONNECT EC®</span><small>OFFER-TO-JOINING RESOURCE</small><h5>${title}</h5><div class="doc-line"></div><div class="doc-line"></div><div class="doc-line short"></div><div class="doc-line"></div><div class="doc-line short"></div><span class="doc-stamp">APPROVED SAMPLE</span></div>`;
+    };
+    function render() {
+      const vault = vaultData[activeVault];
+      const file = vault.files[activeFileIndex];
+      document.querySelectorAll('.vault-tab').forEach(tab => {
+        const selected = tab.dataset.vault === activeVault;
+        tab.setAttribute('aria-pressed', String(selected));
+      });
+      document.getElementById('vault-category').textContent = `${vault.label} · ${vault.category}`;
+      document.getElementById('vault-file-title').textContent = file.name;
+      document.getElementById('vault-count').textContent = `${vault.files.length} sample files`;
+      list.innerHTML = vault.files.map((item,index) => `<button class="vault-file-row" type="button" data-file-index="${index}" aria-pressed="${index === activeFileIndex}"><span class="file-indicator" data-type="${item.type}">${item.type}</span><span><span class="vault-file-name">${item.name}</span><span class="vault-file-sub">${item.added}</span></span></button>`).join('');
+      list.querySelectorAll('.vault-file-row').forEach(button => button.addEventListener('click', () => { activeFileIndex = Number(button.dataset.fileIndex); details.hidden = true; render(); }));
+      artNode.classList.remove('is-entering');
+      artNode.innerHTML = artMarkup(file.art,file.title);
+      void artNode.offsetWidth;
+      artNode.classList.add('is-entering');
+      document.getElementById('vault-copy').innerHTML = `${vault.title ? `<h5>${vault.title}</h5>` : ''}<p>${vault.description}</p>${vault.emphasis ? `<p><strong>${vault.emphasis}</strong></p>` : ''}<div class="vault-meta-row"><span class="vault-meta-chip"><span class="meta-dot"></span>Approved sample</span><span class="vault-meta-chip">${file.type}</span><span class="vault-meta-chip">${file.size}</span><span class="vault-meta-chip">${file.added}</span></div><div class="vault-actions"><button class="vault-action primary" type="button" id="vault-open-preview">◉ &nbsp; Preview file</button><button class="vault-action" type="button" id="vault-toggle-details" aria-expanded="false">ⓘ &nbsp; File details</button></div>`;
+      details.innerHTML = `<strong>${file.name}</strong><br>${file.details}<br>Format: ${file.type} · Size: ${file.size} · ${file.added} · Sample status: approved`;
+      document.getElementById('vault-toggle-details').addEventListener('click', event => {
+        details.hidden = !details.hidden;
+        event.currentTarget.setAttribute('aria-expanded', String(!details.hidden));
+        event.currentTarget.innerHTML = details.hidden ? 'ⓘ &nbsp; File details' : 'ⓘ &nbsp; Hide details';
+      });
+      document.getElementById('vault-open-preview').addEventListener('click', () => {
+        document.getElementById('vault-dialog-title').textContent = file.name;
+        document.getElementById('vault-dialog-art').innerHTML = artMarkup(file.art,file.title);
+        dialog.showModal();
+      });
+    }
+    document.querySelectorAll('.vault-tab').forEach(tab => tab.addEventListener('click', () => { activeVault = tab.dataset.vault; activeFileIndex = 0; details.hidden = true; render(); }));
+    document.querySelector('.vault-dialog-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+    render();
+  })();
+</script>
+</body>
+</html>

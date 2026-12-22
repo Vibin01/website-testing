@@ -6,6 +6,13 @@ export const metadata = {
   id: "blog-0002",
   pathName: "motivation-and-behavior-continuity",
   title: "The Architecture of Motivation",
+  subtitle: "Why Motivation Often Fails Long Before We Stop Caring",
+  description:
+    "The objective can still matter even after progress stops. See what it takes to carry intention into continued action.",
+  topic: "Intention & Continuity",
+  audience: ["employers", "recruiters", "candidates"] as const,
+  insightNumber: "INSIGHTS 02",
+  coverWord: "MOTIVATION",
   heading_highlight: "Why Motivation Often Fails Long Before We Stop Caring: ",
   heading: "You have probably experienced this before.",
   img_url: "/resources/blogs/the-architecture-of-motivation.svg",

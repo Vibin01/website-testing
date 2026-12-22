@@ -1,12 +1,21 @@
-import React from "react";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import RoleSolutionPageView from "@/components/solutions/role-solutions/RoleSolutionShared";
+import { ROLE_SOLUTIONS_CONFIRMED } from "@/components/solutions/role-solutions/roleSolutionsConfirmedData";
+import {
+  RecruiterEvaluatorWidget,
+  RecruiterFacilitatorWidget,
+  RecruiterPredictorWidget,
+  RecruiterSchedulerWidget,
+} from "@/components/solutions/role-solutions/RecruiterSolutionWidgets";
+import {
+  CandidateEvaluatorWidget,
+  CandidateFacilitatorWidget,
+  CandidateReviewerWidget,
+  CandidateSchedulerWidget,
+} from "@/components/solutions/role-solutions/CandidateSolutionWidgets";
 
-import OutcomeHighlightSection from "@/components/common/OutcomeHighlightSection";
-import { solutionPageMap } from "@/data/SolutionPageMap";
-import { HeroSection } from "../../HeroSection";
-import { FeedbackChallenge } from "../../FeedbackChallenge";
-import FeedbackAlignment from "../../FeedbackAlignment";
-import FeedbackFlow from "../../FeedbackFlow";
-import ImpactSection from "@/components/common/ImpactSection";
+type RoleSlug = keyof typeof ROLE_SOLUTIONS_CONFIRMED;
 
 type PageProps = {
   params: Promise<{
@@ -14,32 +23,25 @@ type PageProps = {
     solution: string;
   }>;
 };
-type SolutionData = {
-  metadata: {
-    title: string;
-    description: string;
-  };
-  title: string;
-  description: string;
-  subTitle:string;
-  feedbackChallengeData: any;
-  feedbackAlignmentData: any;
-  feedbackFlowData: any;
-  impactData: any;
-  outcomeHighlightData: any;
-};
 
-export async function generateMetadata({ params }: PageProps) {
+export function generateStaticParams() {
+  const paths: { role: string; solution: string }[] = [];
+  (Object.keys(ROLE_SOLUTIONS_CONFIRMED) as RoleSlug[]).forEach((role) => {
+    Object.keys(ROLE_SOLUTIONS_CONFIRMED[role]).forEach((solution) => {
+      paths.push({ role, solution });
+    });
+  });
+  return paths;
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
   const { role, solution } = await params;
+  const roleMap = ROLE_SOLUTIONS_CONFIRMED[role as RoleSlug];
+  const config = roleMap?.[solution];
 
-  const roleData =
-    solutionPageMap[role as keyof typeof solutionPageMap];
-
-const data = roleData?.[
-  solution as keyof typeof roleData
-] as SolutionData | undefined;
-
-  if (!data) {
+  if (!config) {
     return {
       title: "Not Found | Connect EC",
       description: "The requested page could not be found.",
@@ -47,84 +49,52 @@ const data = roleData?.[
   }
 
   return {
-    title: `${data.metadata.title} | Connect EC`,
-    description: data.metadata.description,
+    title: config.metadata.title,
+    description: config.metadata.description,
   };
 }
 
+function renderHeroWidget(role: RoleSlug, solution: string) {
+  if (role === "recruiter-alignment-system") {
+    switch (solution) {
+      case "collect-interview-feedback":
+        return <RecruiterEvaluatorWidget />;
+      case "improve-offer-to-joining-conversion":
+        return <RecruiterFacilitatorWidget />;
+      case "predict-interview-no-shows":
+        return <RecruiterPredictorWidget />;
+      case "manage-interview-scheduling":
+        return <RecruiterSchedulerWidget />;
+    }
+  } else if (role === "candidate-alignment-system") {
+    switch (solution) {
+      case "interview-feedback-for-candidates":
+        return <CandidateEvaluatorWidget />;
+      case "manage-job-offers":
+        return <CandidateFacilitatorWidget />;
+      case "verified-employer-interview-insights":
+        return <CandidateReviewerWidget />;
+      case "manage-interview-schedule":
+        return <CandidateSchedulerWidget />;
+    }
+  }
+  return null;
+}
 
 export default async function Page({ params }: PageProps) {
-  const { role, solution } = await params; 
+  const { role, solution } = await params;
+  const roleKey = role as RoleSlug;
+  const roleMap = ROLE_SOLUTIONS_CONFIRMED[roleKey];
+  const config = roleMap?.[solution];
 
-  const roleData = solutionPageMap[role as keyof typeof solutionPageMap];
-
-const data = roleData?.[
-  solution as keyof typeof roleData
-] as SolutionData | undefined;
-
-  if (!data) {
-    return <div>Not Found</div>;
+  if (!config) {
+    notFound();
   }
 
   return (
-    <section className="relative overflow-x-hidden">
-      <div className="pt-[clamp(20px,6vw,48px)] md:pt-0">
-        <div className="relative">
-    
-          <section className="relative mt-[5%] md:mt-0 flex items-center justify-center py-[clamp(24px,6vw,48px)] md:py-[5%] px-[clamp(16px,5vw,64px)] md:px-[7%] bg-transparent">
-                   {/* Background */}
-    <div
-      className="
-        absolute
-        inset-x-0
-        top-[90%]
-        md:top-[80%]
-        bottom-0
-        bg-[#F2F8FF]
-        rounded-t-[50%]
-      "
+    <RoleSolutionPageView
+      config={config}
+      heroWidget={renderHeroWidget(roleKey, solution)}
     />
-            <div className="relative mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-              <HeroSection title={data.title} description={data.description} subTitle={data.subTitle}/>
-            </div>
-          </section>
-        </div>
-        <div className="w-full bg-[#F2F8FF]">
-          <section className="relative mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px] py-[10%] md:py-[5%] bg-transparent">
-            <div className="px-[5%] md:px-[7%]">
-              <FeedbackChallenge data={data.feedbackChallengeData}/>
-            </div>
-          </section>
-        </div>
-      </div>
-
-      <div className="w-full py-[5%] md:py-0 bg-[#F2F8FF]">
-        <section className="relative mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px] py-[5%]">
-          <div className="px-[5%]">
-            <FeedbackAlignment data={data.feedbackAlignmentData}/>
-          </div>
-        </section>
-      </div>
-      <div className="w-full py-[5%] md:py-0 bg-[#F2F8FF]">
-        <section className="relative mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px] py-[5%]">
-          <div className="px-[5%]">
-            <FeedbackFlow data={data.feedbackFlowData}/>
-          </div>
-        </section>
-      </div>
-      <div className="w-full">
-                <section className="relative">
-                  <ImpactSection data={data.impactData} />
-                </section>
-              </div>
-
-      <div className="w-full py-[5%] md:py-0">
-        <section className="relative mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px] py-[5%]">
-          <div className="px-[5%]">
-            <OutcomeHighlightSection data={data.outcomeHighlightData} />
-          </div>
-        </section>
-      </div>
-    </section>
   );
 }

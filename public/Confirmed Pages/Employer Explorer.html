@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Easy Explorer — Compare Hiring Conditions Across Your Organization | Connect EC</title>
+<meta content="Compare hiring pressure, position load, interview activity, commitment reliability and hiring velocity across organization dimensions with Easy Explorer." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      --blue: #0668e1;
+      --blue-dark: #065fc9;
+      --blue-hover: #054ea6;
+      --teal-link: #175989;
+      --bg-page: #ffffff;
+      --bg-tint: #f1f6fb;
+      --navy: #112f4f;
+      --navy-panel: #122e4c;
+      --navy-deep: #0b2138;
+      --ink: #152e48;
+      --muted: #3b5266;
+      --muted-light: #52697a;
+      --inverse-muted: #c7dcf0;
+      --line: #dbe6ef;
+      --line-card: #c5dced;
+      --info-bg: #e6f0fc;
+      --info-fg: #065fc9;
+      --info-bd: #bfd7f7;
+      --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg-page);
+      font: 1rem/1.6 var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1180px, 91%); margin: auto; }
+    .mini { font-size: .85rem; }
+
+    /* Shared Header */
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    nav, .row, .actions, .nav-links, .nav-auth {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    nav { min-height: 72px; }
+    .nav-links { gap: 22px; }
+    .nav-auth { gap: 10px; }
+    .brand {
+      font-size: 1.42rem;
+      font-weight: 800;
+      letter-spacing: -.04em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand span, .blue { color: var(--blue); }
+    .nav-link {
+      font-size: .94rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      transition: color .15s ease;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--blue); }
+    .btn-outline {
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--blue-dark);
+      border: 1px solid #b8d3f2;
+      background: #f5f9ff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background .15s ease, border-color .15s ease;
+    }
+    .btn-outline:hover { background: #e6f0fc; border-color: var(--blue); }
+    .btn-nav-cta {
+      font-size: .88rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--blue-dark);
+      padding: 9px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .btn-nav-cta:hover { background: var(--blue-hover); }
+
+    /* Typography, Pills & Buttons */
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.1; letter-spacing: -.025em; }
+    h1 {
+      font-size: clamp(2.8rem, 5vw, 4.9rem);
+      font-weight: 800;
+      letter-spacing: -.035em;
+      margin: 16px 0 20px;
+    }
+    h2 {
+      font-size: clamp(1.95rem, 3.2vw, 3rem);
+      font-weight: 800;
+      margin: 10px 0 24px;
+    }
+    h3 { font-size: 1.32rem; font-weight: 700; }
+    .lead { font-size: 1.12rem; max-width: 52ch; color: var(--muted); }
+    .tag {
+      font-size: .78rem;
+      font-weight: 700;
+      color: #285a86;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .eyebrow-pill {
+      display: inline-block;
+      background: var(--info-bg);
+      color: var(--info-fg);
+      border: 1px solid var(--info-bd);
+      padding: 5px 13px;
+      border-radius: 99px;
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    .actions {
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 26px 0 12px;
+    }
+    .cta {
+      display: inline-block;
+      background: var(--blue-dark);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 9px;
+      padding: 14px 22px;
+      box-shadow: 0 4px 14px rgba(6, 95, 201, 0.24);
+      transition: background .15s ease, transform .15s ease;
+    }
+    .cta:hover { background: var(--blue-hover); transform: translateY(-1px); }
+    .textlink {
+      font-weight: 650;
+      color: var(--teal-link);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+    .textlink:hover { color: var(--blue-dark); }
+    .trust-note { font-size: .83rem; color: var(--muted-light); display: block; }
+
+    /* Hero & Interactive Chart Panel */
+    .hero {
+      background:
+        radial-gradient(#cfe0f0 1px, transparent 1px),
+        linear-gradient(125deg, #fff 30%, #ebf5ff);
+      background-size: 22px 22px, 100% 100%;
+      padding: 72px 0;
+      border-bottom: 1px solid #e3edf5;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: clamp(32px, 5vw, 80px);
+    }
+    .panel {
+      background: #fff;
+      border: 1px solid var(--line-card);
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(18, 46, 76, 0.11);
+      overflow: hidden;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .hero .panel:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 24px 56px rgba(18, 46, 76, 0.14);
+    }
+    .panelhead {
+      background: var(--navy-panel);
+      color: #fff;
+      padding: 15px 22px;
+    }
+    .panelhead small {
+      color: #d8eaff;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: .76rem;
+    }
+    .inside { padding: 24px; }
+    .explorer-demo { margin: 0; padding: 0; }
+    .demo-selection-note { color: var(--muted-light); font-size: .76rem; line-height: 1.45; }
+    .demo-label { color: var(--muted); font-size: .8rem; font-weight: 700; margin: 12px 0 7px; }
+    .demo-tabs, .factor-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .demo-tabs button, .factor-tabs button {
+      border: 1px solid #cbdcec;
+      background: #fff;
+      color: var(--ink);
+      border-radius: 7px;
+      padding: 6px 10px;
+      font: 600 .75rem/1.2 var(--font-sans);
+      cursor: pointer;
+      transition: background .15s ease, border-color .15s ease;
+    }
+    .demo-tabs button:hover:not([aria-pressed="true"]),
+    .factor-tabs button:hover:not([aria-pressed="true"]) {
+      background: #f4f8ff;
+      border-color: var(--blue);
+    }
+    .demo-tabs button[aria-pressed="true"],
+    .factor-tabs button[aria-pressed="true"] {
+      background: var(--blue-dark);
+      border-color: var(--blue-dark);
+      color: #fff;
+    }
+    .demo-chart-title { font-size: .86rem; font-weight: 750; margin: 14px 0 4px; color: var(--ink); }
+    .demo-chart { width: 100%; height: auto; display: block; overflow: visible; }
+    .chart-legend {
+      display: flex;
+      gap: 10px 14px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: .72rem;
+      font-weight: 500;
+      margin-top: 4px;
+    }
+    .chart-legend span { display: inline-flex; align-items: center; gap: 5px; }
+    .chart-legend i { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
+    .demo-note { color: var(--muted-light); font-size: .74rem; line-height: 1.45; margin-top: 10px; }
+
+    /* Sections & Workflow Cards */
+    .block { padding: 72px 0; }
+    .context { background: var(--bg-tint); }
+    .context p { max-width: 65ch; color: var(--muted); }
+    .context p + p { margin-top: .75rem; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .card {
+      border-top: 3px solid var(--blue);
+      background: #fafcff;
+      border-radius: 0 0 12px 12px;
+      padding: 22px 20px;
+      border-right: 1px solid #e4eef7;
+      border-bottom: 1px solid #e4eef7;
+      border-left: 1px solid #e4eef7;
+    }
+    .card h3 { margin: 8px 0 10px; }
+    .card p { color: var(--muted); font-size: .96rem; }
+
+    /* 5-Indicator Horizontal Rail */
+    .explorer-questions {
+      display: flex;
+      overflow-x: auto;
+      gap: 20px;
+      margin-top: 28px;
+      padding: 4px 2px 14px;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-color: #9abce4 #edf3fa;
+      scrollbar-width: thin;
+    }
+    .indicator-controls { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
+    .indicator-scroll-button {
+      width: 40px; height: 40px; border: 1px solid #c5dced; border-radius: 50%;
+      background: #fff; color: var(--blue-dark); font: 700 1.1rem/1 var(--font-sans); cursor: pointer;
+    }
+    .indicator-scroll-button:hover:not(:disabled) { background: #f4f8ff; border-color: var(--blue); }
+    .indicator-scroll-button:disabled { opacity: .45; cursor: default; }
+    .explorer-questions > .card {
+      flex: 0 0 clamp(260px, 29%, 320px);
+      min-height: 270px;
+      display: flex;
+      flex-direction: column;
+      scroll-snap-align: start;
+    }
+    .explorer-questions .card h3 { min-height: 2.25em; }
+
+    /* Mid-Page CTA Bar */
+    .mid-cta {
+      margin-top: 36px;
+      background: var(--bg-tint);
+      border: 1px solid #cfe0f0;
+      border-radius: 14px;
+      padding: 22px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .mid-cta p { font-weight: 600; color: var(--ink); max-width: 56ch; }
+    .mid-cta span { display: block; font-weight: 400; font-size: .92rem; color: var(--muted); margin-top: 2px; }
+
+    /* Suite Cross-Navigation */
+    .suite-bar {
+      background: var(--bg-tint);
+      border-top: 1px solid var(--line);
+      padding: 48px 0;
+    }
+    .suite-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .suite-head h3 { font-size: 1.2rem; }
+    .suite-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+    .suite-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid #c9dced;
+      border-radius: 99px;
+      padding: 9px 16px;
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      transition: border-color .15s ease, background .15s ease, color .15s ease;
+    }
+    .suite-pill:hover { border-color: var(--blue); color: var(--blue-dark); background: #f5f9ff; }
+    .suite-pill.active { background: var(--navy-panel); border-color: var(--navy-panel); color: #fff; }
+    .suite-pill small { font-size: .76rem; font-weight: 500; opacity: .78; }
+
+    /* Closing Banner & Footer */
+    .end { background: var(--navy); color: #fff; }
+    .end .tag { color: #afd2ff; }
+    .end p { color: #dbe9f8; max-width: 60ch; }
+    .end p + p { margin-top: .75rem; }
+    .end .actions { margin-top: 26px; }
+    .end .textlink { color: #afd2ff; }
+    .end .textlink:hover { color: #fff; }
+    .end .trust-note { color: #9ec0e6; }
+
+    footer {
+      background: var(--navy-deep);
+      color: #a3bdd6;
+      border-top: 1px solid #1b3b5e;
+      padding: 42px 0 32px;
+      font-size: .9rem;
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #1b3b5e;
+    }
+    .footer-brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -.04em;
+      color: #fff;
+      text-decoration: none;
+    }
+    .footer-brand span { color: #5ca4ff; }
+    .footer-contact { margin-top: 8px; font-size: .88rem; color: var(--inverse-muted); }
+    .footer-contact a { text-decoration: none; }
+    .footer-contact a:hover { text-decoration: underline; color: #fff; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-links a { text-decoration: none; color: var(--inverse-muted); font-weight: 500; }
+    .footer-links a:hover { color: #fff; text-decoration: underline; }
+    .footer-bottom { padding-top: 20px; font-size: .82rem; color: #88a7c4; line-height: 1.55; }
+    .footer-legal { margin-top: 8px; font-size: .78rem; color: #6f90b0; }
+
+    :focus-visible { outline: 3px solid #f09523; outline-offset: 3px; }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+    }
+    @media (max-width: 850px) {
+      .grid, .cards { grid-template-columns: 1fr; }
+      .hero, .block { padding: 48px 0; }
+      .inside { padding: 18px; }
+      .panelhead { padding: 14px 18px; }
+    }
+    @media (max-width: 680px) {
+      .explorer-questions > .card { flex-basis: min(82vw, 320px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .explorer-questions { scroll-behavior: auto; }
+    }
+  
+/* Employer Main Page + approved Easy Calibrator design baseline */
+:root{--navy:#0e1c32;--navy-panel:#132440;--navy-deep:#0b2138;--font-sans:"IBM Plex Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--bg-tint:#f5f9ff;--ink:#0e1c32;--blue-dark:#0758ad}
+h1,h2,h3,.brand,.footer-brand,.panelhead strong{font-family:"Exo 2",system-ui,sans-serif}
+h1,h2,h3{letter-spacing:-.04em}
+header{background:rgba(255,255,255,.94);box-shadow:0 1px 0 rgba(12,34,58,.02)}
+.brand{color:#0668e1;font-size:1.5rem}.brand span{color:#0668e1}
+.btn-nav-cta,.cta{background:#0668e1}.btn-nav-cta:hover,.cta:hover{background:#0054ba}
+.hero{background:radial-gradient(ellipse at 87% 20%,#dcecff,transparent 40%),linear-gradient(135deg,#fff 22%,#f5f9ff 100%);padding:clamp(72px,8vw,104px) 0}
+.hero .eyebrow-pill{border-radius:6px;background:#eaf3ff}
+.panel{border:1px solid #b9d2ec;border-radius:21px;box-shadow:0 22px 58px rgba(17,40,69,.14)}
+.panelhead{background:linear-gradient(145deg,#132440,#0f1d33);padding:17px 23px}
+.demo-tabs button,.factor-tabs button{font-family:"IBM Plex Sans",sans-serif}
+.block{padding:clamp(65px,7vw,95px) 0}.context{background:#f5f9ff}
+.card{border:1px solid #dce7f4;border-radius:16px;background:#fff;box-shadow:0 8px 26px rgba(16,40,64,.045);padding:25px}
+.card h3{font-family:"Exo 2",sans-serif;font-size:1.4rem}
+#what-explorer-reveals .indicator-scope{max-width:780px;color:#52677e;margin:-9px 0 23px;font-size:.96rem}
+.indicator-guidance{margin-top:auto;padding-top:14px;border-top:1px dashed #d6e5f3}
+.indicator-guidance span{display:block;margin:9px 0 3px;font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;font-weight:850;color:#0758ad}
+.indicator-guidance p{font-size:.83rem;line-height:1.5;color:#445e75;margin:0}
+.explorer-questions > .card{min-height:375px}
+.suite-bar{background:#f5f9ff}
+.end{background:radial-gradient(circle at 15% 20%,#203e65,transparent 40%),#0e1c32}
+.end .wrap{max-width:900px;text-align:center}.end p{margin-left:auto;margin-right:auto}.end .actions{justify-content:center}
+.end h2{font-size:clamp(2.2rem,4.7vw,3.6rem)}
+.end .cta{box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.end .end-divider{height:1px;width:min(440px,80%);margin:27px auto 22px;background:linear-gradient(90deg,transparent,#4c698a,transparent)}
+.end .end-principle{font:800 clamp(1.35rem,2.5vw,2.1rem)/1.18 "Exo 2",sans-serif;color:#8fc5ff;margin-bottom:0}
+footer{background:#0b2138}
+@media(max-width:960px){.nav-links{display:flex;flex-wrap:wrap;gap:12px}.nav-auth{display:flex}}
+@media(max-width:680px){nav.wrap{flex-wrap:wrap;padding:12px 0;gap:8px}.nav-links{order:3;width:100%;justify-content:flex-start;gap:12px}.nav-link{font-size:.81rem}.nav-auth{margin-left:auto}.btn-outline,.btn-nav-cta{padding:7px 10px;font-size:.77rem}.hero{padding:52px 0}.explorer-questions>.card{min-height:0}}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="Primary" class="wrap">
+<a class="brand" href="https://connectec.app/">Connect <span>EC</span><sup class="mini">®</sup></a>
+<div class="nav-links">
+<a class="nav-link" href="https://connectec.app/">Home</a>
+<a class="nav-link active" href="https://connectec.app/employer-alignment-system">Employers</a>
+<a class="nav-link" href="https://connectec.app/recruiter-alignment-system">Recruiters</a>
+<a class="nav-link" href="https://connectec.app/candidate-alignment-system">Candidates</a>
+<a class="nav-link" href="https://connectec.app/hiring-platform-pricing">Pricing</a>
+</div>
+<div class="nav-auth">
+<a class="btn-outline" href="https://employer.connectec.app/login">Log in</a>
+<a class="btn-nav-cta" href="https://employer.connectec.app/register">Register</a>
+</div>
+</nav>
+</header>
+<main>
+<!-- SECTION 1: HERO + INTERACTIVE FACTOR COMPARISON -->
+<section class="hero">
+<div class="wrap grid">
+<div>
+<span class="eyebrow-pill">Easy Explorer · Exploration Alignment for Employers</span>
+<h1>Hiring Structure,<br/><span class="blue">Aligned.</span></h1>
+<p class="lead">Compare hiring demand, activity and outcomes across your organization to see where pressure is building and where progress differs.</p>
+<p class="lead" style="margin-top:.65rem">Explore departments, locations, primary skills and recruiters using Hiring Landscape and Hiring Flow views.</p>
+<div class="actions">
+<a class="cta" href="https://employer.connectec.app/register">Create an Employer Account</a>
+<a class="textlink" href="#how">See how Easy Explorer works →</a>
+</div>
+<small class="trust-note">Account registration is free · Explorer availability depends on your plan</small>
+</div>
+<aside aria-label="Illustrative Easy Explorer factor comparison" class="panel">
+<div class="panelhead row">
+<strong>Easy Explorer</strong>
+<small>Interactive preview</small>
+</div>
+<div class="inside">
+<div aria-label="Interactive illustrative comparison" class="explorer-demo">
+<p class="demo-selection-note">Choose a hiring view and an organizational dimension to explore how activity and outcomes differ.</p>
+<p class="demo-label">View</p>
+<div aria-label="Explorer view" class="demo-tabs" role="group">
+<button aria-pressed="true" data-view="landscape" type="button">Hiring Landscape</button>
+<button aria-pressed="false" data-view="flow" type="button">Hiring Flow</button>
+</div>
+<p class="demo-label">Compare by</p>
+<div aria-label="Select a hiring factor" class="factor-tabs" role="group">
+<button aria-pressed="true" data-factor="Department" type="button">Department</button>
+<button aria-pressed="false" data-factor="Location" type="button">Location</button>
+<button aria-pressed="false" data-factor="Primary Skills" type="button">Primary Skills</button>
+<button aria-pressed="false" data-factor="Recruiter" type="button">Recruiter</button>
+</div>
+<p class="demo-chart-title" id="demo-chart-title">Department Alignment</p>
+<svg aria-label="Illustrative Department Alignment chart" class="demo-chart" id="demo-chart" role="img" viewbox="0 0 480 198"></svg>
+<div aria-label="Chart legend" class="chart-legend" id="demo-chart-legend"></div>
+<p class="demo-note">Illustrative data, not your organization’s results. Hiring Landscape displays counts; Hiring Flow compares joins with joins/day using separate relative scales. This visual comparison does not imply both metrics share one numerical scale.</p>
+</div>
+</div>
+</aside>
+</div>
+</section>
+<!-- SECTION 2: THE STRUCTURAL CHALLENGE -->
+<section class="block context">
+<div class="wrap grid">
+<div>
+<p class="tag">The structural challenge</p>
+<h2>Hiring pressure is rarely everywhere. It builds somewhere first.</h2>
+</div>
+<div>
+<p class="lead">Hiring demand, participation and outcomes rarely move uniformly across departments, locations, primary skills or recruiters.</p>
+<p>Easy Explorer combines organization-wide indicators with factor-based comparisons, so leaders can distinguish overall hiring conditions from where workload and progress differ.</p>
+</div>
+</div>
+</section>
+<!-- SECTION 3: HOW EASY EXPLORER WORKS -->
+<section class="block wrap" id="how">
+<p class="tag">Exploration Alignment in Action</p>
+<h2>Choose a dimension. Compare conditions. Investigate the difference.</h2>
+<div class="cards">
+<article class="card">
+<p class="tag">01 · Choose</p>
+<h3>Select the organizational view.</h3>
+<p>Compare Department, Location, Primary Skills or Recruiter. Organization-wide indicators remain unchanged when the chart dimension changes.</p>
+</article>
+<article class="card">
+<p class="tag">02 · Compare</p>
+<h3>Read the Hiring Landscape.</h3>
+<p>Compare positions, scheduled interviews, offers and joins to see where hiring workload and activity concentrate.</p>
+</article>
+<article class="card">
+<p class="tag">03 · Investigate</p>
+<h3>Review Hiring Flow and pace.</h3>
+<p>Compare joiners with hiring velocity for the selected dimension, then investigate the conditions behind differences.</p>
+</article>
+</div>
+</section>
+<!-- SECTION 4: WHAT EXPLORER HELPS EMPLOYERS EXAMINE -->
+<section class="block wrap" id="what-explorer-reveals" style="padding-top: 12px;">
+<p class="tag">What Explorer Helps You Examine</p>
+<h2>Five indicators. One organization-wide view.</h2><p class="indicator-scope">These five indicators describe the whole organization. The interactive charts compare dimensions within it; selecting a dimension does not recalculate organization-wide totals.</p>
+<div aria-label="Indicator navigation" class="indicator-controls" role="group">
+<button aria-controls="explorer-questions" aria-label="Scroll to previous indicators" class="indicator-scroll-button" disabled="" id="indicator-previous" type="button">‹</button>
+<button aria-controls="explorer-questions" aria-label="Scroll to next indicators" class="indicator-scroll-button" id="indicator-next" type="button">›</button>
+</div>
+<div aria-label="Five organization-wide Explorer indicators" aria-roledescription="carousel" class="explorer-questions" id="explorer-questions" role="region" tabindex="0">
+<article class="card">
+<p class="tag">Alignment Pressure Index</p>
+<h3>How much hiring demand remains unresolved?</h3>
+<p>Shows the share of required positions that remains unfilled across the organization.</p>
+<div class="indicator-guidance"><span>What it means</span><p>Compare unresolved hiring demand with completed joins.</p><span>What you can examine</span><p>Investigate where remaining requirements are creating pressure.</p></div></article>
+<article class="card">
+<p class="tag">Position Load</p>
+<h3>Where does active hiring work remain?</h3>
+<p>Counts the required positions that remain to be filled across the organization.</p>
+<div class="indicator-guidance"><span>What it means</span><p>Review the number of positions still requiring hires.</p><span>What you can examine</span><p>Examine workload distribution and prioritize roles needing attention.</p></div></article>
+<article class="card">
+<p class="tag">Execution Intensity</p>
+<h3>How is interview activity supporting hiring?</h3>
+<p>Shows scheduled interviews relative to hiring demand across the organization.</p>
+<div class="indicator-guidance"><span>What it means</span><p>Compare scheduled interviews with hiring demand.</p><span>What you can examine</span><p>Review whether activity is translating into meaningful progression.</p></div></article>
+<article class="card">
+<p class="tag">Commitment Reliability</p>
+<h3>How consistently do offers lead to joining?</h3>
+<p>Shows how consistently extended offers lead to completed joins across the organization.</p>
+<div class="indicator-guidance"><span>What it means</span><p>Compare completed joins with offers extended.</p><span>What you can examine</span><p>Investigate offer-to-joining transitions and commitment loss.</p></div></article>
+<article class="card">
+<p class="tag">Hiring Velocity</p>
+<h3>Where is hiring progressing faster or slower?</h3>
+<p>Shows completed joins per elapsed day, helping employers assess hiring pace across the organization.</p>
+<div class="indicator-guidance"><span>What it means</span><p>Review joiners per elapsed day across the reporting period.</p><span>What you can examine</span><p>Examine slower-moving roles or dimensions in Hiring Flow.</p></div></article>
+</div>
+<div class="mid-cta">
+<p>Ready to analyze hiring workload and velocity across your organization?
+          <span>Create an account to explore the Employer workspace. Explorer availability depends on your plan.</span>
+</p>
+<a class="cta" href="https://employer.connectec.app/register">Create an Employer Account</a>
+</div>
+</section>
+<!-- SECTION 5: EMPLOYER ALIGNMENT SYSTEM CROSS-NAVIGATION -->
+<section aria-label="Employer Alignment System solutions" class="suite-bar">
+<div class="wrap">
+<div class="suite-head">
+<div>
+<p class="tag">Connect EC® · Employer Alignment System</p>
+<h3>Seven connected solutions across your hiring lifecycle</h3>
+</div>
+<a class="textlink" href="https://connectec.app/employer-alignment-system">Explore full system overview →</a>
+</div>
+<div class="suite-grid">
+<a class="suite-pill" href="https://connectec.app/solutions/employer-alignment-system/improve-hiring-target-achievement">Easy Calibrator <small>· Targets</small></a>
+<a class="suite-pill active" href="https://connectec.app/solutions/employer-alignment-system/analyze-hiring-workload-and-velocity">Easy Explorer <small>· Conditions</small></a>
+<a class="suite-pill" href="https://connectec.app/solutions/employer-alignment-system/track-hiring-progress-and-bottlenecks">Easy Role Tracker <small>· Momentum</small></a>
+<a class="suite-pill" href="https://connectec.app/solutions/employer-alignment-system/standardize-hiring-communication">Easy Evaluator <small>· Feedback</small></a>
+<a class="suite-pill" href="https://connectec.app/solutions/employer-alignment-system/identify-hiring-misalignment-signals">Easy Navigator <small>· Declines</small></a>
+<a class="suite-pill" href="https://connectec.app/solutions/employer-alignment-system/predict-hiring-drop-offs-early">Easy Predictor <small>· Risk Window</small></a>
+<a class="suite-pill" href="https://connectec.app/solutions/employer-alignment-system/improve-offer-acceptance-to-joining">Easy Facilitator <small>· Offer-to-Join</small></a>
+</div>
+</div>
+</section>
+<!-- SECTION 6: SIGNUP CTA -->
+<section class="block end"><div class="wrap"><p class="tag">EASY EXPLORER · EXPLORATION ALIGNMENT</p><h2>See Where Hiring Pressure Builds.</h2><p>Compare workload, hiring activity and outcomes across your organization. Understand where progress differs and decide what requires attention.</p><div class="end-divider"></div><p class="end-principle">Explore the Conditions. Focus the Response.</p><div class="actions"><a class="cta" href="https://employer.connectec.app/register">Create an Employer Account</a><a class="textlink" href="https://connectec.app/employer-alignment-system">Explore the Employer Alignment System →</a></div><small class="trust-note">Free account registration · Feature access depends on your plan.</small></div></section>
+</main>
+<footer>
+<div class="wrap">
+<div class="footer-top">
+<div>
+<a class="footer-brand" href="https://connectec.app/">Connect <span>EC</span><sup class="mini">®</sup></a>
+<p class="footer-contact">
+            Phone: <a href="tel:+919499045851">+91 9499045851</a> · Email: <a href="mailto:hello@connectec.app">hello@connectec.app</a>
+</p>
+</div>
+<div class="footer-links">
+<a href="https://connectec.app/employer-alignment-system">Employer solutions</a>
+<a href="https://connectec.app/hiring-platform-pricing">Pricing</a>
+<a href="https://connectec.app/about-us">About us</a>
+<a href="https://connectec.app/terms-and-condition">Terms &amp; Conditions</a>
+<a href="https://connectec.app/privacy-policy">Privacy Policy</a>
+</div>
+</div>
+<div class="footer-bottom">
+<p>Connect EC® · The Hiring Alignment System™ · A product of Primethic Private Limited. © 2026 Primethic Private Limited.</p>
+<p class="footer-legal">Alignment Continuity, the Theory of Alignment Continuity, and the proprietary Alignment Architecture—as expressed and implemented through the original definitions, frameworks, models, methodologies, assessment logic, visual representations, and associated content presented on this website—were developed by Primethic Private Limited. Unauthorized reproduction, adaptation, distribution, or commercial exploitation of these protected materials is prohibited.</p>
+</div>
+</div>
+</footer>
+<script>
+    (() => {
+      const sample = {
+        "Department": {
+          labels: ["Department A", "Department B", "Department C"],
+          positions: [9, 6, 4],
+          schedules: [7, 5, 3],
+          offers: [4, 3, 2],
+          joiners: [2, 2, 1],
+          velocity: [0.55, 0.32, 0.18]
+        },
+        "Location": {
+          labels: ["Location A", "Location B", "Location C"],
+          positions: [8, 5, 3],
+          schedules: [6, 4, 2],
+          offers: [3, 2, 1],
+          joiners: [2, 1, 1],
+          velocity: [0.48, 0.26, 0.14]
+        },
+        "Primary Skills": {
+          labels: ["Skill A", "Skill B", "Skill C"],
+          positions: [7, 9, 5],
+          schedules: [5, 7, 4],
+          offers: [3, 4, 2],
+          joiners: [2, 3, 1],
+          velocity: [0.38, 0.62, 0.24]
+        },
+        "Recruiter": {
+          labels: ["Recruiter A", "Recruiter B", "Recruiter C"],
+          positions: [6, 8, 4],
+          schedules: [5, 6, 3],
+          offers: [2, 4, 2],
+          joiners: [1, 3, 1],
+          velocity: [0.24, 0.58, 0.20]
+        }
+      };
+
+      const colors = {
+        "Positions": "#123d73",
+        "Schedules": "#0668e1",
+        "Offers": "#4b91e8",
+        "Joiners": "#9fc1e9",
+        "Hiring Velocity": "#e58a16"
+      };
+
+      let factor = "Department";
+      let view = "landscape";
+      const svg = document.getElementById("demo-chart");
+      const title = document.getElementById("demo-chart-title");
+      const legend = document.getElementById("demo-chart-legend");
+      const ns = "http://www.w3.org/2000/svg";
+
+      const add = (tag, attrs, text = "") => {
+        const node = document.createElementNS(ns, tag);
+        Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, value));
+        if (text !== "") node.textContent = text;
+        svg.appendChild(node);
+        return node;
+      };
+
+      function drawBar(x, y, w, h, fill, valText) {
+        add("rect", { x, y, width: w, height: h, rx: 2.5, fill });
+        add("text", {
+          x: x + w / 2,
+          y: y - 4,
+          "text-anchor": "middle",
+          fill: "#152e48",
+          "font-size": "9.5",
+          "font-weight": "700",
+          "font-family": "Inter, sans-serif"
+        }, String(valText));
+      }
+
+      function render() {
+        const d = sample[factor];
+        title.textContent = view === "landscape" ? `Hiring Landscape · ${factor}` : `Hiring Flow · ${factor}`;
+        svg.replaceChildren();
+
+        const left = 24, right = 456, top = 26, base = 158;
+        add("line", { x1: left, y1: base, x2: right, y2: base, stroke: "#aab9c8", "stroke-width": "1" });
+        [0.5, 1].forEach(t => {
+          const y = base - t * (base - top);
+          add("line", { x1: left, y1: y, x2: right, y2: y, stroke: "#e7eef5", "stroke-width": "1" });
+        });
+
+        const step = (right - left) / d.labels.length;
+        d.labels.forEach((label, i) => {
+          const groupCenter = left + step * (i + 0.5);
+          if (view === "landscape") {
+            const series = [
+              ["Positions", d.positions],
+              ["Schedules", d.schedules],
+              ["Offers", d.offers],
+              ["Joiners", d.joiners]
+            ];
+            const barW = 16, gap = 4, total = series.length * barW + (series.length - 1) * gap;
+            series.forEach(([name, values], j) => {
+              const val = values[i];
+              const h = Math.max(2, (val / 10) * (base - top));
+              const x = groupCenter - total / 2 + j * (barW + gap);
+              drawBar(x, base - h, barW, h, colors[name], val);
+            });
+          } else {
+            const vel = d.velocity[i];
+            const joined = d.joiners[i];
+            const velH = Math.max(2, (vel / 0.75) * (base - top));
+            const joinedH = Math.max(2, (joined / 4) * (base - top));
+            drawBar(groupCenter - 26, base - velH, 22, velH, colors["Hiring Velocity"], vel.toFixed(2));
+            drawBar(groupCenter + 4, base - joinedH, 22, joinedH, colors["Joiners"], joined);
+          }
+
+          add("text", {
+            x: groupCenter,
+            y: 178,
+            "text-anchor": "middle",
+            fill: "#3b5266",
+            "font-size": "11",
+            "font-weight": "600",
+            "font-family": "Inter, sans-serif"
+          }, label);
+        });
+
+        const items = view === "landscape"
+          ? ["Positions", "Schedules", "Offers", "Joiners"]
+          : ["Hiring Velocity", "Joiners"];
+
+        legend.replaceChildren(...items.map(name => {
+          const span = document.createElement("span");
+          const swatch = document.createElement("i");
+          swatch.style.background = colors[name] || colors["Hiring Velocity"];
+          span.append(swatch, document.createTextNode(name));
+          return span;
+        }));
+
+        svg.setAttribute("aria-label", `Illustrative ${title.textContent} chart comparing ${items.join(", ")}`);
+      }
+
+      document.querySelectorAll("[data-factor]").forEach(button => button.addEventListener("click", () => {
+        factor = button.dataset.factor;
+        document.querySelectorAll("[data-factor]").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+        render();
+      }));
+
+      document.querySelectorAll("[data-view]").forEach(button => button.addEventListener("click", () => {
+        view = button.dataset.view;
+        document.querySelectorAll("[data-view]").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+        render();
+      }));
+
+      const indicatorRail = document.getElementById("explorer-questions");
+      const previousIndicator = document.getElementById("indicator-previous");
+      const nextIndicator = document.getElementById("indicator-next");
+      const indicatorCards = [...indicatorRail.querySelectorAll(".card")];
+      const updateIndicatorControls = () => {
+        const maxScroll = indicatorRail.scrollWidth - indicatorRail.clientWidth;
+        previousIndicator.disabled = indicatorRail.scrollLeft <= 2;
+        nextIndicator.disabled = indicatorRail.scrollLeft >= maxScroll - 2;
+      };
+      const scrollIndicators = direction => {
+        const distance = indicatorCards[0].getBoundingClientRect().width + 20;
+        indicatorRail.scrollBy({ left: direction * distance, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      };
+      previousIndicator.addEventListener("click", () => scrollIndicators(-1));
+      nextIndicator.addEventListener("click", () => scrollIndicators(1));
+      indicatorRail.addEventListener("scroll", updateIndicatorControls, { passive: true });
+      window.addEventListener("resize", updateIndicatorControls);
+      updateIndicatorControls();
+
+      render();
+    })();
+  </script>
+</body>
+</html>

@@ -3,10 +3,18 @@ import Blog0001, { metadata as meta0001 } from "./blog-0001";
 import Blog0002, { metadata as meta0002 } from "./blog-0002";
 import Blog0003, { metadata as meta0003 } from "./blog-0003";
 
+export type ResourceAudience = "employers" | "recruiters" | "candidates";
+
 export interface BlogItem {
   id: string;
   pathName: string;
   title: string;
+  subtitle?: string;
+  description?: string;
+  topic?: string;
+  audience?: readonly ResourceAudience[];
+  insightNumber?: string;
+  coverWord?: string;
   heading_highlight: string;
   heading: string;
   img_url: string;
@@ -36,6 +44,12 @@ export function getAllBlogs() {
     slug: blog.id,
     pathName: blog.pathName,
     title: blog.title,
+    subtitle: blog.subtitle,
+    description: blog.description,
+    topic: blog.topic,
+    audience: blog.audience || [],
+    insightNumber: blog.insightNumber,
+    coverWord: blog.coverWord,
     heading_highlight: blog.heading_highlight,
     heading: blog.heading,
     img_url: blog.img_url,

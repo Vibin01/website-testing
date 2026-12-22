@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Easy Navigator — Decision Alignment for Employers | Connect EC</title>
+<meta content="Explore recorded interview and offer decline patterns by stage, context, driver, and trend with Easy Navigator." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+    :root {
+      /* Brand Palette */
+      --blue: #0668e1;
+      --blue-dark: #065fc9;
+      --blue-hover: #054ea6;
+      --teal-link: #175989;
+
+      /* Surfaces */
+      --bg-page: #ffffff;
+      --bg-tint: #f1f6fb;
+      --bg-soft: #f4f8ff;
+      --navy: #112f4f;
+      --navy-panel: #122e4c;
+      --navy-deep: #0b2138;
+
+      /* Typography & Borders */
+      --ink: #152e48;
+      --muted: #3b5266;
+      --muted-light: #52697a;
+      --inverse: #ffffff;
+      --inverse-muted: #c7dcf0;
+      --line: #dbe6ef;
+      --line-card: #c5dced;
+
+      /* Semantic Status Tokens */
+      --ok-bg: #e5f6ef;
+      --ok-fg: #126e4b;
+      --ok-bd: #b7e6d2;
+      --warn-bg: #fff3df;
+      --warn-fg: #9a5200;
+      --warn-bd: #f7d6a1;
+      --risk-bg: #ffecef;
+      --risk-fg: #b82935;
+      --risk-bd: #f7c2c7;
+      --info-bg: #e6f0fc;
+      --info-fg: #065fc9;
+      --info-bd: #bfd7f7;
+
+      --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg-page);
+      font: 1rem/1.6 var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1180px, 91%); margin: auto; }
+    .mini { font-size: .85rem; }
+
+    /* ==========================================================================
+       SHARED HEADER (Aligned with connectec.app)
+       ========================================================================== */
+    header {
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    nav, .row, .actions, .nav-links, .nav-auth {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    nav { min-height: 72px; }
+    .nav-links { gap: 22px; }
+    .nav-auth { gap: 10px; }
+    .brand {
+      font-size: 1.42rem;
+      font-weight: 800;
+      letter-spacing: -.04em;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .brand span, .blue { color: var(--blue); }
+    .nav-link {
+      font-size: .94rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      transition: color .15s ease;
+    }
+    .nav-link:hover, .nav-link.active { color: var(--blue); }
+    .btn-outline {
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--blue-dark);
+      border: 1px solid #b8d3f2;
+      background: #f5f9ff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background .15s ease, border-color .15s ease;
+    }
+    .btn-outline:hover { background: #e6f0fc; border-color: var(--blue); }
+    .btn-nav-cta {
+      font-size: .88rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--blue-dark);
+      padding: 9px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background .15s ease;
+    }
+    .btn-nav-cta:hover { background: var(--blue-hover); }
+
+    /* ==========================================================================
+       TYPOGRAPHY, PILLS & BUTTONS
+       ========================================================================== */
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.1; letter-spacing: -.025em; }
+    h1 {
+      font-size: clamp(2.8rem, 5vw, 4.9rem);
+      font-weight: 800;
+      letter-spacing: -.035em;
+      margin: 16px 0 20px;
+    }
+    h2 {
+      font-size: clamp(1.95rem, 3.2vw, 3rem);
+      font-weight: 800;
+      margin: 10px 0 24px;
+    }
+    h3 { font-size: 1.28rem; font-weight: 700; }
+    .lead {
+      font-size: 1.12rem;
+      max-width: 52ch;
+      color: var(--muted);
+    }
+    .tag {
+      font-size: .78rem;
+      font-weight: 700;
+      color: #285a86;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .eyebrow-pill {
+      display: inline-block;
+      background: var(--info-bg);
+      color: var(--info-fg);
+      border: 1px solid var(--info-bd);
+      padding: 5px 13px;
+      border-radius: 99px;
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+
+    /* Status Pills */
+    .pill {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .pill-warn { background: var(--warn-bg); color: var(--warn-fg); border: 1px solid var(--warn-bd); }
+    .pill-info { background: var(--info-bg); color: var(--info-fg); border: 1px solid var(--info-bd); }
+
+    /* CTAs */
+    .actions {
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin: 26px 0 12px;
+    }
+    .cta {
+      display: inline-block;
+      background: var(--blue-dark);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 9px;
+      padding: 14px 22px;
+      box-shadow: 0 4px 14px rgba(6, 95, 201, 0.24);
+      transition: background .15s ease, transform .15s ease;
+    }
+    .cta:hover { background: var(--blue-hover); transform: translateY(-1px); }
+    .textlink {
+      font-weight: 650;
+      color: var(--teal-link);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+    .textlink:hover { color: var(--blue-dark); }
+    .trust-note {
+      font-size: .83rem;
+      color: var(--muted-light);
+      display: block;
+    }
+
+    /* ==========================================================================
+       SECTION 1: HERO + ILLUSTRATIVE SNAPSHOT
+       ========================================================================== */
+    .hero {
+      background:
+        radial-gradient(#cfe0f0 1px, transparent 1px),
+        linear-gradient(125deg, #fff 30%, #ebf5ff);
+      background-size: 22px 22px, 100% 100%;
+      padding: 72px 0;
+      border-bottom: 1px solid #e3edf5;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: clamp(32px, 5vw, 80px);
+    }
+    .panel {
+      background: #fff;
+      border: 1px solid var(--line-card);
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(18, 46, 76, 0.11);
+      overflow: hidden;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .hero .panel:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 24px 56px rgba(18, 46, 76, 0.14);
+    }
+    .panelhead {
+      background: var(--navy-panel);
+      color: #fff;
+      padding: 15px 22px;
+    }
+    .panelhead small {
+      color: #d8eaff;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 3px 9px;
+      border-radius: 99px;
+      font-size: .76rem;
+    }
+    .inside { padding: 24px; }
+   
+      /* ==========================================================================
+       SECTION 2, 3 & 4: CHALLENGE, WORKFLOW & DECISION PATTERNS
+       ========================================================================== */
+    .block { padding: 72px 0; }
+    .block > .lead { margin-bottom: 28px; max-width: 70ch; }
+    .context { background: var(--bg-tint); }
+    .context p { max-width: 65ch; color: var(--muted); }
+    .context p + p { margin-top: .75rem; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .driver-carousel-toolbar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 16px;
+      margin: 18px 0 10px;
+    }
+    .driver-carousel-controls { display: flex; gap: 8px; flex-shrink: 0; }
+    .driver-scroll-button {
+      width: 40px;
+      height: 40px;
+      border: 1px solid #c5dced;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--blue-dark);
+      font: 700 1.1rem/1 var(--font-sans);
+      cursor: pointer;
+    }
+    .driver-scroll-button:hover { background: var(--bg-soft); border-color: var(--blue); }
+    .driver-scroll-button:disabled { opacity: .45; cursor: default; }
+.driver-auto-toggle {
+  border: 1px solid #c5dced;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--blue-dark);
+  padding: 8px 13px;
+  font: 650 .78rem/1.2 var(--font-sans);
+  cursor: pointer;
+}
+.driver-auto-toggle:hover { background: var(--bg-soft); border-color: var(--blue); }
+    .patterns-grid {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding: 4px 2px 14px;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-color: #9abce4 #edf3fa;
+      scrollbar-width: thin;
+    }
+    .patterns-grid > .card {
+      flex: 0 0 clamp(260px, 29%, 320px);
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      scroll-snap-align: start;
+    }
+    .card {
+      border-top: 3px solid var(--blue);
+      background: #fafcff;
+      border-radius: 0 0 12px 12px;
+      padding: 22px 20px;
+      border-right: 1px solid #e4eef7;
+      border-bottom: 1px solid #e4eef7;
+      border-left: 1px solid #e4eef7;
+    }
+    .context .card { background: #ffffff; }
+    .card h3 { margin: 8px 0 10px; }
+    .card p { color: var(--muted); font-size: .96rem; }
+    .card-why {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid #e4eef7;
+      font-size: .9rem;
+      color: var(--ink);
+    }
+
+    .scope {
+      font-size: .92rem;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+
+    /* Mid-Page Conversion Bar */
+    .mid-cta {
+      margin-top: 32px;
+      background: var(--bg-tint);
+      border: 1px solid #cfe0f0;
+      border-radius: 14px;
+      padding: 22px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .mid-cta p { font-weight: 600; color: var(--ink); max-width: 56ch; }
+    .mid-cta span { display: block; font-weight: 400; font-size: .92rem; color: var(--muted); margin-top: 2px; }
+
+    /* ==========================================================================
+       SECTION 5: EMPLOYER SUITE CROSS-NAVIGATION
+       ========================================================================== */
+    .suite-bar {
+      background: var(--bg-tint);
+      border-top: 1px solid var(--line);
+      padding: 48px 0;
+    }
+    .suite-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .suite-head h3 { font-size: 1.2rem; }
+    .suite-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .suite-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid #c9dced;
+      border-radius: 99px;
+      padding: 9px 16px;
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      transition: border-color .15s ease, background .15s ease, color .15s ease;
+    }
+    .suite-pill:hover {
+      border-color: var(--blue);
+      color: var(--blue-dark);
+      background: #f5f9ff;
+    }
+    .suite-pill.active {
+      background: var(--navy-panel);
+      border-color: var(--navy-panel);
+      color: #fff;
+    }
+    .suite-pill small {
+      font-size: .76rem;
+      font-weight: 500;
+      opacity: .78;
+    }
+
+    /* ==========================================================================
+       SECTION 6: DARK CLOSING CTA BANNER & SHARED FOOTER
+       ========================================================================== */
+    .end { background: var(--navy); color: #fff; }
+    .end .tag { color: #afd2ff; }
+    .end p { color: #dbe9f8; max-width: 60ch; }
+    .end p + p { margin-top: .75rem; }
+    .end .actions { margin-top: 26px; }
+    .end .textlink { color: #afd2ff; }
+    .end .textlink:hover { color: #fff; }
+    .end .trust-note { color: #9ec0e6; }
+
+    footer {
+      background: var(--navy-deep);
+      color: #a3bdd6;
+      border-top: 1px solid #1b3b5e;
+      padding: 42px 0 32px;
+      font-size: .9rem;
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 28px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid #1b3b5e;
+    }
+    .footer-brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -.04em;
+      color: #fff;
+      text-decoration: none;
+    }
+    .footer-brand span { color: #5ca4ff; }
+    .footer-contact { margin-top: 8px; font-size: .88rem; color: var(--inverse-muted); }
+    .footer-contact a { text-decoration: none; }
+    .footer-contact a:hover { text-decoration: underline; color: #fff; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
+    .footer-links a { text-decoration: none; color: var(--inverse-muted); font-weight: 500; }
+    .footer-links a:hover { color: #fff; text-decoration: underline; }
+    .footer-bottom { padding-top: 20px; font-size: .82rem; color: #88a7c4; line-height: 1.55; }
+    .footer-legal { margin-top: 8px; font-size: .78rem; color: #6f90b0; }
+
+    :focus-visible { outline: 3px solid #f09523; outline-offset: 3px; }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+    }
+    @media (max-width: 850px) {
+      .grid, .cards { grid-template-columns: 1fr; }
+      .hero, .block { padding: 48px 0; }
+      .inside { padding: 20px; }
+      .panelhead { padding: 14px 18px; }
+    }
+    @media (max-width: 680px) {
+      .nav-links { gap: 14px; font-size: .92rem; }
+      .patterns-grid > .card { flex-basis: min(82vw, 320px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .patterns-grid { scroll-behavior: auto; }
+    }
+  
+    .nav-demo-note{font-size:.82rem;color:var(--muted);line-height:1.5;margin:0 0 12px}
+    .nav-stage-tabs,.nav-view-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 16px}
+    .nav-stage,.nav-view{border:1px solid #cbdcec;background:#fff;color:var(--ink);border-radius:8px;padding:7px 11px;font:600 .76rem/1.2 var(--font-sans);cursor:pointer}
+    .nav-stage[aria-pressed=true],.nav-view[aria-pressed=true]{background:var(--blue-dark);border-color:var(--blue-dark);color:#fff}
+    .nav-stage:focus-visible,.nav-view:focus-visible{outline:3px solid #f2a33a;outline-offset:3px}
+    .nav-filter-label{display:block;font-size:.76rem;font-weight:700;color:var(--ink);margin:8px 0 6px}
+    .nav-chart-live{margin-top:14px}
+    .nav-chart{display:grid;gap:12px;margin:8px 0}
+
+    .nav-bar-row{display:grid;grid-template-columns:minmax(108px,1fr) 1.4fr 28px;gap:8px;align-items:center;font-size:.74rem;min- height: 28px;
+}
+
+    .nav-track{height:11px;background:#e6eef6;border-radius:99px;overflow:hidden}
+    .nav-fill{height:100%;display:block;border-radius:99px;background:linear-gradient(90deg,#62a9f6,var(--blue));transition:width .22s ease}
+    .nav-insight{font-size:.78rem;background:#edf5ff;border-left:3px solid var(--blue);border-radius:0 8px 8px 0;padding:11px 13px;color:#264159;margin:12px 0 0}
+    .nav-scale,.nav-foot{font-size:.69rem;color:var(--muted);margin:10px 0 0}
+    @media(max-width:560px){.nav-bar-row{grid-template-columns:minmax(98px,1fr) 1.2fr 24px}}
+
+  
+/* Employer Main Page + Easy Calibrator/Explorer shared visual system */
+:root{--navy:#0e1c32;--navy-panel:#132440;--navy-deep:#0b2138;--font-sans:"IBM Plex Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--bg-tint:#f5f9ff;--ink:#0e1c32;--blue-dark:#0758ad}
+h1,h2,h3,.brand,.footer-brand,.panelhead strong{font-family:"Exo 2",system-ui,sans-serif}
+h1,h2,h3{letter-spacing:-.04em}
+header{background:rgba(255,255,255,.94);box-shadow:0 1px 0 rgba(12,34,58,.02)}
+.brand{color:#0668e1;font-size:1.5rem}.brand span{color:#0668e1}
+.btn-nav-cta,.cta{background:#0668e1}.btn-nav-cta:hover,.cta:hover{background:#0054ba}
+.hero{background:radial-gradient(ellipse at 87% 20%,#dcecff,transparent 40%),linear-gradient(135deg,#fff 22%,#f5f9ff 100%);padding:clamp(72px,8vw,104px) 0}
+.hero .eyebrow-pill{border-radius:6px;background:#eaf3ff}
+.panel{border:1px solid #b9d2ec;border-radius:21px;box-shadow:0 22px 58px rgba(17,40,69,.14)}
+.panelhead{background:linear-gradient(145deg,#132440,#0f1d33);padding:17px 23px}
+.nav-stage,.nav-view{font-family:"IBM Plex Sans",system-ui,sans-serif}
+.block{padding:clamp(65px,7vw,95px) 0}.context{background:#f5f9ff}
+.card{border:1px solid #dce7f4;border-radius:16px;background:#fff;box-shadow:0 8px 26px rgba(16,40,64,.045)}
+.card h3{font-family:"Exo 2",sans-serif}
+#patterns .lead{max-width:800px}
+#patterns .card-why{margin-top:auto;border-top:1px dashed #d6e5f3;padding-top:13px}
+#patterns .scope{font-size:.91rem;line-height:1.6}
+.suite-bar{background:#f5f9ff}
+.end{background:radial-gradient(circle at 15% 20%,#203e65,transparent 40%),#0e1c32}
+.end .wrap{max-width:900px;text-align:center}.end p{margin-left:auto;margin-right:auto}.end .actions{justify-content:center}
+.end h2{font-size:clamp(2.2rem,4.7vw,3.6rem)}
+.end .cta{box-shadow:0 8px 20px rgba(0,0,0,.15)}
+.end .end-divider{height:1px;width:min(440px,80%);margin:27px auto 22px;background:linear-gradient(90deg,transparent,#4c698a,transparent)}
+.end .end-principle{font:800 clamp(1.35rem,2.5vw,2.1rem)/1.18 "Exo 2",sans-serif;color:#8fc5ff;margin-bottom:0}
+footer{background:#0b2138}
+@media(max-width:960px){.nav-links{display:flex;flex-wrap:wrap;gap:12px}.nav-auth{display:flex}}
+@media(max-width:680px){nav.wrap{flex-wrap:wrap;padding:12px 0;gap:8px}.nav-links{order:3;width:100%;justify-content:flex-start;gap:12px}.nav-link{font-size:.81rem}.nav-auth{margin-left:auto}.btn-outline,.btn-nav-cta{padding:7px 10px;font-size:.77rem}.hero{padding:52px 0}}
+</style>
+</head>
+<body>
+<!-- ========================================================================
+       SHARED HEADER
+       ======================================================================== -->
+<header>
+<nav aria-label="Primary" class="wrap">
+<a class="brand" href="https://connectec.app/">Connect <span>EC</span><sup class="mini">®</sup></a>
+<div class="nav-links">
+<a class="nav-link" href="https://connectec.app/">Home</a>
+<a class="nav-link active" href="https://connectec.app/employer-alignment-system">Employers</a>
+<a class="nav-link" href="https://connectec.app/recruiter-alignment-system">Recruiters</a>
+<a class="nav-link" href="https://connectec.app/candidate-alignment-system">Candidates</a>
+<a class="nav-link" href="https://connectec.app/hiring-platform-pricing">Pricing</a>
+</div>
+<div class="nav-auth">
+<a class="btn-outline" href="https://employer.connectec.app/login">Log in</a>
+<a class="btn-nav-cta" href="https://employer.connectec.app/register">Register</a>
+</div>
+</nav>
+</header>
+<main>
+<!-- ======================================================================
+         SECTION 1: HERO + ILLUSTRATIVE SNAPSHOT
+         ====================================================================== -->
+<section class="hero">
+<div class="wrap grid">
+<div>
+<span class="eyebrow-pill">Easy Navigator · Decision Alignment for Employers</span>
+<h1>Hiring Decisions,<br/><span class="blue">Aligned.</span></h1>
+<p class="lead">See where recorded interview and offer declines concentrate—and examine the conditions behind them.</p>
+<p class="lead" style="margin-top:.65rem">Compare decline patterns by stage, organizational context, recorded reason and trend. Identify what deserves a closer review before deciding how to respond.</p>
+<div class="actions">
+<a class="cta" href="https://employer.connectec.app/register">Create an Employer Account</a>
+<a class="textlink" href="#patterns">Explore misalignment drivers →</a>
+</div>
+<small class="trust-note">Account registration is free · Navigator availability depends on your plan</small>
+</div>
+<aside aria-label="Interactive Easy Navigator sample preview" class="panel">
+<div class="panelhead row"><strong>Easy Navigator</strong><small>Interactive preview</small></div>
+<div class="inside">
+<p class="nav-demo-note">Select a hiring stage and organizational dimension to compare sample decline counts. Counts alone do not establish risk rates or causes.</p>
+<div aria-label="Select a hiring stage" class="nav-stage-tabs" role="group"><button aria-pressed="true" class="nav-stage" data-nav-stage="Interview" type="button">Interview</button><button aria-pressed="false" class="nav-stage" data-nav-stage="Offer" type="button">Offer</button></div>
+<span class="nav-filter-label">View patterns by</span>
+<div aria-label="Choose a pattern view" class="nav-view-tabs" role="group">
+<button aria-pressed="true" class="nav-view" data-nav-view="department" type="button">Department</button>
+<button aria-pressed="false" class="nav-view" data-nav-view="location" type="button">Location</button>
+<button aria-label="Primary skills" aria-pressed="false" class="nav-view" data-nav-view="skills" type="button">Primary skills</button>
+<button aria-pressed="false" class="nav-view" data-nav-view="recruiter" type="button">Recruiter</button>
+</div>
+<div aria-atomic="true" aria-live="polite" class="nav-chart-live">
+<p class="tag" id="nav-demo-caption">Interview · Department</p>
+<div class="nav-chart" id="nav-demo-chart">
+<div class="nav-bar-row"><span class="nav-label-text">Scheduling</span><span aria-hidden="true" class="nav-track"><i class="nav-fill" style="width:90%"></i></span><b>9</b></div>
+<div class="nav-bar-row"><span class="nav-label-text">Role fit</span><span aria-hidden="true" class="nav-track"><i class="nav-fill" style="width:60%"></i></span><b>6</b></div>
+<div class="nav-bar-row"><span class="nav-label-text">Feedback</span><span aria-hidden="true" class="nav-track"><i class="nav-fill" style="width:40%"></i></span><b>4</b></div>
+</div>
+<p class="nav-insight" id="nav-demo-insight">Scheduling concerns lead the sample interview decline reasons. Review the supporting records for context.</p>
+</div>
+<p class="nav-scale">Illustrative decline counts · Fixed 0–10 record scale · Compare with interview or offer volume before interpreting.</p>
+<p class="nav-foot">Illustrative records only · Categories and patterns are based on recorded decline reasons, not inferred causes.</p>
+</div>
+</aside>
+</div>
+</section>
+<!-- ======================================================================
+         SECTION 2: THE EMPLOYER CHALLENGE
+         ====================================================================== -->
+<section class="block context">
+<div class="wrap grid">
+<div>
+<p class="tag">The employer challenge</p>
+<h2>A decline is an outcome.<br/>Its reason provides direction.</h2>
+</div>
+<div>
+<p class="lead">Interview and offer declines are recorded outcomes. Their reasons can differ across roles, teams, locations and time periods.</p>
+<p>Easy Navigator organizes recorded decline reasons into misalignment drivers and shows where they concentrate, enabling employers to investigate patterns rather than react to isolated outcomes.</p>
+</div>
+</div>
+</section>
+<!-- ======================================================================
+         SECTION 3: DECISION ALIGNMENT IN ACTION (3 Scannable Workflow Cards)
+         ====================================================================== -->
+<section class="block wrap" id="how">
+<p class="tag">Decision alignment in action</p>
+<h2>Identify the pattern. Examine the context. Prioritize the response.</h2>
+<div class="cards">
+<article class="card">
+<p class="tag">01 · Identify</p>
+<h3>Recognize the decline pattern</h3>
+<p>Start with the Candidate Continuity Score, stage-specific misalignment distribution and leading recorded drivers.</p>
+</article>
+<article class="card">
+<p class="tag">02 · Examine</p>
+<h3>Locate where declines concentrate</h3>
+<p>Compare Department, Location, Primary Skills and Recruiter views, then review supporting volumes and recorded reasons.</p>
+</article>
+<article class="card">
+<p class="tag">03 · Respond</p>
+<h3>Investigate what changed</h3>
+<p>Follow driver trends across periods, examine affected hiring stages and identify where leadership attention may be useful.</p>
+</article>
+</div>
+</section>
+<section class="block wrap" id="patterns" style="padding-top: 12px;">
+<p class="tag">What Navigator helps you examine</p>
+<h2>Four recorded misalignment drivers. A clearer direction for review.</h2>
+<p class="lead">Explore the categories assigned to recorded interview and offer declines. Compare where each driver appears, then examine the underlying records and context.</p>
+<div class="driver-carousel-toolbar">
+<div aria-label="Driver navigation" class="driver-carousel-controls" role="group">
+<button aria-controls="driver-carousel" aria-label="Scroll to previous drivers" class="driver-scroll-button" data-driver-scroll="previous" type="button">‹</button>
+<button aria-label="Pause automatic driver scroll" aria-pressed="false" class="driver-auto-toggle" data-driver-toggle="" type="button">Pause</button>
+<button aria-controls="driver-carousel" aria-label="Scroll to next drivers" class="driver-scroll-button" data-driver-scroll="next" type="button">›</button>
+</div>
+</div>
+<div aria-label="Four misalignment drivers" class="patterns-grid" id="driver-carousel" role="region" tabindex="0">
+<article class="card">
+<p class="tag">Driver 01</p>
+<h3>Role Value</h3>
+<p>Declines related to role expectations, opportunity fit, growth, work-life balance, and location.</p>
+<p class="card-why"><strong>Leadership question:</strong> Which roles and expectations account for these reported declines?</p>
+</article>
+<article class="card">
+<p class="tag">Driver 02</p>
+<h3>Execution</h3>
+<p>Declines related to recruitment coordination, communication, feedback, and process experience.</p>
+<p class="card-why"><strong>Leadership question:</strong> Where might coordination, feedback or process experience need review?</p>
+</article>
+<article class="card">
+<p class="tag">Driver 03</p>
+<h3>Compensation</h3>
+<p>Declines related to compensation expectations and terms presented in an offer.</p>
+<p class="card-why"><strong>Leadership question:</strong> Are compensation concerns concentrated in particular roles or locations?</p>
+</article>
+<article class="card">
+<p class="tag">Driver 04</p>
+<h3>Market</h3>
+<p>Declines related to another opportunity or reported market conditions.</p>
+<p class="card-why"><strong>Leadership question:</strong> Where are competing opportunities or reported market conditions affecting decisions?</p>
+</article>
+</div>
+<p class="scope"><b>Interpret recorded reasons in context:</b> Compare driver distributions with stage, department, location, primary skill, recruiter, reporting period, and the number of opportunities at that stage. Counts show concentration, not probability or proven causation.</p>
+<!-- Mid-Page Conversion Bar -->
+<div class="mid-cta">
+<p>Ready to move from outcomes to clearer diagnostic visibility?<span>Review recorded reasons and investigate where misalignment patterns are concentrated.</span></p>
+<a class="cta" href="https://employer.connectec.app/register">Create an Employer Account</a>
+</div>
+</section>
+<!-- ======================================================================
+         SECTION 5: EMPLOYER ALIGNMENT SYSTEM CROSS-NAVIGATION
+         ====================================================================== -->
+<section aria-label="Employer Alignment System solutions" class="suite-bar">
+<div class="wrap">
+<div class="suite-head">
+<div>
+<p class="tag">Connect EC® · Employer Alignment System</p>
+<h3>Seven connected solutions across your hiring lifecycle</h3>
+</div>
+<a class="textlink" href="https://connectec.app/employer-alignment-system">Explore full system overview →</a>
+</div>
+<div class="suite-grid">
+<a class="suite-pill" href="https://connectec.app/solutions/employer-alignment-system/improve-hiring-target-achievement">Easy Calibrator <small>· Targets</small></a>
+<a class="suite-pill" href="https://connectec.app/solutions/employer-alignment-system/analyze-hiring-workload-and-velocity">Easy Explorer <small>· Conditions</small></a>
+<a class="suite-pill" href="https://connectec.app/solutions/employer-alignment-system/track-hiring-progress-and-bottlenecks">Easy Role Tracker <small>· Momentum</small></a>
+<a class="suite-pill" href="https://connectec.app/solutions/employer-alignment-system/standardize-hiring-communication">Easy Evaluator <small>· Feedback</small></a>
+<a class="suite-pill active" href="https://connectec.app/solutions/employer-alignment-system/identify-hiring-misalignment-signals">Easy Navigator <small>· Declines</small></a>
+<a class="suite-pill" href="https://connectec.app/solutions/employer-alignment-system/predict-hiring-drop-offs-early">Easy Predictor <small>· Risk Window</small></a>
+<a class="suite-pill" href="https://connectec.app/solutions/employer-alignment-system/improve-offer-acceptance-to-joining">Easy Facilitator <small>· Offer-to-Join</small></a>
+</div>
+</div>
+</section>
+<!-- ======================================================================
+         SECTION 6: DARK CLOSING CTA BANNER
+         ====================================================================== -->
+<section class="block end"><div class="wrap"><p class="tag">DECISION ALIGNMENT · EASY NAVIGATOR</p><h2>Find Where Hiring Decisions Need Attention.</h2><p>Compare recorded interview and offer declines across stages, drivers and organizational contexts to guide focused leadership review.</p><div class="end-divider"></div><p class="end-principle">Recognize the Pattern. Investigate the Cause.</p><div class="actions"><a class="cta" href="https://employer.connectec.app/register">Create an Employer Account</a><a class="textlink" href="https://connectec.app/employer-alignment-system">Explore the Employer Alignment System →</a></div><small class="trust-note">Free account registration · Feature access depends on your plan.</small></div></section>
+</main>
+<!-- ========================================================================
+       SHARED FOOTER (Aligned with connectec.app)
+       ======================================================================== -->
+<footer>
+<div class="wrap">
+<div class="footer-top">
+<div>
+<a class="footer-brand" href="https://connectec.app/">Connect <span>EC</span><sup class="mini">®</sup></a>
+<p class="footer-contact">
+            Phone: <a href="tel:+919499045851">+91 9499045851</a> · Email: <a href="mailto:hello@connectec.app">hello@connectec.app</a>
+</p>
+</div>
+<div class="footer-links">
+<a href="https://connectec.app/employer-alignment-system">Employer solutions</a>
+<a href="https://connectec.app/hiring-platform-pricing">Pricing</a>
+<a href="https://connectec.app/about-us">About us</a>
+<a href="https://connectec.app/terms-and-condition">Terms &amp; Conditions</a>
+<a href="https://connectec.app/privacy-policy">Privacy Policy</a>
+</div>
+</div>
+<div class="footer-bottom">
+<p>Connect EC® · The Hiring Alignment System™ · A product of Primethic Private Limited. © 2026 Primethic Private Limited.</p>
+<p class="footer-legal">Alignment Continuity, the Theory of Alignment Continuity, and the proprietary Alignment Architecture—as expressed and implemented through the original definitions, frameworks, models, methodologies, assessment logic, visual representations, and associated content presented on this website—were developed by Primethic Private Limited. Unauthorized reproduction, adaptation, distribution, or commercial exploitation of these protected materials is prohibited.</p>
+</div>
+</div>
+</footer>
+<script>
+(()=>{
+const stageButtons=[...document.querySelectorAll('[data-nav-stage]')];
+const viewButtons=[...document.querySelectorAll('[data-nav-view]')];
+const chart=document.getElementById('nav-demo-chart');
+if(!stageButtons.length||!viewButtons.length||!chart)return;
+const BAR_SCALE=10;
+const data={
+ Interview:{
+  department:{labels:['IT','UI/UX','Testing'],values:[7,5,3],insight:'IT has the highest sample interview decline count in this illustration. Compare with interview volume and supporting records.'},
+  location:{labels:['Chennai','Bengaluru','Pune'],values:[8,5,3],insight:'Chennai has the highest sample interview decline count. Compare with interview volume before drawing conclusions.'},
+  skills:{labels:['JavaScript','UI/UX','Testing'],values:[7,5,3],insight:'JavaScript has the highest sample interview decline count in this illustration. Review the supporting records for context.'},
+  recruiter:{labels:['Recruiter A','Recruiter B','Recruiter C'],values:[7,5,3],insight:'Recruiter A has the highest sample interview decline count in this illustration. Compare with assigned hiring volume.'}},
+ Offer:{
+  department:{labels:['IT','UI/UX','Testing'],values:[6,4,2],insight:'IT has the highest sample offer decline count in this illustration. Compare with offer volume and supporting records.'},
+  location:{labels:['Bengaluru','Chennai','Pune'],values:[7,4,2],insight:'Bengaluru has the highest sample offer decline count. Compare with offer volume before drawing conclusions.'},
+  skills:{labels:['JavaScript','UI/UX','Testing'],values:[6,4,2],insight:'JavaScript has the highest sample offer decline count in this illustration. Review the supporting records for context.'},
+  recruiter:{labels:['Recruiter A','Recruiter B','Recruiter C'],values:[6,4,2],insight:'Recruiter A has the highest sample offer decline count in this illustration. Compare with assigned hiring volume.'}}
+};
+function render(){
+ const stage=stageButtons.find(b=>b.getAttribute('aria-pressed')==='true').dataset.navStage;
+ const view=viewButtons.find(b=>b.getAttribute('aria-pressed')==='true').dataset.navView;
+ const d=data[stage][view];
+ stageButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.navStage===stage)));
+ viewButtons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.navView===view)));
+ const viewLabel={department:'Department',location:'Location',skills:'Primary skills',recruiter:'Recruiter'}[view];
+ document.getElementById('nav-demo-caption').textContent=stage+' · '+viewLabel;
+ const rows=chart.querySelectorAll('.nav-bar-row');
+ d.labels.forEach((label,i)=>{
+  const row=rows[i];
+  row.querySelector('.nav-label-text').textContent=label;
+  row.querySelector('.nav-fill').style.width=Math.min(100,Math.round(d.values[i]/BAR_SCALE*100))+'%';
+  row.querySelector('b').textContent=d.values[i];
+ });
+ document.getElementById('nav-demo-insight').textContent=d.insight;
+}
+stageButtons.forEach(b=>b.addEventListener('click',()=>{
+ stageButtons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ render();
+}));
+viewButtons.forEach(b=>b.addEventListener('click',()=>{
+ viewButtons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+ render();
+}));
+const driverStrip=document.getElementById('driver-carousel');
+const driverCards=[...driverStrip.querySelectorAll('.card')];
+const previousDriverButton=document.querySelector('[data-driver-scroll="previous"]');
+const nextDriverButton=document.querySelector('[data-driver-scroll="next"]');
+const autoToggle=document.querySelector('[data-driver-toggle]');
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+let driverAutoTimer=null;
+let driverAutoPaused=true;
+let driverFocused=false;
+let driverPointerActive=false;
+let driverVisible=true;
+function driverIndex(){
+ let nearest=0,smallest=Infinity;
+ driverCards.forEach((card,index)=>{
+  const distance=Math.abs((card.offsetLeft-driverCards[0].offsetLeft)-driverStrip.scrollLeft);
+  if(distance<smallest){smallest=distance;nearest=index;}
+ });
+ return nearest;
+}
+function updateDriverControls(){
+ const maxScroll=driverStrip.scrollWidth-driverStrip.clientWidth;
+ previousDriverButton.disabled=driverStrip.scrollLeft<=2;
+ nextDriverButton.disabled=driverStrip.scrollLeft>=maxScroll-2;
+}
+function updateAutoToggle(){
+ autoToggle.textContent=driverAutoPaused?'Play':'Pause';
+ autoToggle.setAttribute('aria-label',driverAutoPaused?'Resume automatic driver scroll':'Pause automatic driver scroll');
+ autoToggle.setAttribute('aria-pressed',String(driverAutoPaused));
+}
+function scrollToDriver(index,behavior='smooth'){
+ const target=Math.max(0,driverCards[index].offsetLeft-driverCards[0].offsetLeft);
+ driverStrip.scrollTo({left:target,behavior});
+}
+function scheduleDriverAutoScroll(){
+ clearTimeout(driverAutoTimer);
+ if(driverAutoPaused||driverFocused||driverPointerActive||!driverVisible||document.hidden)return;
+ driverAutoTimer=setTimeout(()=>{
+  const current=driverIndex();
+  scrollToDriver(current>=driverCards.length-1?0:current+1,reducedMotion.matches?'auto':'smooth');
+  scheduleDriverAutoScroll();
+ },5000);
+}
+previousDriverButton.addEventListener('click',()=>driverStrip.scrollBy({left:-Math.round(driverStrip.clientWidth*.8),behavior:reducedMotion.matches?'auto':'smooth'}));
+nextDriverButton.addEventListener('click',()=>driverStrip.scrollBy({left:Math.round(driverStrip.clientWidth*.8),behavior:reducedMotion.matches?'auto':'smooth'}));
+autoToggle.addEventListener('click',()=>{
+ driverAutoPaused=!driverAutoPaused;
+ updateAutoToggle();
+ scheduleDriverAutoScroll();
+});
+driverStrip.addEventListener('focusin',()=>{driverFocused=true;clearTimeout(driverAutoTimer)});
+driverStrip.addEventListener('focusout',event=>{if(!driverStrip.contains(event.relatedTarget)){driverFocused=false;scheduleDriverAutoScroll()}});
+driverStrip.addEventListener('pointerdown',()=>{driverPointerActive=true;clearTimeout(driverAutoTimer)});
+driverStrip.addEventListener('pointerup',()=>{driverPointerActive=false;scheduleDriverAutoScroll()});
+driverStrip.addEventListener('pointercancel',()=>{driverPointerActive=false;scheduleDriverAutoScroll()});
+driverStrip.addEventListener('scroll',()=>{updateDriverControls();scheduleDriverAutoScroll()},{passive:true});
+document.addEventListener('visibilitychange',scheduleDriverAutoScroll);
+window.addEventListener('resize',()=>{updateDriverControls();scheduleDriverAutoScroll()});
+if('IntersectionObserver' in window){
+ const driverObserver=new IntersectionObserver(entries=>{driverVisible=entries[0].isIntersecting;scheduleDriverAutoScroll()},{threshold:.15});
+ driverObserver.observe(driverStrip);
+}
+reducedMotion.addEventListener?.('change',()=>{
+ if(reducedMotion.matches){driverAutoPaused=true;updateAutoToggle()}
+ scheduleDriverAutoScroll();
+});
+updateAutoToggle();
+updateDriverControls();
+render();
+})();
+</script>
+</body>
+</html>

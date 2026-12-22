@@ -230,7 +230,7 @@ export const candidateAlignmentPageData: RoleAlignmentPageData = {
         headline: "Stay Ready for Every Interview.",
         dimension: "Coordination Alignment",
         description:
-          "Keep invitations, interview schedules and your responses organized across opportunities.",
+          "Keep invitations, interview schedules, and responses organized across opportunities—and stay informed when schedules change.",
         seeRow:
           "Interview invitations, schedule updates and response status.",
         actRow:

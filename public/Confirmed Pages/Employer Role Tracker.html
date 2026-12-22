@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Easy Role Tracker separates active and stalled hiring roles while keeping role details, status and recruiter ownership visible for focused review." name="description"/>
+<title>Easy Role Tracker | Momentum Alignment | Connect EC</title>
+<style>
+:root{--blue:#0668e1;--blue2:#0758ad;--ink:#102840;--muted:#586b7d;--line:#dce7f2;--pale:#eff6ff;--soft:#f8fbff;--white:#fff;--amber:#e8a317;--red:#d94a52;--green:#16865c;--shadow:0 16px 42px rgba(16,40,64,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.62 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--white)}a{color:inherit}.wrap{width:min(1160px,91%);margin:auto}.top{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;background:#fff;position:sticky;top:0;z-index:20}.top .wrap{display:flex;align-items:center;justify-content:space-between}.brand{font-weight:850;font-size:21px;text-decoration:none}.brand span,.blue{color:var(--blue)}.navlink{font-size:14px;text-decoration:none;color:var(--muted)}
+.nav-links,.nav-auth{display:flex;align-items:center;gap:20px}.nav-auth{gap:10px}.nav-link{font-size:14px;font-weight:650;text-decoration:none;color:var(--ink)}.nav-link:hover,.nav-link.active{color:var(--blue)}.btn-outline,.btn-nav-cta{font-size:13px;font-weight:750;text-decoration:none;border-radius:8px;padding:8px 13px}.btn-outline{color:var(--blue2);border:1px solid #b8d3f2;background:#f5f9ff}.btn-nav-cta{color:#fff;background:var(--blue2)}
+.end{background:#102840;color:#fff}.end .tag{color:#afd2ff}.end p{color:#dbe9f8}.end .textlink{color:#afd2ff}
+.suite-bar{background:#f2f7fd;border-top:1px solid var(--line);padding:42px 0}.suite-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:18px}.suite-head h3{font-size:1.2rem}.suite-grid{display:flex;flex-wrap:wrap;gap:10px}.suite-pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #c9dced;border-radius:99px;padding:9px 15px;font-size:.9rem;font-weight:650;color:var(--ink);text-decoration:none}.suite-pill.active{background:#123453;border-color:#123453;color:#fff}.suite-pill small{font-size:.76rem;font-weight:500;opacity:.8}
+footer{background:#102840;color:#a3bdd6;border-top:1px solid #1b3b5e;padding:38px 0 28px;font-size:13px}.footer-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:24px;padding-bottom:20px;border-bottom:1px solid #1b3b5e}.footer-brand{font-size:1.25rem;font-weight:850;color:#fff;text-decoration:none}.footer-brand span{color:#5ca4ff}.footer-contact{margin:8px 0 0;color:#a3bdd6}.footer-contact a,.footer-links a{color:inherit;text-decoration:none}.footer-links{display:flex;flex-wrap:wrap;gap:18px}.footer-bottom{padding-top:17px;color:#88a7c4;font-size:12px}.footer-legal{margin-top:8px;color:#6f90b0;font-size:11px}
+@media(max-width:900px){.nav-links{display:none}}
+
+.hero,.block{padding:clamp(62px,8vw,104px) 0}.hero{background:linear-gradient(135deg,#fff 30%,#edf6ff 100%)}.grid{display:grid;grid-template-columns:1.08fr .92fr;gap:7%;align-items:center}.tag{text-transform:uppercase;letter-spacing:.105em;font-weight:800;font-size:12px;color:var(--blue2);margin:0 0 13px}h1,h2,h3{line-height:1.12;letter-spacing:-.035em;margin-top:0}h1{font-size:clamp(46px,6.2vw,78px);margin-bottom:22px}h2{font-size:clamp(32px,4.2vw,52px);margin-bottom:18px}h3{font-size:22px;margin-bottom:10px}.lead{font-size:20px;max-width:720px;color:#263f55;margin:0}.actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:30px}.cta{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:800;padding:13px 20px;border-radius:9px}.textlink{font-weight:750;color:var(--blue2);text-decoration:none}
+.panel{background:#fff;border:1px solid #cfe1f3;border-radius:20px;box-shadow:var(--shadow);overflow:hidden}.panelhead{padding:17px 20px;background:var(--blue);color:#fff}.panelhead small{opacity:.78}.row{display:flex;justify-content:space-between;gap:15px;align-items:center}.inside{padding:20px}.tabs{display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap}.tab{font-size:11px;font-weight:800;padding:7px 10px;border-radius:8px;background:var(--pale);color:var(--blue2);border:1px solid var(--line)}.tab.active{background:var(--blue);border-color:var(--blue);color:#fff}.preview-view{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px;background:#fff}.preview-view .tag{font-size:10px;margin-bottom:8px}.preview-view p:last-child{font-size:12px;line-height:1.45;color:#41586b;margin:0}.field-list{display:flex;gap:6px;flex-wrap:wrap}.field-list span{font-size:11px;font-weight:700;color:#25435e;background:#f1f7ff;border:1px solid #e0ebf5;border-radius:6px;padding:5px 7px}.logic{margin-top:12px;background:#f3f8ff;border-left:4px solid var(--blue);padding:12px 14px;border-radius:8px;font-size:12px;color:#41586b}
+.context{background:var(--soft)}.intro{max-width:840px}.cards{display:grid;gap:17px;margin-top:30px}.cards.three{grid-template-columns:repeat(3,1fr)}.cards.four{grid-template-columns:repeat(4,1fr)}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 7px 22px rgba(16,40,64,.045)}.card p:last-child{margin-bottom:0;color:#41586b}.bridge{margin-top:22px;border-left:4px solid var(--blue);padding:17px 20px;background:var(--pale);border-radius:0 12px 12px 0;font-weight:650}
+details{border:1px solid var(--line);border-radius:14px;background:#fff;margin:12px 0;overflow:hidden}summary{cursor:pointer;list-style:none;padding:20px 22px;display:grid;grid-template-columns:210px 1fr;gap:18px;align-items:center}summary::-webkit-details-marker{display:none}summary strong{font-size:19px}details[open] summary{border-bottom:1px solid var(--line)}.evidence{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:21px 22px}.evidence p{margin:0}.scope{background:var(--pale);padding:13px 16px;border-radius:10px;color:#334e64}.end{text-align:center;background:linear-gradient(140deg,#eaf4ff,#fff)}.end p{max-width:780px;margin-left:auto;margin-right:auto}.end .cta{margin-top:18px}footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.cards.four{grid-template-columns:1fr 1fr}.panel{margin-top:18px}summary{grid-template-columns:1fr;gap:3px}.evidence{grid-template-columns:1fr}}
+@media(max-width:620px){.hero,.block{padding:55px 0}.cards.three,.cards.four{grid-template-columns:1fr}.top{height:62px}h1{font-size:44px}.lead{font-size:18px}}
+
+/* Interactive Role Tracker preview */
+.role-widget{overflow:hidden;border:1px solid #cfe1f3;border-radius:18px;background:#fff;box-shadow:var(--shadow)}
+.role-widget .panelhead{padding:15px 18px;background:#123453}.role-widget .panelhead strong{font-size:15px}.role-widget .panelhead small{padding:4px 8px;border:1px solid rgba(255,255,255,.22);border-radius:99px;font-size:10px}
+.role-widget-body{padding:16px}.role-view-tabs{display:flex;gap:6px;padding:4px;border-radius:10px;background:#f0f5fb;margin-bottom:11px}
+.role-view-tab{flex:1;min-width:0;padding:8px 5px;border:1px solid transparent;border-radius:7px;background:transparent;color:#405971;font:700 11px/1.2 Inter,system-ui,sans-serif;cursor:pointer;transition:background .18s,color .18s,transform .18s}
+.role-view-tab:hover{transform:translateY(-1px)}.role-view-tab[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 3px 9px rgba(6,104,225,.15)}
+.role-view-caption{min-height:34px;margin:0 0 10px;color:#51677b;font-size:11px;line-height:1.45}
+.role-table-wrap{max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:10px;scrollbar-color:#b5c6d6 #edf2f7;scrollbar-width:thin}
+.role-table{width:100%;min-width:520px;border-collapse:collapse;text-align:left;font-size:10px}.role-table th{position:sticky;top:0;padding:9px 10px;background:#0668e1;color:#fff;font-weight:750;white-space:nowrap}.role-table td{padding:9px 10px;border-bottom:1px solid #edf1f5;white-space:nowrap;color:#314b63}.role-table tbody tr:last-child td{border-bottom:0}.role-table tbody tr{transition:background .18s,opacity .2s,transform .2s}.role-table tbody tr:hover,.role-table tbody tr.is-selected{background:#eff6ff}.role-select{padding:0;border:0;background:none;color:#0758ad;font:700 10px Inter,system-ui,sans-serif;text-align:left;cursor:pointer}.role-select:hover{text-decoration:underline}.role-select[aria-pressed=true]::after{content:'  •';color:#0668e1}
+.role-view-anim{animation:roleRowsIn .25s ease both}@keyframes roleRowsIn{from{opacity:.35;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.role-selected-card{margin-top:11px;padding:11px 12px;border:1px solid #dce7f2;border-radius:10px;background:#f8fbff;animation:roleRowsIn .25s ease both}.role-selected-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.role-selected-head strong{font-size:12px}.role-status{padding:3px 7px;border-radius:99px;background:#eaf3ff;color:#0758ad;font-size:9px;font-weight:800;white-space:nowrap}.role-detail-fields{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}.role-detail-fields span{padding:4px 6px;border:1px solid #dce7f2;border-radius:6px;background:#fff;color:#4b6072;font-size:9px}
+.role-followup{margin-top:11px;padding:12px;border:1px solid #cfe1f3;border-radius:12px;background:linear-gradient(135deg,#f8fbff,#fff);animation:rolePanelIn .26s ease both}@keyframes rolePanelIn{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:translateX(0)}}
+.role-followup-top{display:flex;align-items:center;gap:9px;padding-bottom:10px;border-bottom:1px solid #e1eaf2}.role-avatar{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:#d9eaff;color:#0758ad;font-size:12px;font-weight:800}.role-followup-top strong{display:block;font-size:11px}.role-followup-top small{display:block;color:#64788b;font-size:9px}.role-followup-heading{margin:10px 0 8px;font-size:11px;color:#233f58}.role-intents{display:flex;gap:5px;flex-wrap:wrap}.role-intent{padding:5px 7px;border:1px solid #dce7f2;border-radius:7px;background:#fff;color:#405971;font:650 9px/1.2 Inter,system-ui,sans-serif;cursor:pointer;transition:background .16s,border-color .16s,color .16s}.role-intent:hover{border-color:#8cb8e9}.role-intent[aria-pressed=true]{background:#eaf3ff;border-color:#8bb8eb;color:#0758ad}
+.role-compose{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:9px;align-items:end}.role-compose textarea{width:100%;min-height:54px;resize:vertical;padding:9px 10px;border:1px solid #b7d2f0;border-radius:9px;background:#fff;color:#263f55;font:10px/1.45 Inter,system-ui,sans-serif}.role-preview-button{padding:8px 9px;border:0;border-radius:8px;background:#0668e1;color:#fff;font:700 9px Inter,system-ui,sans-serif;cursor:pointer}.role-preview-button:hover{background:#0758ad}.role-message-preview{margin-top:8px;padding:9px 10px;border-left:3px solid var(--blue);border-radius:0 8px 8px 0;background:#fff;color:#405971;font-size:10px;animation:rolePanelIn .2s ease both}.role-note{margin:10px 0 0;color:#6b7f91;font-size:9px;line-height:1.4}
+@media(max-width:900px){.role-widget{margin-top:18px}}
+@media(max-width:620px){.role-widget-body{padding:12px}.role-view-tab{font-size:10px}.role-table{font-size:9px}.role-compose{grid-template-columns:1fr}.role-preview-button{justify-self:start}}
+@media(prefers-reduced-motion:reduce){.role-view-tab,.role-table tbody tr,.role-widget *{animation:none!important;transition:none!important}}
+
+
+/* Shared Employer / Calibrator / Explorer / Navigator design system */
+:root{--ink:#0e1c32;--muted:#52677e;--soft:#f5f9ff;--pale:#edf5ff;--blue2:#0758ad;--font-sans:"IBM Plex Sans",system-ui,sans-serif}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3,.brand,.footer-brand,.panelhead strong,.role-followup-heading,.role-selected-head strong{font-family:"Exo 2",system-ui,sans-serif;letter-spacing:-.035em}
+.top{background:rgba(255,255,255,.94);backdrop-filter:blur(12px);box-shadow:0 1px 0 rgba(12,34,58,.02)}.brand{color:#0668e1;font-size:24px}.brand span{color:#0668e1}
+.btn-nav-cta,.cta{background:#0668e1}.btn-nav-cta:hover,.cta:hover{background:#0054ba}
+.hero{background:radial-gradient(ellipse at 87% 20%,#dcecff,transparent 40%),linear-gradient(135deg,#fff 22%,#f5f9ff 100%)}
+.hero .tag{color:#0758ad}.hero .lead{line-height:1.52}.hero .trust-note{display:block;color:#64768a;font-size:13px;margin-top:16px}
+.role-widget{border:1px solid #b9d2ec;border-radius:21px;box-shadow:0 22px 58px rgba(17,40,69,.14)}.role-widget .panelhead{background:linear-gradient(145deg,#132440,#0f1d33)}
+.role-view-tab,.role-intent,.role-preview-button{font-family:"IBM Plex Sans",system-ui,sans-serif}
+.card{border:1px solid #dce7f4;border-radius:16px;background:#fff;box-shadow:0 8px 26px rgba(16,40,64,.045)}
+.block{padding:clamp(65px,7vw,95px) 0}.context{background:#f5f9ff}
+#views details{box-shadow:0 6px 20px rgba(16,40,64,.025)}#views summary:focus-visible{outline:3px solid #0668e1;outline-offset:2px}
+#views .scope{margin-top:18px;line-height:1.6;border-left:4px solid #0668e1}
+.suite-bar{background:#f5f9ff}
+.end{background:radial-gradient(circle at 15% 20%,#203e65,transparent 40%),#0e1c32;color:#fff}
+.end .wrap{max-width:900px;text-align:center}.end p{margin-left:auto;margin-right:auto;color:#d8e6f6}.end h2{font-size:clamp(2.2rem,4.7vw,3.6rem)}.end .actions{justify-content:center}
+.end .end-divider{height:1px;width:min(440px,80%);margin:27px auto 22px;background:linear-gradient(90deg,transparent,#4c698a,transparent)}
+.end .end-principle{font:800 clamp(1.35rem,2.5vw,2.1rem)/1.18 "Exo 2",sans-serif;color:#8fc5ff;margin-bottom:0}
+.end .textlink{color:#dcecff}.end .cta{box-shadow:0 8px 20px rgba(0,0,0,.15)}footer{background:#0b2138}
+@media(max-width:960px){.nav-links{display:flex;flex-wrap:wrap;gap:12px}.nav-auth{display:flex}}
+@media(max-width:680px){.top{height:auto}.top .wrap{flex-wrap:wrap;padding:12px 0;gap:8px}.nav-links{order:3;width:100%;justify-content:flex-start;gap:12px}.nav-link{font-size:.81rem}.nav-auth{margin-left:auto}.btn-outline,.btn-nav-cta{padding:7px 10px;font-size:.77rem}.hero{padding:52px 0}.role-table-wrap{max-width:100%}}
+</style>
+</head>
+<body>
+<header class="top"><nav aria-label="Primary" class="wrap"><a class="brand" href="https://connectec.app/">Connect <span>EC</span><sup>®</sup></a><div class="nav-links"><a class="nav-link" href="https://connectec.app/">Home</a><a class="nav-link active" href="https://connectec.app/employer-alignment-system">Employers</a><a class="nav-link" href="https://connectec.app/recruiter-alignment-system">Recruiters</a><a class="nav-link" href="https://connectec.app/candidate-alignment-system">Candidates</a><a class="nav-link" href="https://connectec.app/hiring-platform-pricing">Pricing</a></div><div class="nav-auth"><a class="btn-outline" href="https://employer.connectec.app/login">Log in</a><a class="btn-nav-cta" href="https://employer.connectec.app/register">Register</a></div></nav></header>
+<main>
+<section class="hero"><div class="wrap grid"><div><p class="tag">Easy Role Tracker · Momentum Alignment for Employers</p><h1>Hiring Momentum,<br/><span class="blue">Aligned.</span></h1><p class="lead"><strong>See which open roles are progressing, which require attention, and who owns the next follow-up.</strong></p><p class="lead" style="margin-top:.7rem">Easy Role Tracker organizes requirements into Role Overview, Active Roles and Stalled Roles—so hiring leaders can review momentum, timing and ownership in one place.</p><div class="actions"><a class="cta" href="https://employer.connectec.app/register">Create an Employer Account</a><a class="textlink" href="#views">Explore role momentum ↓</a></div><small class="trust-note">Free account registration · Feature access depends on your plan.</small></div>
+<aside aria-label="Interactive Easy Role Tracker preview" class="role-widget">
+<div class="panelhead row"><strong>Easy Role Tracker</strong><small>Illustrative preview</small></div>
+<div class="role-widget-body">
+<div aria-label="Select Role Tracker view" class="role-view-tabs" role="group"><button aria-pressed="true" class="role-view-tab" data-view="overview" type="button">Role Overview</button><button aria-pressed="false" class="role-view-tab" data-view="active" type="button">Active Roles</button><button aria-pressed="false" class="role-view-tab" data-view="stalled" type="button">Stalled Roles</button></div>
+<p class="role-view-caption" id="role-view-caption">Select a view to examine example requirements and their ownership or timing.</p>
+<div aria-label="Scrollable sample roles table" class="role-table-wrap" tabindex="0"><table class="role-table"><thead><tr id="role-table-head"></tr></thead><tbody class="role-view-anim" id="role-table-body"></tbody></table></div>
+<div aria-live="polite" class="role-selected-card" id="role-selected-card"></div>
+<div class="role-followup" hidden="" id="role-followup">
+<div class="role-followup-top"><span class="role-avatar" id="role-recruiter-avatar">DM</span><span><strong id="role-recruiter-name">Assigned recruiter</strong><small id="role-recruiter-role">Recruiter · selected role</small></span></div>
+<p class="role-followup-heading">Draft a recruiter follow-up</p>
+<div aria-label="Choose a recruiter feedback prompt" class="role-intents" role="group">
+<button aria-pressed="true" class="role-intent" data-intent="status" type="button">Share current status</button>
+<button aria-pressed="false" class="role-intent" data-intent="prioritize" type="button">Prioritize immediately</button>
+<button aria-pressed="false" class="role-intent" data-intent="action" type="button">Take immediate action</button>
+<button aria-pressed="false" class="role-intent" data-intent="progress" type="button">Provide progress update</button>
+<button aria-pressed="false" class="role-intent" data-intent="latest" type="button">Share latest update</button>
+</div>
+<div class="role-compose"><textarea aria-label="Draft feedback for the assigned recruiter" id="role-message-draft"></textarea><button class="role-preview-button" id="role-preview-message" type="button">Preview draft</button></div>
+<div aria-live="polite" class="role-message-preview" hidden="" id="role-message-preview"></div>
+<p class="role-note">Illustrative only. Role categories and records are examples; no draft is sent.</p>
+</div>
+<p class="role-note">Illustrative sample data. Active/Stalled labels are provided as example classifications; the underlying classification rules are not shown.</p>
+</div>
+</aside></div></section>
+<section class="block context"><div class="wrap"><div class="intro"><p class="tag">The Momentum Challenge</p><h2>An open role does not always mean a moving role.</h2><p>Role requirements can remain open while their execution conditions diverge. Easy Role Tracker separates active and stalled requirements and keeps ownership and timing visible for review.</p></div><div class="cards three"><article class="card"><p class="tag">01 · Status</p><h3>Open does not mean progressing.</h3><p>An open requirement confirms that hiring is incomplete—not that the next recruitment step is moving.</p></article><article class="card"><p class="tag">02 · Momentum</p><h3>Roles progress at different speeds.</h3><p>Roles with the same open status can have very different activity, days open and time-to-close conditions.</p></article><article class="card"><p class="tag">03 · Ownership</p><h3>Attention needs an accountable owner.</h3><p>When the roles needing attention are visible, leadership can direct follow-up to the assigned recruiter rather than treating every vacancy alike.</p></article></div><div class="bridge">Momentum Alignment connects role status, operating context and recruiter ownership so attention can be directed where it is needed.</div></div></section>
+<section class="block" id="how"><div class="wrap"><p class="tag">Momentum Alignment in Action</p><h2>See the roles. Separate momentum. Focus the follow-up.</h2><div class="cards four"><article class="card"><p class="tag">01 · Locate</p><h3>See the open-role landscape.</h3><p>Start with Job Title, Job Code, location, posting date and assigned recruiter to identify the relevant requirement.</p></article><article class="card"><p class="tag">02 · Review</p><h3>Read the operating context.</h3><p>Use positions, days open, time to close and available schedules to understand the role’s reported progress.</p></article><article class="card"><p class="tag">03 · Distinguish</p><h3>Separate active from stalled roles.</h3><p>Switch views to see which requirements are marked Active or Stalled, without equating all open roles.</p></article><article class="card"><p class="tag">04 · Follow Up</p><h3>Connect the role to its owner.</h3><p>Select a requirement and prepare a role-specific discussion with its assigned recruiter.</p></article></div></div></section>
+<section class="block" id="views"><div class="wrap"><p class="tag">What the Dashboard Reveals</p><h2>Three views. Clearer visibility into role momentum.</h2>
+<details open=""><summary><span class="tag">Role Overview</span><strong>What requirements are currently open—and who owns them?</strong></summary><div class="evidence"><div><p class="tag">What You See</p><p>Job code, job title, assigned recruiter, location and posted date across open requirements.</p></div><div><p class="tag">What You Can Examine</p><p>Which open roles need a status discussion, and which recruiter owns the next update?</p></div></div></details>
+<details><summary><span class="tag">Active Roles</span><strong>Which requirements are progressing?</strong></summary><div class="evidence"><div><p class="tag">What You See</p><p>Job title, job code, positions, days open, time to close and schedules for Active Roles.</p></div><div><p class="tag">What You Can Examine</p><p>Which active requirements need monitoring as delivery timelines or workload change?</p></div></div></details>
+<details><summary><span class="tag">Stalled Roles</span><strong>Where may momentum need attention?</strong></summary><div class="evidence"><div><p class="tag">What You See</p><p>Job title, job code, positions, days open and time to close for Stalled Roles.</p></div><div><p class="tag">What You Can Examine</p><p>Which stalled requirements should be prioritized for investigation and recruiter follow-up?</p></div></div></details>
+<p class="scope"><strong>Interpret the status in context:</strong> Active and Stalled are supplied role classifications, not an explanation of root cause. Role Tracker reveals the condition and its ownership; follow-up and diagnosis require human review.</p>
+</div></section>
+<section aria-label="Employer Alignment System solutions" class="suite-bar"><div class="wrap"><div class="suite-head"><div><p class="tag">Connect EC® · Employer Alignment System</p><h3>Seven connected solutions across your hiring lifecycle</h3></div><a class="textlink" href="https://connectec.app/employer-alignment-system">Explore full system overview →</a></div><div class="suite-grid"><a class="suite-pill" href="https://connectec.app/solutions/employer-alignment-system/improve-hiring-target-achievement">Easy Calibrator <small>· Targets</small></a> <a class="suite-pill" href="https://connectec.app/solutions/employer-alignment-system/analyze-hiring-workload-and-velocity">Easy Explorer <small>· Conditions</small></a> <a class="suite-pill active" href="https://connectec.app/solutions/employer-alignment-system/track-hiring-progress-and-bottlenecks">Easy Role Tracker <small>· Momentum</small></a> <a class="suite-pill" href="https://connectec.app/solutions/employer-alignment-system/standardize-hiring-communication">Easy Evaluator <small>· Feedback</small></a> <a class="suite-pill" href="https://connectec.app/solutions/employer-alignment-system/identify-hiring-misalignment-signals">Easy Navigator <small>· Declines</small></a> <a class="suite-pill" href="https://connectec.app/solutions/employer-alignment-system/predict-hiring-drop-offs-early">Easy Predictor <small>· Risk Window</small></a> <a class="suite-pill" href="https://connectec.app/solutions/employer-alignment-system/improve-offer-acceptance-to-joining">Easy Facilitator <small>· Offer-to-Join</small></a></div></div></section>
+<section class="block end"><div class="wrap"><p class="tag">MOMENTUM ALIGNMENT · EASY ROLE TRACKER</p><h2>Bring Role Momentum Into Focus.</h2><p>See active and stalled roles, understand timing and ownership, and focus follow-up before delays compound.</p><div class="end-divider"></div><p class="end-principle">Recognize the Stall. Restore Direction.</p><div class="actions"><a class="cta" href="https://employer.connectec.app/register">Create an Employer Account</a><a class="textlink" href="https://connectec.app/employer-alignment-system">Explore the Employer Alignment System →</a></div><small class="trust-note">Free account registration · Feature access depends on your plan.</small></div></section>
+</main>
+<footer><div class="wrap"><div class="footer-top"><div><a class="footer-brand" href="https://connectec.app/">Connect <span>EC</span><sup>®</sup></a><p class="footer-contact">Phone: <a href="tel:+919499045851">+91 9499045851</a> · Email: <a href="mailto:hello@connectec.app">hello@connectec.app</a></p></div><div class="footer-links"><a href="https://connectec.app/employer-alignment-system">Employer solutions</a><a href="https://connectec.app/hiring-platform-pricing">Pricing</a><a href="https://connectec.app/about-us">About us</a><a href="https://connectec.app/terms-and-condition">Terms &amp; Conditions</a><a href="https://connectec.app/privacy-policy">Privacy Policy</a></div></div><div class="footer-bottom"><p>Connect EC® · The Hiring Alignment System™ · A product of Primethic Private Limited. © 2026 Primethic Private Limited.</p><p class="footer-legal">Alignment Continuity, the Theory of Alignment Continuity, and the proprietary Alignment Architecture—as expressed and implemented through the original definitions, frameworks, models, methodologies, assessment logic, visual representations, and associated content presented on this website—were developed by Primethic Private Limited. Unauthorized reproduction, adaptation, distribution, or commercial exploitation of these protected materials is prohibited.</p></div></div></footer>
+<script>
+(() => {
+  const roles = [
+    {title:'Data Engineer',code:'EC-ROLE-1042',recruiter:'Nisha Rao',initials:'NR',location:'Chennai',posted:'4 Nov',positions:6,days:5,close:18,schedules:14,view:'active'},
+    {title:'Software Engineer',code:'EC-ROLE-1098',recruiter:'Karan Shah',initials:'KS',location:'Bengaluru',posted:'12 Nov',positions:3,days:6,close:32,schedules:9,view:'active'},
+    {title:'Gen AI Developer',code:'EC-ROLE-1124',recruiter:'Divya Menon',initials:'DM',location:'Chennai',posted:'28 Oct',positions:6,days:46,close:14,schedules:0,view:'stalled'},
+    {title:'UI/UX Designer',code:'EC-ROLE-1156',recruiter:'Nisha Rao',initials:'NR',location:'Bengaluru',posted:'3 Nov',positions:2,days:29,close:21,schedules:0,view:'stalled'}
+  ];
+  const views = {
+    overview:{label:'Role Overview',caption:'All open requirements with assigned recruiter, location and posted date.',fields:[['Job Title','title'],['Job Code','code'],['Recruiter','recruiter'],['Location','location'],['Posted Date','posted']]},
+    active:{label:'Active Roles',caption:'Review active requirements through positions, timing and schedules.',fields:[['Job Title','title'],['Job Code','code'],['Positions','positions'],['Days Open','days'],['Time to Close','close'],['Schedules','schedules']]},
+    stalled:{label:'Stalled Roles',caption:'Bring stalled requirements into focus with role and timing context.',fields:[['Job Title','title'],['Job Code','code'],['Positions','positions'],['Days Open','days'],['Time to Close','close']]}
+  };
+  const intents={
+    status:role=>`Sharing the current status for the ${role.title}. Please add the latest update for this role.`,
+    prioritize:role=>`Please prioritize the ${role.title} and share the current status and next update.`,
+    action:role=>`Please review the ${role.title} and share the immediate follow-up planned for this requirement.`,
+    progress:role=>`Please provide a progress update for the ${role.title}, including the current status.`,
+    latest:role=>`Please share the latest update for the ${role.title}.`
+  };
+  let view='overview';let selectedRole=0;let selectedIntent='status';
+  const tbody=document.getElementById('role-table-body');
+  const panel=document.getElementById('role-followup');
+  const draft=document.getElementById('role-message-draft');
+  function visibleRoles(){return view==='overview'?roles:roles.filter(role=>role.view===view)}
+  function render(){
+    const config=views[view];const rows=visibleRoles();
+    document.querySelectorAll('.role-view-tab').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.view===view)));
+    document.getElementById('role-view-caption').textContent=config.caption;
+    document.getElementById('role-table-head').innerHTML=config.fields.map(([label])=>`<th scope="col">${label}</th>`).join('');
+    tbody.classList.remove('role-view-anim');void tbody.offsetWidth;tbody.classList.add('role-view-anim');
+    tbody.innerHTML=rows.map((role,index)=>`<tr class="${role===roles[selectedRole]?'is-selected':''}">${config.fields.map(([label,key],column)=>`<td>${column===0?`<button type="button" class="role-select" data-role-index="${roles.indexOf(role)}" aria-pressed="${role===roles[selectedRole]}">${role[key]}</button>`:role[key]}${['positions','days','close','schedules'].includes(key)&&column>0?(key==='positions'?' positions':key==='days'?' days':key==='close'?' days':''):''}</td>`).join('')}</tr>`).join('');
+    tbody.querySelectorAll('.role-select').forEach(button=>button.addEventListener('click',()=>{selectedRole=Number(button.dataset.roleIndex);render();}));
+    const role=roles[selectedRole];
+    if(view!=='overview'&&role.view!==view)selectedRole=roles.indexOf(rows[0]);
+    const activeRole=roles[selectedRole];
+    document.getElementById('role-selected-card').innerHTML=`<div class="role-selected-head"><strong>${activeRole.title}</strong><span class="role-status">${view==='overview'?'Role Overview':views[view].label}</span></div><div class="role-detail-fields">${view==='overview'?`<span>${activeRole.code}</span><span>${activeRole.recruiter}</span><span>${activeRole.location}</span><span>Posted ${activeRole.posted}</span>`:`<span>${activeRole.positions} positions</span><span>${activeRole.days} days open</span><span>${activeRole.close} days to close</span>${view==='active'?`<span>${activeRole.schedules} schedules</span>`:''}`}</div>`;
+    const showFollowup=view==='stalled';panel.hidden=!showFollowup;
+    if(showFollowup){
+      document.getElementById('role-recruiter-avatar').textContent=activeRole.initials;
+      document.getElementById('role-recruiter-name').textContent=activeRole.recruiter;
+      document.getElementById('role-recruiter-role').textContent=`Assigned recruiter · ${activeRole.title}`;
+      draft.value=intents[selectedIntent](activeRole);
+      document.querySelectorAll('.role-intent').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.intent===selectedIntent)));
+      document.getElementById('role-message-preview').hidden=true;
+    }
+  }
+  document.querySelectorAll('.role-view-tab').forEach(button=>button.addEventListener('click',()=>{
+    view=button.dataset.view;
+    const rows=visibleRoles();selectedRole=roles.indexOf(rows[0]);selectedIntent='status';render();
+  }));
+  document.querySelectorAll('.role-intent').forEach(button=>button.addEventListener('click',()=>{
+    selectedIntent=button.dataset.intent;const role=roles[selectedRole];
+    document.querySelectorAll('.role-intent').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    draft.value=intents[selectedIntent](role);document.getElementById('role-message-preview').hidden=true;
+  }));
+  document.getElementById('role-preview-message').addEventListener('click',()=>{
+    const preview=document.getElementById('role-message-preview');
+    preview.textContent=`Draft to ${roles[selectedRole].recruiter}: ${draft.value}`;preview.hidden=false;
+  });
+  render();
+})();
+</script>
+</body>
+</html>

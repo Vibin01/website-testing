@@ -1,0 +1,590 @@
+"use client";
+
+import type { ReactNode } from "react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { HomeMotionConfig, Reveal } from "@/app/home/MotionReveal";
+import { GradientButton } from "@/components/common/Button/GradientButton";
+
+export const PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=com.primethic.connectec";
+
+export type RoleSystemType = "recruiter" | "candidate";
+
+export interface RoleSolutionConfig {
+  role: RoleSystemType;
+  slug: string;
+  metadata: {
+    title: string;
+    description: string;
+  };
+  hero: {
+    eyebrow: string;
+    titleLine1: string;
+    titleAccent: string;
+    lead: string;
+    secondaryLabel: string;
+    secondaryHref: string;
+    trust: string;
+  };
+  challenge: {
+    eyebrow: string;
+    titleLine1: string;
+    titleLine2?: string;
+    lead: string;
+    cards: {
+      num: string;
+      label?: string;
+      title: string;
+      copy: string;
+    }[];
+    bridge: string;
+  };
+  workflow: {
+    id: string;
+    eyebrow: string;
+    title: string;
+    lead: string;
+    cards: {
+      step: string;
+      title: string;
+      copy: string;
+      see: string[];
+      act: string[];
+    }[];
+    bridge?: string;
+  };
+  sequence: {
+    id?: string;
+    eyebrow: string;
+    title: string;
+    lead: string;
+    steps: {
+      num: string;
+      label: string;
+      sub?: string;
+    }[];
+    bridge?: string;
+    takeaway?: string;
+  };
+  closing: {
+    eyebrow: string;
+    title: string;
+    principle: string;
+    copy: string;
+    secondaryLabel: string;
+    secondaryHref: string;
+    trust: string;
+  };
+}
+
+const RECRUITER_SUITE = [
+  {
+    slug: "manage-interview-scheduling",
+    num: "01 · COORDINATE",
+    title: "Easy Scheduler",
+    desc: "Interview schedules and responses",
+    href: "/solutions/recruiter-alignment-system/manage-interview-scheduling",
+  },
+  {
+    slug: "predict-interview-no-shows",
+    num: "02 · ANTICIPATE",
+    title: "Easy Predictor",
+    desc: "Participation signals and follow-up",
+    href: "/solutions/recruiter-alignment-system/predict-interview-no-shows",
+  },
+  {
+    slug: "collect-interview-feedback",
+    num: "03 · EVALUATE",
+    title: "Easy Evaluator",
+    desc: "Feedback and candidate communication",
+    href: "/solutions/recruiter-alignment-system/collect-interview-feedback",
+  },
+  {
+    slug: "improve-offer-to-joining-conversion",
+    num: "04 · ENGAGE",
+    title: "Easy Facilitator",
+    desc: "Post-offer engagement and joining",
+    href: "/solutions/recruiter-alignment-system/improve-offer-to-joining-conversion",
+  },
+];
+
+const CANDIDATE_SUITE = [
+  {
+    slug: "manage-interview-schedule",
+    num: "01 · COORDINATE",
+    title: "Easy Scheduler",
+    desc: "Interview plans and responses",
+    href: "/solutions/candidate-alignment-system/manage-interview-schedule",
+  },
+  {
+    slug: "verified-employer-interview-insights",
+    num: "02 · PREPARE",
+    title: "Easy Reviewer",
+    desc: "Verified employer insights",
+    href: "/solutions/candidate-alignment-system/verified-employer-interview-insights",
+  },
+  {
+    slug: "interview-feedback-for-candidates",
+    num: "03 · LEARN",
+    title: "Easy Evaluator",
+    desc: "Outcomes and shared feedback",
+    href: "/solutions/candidate-alignment-system/interview-feedback-for-candidates",
+  },
+  {
+    slug: "manage-job-offers",
+    num: "04 · DECIDE",
+    title: "Easy Facilitator",
+    desc: "Offers and joining decisions",
+    href: "/solutions/candidate-alignment-system/manage-job-offers",
+  },
+];
+
+const STEP_ACCENTS = [
+  "bg-[#3D94FF]",
+  "bg-[#0668E1]",
+  "bg-[#0056C4]",
+  "bg-[#004BA6]",
+];
+
+export default function RoleSolutionPageView({
+  config,
+  heroWidget,
+}: {
+  config: RoleSolutionConfig;
+  heroWidget: ReactNode;
+}) {
+  const isRecruiter = config.role === "recruiter";
+  const suiteItems = isRecruiter ? RECRUITER_SUITE : CANDIDATE_SUITE;
+  const roleMainHref = isRecruiter
+    ? "/recruiter-alignment-system"
+    : "/candidate-alignment-system";
+
+  return (
+    <HomeMotionConfig>
+      <main id="top" className="overflow-x-clip bg-white text-[#1B1C17]">
+        {/* Section 1: Home-Style Light Gradient Hero + Interactive Widget */}
+        <section className="w-full border-b border-[#DEEDFF] bg-[radial-gradient(circle_at_86%_16%,rgba(6,104,225,0.08)_0%,transparent_44%),linear-gradient(180deg,#FFFFFF_0%,#F2F8FF_100%)] py-[clamp(44px,6.5vw,84px)]">
+          <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+            <div className="grid grid-cols-1 items-center gap-[clamp(24px,4vw,52px)] px-[clamp(16px,5vw,64px)] lg:grid-cols-[0.94fr_1.06fr]">
+              <Reveal immediate y={14}>
+                <p className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                  {config.hero.eyebrow}
+                </p>
+                <h1 className="text-h1 font-extrabold leading-[1.06] tracking-tight text-[#1B1C17]">
+                  {config.hero.titleLine1}
+                  <span className="block text-[#0668E1]">
+                    {config.hero.titleAccent}
+                  </span>
+                </h1>
+                <p className="mt-4 max-w-[560px] text-base font-medium leading-relaxed text-[#525252]">
+                  {config.hero.lead}
+                </p>
+
+                <div className="mt-[clamp(20px,3vw,28px)] flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                  <GradientButton
+                    text="Unlock Connect EC for Free"
+                    link={PLAY_STORE_URL}
+                    className="w-full sm:w-fit"
+                  />
+                  <GradientButton
+                    text={config.hero.secondaryLabel}
+                    link={config.hero.secondaryHref}
+                    variant="outline"
+                    className="w-full sm:w-fit"
+                  />
+                </div>
+
+                <small className="mt-3 block text-xl font-medium text-[#727272]">
+                  {config.hero.trust}
+                </small>
+              </Reveal>
+
+              <Reveal immediate delay={0.12} y={14} className="min-w-0">
+                {heroWidget}
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 2: Challenge */}
+        <section className="w-full bg-white py-[clamp(36px,6vw,76px)]">
+          <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+            <div className="px-[clamp(16px,5vw,64px)]">
+              <Reveal className="max-w-[820px]">
+                <p className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                  {config.challenge.eyebrow}
+                </p>
+                <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
+                  {config.challenge.titleLine1}
+                  {config.challenge.titleLine2 && (
+                    <span className="block">{config.challenge.titleLine2}</span>
+                  )}
+                </h2>
+                <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
+                  {config.challenge.lead}
+                </p>
+              </Reveal>
+
+              <div className="mt-[clamp(22px,3.5vw,32px)] grid grid-cols-1 gap-md md:grid-cols-3">
+                {config.challenge.cards.map((card, i) => (
+                  <Reveal key={card.title} delay={i * 0.08} className="h-full">
+                    <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,2.4vw,26px)] shadow-web-mini">
+                      <span
+                        aria-hidden="true"
+                        className={`absolute inset-x-0 top-0 h-[3px] ${
+                          STEP_ACCENTS[i] || STEP_ACCENTS[1]
+                        }`}
+                      />
+                      <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                        <span>{card.num}</span>
+                        {card.label && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span>{card.label}</span>
+                          </>
+                        )}
+                      </div>
+                      <h3 className="exo-2 mt-2.5 text-h5 font-extrabold leading-snug text-[#1B1C17]">
+                        {card.title}
+                      </h3>
+                      <p className="mt-2 text-xl font-medium leading-relaxed text-[#525252]">
+                        {card.copy}
+                      </p>
+                    </article>
+                  </Reveal>
+                ))}
+              </div>
+
+              <div className="mt-6 rounded-r-md border-l-[3px] border-[#0668E1] bg-[#F2F8FF] px-5 py-4 text-xl font-bold text-[#1B1C17]">
+                {config.challenge.bridge}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 3: Cobalt Radial Alignment Stage (ContinuityTriad Home Theme + White Cards) */}
+        <section
+          id={config.workflow.id}
+          className="scroll-mt-24 w-full bg-[#F2F8FF] py-[clamp(36px,6vw,76px)]"
+        >
+          <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+            <div className="px-[clamp(16px,5vw,64px)]">
+              <div
+                className="rounded-lg border border-[#0046C7]/35 p-[clamp(20px,3.5vw,44px)] text-white shadow-web-medium"
+                style={{
+                  background:
+                    "radial-gradient(49% 52.4% at 50% 41.04%, #0074FF 0%, #000689 100%)",
+                }}
+              >
+                <Reveal className="max-w-[820px]">
+                  <p className="mb-md inline-block rounded-full border border-white/30 bg-white/15 px-md py-1 text-xl font-bold uppercase tracking-widest text-white">
+                    {config.workflow.eyebrow}
+                  </p>
+                  <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-white">
+                    {config.workflow.title}
+                  </h2>
+                  <p className="mt-3 text-base font-medium leading-relaxed text-[#DEEDFF]">
+                    {config.workflow.lead}
+                  </p>
+                </Reveal>
+
+                <div className="mt-[clamp(22px,3.5vw,32px)] grid grid-cols-1 gap-md md:grid-cols-2">
+                  {config.workflow.cards.map((card, i) => (
+                    <Reveal
+                      key={card.step}
+                      delay={i * 0.06}
+                      className="h-full"
+                    >
+                      <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,2.4vw,26px)] text-[#1B1C17] shadow-web-medium">
+                        <span
+                          aria-hidden="true"
+                          className={`absolute inset-y-0 left-0 w-[4px] ${
+                            STEP_ACCENTS[i] || STEP_ACCENTS[1]
+                          }`}
+                        />
+                        <span className="text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                          {card.step}
+                        </span>
+                        <h3 className="exo-2 mt-1.5 text-h5 font-extrabold text-[#1B1C17]">
+                          {card.title}
+                        </h3>
+                        <p className="mt-2 text-xl font-medium leading-relaxed text-[#525252]">
+                          {card.copy}
+                        </p>
+
+                        <div className="mt-auto grid grid-cols-1 gap-3 pt-5 sm:grid-cols-2">
+                          <div className="rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] p-3.5">
+                            <b className="block text-sm font-extrabold uppercase tracking-widest text-[#0668E1]">
+                              SEE
+                            </b>
+                            <ul className="mt-1.5 space-y-1 text-lg font-medium leading-snug text-[#303030]">
+                              {card.see.map((item) => (
+                                <li key={item}>{item}</li>
+                              ))}
+                            </ul>
+                          </div>
+
+                          <div className="rounded-sm border border-[#B2D0F6] bg-[#EEF6FF] p-3.5">
+                            <b className="block text-sm font-extrabold uppercase tracking-widest text-[#004BA6]">
+                              ACT
+                            </b>
+                            <ul className="mt-1.5 space-y-1 text-lg font-medium leading-snug text-[#1B1C17]">
+                              {card.act.map((item) => (
+                                <li key={item}>{item}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        </div>
+                      </article>
+                    </Reveal>
+                  ))}
+                </div>
+
+                {config.workflow.bridge && (
+                  <div className="mt-6 rounded-r-md border-l-[3px] border-white bg-white/15 px-5 py-4 text-xl font-medium text-white backdrop-blur-xs">
+                    {config.workflow.bridge}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 4: Continuity Sequence */}
+        <section
+          id={config.sequence.id || "alignment"}
+          className="scroll-mt-24 w-full bg-white py-[clamp(36px,6vw,76px)]"
+        >
+          <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+            <div className="px-[clamp(16px,5vw,64px)]">
+              <Reveal className="max-w-[820px]">
+                <p className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                  {config.sequence.eyebrow}
+                </p>
+                <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
+                  {config.sequence.title}
+                </h2>
+                <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
+                  {config.sequence.lead}
+                </p>
+              </Reveal>
+
+              {/* Designed Connected 4-Stage Continuity Progression */}
+              <div
+                aria-label={config.sequence.steps
+                  .map((s) => s.label)
+                  .join(" → ")}
+                className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
+              >
+                {config.sequence.steps.map((step, i) => {
+                  const isFinal = i === config.sequence.steps.length - 1;
+                  return (
+                    <div key={step.label} className="relative flex">
+                      <article
+                        className={`flex w-full flex-col justify-between rounded-md border p-[clamp(16px,2.2vw,22px)] shadow-web-mini ${
+                          isFinal
+                            ? "border-[#0668E1] bg-[linear-gradient(203.87deg,#0075FF_15.37%,#004BA6_84.69%)] text-white shadow-web-medium"
+                            : "border-[#DEEDFF] bg-[#F2F8FF] text-[#1B1C17]"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span
+                            className={`flex size-9 items-center justify-center rounded-sm text-sm font-extrabold ${
+                              isFinal
+                                ? "bg-white/20 text-white"
+                                : "border border-[#B2D0F6] bg-white text-[#0668E1]"
+                            }`}
+                          >
+                            {step.num}
+                          </span>
+                          {!isFinal ? (
+                            <ArrowRight
+                              aria-hidden="true"
+                              className="size-5 text-[#0668E1]"
+                            />
+                          ) : (
+                            <CheckCircle2
+                              aria-hidden="true"
+                              className="size-5 text-white"
+                            />
+                          )}
+                        </div>
+
+                        <div className="mt-4">
+                          <h3
+                            className={`exo-2 text-h5 font-extrabold ${
+                              isFinal ? "text-white" : "text-[#1B1C17]"
+                            }`}
+                          >
+                            {step.label}
+                          </h3>
+                          {step.sub && (
+                            <p
+                              className={`mt-1 text-lg font-medium leading-snug ${
+                                isFinal ? "text-[#DEEDFF]" : "text-[#525252]"
+                              }`}
+                            >
+                              {step.sub}
+                            </p>
+                          )}
+                        </div>
+                      </article>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {config.sequence.bridge && (
+                <div className="mt-5 rounded-r-md border-l-[3px] border-[#0668E1] bg-[#F2F8FF] px-5 py-4 text-xl font-bold text-[#1B1C17]">
+                  {config.sequence.bridge}
+                </div>
+              )}
+
+              {config.sequence.takeaway && (
+                <p className="mt-5 text-center text-base font-bold text-[#004BA6]">
+                  {config.sequence.takeaway}
+                </p>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* Section 5: 4-Capability Suite Grid */}
+        <section
+          id={isRecruiter ? "recruiter-suite" : "candidate-solutions"}
+          aria-labelledby="suite-heading"
+          className="w-full border-t border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(36px,6vw,76px)]"
+        >
+          <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+            <div className="px-[clamp(16px,5vw,64px)]">
+              <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+                <div className="max-w-[760px]">
+                  <p className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                    {isRecruiter
+                      ? "CONNECT EC® · RECRUITER ALIGNMENT SYSTEM"
+                      : "CONNECT EC® · CANDIDATE ALIGNMENT SYSTEM"}
+                  </p>
+                  <h2
+                    id="suite-heading"
+                    className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]"
+                  >
+                    {isRecruiter
+                      ? "Four Capabilities. One Connected Recruiting Flow."
+                      : "Four Capabilities. One Connected Career Journey."}
+                  </h2>
+                  <p className="mt-2.5 text-base font-medium leading-relaxed text-[#525252]">
+                    {isRecruiter
+                      ? "See how coordination, participation, evaluation and joining remain connected through four recruiter capabilities."
+                      : "Coordinate interviews, prepare with employer insight, learn from shared feedback and make informed offer decisions."}
+                  </p>
+                </div>
+
+                <Link
+                  href={roleMainHref}
+                  className="inline-flex shrink-0 items-center gap-1.5 text-lg font-bold text-[#0668E1] hover:underline"
+                >
+                  <span>
+                    {isRecruiter
+                      ? "Explore Recruiter Alignment"
+                      : "Explore Candidate Alignment"}
+                  </span>
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                </Link>
+              </div>
+
+              <div className="mt-7 grid grid-cols-1 gap-md sm:grid-cols-2 xl:grid-cols-4">
+                {suiteItems.map((tile) => {
+                  const isCurrent = tile.slug === config.slug;
+                  return (
+                    <Link
+                      key={tile.slug}
+                      href={tile.href}
+                      aria-current={isCurrent ? "page" : undefined}
+                      className={`flex flex-col rounded-md border p-[clamp(16px,2.2vw,24px)] shadow-web-mini transition-colors ${
+                        isCurrent
+                          ? "border-[#0668E1] bg-[linear-gradient(203.87deg,#0075FF_15.37%,#004BA6_84.69%)] text-white shadow-web-medium"
+                          : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#0668E1] hover:bg-[#EEF6FF]"
+                      }`}
+                    >
+                      <small
+                        className={`text-sm font-bold uppercase tracking-widest ${
+                          isCurrent ? "text-[#DEEDFF]" : "text-[#0668E1]"
+                        }`}
+                      >
+                        {tile.num}
+                      </small>
+                      <strong className="exo-2 mt-2 text-h5 font-extrabold">
+                        {tile.title}
+                      </strong>
+                      <span
+                        className={`mt-1 text-lg font-medium ${
+                          isCurrent ? "text-[#EEF6FF]" : "text-[#525252]"
+                        }`}
+                      >
+                        {tile.desc}
+                      </span>
+                      <span
+                        className={`mt-auto pt-4 text-sm font-bold ${
+                          isCurrent ? "text-white" : "text-[#0668E1]"
+                        }`}
+                      >
+                        {isCurrent ? "Current Solution" : "Explore solution →"}
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 6: Home Primary Blue Closing Banner */}
+        <section className="w-full border-t border-white/20 bg-[linear-gradient(190.87deg,#0075FF_15.37%,#004BA6_84.69%)] py-[clamp(44px,6.5vw,84px)] text-center text-white">
+          <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+            <Reveal className="mx-auto max-w-[880px] px-[clamp(16px,5vw,64px)]">
+              <p className="mb-md inline-block rounded-full border border-white/30 bg-white/15 px-md py-1 text-xl font-bold uppercase tracking-widest text-white">
+                {config.closing.eyebrow}
+              </p>
+              <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-white">
+                {config.closing.title}
+              </h2>
+
+              <div
+                aria-hidden="true"
+                className="mx-auto my-5 h-px w-[min(420px,80%)] bg-white/25"
+              />
+
+              <h3 className="exo-2 text-h4 font-extrabold text-[#DEEDFF]">
+                {config.closing.principle}
+              </h3>
+
+              <p className="mx-auto mt-3 max-w-[660px] text-base font-medium leading-relaxed text-[#EEF6FF]">
+                {config.closing.copy}
+              </p>
+
+              <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                <GradientButton
+                  text="Unlock Connect EC for Free"
+                  link={PLAY_STORE_URL}
+                  variant="white"
+                  className="w-full sm:w-fit"
+                />
+                <GradientButton
+                  text={config.closing.secondaryLabel}
+                  link={config.closing.secondaryHref}
+                  variant="ghostDark"
+                  className="w-full sm:w-fit"
+                />
+              </div>
+
+              <small className="mt-4 block text-xl font-medium text-[#DEEDFF]">
+                {config.closing.trust}
+              </small>
+            </Reveal>
+          </div>
+        </section>
+      </main>
+    </HomeMotionConfig>
+  );
+}

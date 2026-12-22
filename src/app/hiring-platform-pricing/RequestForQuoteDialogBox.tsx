@@ -1,298 +1,273 @@
 "use client";
 
-import { toast } from "sonner";
-import { ShowDesktopWarning } from "@/components/common/Toast/ShowDesktopWarning";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+import { CheckCircle2, Loader2, Mail } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
-interface ButtonDialogProps {
-  active: boolean;
-  buttonText: string;
-  tier: string;
-}
+type QuoteDialogProps = {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  defaultTier?: string;
+  heading?: string;
+};
 
-export default function ButtonDialog({
-  active,
-  buttonText,
-  tier,
-}: ButtonDialogProps) {
-  // const [open, setOpen] = useState(false);
-  // const [loading, setLoading] = useState(false);
-  // const [submitted, setSubmitted] = useState(false);
-  // const [formData, setFormData] = useState({
-  //   name: "",
-  //   company: "",
-  //   phone: "",
-  //   email: "",
-  //   tier: "",
-  // });
-//   const [errors, setErrors] = useState<{ [key: string]: string }>({});
+export default function QuoteDialogModal({
+  open,
+  onOpenChange,
+  defaultTier = "2",
+  heading = "Discuss Employer Alignment Plans",
+}: QuoteDialogProps) {
+  const [loading, setLoading] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [formData, setFormData] = useState({
+    name: "",
+    company: "",
+    phone: "",
+    email: "",
+    tier: defaultTier,
+  });
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
-//     const AnimationEC = dynamic(
-//   () => import("@/components/common/Animation/AnimationEC"),
-//   {
-//     ssr: false,
-//   }
-// );
-
-  // const [animationData, setAnimationData] = useState<object | null>(null);
-
-// useEffect(() => {
-//   if (submitted) {
-//     import("@/public/animation/tick-verify.json").then((mod) => {
-//       setAnimationData(mod.default);
-//     });
-//   }
-// }, [submitted]);
-
-  // useEffect(() => {
-  //   if (tier) {
-  //     const cleanTier = tier.replace(/[^\d]/g, "");
-  //     setFormData((prev) => ({ ...prev, tier: cleanTier }));
-  //   }
-  // }, [tier]);
-
-
-
-  // const handleChange = (
-  //   e: ChangeEvent<HTMLInputElement | HTMLSelectElement>
-  // ) => {
-  //   const { name, value } = e.target;
-  //   setFormData((prev) => ({
-  //     ...prev,
-  //     [name]: name === "tier" ? value.replace(/[^\d]/g, "") : value,
-  //   }));
-  // };
-
-  // useEffect(() => {
-  //   if (submitted) {
-  //     const timer = setTimeout(() => {
-  //       setSubmitted(false);
-  //       setOpen(false);
-  //     }, 10000);
-  //     return () => clearTimeout(timer);
-  //   }
-  // }, [submitted]);
-
-  // const handleDialogChange = (state: boolean) => {
-  //   setOpen(state);
-  //   if (!state) {
-  //     setFormData({
-  //       name: "",
-  //       company: "",
-  //       phone: "",
-  //       email: "",
-  //       tier: "",
-  //     });
-  //     setErrors({});
-  //     setSubmitted(false);
-  //     setLoading(false);
-  //   }
-  // };
-
-  // const validate = () => {
-  //   const newErrors: { [key: string]: string } = {};
-  //   if (!formData.name.trim()) newErrors.name = "Name is required";
-  //   if (!formData.company.trim())
-  //     newErrors.company = "Company name is required";
-  //   if (!formData.phone.trim()) newErrors.phone = "Phone number is required";
-  //   if (!formData.email.trim()) newErrors.email = "Email is required";
-  //   else if (!/\S+@\S+\.\S+/.test(formData.email))
-  //     newErrors.email = "Invalid email format";
-  //   if (!formData.tier) newErrors.tier = "Please select a tier";
-  //   return newErrors;
-  // };
-
-  // const handleSubmit = async (e: React.FormEvent) => {
-  //   e.preventDefault();
-  //   const validationErrors = validate();
-  //   setErrors(validationErrors);
-  //   if (Object.keys(validationErrors).length > 0) return;
-
-  //   setLoading(true);
-
-  //   try {
-  //     const response = await fetch("/api/sending-mail-request-quote", {
-  //       method: "POST",
-  //       headers: { "Content-Type": "application/json" },
-  //       body: JSON.stringify(formData),
-  //     });
-
-  //     if (response.ok) {
-  //       setSubmitted(true);
-  //     } else {
-  //       console.error("Email failed to send");
-  //     }
-  //   } catch (error) {
-  //     console.error("Error:", error);
-  //   } finally {
-  //     setLoading(false);
-  //   }
-  // };
-
-  const handleClick = () => {
-    const isMobile = window.innerWidth < 768;
-
-    if (isMobile) {
-      toast.custom((t) => <ShowDesktopWarning toastId={t} />);
-      return;
+  useEffect(() => {
+    if (open) {
+      setFormData((prev) => ({ ...prev, tier: defaultTier }));
+      setSubmitted(false);
+      setSubmitError(null);
+      setErrors({});
     }
+  }, [open, defaultTier]);
 
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    window.open(
-      "https://employer.connectec.app/register/",
-      "_blank",
-      "noopener,noreferrer"
-    );
-
-    if (!active) {
-      // setOpen(true);
+  const handleChange = (
+    e: ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  ) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    if (errors[name]) {
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next[name];
+        return next;
+      });
     }
   };
 
+  const validate = () => {
+    const next: Record<string, string> = {};
+    if (!formData.name.trim()) next.name = "Name is required";
+    if (!formData.company.trim()) next.company = "Company name is required";
+    if (!formData.phone.trim()) next.phone = "Phone number is required";
+    if (!formData.email.trim()) next.email = "Business email is required";
+    else if (!/\S+@\S+\.\S+/.test(formData.email))
+      next.email = "Enter a valid email address";
+    if (!formData.tier) next.tier = "Please select a plan level";
+    return next;
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    const validationErrors = validate();
+    setErrors(validationErrors);
+    if (Object.keys(validationErrors).length > 0) return;
+
+    setLoading(true);
+    setSubmitError(null);
+    try {
+      const response = await fetch("/api/sending-mail-request-quote", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(formData),
+      });
+
+      if (response.ok) {
+        setSubmitted(true);
+      } else {
+        setSubmitError(
+          "Unable to send right now. Please email hello@connectec.app directly."
+        );
+      }
+    } catch {
+      setSubmitError(
+        "Unable to send right now. Please email hello@connectec.app directly."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const mailSubject =
+    formData.tier === "3"
+      ? "Connect EC Alignment Pricing"
+      : formData.tier === "2"
+        ? "Connect EC Diagnosis Pricing"
+        : "Connect EC Employer Plans";
+
   return (
-    <>
-      <button
-        onClick={handleClick}
-        className={`w-full h-btn-h text-xl cursor-pointer font-semibold rounded-[12px] ${
-          active == true
-            ? "text-[#0668E1]  bg-white"
-            : "text-[#0668E1] border border-[#0668E1]"
-        }`}
-      >
-        {buttonText}
-      </button>
-{/* 
-      <Dialog open={open} onOpenChange={handleDialogChange}>
-        <DialogContent
-          className={`w-full  p-3 lg:p-6 max-w-[90%] lg:max-w-[750px] max-h-[95%] overflow-y-scroll scrollbar-hidden rounded-md lg:rounded-xl ${
-            submitted ? "bg-transparent border-none shadow-none" : "bg-white"
-          } `}
-        >
-          <DialogTitle className="hidden"></DialogTitle>
-          {submitted ? (
-            <div className="flex flex-col justify-center items-center  lg:p-10 bg-transparent text-center ">
-              <Image src={"/tick-success.svg"} height={100} width={100} alt="tick icon" className="lg:w-[120px] lg:h-[120px] mb-5" />
-              
-              <div className="h-[140px] w-[140px] mb-5">
-               {animationData && (
-  <AnimationEC animationData={animationData} />
-)}
-              </div>
-              <h2 className="text-[#0668E1]  font-bold text-[20px] lg:text-[32px] mb-6 px-[2%] lg:px-[20%]">
-                Your Connect EC Journey Starts Here!
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="max-h-[92vh] w-full max-w-[92vw] overflow-y-auto rounded-lg border border-[#B2D0F6] bg-white p-5 text-[#1B1C17] scrollbar-hidden sm:max-w-[580px] sm:p-6">
+        <DialogTitle className="sr-only">{heading}</DialogTitle>
+
+        {submitted ? (
+          <div className="py-6 text-center">
+            <div className="mx-auto flex size-16 items-center justify-center rounded-full bg-[#EEF6FF] text-[#0668E1]">
+              <CheckCircle2 className="size-9" aria-hidden="true" />
+            </div>
+            <h2 className="exo-2 mt-4 text-h4 font-extrabold text-[#0668E1]">
+              Request Received
+            </h2>
+            <p className="mt-2 text-xl font-medium leading-relaxed text-[#525252]">
+              Thank you for sharing your hiring requirements. Our team will
+              reach out shortly with commercial details for your selected plan.
+            </p>
+            <button
+              type="button"
+              onClick={() => onOpenChange(false)}
+              className="mt-6 inline-flex min-h-btn-h cursor-pointer items-center justify-center rounded-md bg-[#0668E1] px-6 py-2 text-lg font-bold text-white hover:bg-[#004BA6]"
+            >
+              Done
+            </button>
+          </div>
+        ) : (
+          <>
+            <div className="rounded-md bg-[linear-gradient(203.87deg,#0075FF_15.37%,#004BA6_84.69%)] p-5 text-white">
+              <span className="block text-sm font-bold uppercase tracking-widest text-[#DEEDFF]">
+                Connect EC® · Employer Plans
+              </span>
+              <h2 className="exo-2 mt-1.5 text-h4 font-extrabold text-white">
+                {heading}
               </h2>
-              <p className="text-[14px] lg:text-[24px] font-medium ">
-                Thanks for sharing your interest — our team will reach out soon
-                to help you elevate your hiring experience.
+              <p className="mt-1.5 text-lg font-medium leading-relaxed text-[#EEF6FF]">
+                Share your organization details for custom pricing and rollout
+                guidance on Diagnosis or Alignment.
               </p>
             </div>
-          ) : (
-            <>
-              <div className="bg-[#0668E1] text-white p-4 lg:p-6 rounded-md ">
-                <Image
-                  src="/Connect_EC_Logo-white.svg"
-                  alt="Logo"
-                  width={200}
-                  height={40}
-                  className="h-[25px] lg:h-[50px] mb-5 lg:mb-8 w-auto cursor-pointer"
-                  style={{ width: "auto" }}
-                />
-                <h2 className="text-[16px] lg:text-[28px] font-semibold leading-snug mb-2">
-                  Request a Quote – Elevate your Hiring Excellence
-                </h2>
-                <p className="text-[12px] lg:text-[18px] mt-2 lg:font-medium opacity-80">
-                  Transform talent acquisition with a unified platform that
-                  empowers recruiters, decodes success patterns, and inspires
-                  lasting connections — all powered by Connect EC.
-                </p>
-              </div>
 
-              <form
-                onSubmit={handleSubmit}
-                className="flex flex-col gap-4 lg:gap-6  bg-white"
-              >
+            <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-3.5">
+              <div>
                 <input
                   type="text"
                   name="name"
-                  placeholder="Name"
+                  placeholder="Your Name"
                   value={formData.name}
                   onChange={handleChange}
-                  className="w-full px-4 py-2 lg:py-4 rounded-[8px] bg-[#F4F4F4] outline-none"
+                  className="w-full rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] px-4 py-2.5 text-lg font-medium text-[#1B1C17] outline-none focus:border-[#0668E1]"
                 />
                 {errors.name && (
-                  <p className="text-red-500 text-xs">{errors.name}</p>
+                  <p className="mt-1 text-sm font-medium text-red-600">
+                    {errors.name}
+                  </p>
                 )}
+              </div>
 
+              <div>
                 <input
                   type="text"
                   name="company"
                   placeholder="Company Name"
                   value={formData.company}
                   onChange={handleChange}
-                  className="w-full px-4 py-2 lg:py-4 rounded-[8px] bg-[#F4F4F4] outline-none"
+                  className="w-full rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] px-4 py-2.5 text-lg font-medium text-[#1B1C17] outline-none focus:border-[#0668E1]"
                 />
                 {errors.company && (
-                  <p className="text-red-500 text-xs">{errors.company}</p>
+                  <p className="mt-1 text-sm font-medium text-red-600">
+                    {errors.company}
+                  </p>
                 )}
+              </div>
 
-                <input
-                  type="text"
-                  name="phone"
-                  placeholder="Phone No"
-                  value={formData.phone}
-                  onChange={handleChange}
-                  className="w-full px-4 py-2 lg:py-4 rounded-[8px] bg-[#F4F4F4] outline-none"
-                />
-                {errors.phone && (
-                  <p className="text-red-500 text-xs">{errors.phone}</p>
-                )}
+              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+                <div>
+                  <input
+                    type="text"
+                    name="phone"
+                    placeholder="Phone Number"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    className="w-full rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] px-4 py-2.5 text-lg font-medium text-[#1B1C17] outline-none focus:border-[#0668E1]"
+                  />
+                  {errors.phone && (
+                    <p className="mt-1 text-sm font-medium text-red-600">
+                      {errors.phone}
+                    </p>
+                  )}
+                </div>
 
-                <input
-                  type="email"
-                  name="email"
-                  placeholder="Business E Mail"
-                  value={formData.email}
-                  onChange={handleChange}
-                  className="w-full px-4 py-2 lg:py-4 rounded-[8px] bg-[#F4F4F4] outline-none"
-                />
-                {errors.email && (
-                  <p className="text-red-500 text-xs">{errors.email}</p>
-                )}
+                <div>
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="Business Email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    className="w-full rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] px-4 py-2.5 text-lg font-medium text-[#1B1C17] outline-none focus:border-[#0668E1]"
+                  />
+                  {errors.email && (
+                    <p className="mt-1 text-sm font-medium text-red-600">
+                      {errors.email}
+                    </p>
+                  )}
+                </div>
+              </div>
 
+              <div>
                 <select
                   name="tier"
                   value={formData.tier}
                   onChange={handleChange}
-                  className="w-full px-4 py-2 lg:py-4 rounded-[8px] bg-[#F4F4F4] outline-none"
+                  aria-label="Select Employer Tier"
+                  className="w-full rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] px-4 py-2.5 text-lg font-medium text-[#1B1C17] outline-none focus:border-[#0668E1]"
                 >
-                  <option value="">Select Tier</option>
-                  <option value="2">2</option>
-                  <option value="3">3</option>
+                  <option value="">Select Employer Tier</option>
+                  <option value="2">Tier 02 · Diagnosis (Custom Pricing)</option>
+                  <option value="3">Tier 03 · Alignment (Custom Pricing)</option>
                 </select>
                 {errors.tier && (
-                  <p className="text-red-500 text-xs">{errors.tier}</p>
+                  <p className="mt-1 text-sm font-medium text-red-600">
+                    {errors.tier}
+                  </p>
                 )}
+              </div>
 
-                <div className="flex justify-center items-center">
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="mt-2 mb-3 bg-[#0668E1] text-white font-semibold py-3 px-8 lg:px-[6%] rounded-xl hover:bg-[#045ac3] transition flex items-center gap-2"
-                  >
-                    {loading ? (
-                      <>
-                        <Loader2 className="animate-spin w-5 h-5" />
-                        Sending...
-                      </>
-                    ) : (
-                      "Get My Quote"
-                    )}
-                  </button>
-                </div>
-              </form>
-            </>
-          )}
-        </DialogContent>
-      </Dialog> */}
-    </>
+              {submitError && (
+                <p className="rounded-sm bg-red-50 px-3 py-2 text-sm font-medium text-red-700">
+                  {submitError}
+                </p>
+              )}
+
+              <div className="mt-2 flex flex-col items-center justify-between gap-3 sm:flex-row">
+                <a
+                  href={`mailto:hello@connectec.app?subject=${encodeURIComponent(
+                    mailSubject
+                  )}`}
+                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0668E1] hover:underline"
+                >
+                  <Mail className="size-4" aria-hidden="true" />
+                  <span>Or email hello@connectec.app</span>
+                </a>
+
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="inline-flex min-h-btn-h w-full cursor-pointer items-center justify-center gap-2 rounded-md border-[2px] border-[#0668E1] bg-[linear-gradient(203.87deg,#0075FF_15.37%,#004BA6_84.69%)] px-6 py-2 text-lg font-bold text-white transition-all hover:brightness-105 disabled:opacity-60 sm:w-auto"
+                >
+                  {loading ? (
+                    <>
+                      <Loader2 className="size-4 animate-spin" />
+                      <span>Sending...</span>
+                    </>
+                  ) : (
+                    <span>Request Plan Details</span>
+                  )}
+                </button>
+              </div>
+            </form>
+          </>
+        )}
+      </DialogContent>
+    </Dialog>
   );
 }

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="Easy Evaluator provides post-evaluation analysis of resume and interview outcomes and assists recruiters with inbuilt communication templates." name="description"/>
+<title>Easy Evaluator | Evaluation Alignment for Employers | Connect EC®</title>
+<style>
+:root{--blue:#0668e1;--blue2:#0758ad;--ink:#102840;--muted:#586b7d;--line:#dce7f2;--pale:#eff6ff;--soft:#f8fbff;--white:#fff;--shadow:0 16px 42px rgba(16,40,64,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.62 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--white)}a{color:inherit}.wrap{width:min(1160px,91%);margin:auto}.top{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;background:#fff;position:sticky;top:0;z-index:20}.top .wrap{display:flex;align-items:center;justify-content:space-between}.brand{font-weight:850;font-size:21px;text-decoration:none}.brand span,.blue{color:var(--blue)}.navlink{font-size:14px;text-decoration:none;color:var(--muted)}
+.nav-links,.nav-auth{display:flex;align-items:center;gap:20px}.nav-auth{gap:10px}.nav-link{font-size:14px;font-weight:650;text-decoration:none;color:var(--ink)}.nav-link:hover,.nav-link.active{color:var(--blue)}.btn-outline,.btn-nav-cta{font-size:13px;font-weight:750;text-decoration:none;border-radius:8px;padding:8px 13px}.btn-outline{color:var(--blue2);border:1px solid #b8d3f2;background:#f5f9ff}.btn-nav-cta{color:#fff;background:var(--blue2)}
+.end{background:#102840;color:#fff}.end .tag{color:#afd2ff}.end p{color:#dbe9f8}.end .textlink{color:#afd2ff}
+.suite-bar{background:#f2f7fd;border-top:1px solid var(--line);padding:42px 0}.suite-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:18px}.suite-head h3{font-size:1.2rem}.suite-grid{display:flex;flex-wrap:wrap;gap:10px}.suite-pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #c9dced;border-radius:99px;padding:9px 15px;font-size:.9rem;font-weight:650;color:var(--ink);text-decoration:none}.suite-pill.active{background:#123453;border-color:#123453;color:#fff}.suite-pill small{font-size:.76rem;font-weight:500;opacity:.8}
+footer{background:#102840;color:#a3bdd6;border-top:1px solid #1b3b5e;padding:38px 0 28px;font-size:13px}.footer-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:24px;padding-bottom:20px;border-bottom:1px solid #1b3b5e}.footer-brand{font-size:1.25rem;font-weight:850;color:#fff;text-decoration:none}.footer-brand span{color:#5ca4ff}.footer-contact{margin:8px 0 0;color:#a3bdd6}.footer-contact a,.footer-links a{color:inherit;text-decoration:none}.footer-links{display:flex;flex-wrap:wrap;gap:18px}.footer-bottom{padding-top:17px;color:#88a7c4;font-size:12px}.footer-legal{margin-top:8px;color:#6f90b0;font-size:11px}
+@media(max-width:900px){.nav-links{display:none}}
+
+.hero,.block{padding:clamp(62px,8vw,104px) 0}.hero{background:linear-gradient(135deg,#fff 30%,#edf6ff 100%)}.grid{display:grid;grid-template-columns:1.08fr .92fr;gap:7%;align-items:center}.tag{text-transform:uppercase;letter-spacing:.105em;font-weight:800;font-size:12px;color:var(--blue2);margin:0 0 13px}h1,h2,h3{line-height:1.12;letter-spacing:-.035em;margin-top:0}h1{font-size:clamp(46px,6.2vw,78px);margin-bottom:22px}h2{font-size:clamp(32px,4.2vw,52px);margin-bottom:18px}h3{font-size:22px;margin-bottom:10px}.lead{font-size:20px;max-width:720px;color:#263f55;margin:0}.actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:30px}.cta{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:800;padding:13px 20px;border-radius:9px}.textlink{font-weight:750;color:var(--blue2);text-decoration:none}
+.panel{background:#fff;border:1px solid #cfe1f3;border-radius:20px;box-shadow:var(--shadow);overflow:hidden}.panelhead{padding:17px 20px;background:#123453;color:#fff}.panelhead small{opacity:.82}.row{display:flex;justify-content:space-between;gap:15px;align-items:center}.inside{padding:21px}.viewbox{border:1px solid var(--line);border-radius:13px;padding:15px;margin:10px 0;background:#fff}.viewbox .tag{font-size:10px;margin-bottom:7px}.outcomes{display:grid;grid-template-columns:1fr 1fr;gap:8px}.outcome{padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:var(--soft);font-size:12px;font-weight:750;color:#34516b}.subhead{font-size:13px;font-weight:800;margin:15px 0 7px}.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{font-size:11px;padding:6px 9px;border-radius:999px;background:var(--pale);color:var(--blue2);font-weight:750}.template{margin-top:14px;background:#f3f8ff;border-left:4px solid var(--blue);padding:13px 14px;border-radius:8px;font-size:13px;color:#41586b}.template strong{color:var(--ink)}
+.context{background:var(--soft)}.intro{max-width:850px}.cards{display:grid;gap:17px;margin-top:30px}.cards.three{grid-template-columns:repeat(3,1fr)}.cards.four{grid-template-columns:repeat(4,1fr)}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 7px 22px rgba(16,40,64,.045)}.card p:last-child{margin-bottom:0;color:#41586b}.bridge{margin-top:22px;border-left:4px solid var(--blue);padding:17px 20px;background:var(--pale);border-radius:0 12px 12px 0;font-weight:650}
+details{border:1px solid var(--line);border-radius:14px;background:#fff;margin:12px 0;overflow:hidden}summary{cursor:pointer;list-style:none;padding:20px 22px;display:grid;grid-template-columns:250px 1fr;gap:18px;align-items:center}summary::-webkit-details-marker{display:none}summary strong{font-size:19px}details[open] summary{border-bottom:1px solid var(--line)}.evidence{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:21px 22px}.evidence p{margin:0}.end{text-align:center;background:#102840;color:#fff}.end .tag{color:#afd2ff}.end p{max-width:790px;margin-left:auto;margin-right:auto;color:#dbe9f8}.end .textlink{color:#afd2ff}.end .cta{margin-top:18px}footer{background:#102840;border-top:1px solid #1b3b5e;padding:38px 0 28px;color:#a3bdd6;font-size:13px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}.cards.four{grid-template-columns:1fr 1fr}.panel{margin-top:18px}summary{grid-template-columns:1fr;gap:3px}.evidence{grid-template-columns:1fr}}
+@media(max-width:620px){.hero,.block{padding:55px 0}.cards.three,.cards.four{grid-template-columns:1fr}.top{height:62px}h1{font-size:44px}.lead{font-size:18px}}
+
+/* Interactive Evaluator preview */
+.eval-widget{overflow:hidden;border:1px solid #cfe1f3;border-radius:18px;box-shadow:var(--shadow);background:#fff}
+.eval-widget-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;background:#123453;color:#fff}
+.eval-widget-head strong{font-size:16px}.eval-widget-head small{font-size:12px;opacity:.82}
+.eval-widget-inner{padding:18px}
+.eval-mode-tabs,.eval-stage-tabs,.eval-pattern-tabs,.eval-template-tabs{display:flex;gap:7px;flex-wrap:wrap}
+.eval-mode-tabs{padding:4px;border-radius:10px;background:#f0f5fb;margin-bottom:17px}
+.eval-mode,.eval-stage,.eval-pattern,.eval-template-stage{border:1px solid transparent;border-radius:8px;padding:8px 11px;background:transparent;color:#405971;font:700 12px/1.2 Inter,system-ui,sans-serif;cursor:pointer;transition:background .18s,color .18s,border-color .18s,transform .18s}
+.eval-mode:hover,.eval-stage:hover,.eval-pattern:hover,.eval-template-stage:hover{transform:translateY(-1px)}
+.eval-mode[aria-pressed=true],.eval-stage[aria-pressed=true],.eval-pattern[aria-pressed=true],.eval-template-stage[aria-pressed=true]{background:#0668e1;color:#fff;border-color:#0668e1;box-shadow:0 3px 9px rgba(6,104,225,.16)}
+.eval-mode{flex:1}.eval-stage-tabs{margin:0 0 13px}.eval-stage{border-color:#dce7f2;background:#fff;color:#26465f}
+.eval-micro-label{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#0758ad;margin:0 0 9px}
+.eval-outcomes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.eval-outcome{padding:10px 9px;border:1px solid #dce7f2;border-radius:10px;background:#fbfdff;min-width:0}
+.eval-outcome strong{display:block;font-size:19px;line-height:1.1;color:#102840}.eval-outcome span{display:block;margin-top:5px;color:#435c72;font-size:10px;line-height:1.3}.eval-outcome em{display:block;margin-top:4px;color:#0758ad;font-size:10px;font-style:normal;font-weight:750}
+.eval-dist{height:9px;display:flex;overflow:hidden;border-radius:99px;background:#e8eff7;margin:12px 0 16px}.eval-dist span{height:100%;transition:width .35s ease}.eval-dist span:nth-child(1){background:#0758ad}.eval-dist span:nth-child(2){background:#56a0ee}.eval-dist span:nth-child(3){background:#a9d1fa}
+.eval-pattern-box{border:1px solid #dce7f2;border-radius:12px;padding:13px;background:#f8fbff}
+.eval-pattern-head{display:flex;justify-content:space-between;align-items:center;gap:9px;margin-bottom:10px}.eval-pattern-head strong{font-size:12px}.eval-pattern-tabs{gap:5px}.eval-pattern{padding:6px 8px;background:#eaf3ff;color:#0758ad;font-size:10px}
+.eval-bars{display:grid;gap:8px}.eval-bar-row{display:grid;grid-template-columns:minmax(76px,.78fr) minmax(45px,1.2fr) 25px;align-items:center;gap:8px;font-size:10px;color:#344f67}.eval-bar-track{height:7px;background:#e2ebf5;border-radius:99px;overflow:hidden}.eval-bar-fill{height:100%;width:0;background:linear-gradient(90deg,#0668e1,#65aaf4);border-radius:99px;transition:width .4s ease}.eval-bar-count{text-align:right;font-weight:800;color:#0758ad}
+.eval-template-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin:2px 0 12px}.eval-template-top p{margin:0;color:#405971;font-size:12px}.eval-template-card{padding:15px;border:1px solid #dce7f2;border-radius:12px;background:linear-gradient(135deg,#f6faff,#fff)}.eval-template-card h4{margin:4px 0 9px;font-size:15px}.eval-template-body{padding:12px 13px;border-left:3px solid #0668e1;border-radius:0 9px 9px 0;background:#fff;color:#405971;font-size:12px;line-height:1.65}.eval-template-body p{margin:0 0 7px}.eval-template-body p:last-child{margin:0}.eval-token{display:inline-block;padding:1px 5px;border-radius:5px;background:#eaf3ff;color:#0758ad;font-weight:750}.eval-context-label{margin:13px 0 7px;color:#586b7d;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}.eval-context-chips{display:flex;gap:5px;flex-wrap:wrap}.eval-context-chips span{padding:5px 7px;border:1px solid #dce7f2;border-radius:7px;background:#fff;color:#405971;font-size:10px}.eval-widget-note{margin:13px 0 0;color:#697c8d;font-size:10px;line-height:1.45}
+@media(max-width:1050px){.eval-widget{margin-top:18px}}
+@media(max-width:620px){.eval-widget-inner{padding:14px}.eval-widget-head{padding:14px 16px}.eval-outcomes{gap:5px}.eval-outcome{padding:9px 7px}.eval-outcome span{font-size:9px}.eval-outcome strong{font-size:17px}.eval-pattern-box{padding:10px}}
+@media(prefers-reduced-motion:reduce){.eval-mode,.eval-stage,.eval-pattern,.eval-template-stage,.eval-dist span,.eval-bar-fill{transition:none}}
+
+
+/* Employer solution design system — shared across approved pages. */
+:root{--font-sans:"IBM Plex Sans",system-ui,-apple-system,sans-serif;--navy:#0f1d33;--navy-panel:#132440;--navy-deep:#0b1729;--blue:#0668e1;--blue-dark:#0758ad;--ink:#0e1c32;--muted:#506579}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--ink)}
+h1,h2,h3,h4,.brand,.footer-brand,.eval-widget-head strong{font-family:"Exo 2",system-ui,sans-serif}
+h1{letter-spacing:-.047em}h2{letter-spacing:-.037em}
+.hero{background:radial-gradient(ellipse at 87% 20%,#dcecff,transparent 40%),linear-gradient(135deg,#fff 22%,#f5f9ff 100%);padding:clamp(74px,8vw,108px) 0}
+.top{background:rgba(255,255,255,.96);backdrop-filter:blur(12px)}
+.top .wrap{width:min(1190px,90%)}.brand{font-size:24px;color:#0668e1;font-weight:800}
+.brand span{color:#0668e1}.nav-link.active{color:#0668e1}.btn-nav-cta,.cta{background:#0668e1}
+.tag{color:#0758ad;letter-spacing:.10em}
+.hero h1{font-size:clamp(48px,6vw,76px)}
+.hero .lead{line-height:1.55;font-size:clamp(17px,1.6vw,19px)}.hero .lead strong{color:#263f55}
+.hero .trust-note{margin-top:12px;color:#64768a;font-size:13px}
+.eval-widget{box-shadow:0 22px 60px rgba(17,40,69,.13)}.eval-widget-head{background:#132440}
+.eval-mode,.eval-stage,.eval-pattern,.eval-template-stage{font-family:"IBM Plex Sans",system-ui,sans-serif}
+.block{padding:clamp(65px,7vw,96px) 0}.context{background:#f5f9ff}
+.card{box-shadow:0 8px 26px rgba(16,40,64,.05)}
+.end{background:radial-gradient(circle at 15% 20%,#203e65,transparent 40%),#0e1c32;color:#fff;text-align:center;padding:clamp(80px,8vw,112px) 0}
+.end .wrap{max-width:900px}.end h2{font-size:clamp(36px,5vw,56px);line-height:1.1;letter-spacing:-.045em}
+.end p{max-width:770px;margin:0 auto;color:#d8e6f6;font-size:18px}.end .tag{color:#91c3ff;font-size:11px}
+.end-divider{height:1px;width:min(440px,80%);margin:29px auto 24px;background:linear-gradient(90deg,transparent,#4c698a,transparent)}
+.end .end-principle{font:800 clamp(23px,3vw,34px)/1.2 "Exo 2",sans-serif;color:#8fc5ff}
+.end .actions{justify-content:center;margin-top:30px}.end .textlink{color:#dcecff;border:1px solid #576b84;border-radius:9px;padding:12px 16px;text-decoration:none}
+.end .trust-note{color:#b6cbe3;margin-top:17px}.suite-bar{background:#f2f7fd}.suite-pill.active{background:#132440;border-color:#132440}
+footer{background:#0b1729}
+@media(max-width:620px){.hero{padding:55px 0 65px}.hero h1{font-size:clamp(43px,11vw,56px)}.wrap{width:calc(100% - 34px)}.end .actions{align-items:stretch;flex-direction:column}.end .cta,.end .textlink{text-align:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+@media(max-width:500px){.nav-auth{gap:7px}.top .wrap{gap:9px}.brand{font-size:20px}.btn-outline,.btn-nav-cta{font-size:12px;padding:7px 10px}}
+</style>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;600;700;800&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/></head>
+<body>
+<header class="top"><nav aria-label="Primary" class="wrap"><a class="brand" href="https://connectec.app/">Connect <span>EC</span><sup>®</sup></a><div class="nav-links"><a class="nav-link" href="https://connectec.app/">Home</a><a class="nav-link active" href="https://connectec.app/employer-alignment-system">Employers</a><a class="nav-link" href="https://connectec.app/recruiter-alignment-system">Recruiters</a><a class="nav-link" href="https://connectec.app/candidate-alignment-system">Candidates</a><a class="nav-link" href="https://connectec.app/hiring-platform-pricing">Pricing</a></div><div class="nav-auth"><a class="btn-outline" href="https://employer.connectec.app/login">Log in</a><a class="btn-nav-cta" href="https://employer.connectec.app/register">Register</a></div></nav></header>
+<main>
+<section class="hero"><div class="wrap grid"><div><p class="tag">Easy Evaluator · Evaluation Alignment for Employers</p><h1>Evaluation,<br/><span class="blue">Aligned.</span></h1><p class="lead"><strong>Understand evaluation outcomes. Support consistent recruiter communication.</strong></p><p class="lead" style="margin-top:.7rem">Easy Evaluator analyzes completed resume and interview evaluations, reveals rejection patterns and assists recruiters with inbuilt templates for Resume, Interview and Offer communication.</p><div class="actions"><a class="cta" href="https://employer.connectec.app/register">Create an Employer Account</a><a class="textlink" href="#how">Explore evaluation alignment ↓</a></div><small class="trust-note">Free account registration · Feature access depends on your plan.</small></div>
+<aside aria-label="Interactive Easy Evaluator preview" class="eval-widget">
+<div class="eval-widget-head"><strong>Easy Evaluator</strong><small>Analysis + Templates</small></div>
+<div class="eval-widget-inner">
+<div aria-label="Choose Evaluator preview" class="eval-mode-tabs" role="group"><button aria-pressed="true" class="eval-mode" data-mode="analysis" type="button">Analysis</button><button aria-pressed="false" class="eval-mode" data-mode="templates" type="button">Templates</button></div>
+<section aria-label="Post-evaluation analysis preview" id="eval-analysis-view">
+<p class="eval-micro-label">Post-evaluation analysis · Sample data</p>
+<div aria-label="Select analysis stage" class="eval-stage-tabs" role="group"><button aria-pressed="true" class="eval-stage" data-stage="resume" type="button">Applicant Resume</button><button aria-pressed="false" class="eval-stage" data-stage="interview" type="button">Interview Outcome</button></div>
+<div aria-live="polite" class="eval-outcomes" id="eval-outcomes"></div>
+<div aria-label="Illustrative outcome distribution" class="eval-dist" id="eval-dist" role="img"></div>
+<div class="eval-pattern-box"><div class="eval-pattern-head"><strong>Rejection patterns by</strong><div aria-label="Choose rejection pattern view" class="eval-pattern-tabs" role="group"><button aria-pressed="true" class="eval-pattern" data-pattern="skills" type="button">Primary Skills</button><button aria-pressed="false" class="eval-pattern" data-pattern="misalignment" type="button">Misalignment</button></div></div><div aria-live="polite" class="eval-bars" id="eval-bars"></div></div>
+</section>
+<section aria-label="Communication template preview" hidden="" id="eval-template-view">
+<p class="eval-micro-label">Inbuilt communication templates</p>
+<div aria-label="Select communication stage" class="eval-template-tabs" role="group"><button aria-pressed="true" class="eval-template-stage" data-template="resume" type="button">Resume</button><button aria-pressed="false" class="eval-template-stage" data-template="interview" type="button">Interview</button><button aria-pressed="false" class="eval-template-stage" data-template="offer" type="button">Offer</button></div>
+<div aria-live="polite" class="eval-template-card" id="eval-template-content"></div>
+</section>
+<p class="eval-widget-note">Illustrative sample data and template placeholders. Analysis summarizes recorded outcomes; templates assist recruiter communication and do not send messages automatically.</p>
+</div>
+</aside></div></section>
+<section class="block context"><div class="wrap"><div class="intro"><p class="tag">The Evaluation Challenge</p><h2>Evaluation outcomes are recorded. Are the patterns and messages consistent?</h2><p>A decision explains an individual application. Leadership also needs to understand how decisions accumulate, while recruiters need communication that reflects the actual stage, outcome and context.</p></div><div class="cards three"><article class="card"><p class="tag">01 · Outcomes accumulate</p><h3>One decision shows only one case.</h3><p>Resume and interview outcomes build across evaluations, while individual reviews can hide the broader distribution.</p></article><article class="card"><p class="tag">02 · Patterns need context</p><h3>Counts alone do not show composition.</h3><p>Primary Skills and Misalignment views help teams examine how rejection outcomes are distributed.</p></article><article class="card"><p class="tag">03 · Feedback can vary</p><h3>Recurring decisions can sound different.</h3><p>Without inbuilt templates, recruiters may communicate similar outcomes differently across stages.</p></article></div><div class="bridge">Easy Evaluator connects post-evaluation analysis with recruiter-ready communication.</div></div></section>
+<section class="block" id="how"><div class="wrap"><p class="tag">Evaluation Alignment in Action</p><h2>Analyze outcomes. Examine patterns. Support communication.</h2><div class="cards four"><article class="card"><p class="tag">01 · Analyze</p><h3>Review the evaluation picture.</h3><p>Use Applicant Resume Analysis and Interview Outcome Analysis to review decisions after evaluations are complete.</p></article><article class="card"><p class="tag">02 · Examine</p><h3>See how rejection patterns form.</h3><p>Read rejection breakdowns by Primary Skills or Misalignment across the resume and interview analysis views.</p></article><article class="card"><p class="tag">03 · Equip</p><h3>Give recruiters inbuilt templates.</h3><p>Use Connect EC templates organized by stage and communication event across Resume, Interview and Offer.</p></article><article class="card"><p class="tag">04 · Contextualize</p><h3>Keep each message specific.</h3><p>Carry employer language with candidate, role, reason and recruiter context into recruiter communication.</p></article></div></div></section>
+<section class="block context"><div class="wrap"><p class="tag">What the Dashboard Reveals</p><h2>Two analysis views. One communication template library.</h2><p class="intro">Understand completed resume and interview decisions, examine recorded rejection distributions, and support consistent stage-specific recruiter communication.</p>
+<details open=""><summary><span class="tag">Applicant Resume Analysis</span><strong>What do completed resume evaluations reveal?</strong></summary><div class="evidence"><div><p class="tag">What you see</p><p>Rejected, On Hold and Scheduled outcomes with counts and percentages; rejection breakdowns by Primary Skills and Misalignment.</p></div><div><p class="tag">What you can do</p><p>Review the mix of completed resume outcomes and examine where recorded rejection patterns merit attention.</p></div></div></details>
+<details><summary><span class="tag">Interview Outcome Analysis</span><strong>What do post-interview decisions reveal?</strong></summary><div class="evidence"><div><p class="tag">What you see</p><p>Rejected, On Hold and To Be Offered outcomes with counts and percentages; rejection breakdowns by Primary Skills and Misalignment.</p></div><div><p class="tag">What you can do</p><p>Review post-interview outcome patterns and investigate differences by skill or recorded misalignment category.</p></div></div></details>
+<details><summary><span class="tag">Connect EC Templates</span><strong>How can recruiters communicate decisions consistently?</strong></summary><div class="evidence"><div><p class="tag">What you see</p><p>Inbuilt Resume, Interview and Offer templates with stage-specific messages and relevant employer, candidate, role, reason and recruiter context.</p></div><div><p class="tag">What you can do</p><p>Use structured templates across applications, interviews, and offers while retaining employer-specific language. Template customization is available depending on the subscription plan, helping turn decisions into consistent candidate feedback.</p></div></div></details>
+</div></section>
+<section aria-label="Employer Alignment System solutions" class="suite-bar"><div class="wrap"><div class="suite-head"><div><p class="tag">Connect EC® · Employer Alignment System</p><h3>Seven connected solutions across your hiring lifecycle</h3></div><a class="textlink" href="https://connectec.app/employer-alignment-system">Explore full system overview →</a></div><div class="suite-grid"><a class="suite-pill" href="https://connectec.app/solutions/employer-alignment-system/improve-hiring-target-achievement">Easy Calibrator <small>· Targets</small></a> <a class="suite-pill" href="https://connectec.app/solutions/employer-alignment-system/analyze-hiring-workload-and-velocity">Easy Explorer <small>· Conditions</small></a> <a class="suite-pill" href="https://connectec.app/solutions/employer-alignment-system/track-hiring-progress-and-bottlenecks">Easy Role Tracker <small>· Momentum</small></a> <a class="suite-pill active" href="https://connectec.app/solutions/employer-alignment-system/standardize-hiring-communication">Easy Evaluator <small>· Feedback</small></a> <a class="suite-pill" href="https://connectec.app/solutions/employer-alignment-system/identify-hiring-misalignment-signals">Easy Navigator <small>· Declines</small></a> <a class="suite-pill" href="https://connectec.app/solutions/employer-alignment-system/predict-hiring-drop-offs-early">Easy Predictor <small>· Risk Window</small></a> <a class="suite-pill" href="https://connectec.app/solutions/employer-alignment-system/improve-offer-acceptance-to-joining">Easy Facilitator <small>· Offer-to-Join</small></a></div></div></section>
+<section class="block end"><div class="wrap">
+<p class="tag">EASY EVALUATOR · EVALUATION ALIGNMENT</p>
+<h2>Turn Evaluation Outcomes Into Clearer Decisions.</h2>
+<p>Review completed evaluations, examine rejection patterns and equip recruiters with relevant, consistent communication templates.</p>
+<div class="end-divider"></div>
+<p class="end-principle">Understand the Outcome. Communicate with Clarity.</p>
+<div class="actions"><a class="cta" href="https://employer.connectec.app/register">Create an Employer Account</a><a class="textlink" href="https://connectec.app/employer-alignment-system">Explore the Employer Alignment System →</a></div>
+<small class="trust-note">Free account registration · Feature access depends on your plan.</small>
+</div></section>
+</main>
+<footer><div class="wrap"><div class="footer-top"><div><a class="footer-brand" href="https://connectec.app/">Connect <span>EC</span><sup>®</sup></a><p class="footer-contact">Phone: <a href="tel:+919499045851">+91 9499045851</a> · Email: <a href="mailto:hello@connectec.app">hello@connectec.app</a></p></div><div class="footer-links"><a href="https://connectec.app/employer-alignment-system">Employer solutions</a><a href="https://connectec.app/hiring-platform-pricing">Pricing</a><a href="https://connectec.app/about-us">About us</a><a href="https://connectec.app/terms-and-condition">Terms &amp; Conditions</a><a href="https://connectec.app/privacy-policy">Privacy Policy</a></div></div><div class="footer-bottom"><p>Connect EC® · The Hiring Alignment System™ · A product of Primethic Private Limited. © 2026 Primethic Private Limited.</p><p class="footer-legal">Alignment Continuity, the Theory of Alignment Continuity, and the proprietary Alignment Architecture—as expressed and implemented through the original definitions, frameworks, models, methodologies, assessment logic, visual representations, and associated content presented on this website—were developed by Primethic Private Limited. Unauthorized reproduction, adaptation, distribution, or commercial exploitation of these protected materials is prohibited.</p></div></div></footer>
+<script>
+(() => {
+  const analysisData = {
+    resume: {
+      outcomes:[['Rejected',12,'60%'],['On Hold',5,'25%'],['Scheduled',3,'15%']],
+      skills:[['JavaScript',4],['SQL',3],['Product design',3],['Data analysis',2]],
+      misalignment:[['Compensation',3],['Market',2],['Role Value',3],['Execution',2]]
+    },
+    interview: {
+      outcomes:[['Rejected',6,'50%'],['On Hold',3,'25%'],['To Be Offered',3,'25%']],
+      skills:[['JavaScript',2],['SQL',1],['Product design',2],['Data analysis',1]],
+      misalignment:[['Compensation',2],['Market',1],['Role Value',1],['Execution',1]]
+    }
+  };
+  const templateData = {
+    resume:{title:'Resume communication',subject:'Application update · [Role]',body:'Hello [Candidate],<br>Thank you for applying to [Employer]. We have completed our resume review for [Role]. [Reason-specific context]<br>Regards,<br>[Recruiter]'},
+    interview:{title:'Interview communication',subject:'Interview update · [Role]',body:'Hello [Candidate],<br>Thank you for meeting with [Employer] about [Role]. [Outcome or feedback context]<br>Regards,<br>[Recruiter]'},
+    offer:{title:'Offer communication',subject:'Offer update · [Role]',body:'Hello [Candidate],<br>We are following up about your offer for [Role] with [Employer]. [Offer-related context]<br>Regards,<br>[Recruiter]'}
+  };
+  let stage='resume'; let pattern='skills'; let templateStage='resume';
+  const analysis=document.getElementById('eval-analysis-view');
+  const templates=document.getElementById('eval-template-view');
+  function renderAnalysis(){
+    const data=analysisData[stage]; const outcomes=document.getElementById('eval-outcomes');
+    outcomes.innerHTML=data.outcomes.map(([label,count,pct])=>`<div class="eval-outcome"><strong>${count}</strong><span>${label}</span><em>${pct}</em></div>`).join('');
+    document.getElementById('eval-dist').innerHTML=data.outcomes.map(([, ,pct])=>`<span style="width:${pct}"></span>`).join('');
+    const rows=data[pattern]; const max=Math.max(...rows.map(([,count])=>count));
+    document.getElementById('eval-bars').innerHTML=rows.map(([label,count])=>`<div class="eval-bar-row"><span>${label}</span><span class="eval-bar-track"><span class="eval-bar-fill" style="display:block;width:${Math.round(count/max*100)}%"></span></span><strong class="eval-bar-count">${count}</strong></div>`).join('');
+    document.querySelectorAll('.eval-stage').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.stage===stage)));
+    document.querySelectorAll('.eval-pattern').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.pattern===pattern)));
+  }
+  function renderTemplate(){
+    const data=templateData[templateStage];
+    const highlightedBody=data.body.replace(/\[([^\]]+)\]/g,'<span class="eval-token">[$1]</span>');
+    document.querySelectorAll('.eval-template-stage').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.template===templateStage)));
+    document.getElementById('eval-template-content').innerHTML=`<div class="eval-template-top"><div><p>Connect EC Template</p><h4>${data.title}</h4></div><span class="eval-micro-label">Preview</span></div><div class="eval-template-body"><p><strong>Subject:</strong> ${data.subject}</p><p>${highlightedBody}</p></div><p class="eval-context-label">Context carried into the template</p><div class="eval-context-chips"><span>Employer</span><span>Candidate</span><span>Role</span><span>Reason</span><span>Recruiter</span></div>`;
+  }
+  document.querySelectorAll('.eval-mode').forEach(button=>button.addEventListener('click',()=>{
+    const isAnalysis=button.dataset.mode==='analysis';
+    document.querySelectorAll('.eval-mode').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    analysis.hidden=!isAnalysis; templates.hidden=isAnalysis;
+    if(!isAnalysis) renderTemplate();
+  }));
+  document.querySelectorAll('.eval-stage').forEach(button=>button.addEventListener('click',()=>{stage=button.dataset.stage;renderAnalysis();}));
+  document.querySelectorAll('.eval-pattern').forEach(button=>button.addEventListener('click',()=>{pattern=button.dataset.pattern;renderAnalysis();}));
+  document.querySelectorAll('.eval-template-stage').forEach(button=>button.addEventListener('click',()=>{templateStage=button.dataset.template;renderTemplate();}));
+  renderAnalysis(); renderTemplate();
+})();
+</script>
+</body>
+</html>

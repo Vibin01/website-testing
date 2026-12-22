@@ -1,36 +1,243 @@
 "use client";
-import BlogCard from "@/components/common/BlogCard";
-import { getAllBlogs } from "@/lib/mdx";
-import Image from "next/image";
-import React, { useState } from "react";
 
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import { ArrowRight, Bell, HeartHandshake, RefreshCw, Search } from "lucide-react";
+import { Reveal } from "@/app/home/MotionReveal";
+import type { ResourceAudience } from "@/blog_contents";
 
-export const BlogSection = ({ blogs }: { blogs: any[] }) => {
-  const [showAll, setShowAll] = useState(false);
+export interface ResourceBlogCardData {
+  id: string;
+  pathName: string;
+  title: string;
+  subtitle?: string;
+  description?: string;
+  topic?: string;
+  audience?: readonly ResourceAudience[];
+  insightNumber?: string;
+  coverWord?: string;
+  heading_highlight?: string;
+  heading?: string;
+}
 
-  const visibleBlogs = showAll ? blogs : blogs.slice(0, 3);
+const FILTER_TABS: { key: "all" | ResourceAudience; label: string }[] = [
+  { key: "all", label: "All" },
+  { key: "employers", label: "Employers" },
+  { key: "recruiters", label: "Recruiters" },
+  { key: "candidates", label: "Candidates" },
+];
+
+function CoverArt({ word }: { word?: string }) {
+  const cls = "size-11 text-white/95";
+  if (word === "REMINDERS") return <Bell className={cls} aria-hidden="true" strokeWidth={1.5} />;
+  if (word === "MOTIVATION")
+    return <HeartHandshake className={cls} aria-hidden="true" strokeWidth={1.5} />;
+  return <RefreshCw className={cls} aria-hidden="true" strokeWidth={1.5} />;
+}
+
+export const BlogSection = ({ blogs }: { blogs: ResourceBlogCardData[] }) => {
+  const [activeFilter, setActiveFilter] = useState<"all" | ResourceAudience>("all");
+  const [query, setQuery] = useState("");
+  const [hasInteracted, setHasInteracted] = useState(false);
+
+  const filteredBlogs = useMemo(() => {
+    const q = query.toLowerCase().trim();
+    return blogs.filter((blog) => {
+      const audienceList = blog.audience || [];
+      const matchesAudience =
+        activeFilter === "all" || audienceList.includes(activeFilter);
+      if (!matchesAudience) return false;
+      if (!q) return true;
+      const blob = [
+        blog.title,
+        blog.subtitle,
+        blog.description,
+        blog.topic,
+        blog.coverWord,
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+      return blob.includes(q);
+    });
+  }, [blogs, activeFilter, query]);
+
+  const countText =
+    !hasInteracted && activeFilter === "all" && query.trim() === ""
+      ? `${blogs.length} published ${blogs.length === 1 ? "article" : "articles"}`
+      : `${filteredBlogs.length} ${filteredBlogs.length === 1 ? "article" : "articles"} shown`;
 
   return (
-    <section className="relative py-[clamp(24px,6vw,64px)] px-0 md:px-[4%]">
-      <h2 className="mb-[clamp(24px,5vw,64px)] text-h2 font-extrabold text-center">
-        Every article and framework is designed to help you:
-      </h2>
-      <div className="grid grid-cols-1 gap-xl md:grid-cols-3">
-        {visibleBlogs.map((blog: any) => (
-          <BlogCard key={blog.pathName} {...blog} />
-        ))}
-      </div>
-
-     {blogs.length > 3 && (
-  <div className="mt-7 flex justify-center">
-    <button
-      onClick={() => setShowAll((prev) => !prev)}
-      className="h-[clamp(36px,4vw,42px)] rounded-[6px] border border-[#0668E1] px-lg text-xl font-bold text-[#0668E1]"
+    <section
+      id="articles"
+      className="scroll-mt-24 w-full border-y border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(40px,6.5vw,84px)]"
     >
-      {showAll ? "Show Less" : "See All"}
-    </button>
-  </div>
-)}
+      <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+        <div className="px-[clamp(16px,5vw,64px)]">
+          <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+            <Reveal className="max-w-[700px]">
+              <p className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                The Resource Library
+              </p>
+              <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
+                Explore the Articles
+              </h2>
+              <p className="mt-2.5 text-base font-medium leading-relaxed text-[#525252]">
+                Thoughtful perspectives on why progress stalls—and how to
+                recognise what should change.
+              </p>
+            </Reveal>
+
+            <span
+              id="resultCount"
+              aria-live="polite"
+              className="inline-flex shrink-0 items-center rounded-full border border-[#B2D0F6] bg-white px-4 py-1.5 text-lg font-bold text-[#0668E1] shadow-web-mini"
+            >
+              {countText}
+            </span>
+          </div>
+
+          {/* Filter Tabs & Live Search Bar */}
+          <div className="mt-6 flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center">
+            <div
+              role="group"
+              aria-label="Filter articles by audience"
+              className="inline-flex flex-wrap gap-1.5 rounded-md border border-[#DEEDFF] bg-white p-xs shadow-web-mini"
+            >
+              {FILTER_TABS.map((tab) => {
+                const isActive = activeFilter === tab.key;
+                return (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => {
+                      setHasInteracted(true);
+                      setActiveFilter(tab.key);
+                    }}
+                    className={`cursor-pointer rounded-sm px-sm py-xs text-lg font-bold transition-colors ${
+                      isActive
+                        ? "bg-[#0668E1] text-white"
+                        : "text-[#1B1C17] hover:bg-[#F2F8FF] hover:text-[#0668E1]"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <label className="relative flex w-full items-center sm:max-w-[320px]">
+              <Search
+                aria-hidden="true"
+                className="pointer-events-none absolute left-3.5 size-4 text-[#0668E1]"
+              />
+              <input
+                id="articleSearch"
+                type="search"
+                value={query}
+                onChange={(e) => {
+                  setHasInteracted(true);
+                  setQuery(e.target.value);
+                }}
+                autoComplete="off"
+                placeholder="Search insights"
+                aria-label="Search article titles and topics"
+                className="w-full rounded-md border border-[#DEEDFF] bg-white py-2.5 pr-4 pl-10 text-lg font-medium text-[#1B1C17] shadow-web-mini outline-none focus:border-[#0668E1]"
+              />
+            </label>
+          </div>
+
+          {/* 3-Column Article Grid */}
+          {filteredBlogs.length > 0 ? (
+            <div
+              id="articleGrid"
+              className="mt-7 grid grid-cols-1 gap-md md:grid-cols-2 lg:grid-cols-3"
+            >
+              {filteredBlogs.map((blog, idx) => {
+                const href = `/resources/blogs/${blog.pathName}`;
+                const coverTheme =
+                  idx % 3 === 0
+                    ? "bg-[radial-gradient(49%_52.4%_at_50%_41.04%,#0074FF_0%,#000689_100%)]"
+                    : idx % 3 === 1
+                      ? "bg-[linear-gradient(190.87deg,#0075FF_15.37%,#004BA6_84.69%)]"
+                      : "bg-[linear-gradient(155deg,#0668E1_0%,#003A85_100%)]";
+
+                return (
+                  <article
+                    key={blog.pathName}
+                    className="flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white shadow-web-mini transition-colors duration-200 hover:border-[#B2D0F6] hover:shadow-web-medium"
+                  >
+                    <Link
+                      href={href}
+                      aria-label={`Read ${blog.title}`}
+                      className={`flex aspect-[16/9] flex-col justify-between p-5 text-white ${coverTheme}`}
+                    >
+                      <span className="text-sm font-bold uppercase tracking-[0.18em] text-[#DEEDFF]">
+                        CONNECT EC / {blog.insightNumber || `INSIGHTS 0${idx + 1}`}
+                      </span>
+
+                      <div className="my-auto flex flex-col items-center justify-center py-2 text-center">
+                        <div className="mb-2 flex size-16 items-center justify-center rounded-full border border-white/30 bg-white/15">
+                          <CoverArt word={blog.coverWord} />
+                        </div>
+                        <span className="exo-2 text-h5 font-extrabold tracking-[0.14em] text-white">
+                          {blog.coverWord || "INSIGHTS"}
+                        </span>
+                      </div>
+
+                      <span className="text-center text-sm font-bold uppercase tracking-[0.2em] text-[#DEEDFF]">
+                        ALIGNMENT · CONTINUITY
+                      </span>
+                    </Link>
+
+                    <div className="flex flex-1 flex-col p-[clamp(18px,2.4vw,26px)]">
+                      {blog.topic && (
+                        <span className="w-fit rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-3 py-0.5 text-sm font-bold text-[#0668E1]">
+                          {blog.topic}
+                        </span>
+                      )}
+
+                      <h3 className="exo-2 mt-3 text-h4 font-extrabold leading-snug text-[#1B1C17]">
+                        <Link href={href} className="hover:text-[#0668E1]">
+                          {blog.title}
+                        </Link>
+                      </h3>
+
+                      {blog.subtitle && (
+                        <p className="mt-1.5 text-xl font-bold leading-snug text-[#004BA6]">
+                          {blog.subtitle}
+                        </p>
+                      )}
+
+                      {blog.description && (
+                        <p className="mt-2.5 mb-5 text-xl font-medium leading-relaxed text-[#525252]">
+                          {blog.description}
+                        </p>
+                      )}
+
+                      <Link
+                        href={href}
+                        className="mt-auto inline-flex items-center gap-1.5 text-lg font-bold text-[#0668E1] hover:underline"
+                      >
+                        <span>Read article</span>
+                        <ArrowRight className="size-4" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          ) : (
+            <div
+              id="emptyState"
+              className="mt-8 rounded-md border border-[#DEEDFF] bg-white px-6 py-10 text-center text-base font-medium text-[#525252]"
+            >
+              No articles match your search. Try another topic or search term.
+            </div>
+          )}
+        </div>
+      </div>
     </section>
   );
 };

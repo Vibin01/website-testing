@@ -6,6 +6,13 @@ export const metadata = {
   id: "blog-0001",
   pathName: "reminders-awareness-and-aligned-action",
   title: "The Architecture of Reminders",
+  subtitle: "Why More Reminders Rarely Create More Behavior",
+  description:
+    "Awareness may return while the next action remains undone. Explore the gap between remembering, deciding and acting.",
+  topic: "Awareness & Action",
+  audience: ["recruiters", "candidates"] as const,
+  insightNumber: "INSIGHTS 01",
+  coverWord: "REMINDERS",
   heading_highlight: "Why More Reminders Rarely Create More Behavior:",
   heading: "You have probably experienced this before.",
   img_url: "/resources/blogs/blog-1.svg",

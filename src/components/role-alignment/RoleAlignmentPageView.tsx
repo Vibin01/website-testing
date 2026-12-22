@@ -359,7 +359,7 @@ export default function RoleAlignmentPageView({
                   const shade = STAGE_SHADES[index] || STAGE_SHADES[0];
                   return (
                     <Reveal key={card.id} delay={index * 0.08} className="h-full">
-                      <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,2.4vw,26px)] shadow-web-mini transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#B2D0F6] hover:shadow-web-medium">
+                      <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,2.4vw,26px)] shadow-web-mini transition-colors duration-200 hover:border-[#B2D0F6] hover:shadow-web-medium">
                         <span
                           aria-hidden="true"
                           className={`pointer-events-none absolute inset-x-0 top-0 h-[3px] ${shade.bar}`}
@@ -687,7 +687,7 @@ export default function RoleAlignmentPageView({
                         key={item.index}
                         href={item.href}
                         onClick={() => focusSolutionCard(item.href)}
-                        className="group flex h-full flex-col rounded-md border border-[#B2D0F6] bg-white p-[clamp(16px,2vw,22px)] shadow-web-mini transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-[#0668E1] hover:shadow-web-medium"
+                        className="group flex h-full flex-col rounded-md border border-[#B2D0F6] bg-white p-[clamp(16px,2vw,22px)] shadow-web-mini transition-colors duration-200 hover:border-[#0668E1] hover:shadow-web-medium"
                       >
                         <div className="mb-4 flex items-center justify-between">
                           <span
@@ -772,7 +772,7 @@ export default function RoleAlignmentPageView({
                     <Reveal key={card.id} delay={index * 0.08} className="h-full">
                       <article
                         id={card.id}
-                        className={`flex h-full scroll-mt-24 flex-col rounded-md border bg-white p-[clamp(16px,2vw,22px)] shadow-web-mini transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-web-medium ${
+                        className={`flex h-full scroll-mt-24 flex-col rounded-md border bg-white p-[clamp(16px,2vw,22px)] shadow-web-mini transition-colors duration-200 hover:shadow-web-medium ${
                           isTarget
                             ? "border-[#0668E1] ring-2 ring-[#0668E1]/25 shadow-web-medium"
                             : "border-[#DEEDFF] hover:border-[#B2D0F6]"
@@ -864,37 +864,41 @@ export default function RoleAlignmentPageView({
                         </div>
 
                         {/* Card Footer Action(s) */}
-                        {card.ctaLink && (
-                          <div className="mt-auto pt-4">
-                            <ActionAnchor
-                              label={card.ctaLink.label}
-                              href={card.ctaLink.href}
-                              external={card.ctaLink.external}
-                              className="inline-flex items-center gap-1.5 text-lg font-bold text-[#0668E1] hover:underline"
-                            />
-                          </div>
-                        )}
+                        {(card.ctaLink || (card.connectedLinks && card.connectedLinks.length > 0)) && (
+                          <div className="mt-auto space-y-3 pt-4">
+                            {card.connectedLinks && card.connectedLinks.length > 0 && (
+                              <div className="border-t border-[#DEEDFF] pt-3.5">
+                                <span className="mb-2 block text-sm font-bold uppercase tracking-widest text-[#727272]">
+                                  {card.connectedLinksTitle || "Connected solutions"}
+                                </span>
+                                <div className="grid gap-1.5">
+                                  {card.connectedLinks.map((solLink) => (
+                                    <Link
+                                      key={solLink.href}
+                                      href={solLink.href}
+                                      className="flex items-center justify-between gap-2 rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] px-3 py-2 text-lg font-bold text-[#0668E1] transition-colors hover:border-[#B2D0F6] hover:bg-[#EEF6FF]"
+                                    >
+                                      <span>{solLink.label}</span>
+                                      <ArrowUpRight
+                                        className="size-3.5 shrink-0"
+                                        aria-hidden="true"
+                                      />
+                                    </Link>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
 
-                        {card.connectedLinks && card.connectedLinks.length > 0 && (
-                          <div className="mt-auto border-t border-[#DEEDFF] pt-3.5">
-                            <span className="mb-2 block text-sm font-bold uppercase tracking-widest text-[#727272]">
-                              {card.connectedLinksTitle || "Connected solutions"}
-                            </span>
-                            <div className="grid gap-1.5">
-                              {card.connectedLinks.map((solLink) => (
-                                <Link
-                                  key={solLink.href}
-                                  href={solLink.href}
-                                  className="flex items-center justify-between gap-2 rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] px-3 py-2 text-lg font-bold text-[#0668E1] transition-colors hover:border-[#B2D0F6] hover:bg-[#EEF6FF]"
-                                >
-                                  <span>{solLink.label}</span>
-                                  <ArrowUpRight
-                                    className="size-3.5 shrink-0"
-                                    aria-hidden="true"
-                                  />
-                                </Link>
-                              ))}
-                            </div>
+                            {card.ctaLink && (
+                              <div className={card.connectedLinks && card.connectedLinks.length > 0 ? "pt-1" : undefined}>
+                                <ActionAnchor
+                                  label={card.ctaLink.label}
+                                  href={card.ctaLink.href}
+                                  external={card.ctaLink.external}
+                                  className="inline-flex items-center gap-1.5 text-lg font-bold text-[#0668E1] hover:underline"
+                                />
+                              </div>
+                            )}
                           </div>
                         )}
                       </article>

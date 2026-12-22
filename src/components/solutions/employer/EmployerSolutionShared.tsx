@@ -1,0 +1,632 @@
+"use client";
+
+import { useState, type ReactNode } from "react";
+import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, ChevronDown } from "lucide-react";
+import { HomeMotionConfig, Reveal } from "@/app/home/MotionReveal";
+import { GradientButton } from "@/components/common/Button/GradientButton";
+
+export const EMPLOYER_REGISTER_URL = "https://employer.connectec.app/register";
+const SMOOTH_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
+
+export type EmployerSolutionKey =
+  | "calibrator"
+  | "explorer"
+  | "role-tracker"
+  | "evaluator"
+  | "navigator"
+  | "predictor"
+  | "facilitator";
+
+const EMPLOYER_SUITE_ITEMS: {
+  key: EmployerSolutionKey;
+  title: string;
+  tag: string;
+  href: string;
+}[] = [
+  {
+    key: "calibrator",
+    title: "Easy Calibrator",
+    tag: "· Targets",
+    href: "/solutions/employer-alignment-system/improve-hiring-target-achievement",
+  },
+  {
+    key: "explorer",
+    title: "Easy Explorer",
+    tag: "· Conditions",
+    href: "/solutions/employer-alignment-system/analyze-hiring-workload-and-velocity",
+  },
+  {
+    key: "role-tracker",
+    title: "Easy Role Tracker",
+    tag: "· Momentum",
+    href: "/solutions/employer-alignment-system/track-hiring-progress-and-bottlenecks",
+  },
+  {
+    key: "evaluator",
+    title: "Easy Evaluator",
+    tag: "· Feedback",
+    href: "/solutions/employer-alignment-system/standardize-hiring-communication",
+  },
+  {
+    key: "navigator",
+    title: "Easy Navigator",
+    tag: "· Declines",
+    href: "/solutions/employer-alignment-system/identify-hiring-misalignment-signals",
+  },
+  {
+    key: "predictor",
+    title: "Easy Predictor",
+    tag: "· Risk Window",
+    href: "/solutions/employer-alignment-system/predict-hiring-drop-offs-early",
+  },
+  {
+    key: "facilitator",
+    title: "Easy Facilitator",
+    tag: "· Offer-to-Join",
+    href: "/solutions/employer-alignment-system/improve-offer-acceptance-to-joining",
+  },
+];
+
+const STEP_ACCENTS = [
+  "bg-[#3D94FF]",
+  "bg-[#0668E1]",
+  "bg-[#0056C4]",
+  "bg-[#004BA6]",
+];
+
+export function EmployerPageShell({ children }: { children: ReactNode }) {
+  return (
+    <HomeMotionConfig>
+      <main className="overflow-x-clip bg-white text-[#1B1C17]">{children}</main>
+    </HomeMotionConfig>
+  );
+}
+
+export function EmployerHeroSection({
+  eyebrow,
+  titleLine1,
+  titleAccent,
+  leads,
+  anchorLabel,
+  anchorHref,
+  trustNote,
+  widget,
+  reverseDesktop = false,
+  gridClass = "lg:grid-cols-[1.02fr_0.98fr]",
+}: {
+  eyebrow: string;
+  titleLine1: string;
+  titleAccent: string;
+  leads: ReactNode[];
+  anchorLabel: string;
+  anchorHref: string;
+  trustNote: string;
+  widget: ReactNode;
+  reverseDesktop?: boolean;
+  gridClass?: string;
+}) {
+  const copyCol = (
+    <Reveal immediate y={14}>
+      <span className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+        {eyebrow}
+      </span>
+      <h1 className="text-h1 font-extrabold leading-[1.06] tracking-tight text-[#1B1C17]">
+        {titleLine1}
+        <span className="block text-[#0668E1]">{titleAccent}</span>
+      </h1>
+      <div className="mt-4 max-w-[580px] space-y-3 text-base font-medium leading-relaxed text-[#525252]">
+        {leads.map((node, i) => (
+          <div key={i}>{node}</div>
+        ))}
+      </div>
+      <div className="mt-[clamp(20px,3vw,28px)] flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <GradientButton
+          text="Create an Employer Account"
+          link={EMPLOYER_REGISTER_URL}
+          className="w-full sm:w-fit"
+        />
+        <GradientButton
+          text={anchorLabel}
+          link={anchorHref}
+          variant="outline"
+          className="w-full sm:w-fit"
+        />
+      </div>
+      <small className="mt-3 block text-xl font-medium text-[#727272]">
+        {trustNote}
+      </small>
+    </Reveal>
+  );
+
+  const widgetCol = (
+    <Reveal immediate delay={0.12} y={14} className="min-w-0">
+      {widget}
+    </Reveal>
+  );
+
+  return (
+    <section className="w-full border-b border-[#DEEDFF] bg-[radial-gradient(circle_at_86%_16%,rgba(6,104,225,0.08)_0%,transparent_44%),linear-gradient(180deg,#FFFFFF_0%,#F2F8FF_100%)] py-[clamp(44px,6.5vw,84px)]">
+      <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+        <div
+          className={`grid grid-cols-1 items-center gap-[clamp(24px,4vw,52px)] px-[clamp(16px,5vw,64px)] ${gridClass}`}
+        >
+          {reverseDesktop ? (
+            <>
+              <div className="order-2 lg:order-2">{copyCol}</div>
+              <div className="order-1 min-w-0 lg:order-1">{widgetCol}</div>
+            </>
+          ) : (
+            <>
+              {copyCol}
+              {widgetCol}
+            </>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function EmployerWidgetFrame({
+  title,
+  badge,
+  children,
+}: {
+  title: string;
+  badge: string;
+  children: ReactNode;
+}) {
+  return (
+    <aside className="relative overflow-hidden rounded-md border border-[#B2D0F6] bg-white shadow-web-medium">
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-[linear-gradient(90deg,#3D94FF_0%,#0668E1_50%,#004BA6_100%)]"
+      />
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DEEDFF] bg-[#F2F8FF] px-5 pt-4 pb-3">
+        <strong className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
+          {title}
+        </strong>
+        <small className="rounded-sm border border-[#B2D0F6] bg-white px-2.5 py-0.5 text-sm font-bold text-[#0668E1]">
+          {badge}
+        </small>
+      </div>
+      <div className="p-[clamp(16px,2.2vw,24px)]">{children}</div>
+    </aside>
+  );
+}
+
+export function EmployerChallengeSplit({
+  eyebrow,
+  title,
+  lead,
+  body,
+}: {
+  eyebrow: string;
+  title: ReactNode;
+  lead: string;
+  body: ReactNode;
+}) {
+  return (
+    <section className="w-full bg-[#F2F8FF] py-[clamp(36px,6vw,76px)]">
+      <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+        <div className="grid grid-cols-1 items-start gap-lg px-[clamp(16px,5vw,64px)] lg:grid-cols-[0.95fr_1.05fr]">
+          <Reveal>
+            <p className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+              {eyebrow}
+            </p>
+            <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
+              {title}
+            </h2>
+          </Reveal>
+          <Reveal
+            delay={0.1}
+            className="space-y-3 rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,2.4vw,26px)] text-xl font-medium leading-relaxed text-[#525252] shadow-web-mini"
+          >
+            <p className="font-bold text-[#1B1C17]">{lead}</p>
+            <div>{body}</div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function EmployerChallengeCards({
+  eyebrow,
+  title,
+  lead,
+  cards,
+  bridge,
+}: {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  cards: { tag: string; title: string; copy: string }[];
+  bridge: string;
+}) {
+  return (
+    <section className="w-full bg-[#F2F8FF] py-[clamp(36px,6vw,76px)]">
+      <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+        <div className="px-[clamp(16px,5vw,64px)]">
+          <Reveal className="max-w-[780px]">
+            <p className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+              {eyebrow}
+            </p>
+            <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
+              {title}
+            </h2>
+            <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
+              {lead}
+            </p>
+          </Reveal>
+
+          <div className="mt-[clamp(22px,3.5vw,32px)] grid grid-cols-1 gap-md md:grid-cols-3">
+            {cards.map((card, i) => (
+              <Reveal key={card.tag} delay={i * 0.08} className="h-full">
+                <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,2.4vw,26px)] shadow-web-mini">
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-x-0 top-0 h-[3px] ${
+                      STEP_ACCENTS[i] || STEP_ACCENTS[1]
+                    }`}
+                  />
+                  <span className="text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                    {card.tag}
+                  </span>
+                  <h3 className="exo-2 mt-2 text-h5 font-extrabold text-[#1B1C17]">
+                    {card.title}
+                  </h3>
+                  <p className="mt-2 text-xl font-medium leading-relaxed text-[#525252]">
+                    {card.copy}
+                  </p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+
+          <div className="mt-5 rounded-r-md border-l-[3px] border-[#0668E1] bg-white px-5 py-4 text-xl font-bold text-[#1B1C17] shadow-web-mini">
+            {bridge}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function EmployerStepsSection({
+  id = "how",
+  eyebrow,
+  title,
+  lead,
+  steps,
+}: {
+  id?: string;
+  eyebrow: string;
+  title: string;
+  lead?: string;
+  steps: { tag: string; title: string; copy: string }[];
+}) {
+  const colsClass =
+    steps.length === 4 ? "md:grid-cols-2 lg:grid-cols-4" : "md:grid-cols-3";
+
+  return (
+    <section
+      id={id}
+      className="scroll-mt-24 w-full bg-white py-[clamp(36px,6vw,76px)]"
+    >
+      <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+        <div className="px-[clamp(16px,5vw,64px)]">
+          <Reveal className="max-w-[780px]">
+            <p className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+              {eyebrow}
+            </p>
+            <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
+              {title}
+            </h2>
+            {lead && (
+              <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
+                {lead}
+              </p>
+            )}
+          </Reveal>
+
+          <div
+            className={`mt-[clamp(22px,3.5vw,32px)] grid grid-cols-1 gap-md ${colsClass}`}
+          >
+            {steps.map((step, i) => (
+              <Reveal key={step.tag} delay={i * 0.08} className="h-full">
+                <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-[#F2F8FF] p-[clamp(18px,2.4vw,26px)] shadow-web-mini">
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-x-0 top-0 h-[3px] ${
+                      STEP_ACCENTS[i] || STEP_ACCENTS[1]
+                    }`}
+                  />
+                  <p className="text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                    {step.tag}
+                  </p>
+                  <h3 className="exo-2 mt-2 text-h5 font-extrabold text-[#1B1C17]">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-xl font-medium leading-relaxed text-[#525252]">
+                    {step.copy}
+                  </p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export interface AccordionItemData {
+  tag: string;
+  question: string;
+  pill?: string;
+  leftLabel: string;
+  leftCopy: string;
+  rightLabel: string;
+  rightCopy: string;
+  recommendationTitle?: string;
+  recommendationCopy?: string;
+  scopeLabel?: string;
+  scopeCopy?: string;
+}
+
+export function EmployerAccordionList({
+  items,
+  defaultOpenIndex = 0,
+}: {
+  items: AccordionItemData[];
+  defaultOpenIndex?: number;
+}) {
+  const [openIndex, setOpenIndex] = useState<number | null>(defaultOpenIndex);
+
+  return (
+    <div className="mt-6 grid gap-3.5">
+      {items.map((item, idx) => {
+        const isOpen = openIndex === idx;
+        return (
+          <div
+            key={item.question}
+            className="overflow-hidden rounded-md border border-[#DEEDFF] bg-white shadow-web-mini"
+          >
+            <button
+              type="button"
+              aria-expanded={isOpen}
+              onClick={() => setOpenIndex(isOpen ? null : idx)}
+              className="flex w-full cursor-pointer flex-wrap items-center justify-between gap-3 px-5 py-4 text-left transition-colors hover:bg-[#F2F8FF]"
+            >
+              <div className="min-w-0 flex-1">
+                <span className="block text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                  {item.tag}
+                </span>
+                <strong className="exo-2 mt-0.5 block text-h5 font-extrabold text-[#1B1C17]">
+                  {item.question}
+                </strong>
+              </div>
+              <div className="flex shrink-0 items-center gap-2.5">
+                {item.pill && (
+                  <span className="rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-3 py-1 text-sm font-bold text-[#0668E1]">
+                    {item.pill}
+                  </span>
+                )}
+                <ChevronDown
+                  className={`size-5 text-[#0668E1] transition-transform duration-200 ${
+                    isOpen ? "rotate-180" : ""
+                  }`}
+                  aria-hidden="true"
+                />
+              </div>
+            </button>
+
+            <AnimatePresence initial={false}>
+              {isOpen && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.24, ease: SMOOTH_EASE }}
+                  className="overflow-hidden"
+                >
+                  <div className="border-t border-[#DEEDFF] px-5 py-5">
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                      <div className="rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] p-4">
+                        <span className="block text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                          {item.leftLabel}
+                        </span>
+                        <p className="mt-1.5 text-xl font-medium leading-relaxed text-[#303030]">
+                          {item.leftCopy}
+                        </p>
+                      </div>
+                      <div className="rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] p-4">
+                        <span className="block text-sm font-bold uppercase tracking-widest text-[#004BA6]">
+                          {item.rightLabel}
+                        </span>
+                        <p className="mt-1.5 text-xl font-medium leading-relaxed text-[#303030]">
+                          {item.rightCopy}
+                        </p>
+                      </div>
+                    </div>
+
+                    {item.recommendationCopy && (
+                      <div className="mt-4 rounded-r-sm border-l-[3px] border-[#0668E1] bg-[#EEF6FF] px-4 py-3">
+                        <strong className="block text-lg font-extrabold text-[#004BA6]">
+                          {item.recommendationTitle || "What you can do"}
+                        </strong>
+                        <p className="mt-1 text-xl font-medium leading-relaxed text-[#1B1C17]">
+                          {item.recommendationCopy}
+                        </p>
+                      </div>
+                    )}
+
+                    {item.scopeCopy && (
+                      <p className="mt-3 text-lg font-medium text-[#727272]">
+                        <strong className="font-bold text-[#303030]">
+                          {item.scopeLabel || "Conditions considered:"}
+                        </strong>{" "}
+                        {item.scopeCopy}
+                      </p>
+                    )}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+export function EmployerMidCta({
+  headline,
+  subtext,
+}: {
+  headline: string;
+  subtext: string;
+}) {
+  return (
+    <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-md border border-[#B2D0F6] bg-white p-[clamp(18px,2.8vw,28px)] shadow-web-mini md:flex-row md:items-center">
+      <div>
+        <p className="text-h5 font-extrabold leading-snug text-[#1B1C17]">
+          {headline}
+        </p>
+        <span className="mt-1 block text-xl font-medium text-[#525252]">
+          {subtext}
+        </span>
+      </div>
+      <GradientButton
+        text="Create an Employer Account"
+        link={EMPLOYER_REGISTER_URL}
+        className="w-full shrink-0 md:w-fit"
+      />
+    </div>
+  );
+}
+
+export function EmployerSuiteBar({
+  activeKey,
+}: {
+  activeKey: EmployerSolutionKey;
+}) {
+  return (
+    <section
+      aria-label="Employer Alignment System solutions"
+      className="w-full border-t border-[#DEEDFF] bg-white py-[clamp(36px,5.5vw,64px)]"
+    >
+      <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+        <div className="px-[clamp(16px,5vw,64px)]">
+          <div className="flex flex-col items-start justify-between gap-3 md:flex-row md:items-end">
+            <div>
+              <p className="mb-sm inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                Connect EC® · Employer Alignment System
+              </p>
+              <h3 className="exo-2 mt-1 text-h3 font-extrabold text-[#1B1C17]">
+                Seven connected solutions across your hiring lifecycle
+              </h3>
+            </div>
+            <Link
+              href="/employer-alignment-system"
+              className="inline-flex shrink-0 items-center gap-1.5 text-lg font-bold text-[#0668E1] hover:underline"
+            >
+              <span>Explore full system overview</span>
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="mt-6 flex flex-wrap gap-2.5">
+            {EMPLOYER_SUITE_ITEMS.map((item) => {
+              const isActive = item.key === activeKey;
+              return (
+                <Link
+                  key={item.key}
+                  href={item.href}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-lg font-bold transition-colors ${
+                    isActive
+                      ? "border-[#0668E1] bg-[#0668E1] text-white shadow-web-mini"
+                      : "border-[#B2D0F6] bg-[#F2F8FF] text-[#1B1C17] hover:border-[#0668E1] hover:bg-[#EEF6FF] hover:text-[#0668E1]"
+                  }`}
+                >
+                  <span>{item.title}</span>
+                  <small
+                    className={`font-medium ${
+                      isActive ? "text-[#DEEDFF]" : "text-[#727272]"
+                    }`}
+                  >
+                    {item.tag}
+                  </small>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function EmployerClosingSection({
+  eyebrow,
+  title,
+  copy,
+  principle,
+  secondaryLabel = "Explore the Employer Alignment System",
+}: {
+  eyebrow: string;
+  title: string;
+  copy: string;
+  principle: string;
+  secondaryLabel?: string;
+}) {
+  return (
+    <section className="w-full border-t border-white/20 bg-[linear-gradient(190.87deg,#0075FF_15.37%,#004BA6_84.69%)] py-[clamp(44px,6.5vw,84px)] text-center text-white">
+      <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
+        <Reveal className="mx-auto max-w-[900px] px-[clamp(16px,5vw,64px)]">
+          <p className="mb-md inline-block rounded-full border border-white/30 bg-white/15 px-md py-1 text-xl font-bold uppercase tracking-widest text-white">
+            {eyebrow}
+          </p>
+          <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-white">
+            {title}
+          </h2>
+          <p className="mx-auto mt-3 max-w-[680px] text-base font-medium leading-relaxed text-[#EEF6FF]">
+            {copy}
+          </p>
+
+          <div
+            aria-hidden="true"
+            className="mx-auto my-6 h-px w-[min(420px,80%)] bg-white/25"
+          />
+
+          <p className="exo-2 text-h4 font-extrabold text-[#DEEDFF]">
+            {principle}
+          </p>
+
+          <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <GradientButton
+              text="Create an Employer Account"
+              link={EMPLOYER_REGISTER_URL}
+              variant="white"
+              className="w-full sm:w-fit"
+            />
+            <GradientButton
+              text={secondaryLabel}
+              link="/employer-alignment-system"
+              variant="ghostDark"
+              className="w-full sm:w-fit"
+            />
+          </div>
+
+          <small className="mt-4 block text-xl font-medium text-[#DEEDFF]">
+            Free account registration · Feature access depends on your plan.
+          </small>
+        </Reveal>
+      </div>
+    </section>
+  );
+}

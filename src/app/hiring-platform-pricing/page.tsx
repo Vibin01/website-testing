@@ -1,17 +1,12 @@
-import React from "react";
+import type { Metadata } from "next";
 import PricingPage from "./PricingPage";
 
-export const metadata = {
-  title: "Hiring Platform Pricing Plans | Connect EC",
+export const metadata: Metadata = {
+  title: "Hiring Alignment Pricing | Visibility, Diagnosis & Alignment | Connect EC®",
   description:
-    "Explore pricing plans designed for visibility, diagnosis, and alignment. Choose the right plan to improve hiring outcomes with Connect EC.",
+    "Connect EC employer pricing: start free with Visibility, expand hiring diagnosis and predictive intervention visibility with Diagnosis and Alignment. Free access for recruiters and candidates.",
 };
 
-const page = () => {
-  return (
-    <>
-      <PricingPage />
-    </>
-  );
-};
-export default page;
+export default function Page() {
+  return <PricingPage />;
+}

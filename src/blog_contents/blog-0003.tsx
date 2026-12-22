@@ -6,6 +6,13 @@ export const metadata = {
   id: "blog-0003",
   pathName: "behavior-continuity-and-hiring-alignment",
   title: "The Architecture of Habit",
+  subtitle: "Why Successful Behaviors Quietly Stop Producing Desired Outcomes",
+  description:
+    "A familiar approach can lose its fit as conditions change. Learn why continuity sometimes calls for adaptation.",
+  topic: "Adaptation & Change",
+  audience: ["employers", "recruiters"] as const,
+  insightNumber: "INSIGHTS 03",
+  coverWord: "HABIT",
   heading_highlight: "Why Successful Behaviors Quietly Stop Producing Desired Outcomes: ",
   heading: "You have probably experienced this before.",
   img_url: "/resources/blogs/the-architecture-of-habit.svg",

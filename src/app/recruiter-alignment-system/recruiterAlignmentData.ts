@@ -89,11 +89,6 @@ export const recruiterAlignmentPageData: RoleAlignmentPageData = {
     ],
     bridge:
       "Hiring continuity is tested whenever information, decisions and commitments move from one stage to the next.",
-    changeStrip: {
-      ariaLabel: "Changes affecting recruiter work",
-      label: "As hiring progresses",
-      values: ["Interviews move", "Availability changes", "Priorities shift"],
-    },
   },
   continuity: {
     eyebrow: "RECRUITER CONTINUITY",
@@ -237,6 +232,13 @@ export const recruiterAlignmentPageData: RoleAlignmentPageData = {
         actRow:
           "Manage schedule changes and communicate updates to the relevant participants.",
         outcomeRow: "More reliable interview coordination.",
+        connectedLinksTitle: "Connected solution",
+        connectedLinks: [
+          {
+            label: "Easy Scheduler",
+            href: "/solutions/recruiter-alignment-system/manage-interview-scheduling",
+          },
+        ],
         ctaLink: {
           label: "Open Connect EC app",
           href: PLAY_STORE_URL,
@@ -257,6 +259,13 @@ export const recruiterAlignmentPageData: RoleAlignmentPageData = {
         actRow:
           "Prioritize follow-up with candidates who may require reconfirmation.",
         outcomeRow: "More reliable interview participation.",
+        connectedLinksTitle: "Connected solution",
+        connectedLinks: [
+          {
+            label: "Easy Predictor",
+            href: "/solutions/recruiter-alignment-system/predict-interview-no-shows",
+          },
+        ],
         ctaLink: {
           label: "Open Connect EC app",
           href: PLAY_STORE_URL,
@@ -277,6 +286,13 @@ export const recruiterAlignmentPageData: RoleAlignmentPageData = {
         actRow:
           "Use built-in communication templates to share appropriate updates and next steps.",
         outcomeRow: "Timelier feedback and clearer candidate communication.",
+        connectedLinksTitle: "Connected solution",
+        connectedLinks: [
+          {
+            label: "Easy Evaluator",
+            href: "/solutions/recruiter-alignment-system/collect-interview-feedback",
+          },
+        ],
         ctaLink: {
           label: "Open Connect EC app",
           href: PLAY_STORE_URL,
@@ -297,6 +313,13 @@ export const recruiterAlignmentPageData: RoleAlignmentPageData = {
         actRow:
           "Maintain timely communication and follow up on changes affecting joining readiness.",
         outcomeRow: "More reliable joining.",
+        connectedLinksTitle: "Connected solution",
+        connectedLinks: [
+          {
+            label: "Easy Facilitator",
+            href: "/solutions/recruiter-alignment-system/improve-offer-to-joining-conversion",
+          },
+        ],
         ctaLink: {
           label: "Open Connect EC app",
           href: PLAY_STORE_URL,

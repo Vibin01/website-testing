@@ -1,14 +1,12 @@
-import React from "react";
+import type { Metadata } from "next";
 import { ResourcesPage } from "../ResourcesPage";
 
-
-export const metadata = {
-  title: "Hiring Insights and Frameworks | Connect EC",
+export const metadata: Metadata = {
+  title: "Resources & Insights | Connect EC® — The Hiring Alignment System™",
   description:
-    "Explore hiring insights and frameworks that help candidates, recruiters, and employers understand challenges and improve outcomes.",
-};
-const page = () => {
-  return <ResourcesPage />;
+    "Explore Connect EC insights on awareness, motivation, habits, alignment and hiring continuity for employers, recruiters and candidates.",
 };
 
-export default page;
+export default function Page() {
+  return <ResourcesPage />;
+}
