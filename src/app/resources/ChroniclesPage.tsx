@@ -5,7 +5,7 @@ import Link from "next/link";
 const ChroniclesPage = () => {
   return (
     <>
-      <section className="py-[clamp(28px,6vw,64px)] lg:py-[5%] px-[clamp(16px,5vw,64px)] flex flex-col md:items-center">
+      <section className="py-[clamp(28px,calc(64/1920*100vw),64px)] lg:py-[5%] px-[clamp(16px,calc(64/1920*100vw),64px)] flex flex-col md:items-center">
         <h2 className="text-[clamp(20px,calc(38/var(--width)*100vw),39.5px)] font-bold text-center mb-6 md:mb-8">
           Curated content Tailored to your role
         </h2>
@@ -14,7 +14,7 @@ const ChroniclesPage = () => {
           problems. Honest solutions. One platform built to transform hiring and
           make it EASY.
         </p>
-        <div className="mt-[clamp(24px,5vw,56px)] grid md:grid-cols-2 !justify-center lg:grid-cols-3 mx-auto gap-md md:gap-sm">
+        <div className="mt-[clamp(24px,calc(56/1920*100vw),56px)] grid md:grid-cols-2 !justify-center lg:grid-cols-3 mx-auto gap-md md:gap-sm">
           {ChroniclesData.map((item, index) => (
             <Link
               key={index}
@@ -30,7 +30,7 @@ const ChroniclesPage = () => {
                 </h3>
 
                 {/* Card content */}
-                <div data-card-role={item.role} className="solution-card group flex p-3 xl:p-4 bg-[#FFFFFF] rounded-[12px] h-full">
+                <div data-card-role={item.role} className="solution-card group flex p-3 xl:p-4 bg-[#FFFFFF] rounded-sm h-full">
                   <div className="w-[26%] flex items-center mr-3">
                     <Image
                       src={item.icon}

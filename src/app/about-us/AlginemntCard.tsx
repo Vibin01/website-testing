@@ -113,9 +113,9 @@ export default function AlignmentCards() {
           Understand how decisions shift within hiring situations.
         </p>
 
-        <div className="mb-sm flex items-center gap-[clamp(4px,1.5vw,13px)]">
+        <div className="mb-sm flex items-center gap-[clamp(4px,calc(13/1920*100vw),13px)]">
           {withinRoles.map((role, index) => (
-            <div key={role.role} className="flex flex-1 min-w-0 items-center gap-[clamp(4px,1.5vw,13px)] md:flex-initial">
+            <div key={role.role} className="flex flex-1 min-w-0 items-center gap-[clamp(4px,calc(13/1920*100vw),13px)] md:flex-initial">
               <Link
                 href={role.url}
                 className="
@@ -128,7 +128,7 @@ export default function AlignmentCards() {
                   rounded-md
                   border
                   border-[#DEEDFF]
-                  p-[clamp(6px,2vw,13px)]
+                  p-[clamp(6px,calc(13/1920*100vw),13px)]
                   shadow-mobile-small md:shadow-web-small
                  
                   transition-all
@@ -206,10 +206,10 @@ text-[#0668E1]
           Maintain continuity across hiring interactions.
         </p>
 
-        <div className="mb-sm flex items-center gap-[clamp(4px,1.5vw,13px)]">
-          <div className="flex w-full items-center gap-[clamp(4px,1.5vw,13px)]">
+        <div className="mb-sm flex items-center gap-[clamp(4px,calc(13/1920*100vw),13px)]">
+          <div className="flex w-full items-center gap-[clamp(4px,calc(13/1920*100vw),13px)]">
   {/* Mobile */}
-  <div className="flex w-full md:hidden items-center gap-[clamp(4px,1.5vw,13px)]">
+  <div className="flex w-full md:hidden items-center gap-[clamp(4px,calc(13/1920*100vw),13px)]">
     {mobileAcrossRoles.map((role, index) => (
       <React.Fragment key={role.role}>
         {role.type === "toast" ? (
@@ -224,10 +224,10 @@ text-[#0668E1]
               flex-col
               items-start
               gap-xs
-              rounded-md
+              rounded-[clamp(6px,calc(8/1920*100vw),8px)]
               border
               border-[#DEEDFF]
-              p-[clamp(6px,2vw,13px)]
+              p-[clamp(6px,calc(13/1920*100vw),13px)]
               shadow-mobile-small md:shadow-web-small
               transition-all
               duration-300
@@ -270,7 +270,7 @@ text-[#0668E1]
               rounded-md
               border
               border-[#DEEDFF]
-              p-[clamp(6px,2vw,13px)]
+              p-[clamp(6px,calc(13/1920*100vw),13px)]
               shadow-mobile-small md:shadow-web-small
               transition-all
               duration-300

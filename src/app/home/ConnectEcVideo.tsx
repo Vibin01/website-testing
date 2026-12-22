@@ -408,7 +408,7 @@ export default function ConnectEcVideo() {
       <div
         ref={containerRef}
         className="
-        my-[clamp(20px,4vw,48px)]
+        my-[clamp(20px,calc(48/1920*100vw),48px)]
           relative
           mx-auto
           w-full
@@ -484,7 +484,7 @@ export default function ConnectEcVideo() {
               inline-flex
               items-center
               gap-1.5
-              rounded-full
+              rounded-[clamp(6px,calc(8/1920*100vw),8px)]
               bg-black/65
               hover:bg-black/80
               backdrop-blur-sm
@@ -593,7 +593,7 @@ export default function ConnectEcVideo() {
             <button
               type="button"
               onClick={handleRetry}
-              className="inline-flex items-center gap-2 rounded-md bg-[#0668E1] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0557bf] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0557bf] transition-colors cursor-pointer"
             >
               <RotateCcw className="size-4" />
               <span>Retry</span>

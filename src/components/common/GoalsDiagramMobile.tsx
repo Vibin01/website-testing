@@ -15,7 +15,7 @@ export default function GoalsDiagramMobile() {
       strokeWidth={3}
       endMarker={false}
     >
-      <div className="overflow-hidden rounded-lg bg-[#F1F7FF] px-[clamp(12px,4vw,24px)] py-[clamp(20px,6vw,36px)]">
+      <div className="overflow-hidden rounded-lg bg-[#F1F7FF] px-[clamp(12px,calc(24/1920*100vw),24px)] py-[clamp(20px,calc(36/1920*100vw),36px)]">
         <div className="flex flex-col items-center">
           {/* Recruiter */}
           <ArcherElement

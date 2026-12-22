@@ -70,10 +70,10 @@ const EMPLOYER_SUITE_ITEMS: {
 ];
 
 const STEP_ACCENTS = [
-  "bg-[#3D94FF]",
   "bg-[#0668E1]",
-  "bg-[#0056C4]",
-  "bg-[#004BA6]",
+  "bg-[#0668E1]",
+  "bg-[#0668E1]",
+  "bg-[#0668E1]",
 ];
 
 export function EmployerPageShell({ children }: { children: ReactNode }) {
@@ -109,7 +109,7 @@ export function EmployerHeroSection({
 }) {
   const copyCol = (
     <Reveal immediate y={14}>
-      <span className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+      <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
         {eyebrow}
       </span>
       <h1 className="text-h1 font-extrabold leading-[1.06] tracking-tight text-[#1B1C17]">
@@ -121,7 +121,7 @@ export function EmployerHeroSection({
           <div key={i}>{node}</div>
         ))}
       </div>
-      <div className="mt-[clamp(20px,3vw,28px)] flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+      <div className="mt-[clamp(20px,calc(28/1920*100vw),28px)] flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <GradientButton
           text="Create an Employer Account"
           link={EMPLOYER_REGISTER_URL}
@@ -147,10 +147,10 @@ export function EmployerHeroSection({
   );
 
   return (
-    <section className="w-full border-b border-[#DEEDFF] bg-[radial-gradient(circle_at_86%_16%,rgba(6,104,225,0.08)_0%,transparent_44%),linear-gradient(180deg,#FFFFFF_0%,#F2F8FF_100%)] py-[clamp(44px,6.5vw,84px)]">
+    <section className="w-full border-b border-[#DEEDFF] bg-[radial-gradient(circle_at_86%_16%,rgba(6,104,225,0.08)_0%,transparent_44%),linear-gradient(180deg,#FFFFFF_0%,#F2F8FF_100%)] py-[clamp(44px,calc(84/1920*100vw),84px)]">
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
         <div
-          className={`grid grid-cols-1 items-center gap-[clamp(24px,4vw,52px)] px-[clamp(16px,5vw,64px)] ${gridClass}`}
+          className={`grid grid-cols-1 items-start gap-[clamp(24px,calc(52/1920*100vw),52px)] px-[clamp(16px,calc(64/1920*100vw),64px)] ${gridClass}`}
         >
           {reverseDesktop ? (
             <>
@@ -179,11 +179,7 @@ export function EmployerWidgetFrame({
   children: ReactNode;
 }) {
   return (
-    <aside className="relative overflow-hidden rounded-md border border-[#B2D0F6] bg-white shadow-web-medium">
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-[linear-gradient(90deg,#3D94FF_0%,#0668E1_50%,#004BA6_100%)]"
-      />
+    <aside className="relative overflow-hidden rounded-lg border border-[#B2D0F6] bg-white shadow-web-medium">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DEEDFF] bg-[#F2F8FF] px-5 pt-4 pb-3">
         <strong className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
           {title}
@@ -192,7 +188,7 @@ export function EmployerWidgetFrame({
           {badge}
         </small>
       </div>
-      <div className="p-[clamp(16px,2.2vw,24px)]">{children}</div>
+      <div className="p-[clamp(16px,calc(24/1920*100vw),24px)]">{children}</div>
     </aside>
   );
 }
@@ -209,11 +205,11 @@ export function EmployerChallengeSplit({
   body: ReactNode;
 }) {
   return (
-    <section className="w-full bg-[#F2F8FF] py-[clamp(36px,6vw,76px)]">
+    <section className="w-full bg-[#F2F8FF] py-[clamp(36px,calc(76/1920*100vw),76px)]">
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-        <div className="grid grid-cols-1 items-start gap-lg px-[clamp(16px,5vw,64px)] lg:grid-cols-[0.95fr_1.05fr]">
+        <div className="grid grid-cols-1 items-start gap-lg px-[clamp(16px,calc(64/1920*100vw),64px)] lg:grid-cols-[0.95fr_1.05fr]">
           <Reveal>
-            <p className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+            <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
               {eyebrow}
             </p>
             <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -222,7 +218,7 @@ export function EmployerChallengeSplit({
           </Reveal>
           <Reveal
             delay={0.1}
-            className="space-y-3 rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,2.4vw,26px)] text-xl font-medium leading-relaxed text-[#525252] shadow-web-mini"
+            className="space-y-3 rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] text-xl font-medium leading-relaxed text-[#525252] shadow-web-mini"
           >
             <p className="font-bold text-[#1B1C17]">{lead}</p>
             <div>{body}</div>
@@ -247,11 +243,11 @@ export function EmployerChallengeCards({
   bridge: string;
 }) {
   return (
-    <section className="w-full bg-[#F2F8FF] py-[clamp(36px,6vw,76px)]">
+    <section className="w-full bg-[#F2F8FF] py-[clamp(36px,calc(76/1920*100vw),76px)]">
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-        <div className="px-[clamp(16px,5vw,64px)]">
+        <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
           <Reveal className="max-w-[780px]">
-            <p className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+            <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
               {eyebrow}
             </p>
             <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -262,10 +258,10 @@ export function EmployerChallengeCards({
             </p>
           </Reveal>
 
-          <div className="mt-[clamp(22px,3.5vw,32px)] grid grid-cols-1 gap-md md:grid-cols-3">
+          <div className="mt-[clamp(22px,calc(32/1920*100vw),32px)] grid grid-cols-1 gap-md md:grid-cols-3">
             {cards.map((card, i) => (
               <Reveal key={card.tag} delay={i * 0.08} className="h-full">
-                <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,2.4vw,26px)] shadow-web-mini">
+                <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini">
                   <span
                     aria-hidden="true"
                     className={`absolute inset-x-0 top-0 h-[3px] ${
@@ -286,7 +282,7 @@ export function EmployerChallengeCards({
             ))}
           </div>
 
-          <div className="mt-5 rounded-r-md border-l-[3px] border-[#0668E1] bg-white px-5 py-4 text-xl font-bold text-[#1B1C17] shadow-web-mini">
+          <div className="mt-5 rounded-r-md border-l-[2px] border-[#0668E1] bg-white px-5 py-4 text-xl font-bold text-[#1B1C17] shadow-web-mini">
             {bridge}
           </div>
         </div>
@@ -314,12 +310,12 @@ export function EmployerStepsSection({
   return (
     <section
       id={id}
-      className="scroll-mt-24 w-full bg-white py-[clamp(36px,6vw,76px)]"
+      className="scroll-mt-24 w-full bg-white py-[clamp(36px,calc(76/1920*100vw),76px)]"
     >
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-        <div className="px-[clamp(16px,5vw,64px)]">
+        <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
           <Reveal className="max-w-[780px]">
-            <p className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+            <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
               {eyebrow}
             </p>
             <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -333,11 +329,11 @@ export function EmployerStepsSection({
           </Reveal>
 
           <div
-            className={`mt-[clamp(22px,3.5vw,32px)] grid grid-cols-1 gap-md ${colsClass}`}
+            className={`mt-[clamp(22px,calc(32/1920*100vw),32px)] grid grid-cols-1 gap-md ${colsClass}`}
           >
             {steps.map((step, i) => (
               <Reveal key={step.tag} delay={i * 0.08} className="h-full">
-                <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-[#F2F8FF] p-[clamp(18px,2.4vw,26px)] shadow-web-mini">
+                <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-[#F2F8FF] p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini">
                   <span
                     aria-hidden="true"
                     className={`absolute inset-x-0 top-0 h-[3px] ${
@@ -454,7 +450,7 @@ export function EmployerAccordionList({
                     </div>
 
                     {item.recommendationCopy && (
-                      <div className="mt-4 rounded-r-sm border-l-[3px] border-[#0668E1] bg-[#EEF6FF] px-4 py-3">
+                      <div className="mt-4 rounded-r-sm border-l-[2px] border-[#0668E1] bg-[#EEF6FF] px-4 py-3">
                         <strong className="block text-lg font-extrabold text-[#004BA6]">
                           {item.recommendationTitle || "What you can do"}
                         </strong>
@@ -491,7 +487,7 @@ export function EmployerMidCta({
   subtext: string;
 }) {
   return (
-    <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-md border border-[#B2D0F6] bg-white p-[clamp(18px,2.8vw,28px)] shadow-web-mini md:flex-row md:items-center">
+    <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-md border border-[#B2D0F6] bg-white p-[clamp(18px,calc(28/1920*100vw),28px)] shadow-web-mini md:flex-row md:items-center">
       <div>
         <p className="text-h5 font-extrabold leading-snug text-[#1B1C17]">
           {headline}
@@ -517,13 +513,13 @@ export function EmployerSuiteBar({
   return (
     <section
       aria-label="Employer Alignment System solutions"
-      className="w-full border-t border-[#DEEDFF] bg-white py-[clamp(36px,5.5vw,64px)]"
+      className="w-full border-t border-[#DEEDFF] bg-white py-[clamp(36px,calc(64/1920*100vw),64px)]"
     >
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-        <div className="px-[clamp(16px,5vw,64px)]">
+        <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
           <div className="flex flex-col items-start justify-between gap-3 md:flex-row md:items-end">
             <div>
-              <p className="mb-sm inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+              <p className="mb-sm inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                 Connect EC® · Employer Alignment System
               </p>
               <h3 className="exo-2 mt-1 text-h3 font-extrabold text-[#1B1C17]">
@@ -585,9 +581,9 @@ export function EmployerClosingSection({
   secondaryLabel?: string;
 }) {
   return (
-    <section className="w-full border-t border-white/20 bg-[linear-gradient(190.87deg,#0075FF_15.37%,#004BA6_84.69%)] py-[clamp(44px,6.5vw,84px)] text-center text-white">
+    <section className="w-full border-t border-white/20 bg-[#0668E1] py-[clamp(44px,calc(84/1920*100vw),84px)] text-center text-white">
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-        <Reveal className="mx-auto max-w-[900px] px-[clamp(16px,5vw,64px)]">
+        <Reveal className="mx-auto max-w-[900px] px-[clamp(16px,calc(64/1920*100vw),64px)]">
           <p className="mb-md inline-block rounded-full border border-white/30 bg-white/15 px-md py-1 text-xl font-bold uppercase tracking-widest text-white">
             {eyebrow}
           </p>

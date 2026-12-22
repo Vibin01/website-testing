@@ -1062,7 +1062,7 @@ export default function ContinuityBreaksSection({
 
         <div className="hidden sm:flex flex-col">
           <div className="relative w-full gap-xl mt-xl">
-            <div className="mx-auto w-full rounded-lg bg-white px-lg pt-lg pb-[clamp(28px,6vw,48px)] md:pb-xl shadow-web-medium">
+            <div className="mx-auto w-full rounded-lg bg-white px-lg pt-lg pb-[clamp(28px,calc(48/1920*100vw),48px)] md:pb-xl shadow-web-medium">
 
               {/* ====================================================
                   TITLE

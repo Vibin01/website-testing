@@ -118,7 +118,7 @@ export default function PredictorPageClient() {
       <div
         role="group"
         aria-label="Choose a hiring stage"
-        className="mt-3 grid grid-cols-2 gap-1.5 rounded-md border border-[#DEEDFF] bg-[#F2F8FF] p-1"
+        className="mt-3 grid grid-cols-2 gap-1.5 rounded-sm border border-[#DEEDFF] bg-[#F9F9F9] p-1"
       >
         {(["Interview", "Offer"] as const).map((s) => (
           <button
@@ -126,7 +126,7 @@ export default function PredictorPageClient() {
             type="button"
             aria-pressed={stage === s}
             onClick={() => setStage(s)}
-            className={`cursor-pointer rounded-sm py-1.5 text-xs font-bold transition-colors sm:text-sm ${
+            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-1.5 text-xs font-bold transition-colors sm:text-sm ${
               stage === s
                 ? "bg-[#0668E1] text-white"
                 : "text-[#525252] hover:text-[#0668E1]"
@@ -185,7 +185,7 @@ export default function PredictorPageClient() {
           />
         </div>
 
-        <div className="mt-2 flex items-center justify-between text-xs font-bold text-[#525252]">
+        <div className="mt-2 flex min-h-[2.6em] items-start justify-between gap-2 text-xs font-bold text-[#525252]">
           <span>
             {interview ? "Interview Notification" : "Offer release"} · Day 0
           </span>
@@ -194,7 +194,7 @@ export default function PredictorPageClient() {
           </span>
         </div>
 
-        <p className="mt-2.5 text-xs font-semibold text-[#004BA6]">
+        <p className="mt-2.5 min-h-[2.8em] text-xs font-semibold text-[#004BA6]">
           The potential window opens {formatPreviewDuration(opensAfterDays)}{" "}
           after {interview ? "Interview Notification." : "offer release."}
         </p>
@@ -259,12 +259,12 @@ export default function PredictorPageClient() {
 
       <section
         id="signals"
-        className="scroll-mt-24 w-full bg-[#F2F8FF] py-[clamp(40px,6vw,78px)]"
+        className="scroll-mt-24 w-full bg-[#F2F8FF] py-[clamp(40px,calc(78/1920*100vw),78px)]"
       >
         <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-          <div className="px-[clamp(16px,5vw,64px)]">
+          <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
             <Reveal className="max-w-[780px]">
-              <p className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+              <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                 Predictor signals
               </p>
               <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -286,7 +286,7 @@ export default function PredictorPageClient() {
             <div className="mt-7 grid grid-cols-1 gap-md md:grid-cols-3">
               {SIGNALS.map((sig, i) => (
                 <Reveal key={sig.tag} delay={i * 0.08} className="h-full">
-                  <article className="flex h-full flex-col rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,2.4vw,26px)] shadow-web-mini">
+                  <article className="flex h-full flex-col rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini">
                     <p className="text-sm font-bold uppercase tracking-widest text-[#0668E1]">
                       {sig.tag}
                     </p>
@@ -307,12 +307,12 @@ export default function PredictorPageClient() {
       {/* Detailed Calculator */}
       <section
         id="calculator"
-        className="scroll-mt-24 w-full bg-white py-[clamp(40px,6.5vw,84px)]"
+        className="scroll-mt-24 w-full bg-white py-[clamp(40px,calc(84/1920*100vw),84px)]"
       >
         <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-          <div className="px-[clamp(16px,5vw,64px)]">
+          <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
             <Reveal className="max-w-[780px]">
-              <p className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+              <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                 Intervention window calculator
               </p>
               <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -326,7 +326,7 @@ export default function PredictorPageClient() {
               </p>
             </Reveal>
 
-            <div className="mt-7 grid grid-cols-1 gap-lg rounded-lg border border-[#B2D0F6] bg-[#F2F8FF] p-[clamp(20px,3vw,32px)] shadow-web-medium lg:grid-cols-[0.95fr_1.05fr]">
+            <div className="mt-7 grid grid-cols-1 gap-lg rounded-lg border border-[#B2D0F6] bg-[#F2F8FF] p-[clamp(20px,calc(32/1920*100vw),32px)] shadow-web-medium lg:grid-cols-[0.95fr_1.05fr]">
               {/* Controls Column */}
               <div className="space-y-5">
                 <fieldset>
@@ -340,7 +340,7 @@ export default function PredictorPageClient() {
                         type="button"
                         aria-pressed={stage === s}
                         onClick={() => setStage(s)}
-                        className={`cursor-pointer rounded-sm border py-2.5 text-lg font-bold transition-colors ${
+                        className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border py-2.5 text-lg font-bold transition-colors ${
                           stage === s
                             ? "border-[#0668E1] bg-[#0668E1] text-white"
                             : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#B2D0F6]"
@@ -363,7 +363,7 @@ export default function PredictorPageClient() {
                         type="button"
                         aria-pressed={tier === i}
                         onClick={() => setTier(i)}
-                        className={`cursor-pointer rounded-sm border px-3 py-2 text-sm font-bold transition-colors ${
+                        className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 py-2 text-sm font-bold transition-colors ${
                           tier === i
                             ? "border-[#0668E1] bg-[#0668E1] text-white"
                             : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#B2D0F6]"
@@ -413,7 +413,7 @@ export default function PredictorPageClient() {
                         key={v}
                         type="button"
                         onClick={() => handleDaysChange(v)}
-                        className={`cursor-pointer rounded-full border px-3.5 py-1 text-sm font-bold transition-colors ${
+                        className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3.5 py-1 text-sm font-bold transition-colors ${
                           d === v
                             ? "border-[#0668E1] bg-[#0668E1] text-white"
                             : "border-[#B2D0F6] bg-white text-[#0668E1] hover:bg-[#EEF6FF]"
@@ -433,7 +433,7 @@ export default function PredictorPageClient() {
               </div>
 
               {/* Output Column */}
-              <div className="rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,2.4vw,26px)] shadow-web-mini">
+              <div className="rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini">
                 <p className="text-sm font-bold uppercase tracking-widest text-[#0668E1]">
                   {stage} · {PLANS[tier]}
                 </p>
@@ -457,7 +457,7 @@ export default function PredictorPageClient() {
                   />
                 </div>
 
-                <div className="mt-4 space-y-1.5 text-lg font-medium text-[#303030]">
+                <div className="mt-4 min-h-[112px] space-y-1.5 text-lg font-medium text-[#303030]">
                   <p>
                     You have{" "}
                     <strong className="font-bold text-[#0668E1]">

@@ -74,7 +74,7 @@ export const GradientButton = ({
         : EMPLOYER_URL;
 
   const buttonBaseStyle = cn(
-    "group flex justify-center cursor-pointer items-center gap-2 font-bold text-xl w-fit max-w-full min-h-btn-h py-2 rounded-md px-[clamp(14px,3vw,28px)] text-center transition-colors duration-200",
+    "group flex justify-center cursor-pointer items-center gap-2 font-bold text-xl w-fit max-w-full min-h-btn-h py-2 rounded-sm px-[clamp(14px,calc(28/1920*100vw),28px)] text-center transition-colors duration-200",
     VARIANT_STYLES[variant]
   );
 

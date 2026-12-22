@@ -273,20 +273,20 @@ const handleChange = (index: number, value: string) => {
   onWheel={(e) => e.currentTarget.blur()}
                   value={fields[index].value}
                   onChange={(e) => handleChange(index, e.target.value)}
-                  className="mt-1 h-[44px] w-full rounded-[8px] border border-[#EEEEEE] px-5 text-xl outline-none"
+                  className="mt-1 h-[44px] w-full rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#EEEEEE] px-5 text-xl outline-none"
                 />
               </div>
             ))}
 
             <button
               onClick={handleCalculate}
-              className="h-[46px] w-full rounded-[8px] bg-[#0668E1] text-xl font-bold text-white"
+              className="h-[46px] w-full rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] text-xl font-bold text-white"
             >
               Calculate Alignment Pressure
             </button>
 
             {/* {result && (
-              <div className="mt-4 rounded-[8px] border border-[#D1E4FF] bg-[#EEF6FF] p-4">
+              <div className="mt-4 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#D1E4FF] bg-[#EEF6FF] p-4">
                 <p className="text-xl font-bold text-[#0668E1]">
                   API = {result.api}
                 </p>

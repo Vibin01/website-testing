@@ -354,12 +354,12 @@ export default function CalibratorPageClient() {
 
       <section
         id="deep-dive"
-        className="scroll-mt-24 w-full bg-[#F2F8FF] py-[clamp(40px,6vw,78px)]"
+        className="scroll-mt-24 w-full bg-[#F2F8FF] py-[clamp(40px,calc(78/1920*100vw),78px)]"
       >
         <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-          <div className="px-[clamp(16px,5vw,64px)]">
+          <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
             <Reveal className="max-w-[780px]">
-              <p className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+              <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                 Actions to reach target
               </p>
               <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">

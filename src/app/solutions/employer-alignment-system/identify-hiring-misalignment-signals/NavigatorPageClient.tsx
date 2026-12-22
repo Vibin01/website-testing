@@ -149,7 +149,7 @@ function NavigatorWidget() {
       <div
         role="group"
         aria-label="Select a hiring stage"
-        className="mt-3 grid grid-cols-2 gap-1.5 rounded-md border border-[#DEEDFF] bg-[#F2F8FF] p-1"
+        className="mt-3 grid grid-cols-2 gap-1.5 rounded-sm border border-[#DEEDFF] bg-[#F9F9F9] p-1"
       >
         {(["Interview", "Offer"] as const).map((s) => (
           <button
@@ -157,7 +157,7 @@ function NavigatorWidget() {
             type="button"
             aria-pressed={stage === s}
             onClick={() => setStage(s)}
-            className={`cursor-pointer rounded-sm py-1.5 text-xs font-bold transition-colors sm:text-sm ${
+            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-1.5 text-xs font-bold transition-colors sm:text-sm ${
               stage === s
                 ? "bg-[#0668E1] text-white"
                 : "text-[#525252] hover:text-[#0668E1]"
@@ -182,7 +182,7 @@ function NavigatorWidget() {
             type="button"
             aria-pressed={view === k}
             onClick={() => setView(k)}
-            className={`cursor-pointer rounded-sm border px-2.5 py-1 text-xs font-bold transition-colors ${
+            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2.5 py-1 text-xs font-bold transition-colors ${
               view === k
                 ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
                 : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6]"
@@ -362,13 +362,13 @@ export default function NavigatorPageClient() {
 
       <section
         id="patterns"
-        className="scroll-mt-24 w-full bg-[#F2F8FF] py-[clamp(40px,6vw,78px)]"
+        className="scroll-mt-24 w-full bg-[#F2F8FF] py-[clamp(40px,calc(78/1920*100vw),78px)]"
       >
         <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-          <div className="px-[clamp(16px,5vw,64px)]">
+          <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
             <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
               <Reveal className="max-w-[780px]">
-                <p className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   What Navigator helps you examine
                 </p>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -406,7 +406,7 @@ export default function NavigatorPageClient() {
                       : "Pause automatic driver scroll"
                   }
                   onClick={() => setPaused((p) => !p)}
-                  className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-full border border-[#B2D0F6] bg-white px-4 text-sm font-bold text-[#0668E1] shadow-web-mini hover:bg-[#EEF6FF]"
+                  className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-4 text-sm font-bold text-[#0668E1] shadow-web-mini hover:bg-[#EEF6FF]"
                 >
                   {paused ? (
                     <Play className="size-3.5" aria-hidden="true" />
@@ -446,7 +446,7 @@ export default function NavigatorPageClient() {
               {DRIVERS.map((drv) => (
                 <article
                   key={drv.tag}
-                  className="flex w-[86%] shrink-0 snap-start flex-col rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,2.4vw,26px)] shadow-web-mini sm:w-[48%] lg:w-auto"
+                  className="flex w-[86%] shrink-0 snap-start flex-col rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini sm:w-[48%] lg:w-auto"
                 >
                   <p className="text-sm font-bold uppercase tracking-widest text-[#0668E1]">
                     {drv.tag}

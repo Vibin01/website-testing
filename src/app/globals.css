@@ -63,45 +63,45 @@
   --font-heading: var(--font-exo2);
   --font-body: var(--font-ibm-plex-sans);
 
-  --text-h1: clamp(26px, calc(54 / var(--width) * 100vw), 56.5px);
+  --text-h1: clamp(26px, calc(56.5 / 1920 * 100vw), 56.5px);
   /* 54 */
-  --text-h2: clamp(22px, calc(38 / var(--width) * 100vw), 44.5px);
-  --text-h3: clamp(20px, calc(34 / var(--width) * 100vw), 36.5px);
-  --text-h4: clamp(19px, calc(28 / var(--width) * 100vw), 30.5px);
-  --text-h5: clamp(17px, calc(22 / var(--width) * 100vw), 24.5px);
-  --text-h6: clamp(16px, calc(20 / var(--width) * 100vw), 22.5px);
+  --text-h2: clamp(22px, calc(44.5 / 1920 * 100vw), 44.5px);
+  --text-h3: clamp(20px, calc(36.5 / 1920 * 100vw), 36.5px);
+  --text-h4: clamp(19px, calc(30.5 / 1920 * 100vw), 30.5px);
+  --text-h5: clamp(17px, calc(24.5 / 1920 * 100vw), 24.5px);
+  --text-h6: clamp(16px, calc(22.5 / 1920 * 100vw), 22.5px);
   /* 20 */
-  --text-base: clamp(15px, calc(18 / var(--width) * 100vw), 20.5px);
+  --text-base: clamp(15px, calc(20.5 / 1920 * 100vw), 20.5px);
   /* 18 */
-  --text-xl: clamp(13.5px, calc(16 / var(--width) * 100vw), 18.5px);
+  --text-xl: clamp(13.5px, calc(18.5 / 1920 * 100vw), 18.5px);
   /* 16 */
-  --text-lg: clamp(11.5px, calc(14 / var(--width) * 100vw), 16.5px);
+  --text-lg: clamp(11.5px, calc(16.5 / 1920 * 100vw), 16.5px);
   /* 14 */
-  --text-md: clamp(11px, calc(14 / var(--width) * 100vw), 16.5px);
-  --text-sm: clamp(10px, calc(12 / var(--width) * 100vw), 14.5px);
-  --text-xs: clamp(11px, calc(14 / var(--width) * 100vw), 16.5px);
-  --text-2xs: clamp(10px, calc(13 / var(--width) * 100vw), 15.5px);
-  --text-3xs: clamp(9.5px, calc(12 / var(--width) * 100vw), 14.5px);
-  --text-4xs: clamp(8.5px, calc(10.5 / var(--width) * 100vw), 13.5px);
-  --text-5xs: clamp(8.5px, calc(10.5 / var(--width) * 100vw), 13.5px);
+  --text-md: clamp(11px, calc(16.5 / 1920 * 100vw), 16.5px);
+  --text-sm: clamp(10px, calc(14.5 / 1920 * 100vw), 14.5px);
+  --text-xs: clamp(11px, calc(16.5 / 1920 * 100vw), 16.5px);
+  --text-2xs: clamp(10px, calc(15.5 / 1920 * 100vw), 15.5px);
+  --text-3xs: clamp(9.5px, calc(14.5 / 1920 * 100vw), 14.5px);
+  --text-4xs: clamp(8.5px, calc(13.5 / 1920 * 100vw), 13.5px);
+  --text-5xs: clamp(8.5px, calc(13.5 / 1920 * 100vw), 13.5px);
 
 
 
-  --spacing-iconsize-sm: clamp(16px, calc(20 / var(--width) * 100vw), 24px);
-  --spacing-iconsize-md: clamp(24px, calc(36 / var(--width) * 100vw), 42px);
-  --spacing-iconsize-lg: clamp(28px, calc(46 / var(--width) * 100vw), 54px);
-  --spacing-iconsize-xl: clamp(32px, calc(48 / var(--width) * 100vw), 58px);
-  --spacing-iconsize-2xl: clamp(36px, calc(60 / var(--width) * 100vw), 72px);
+  --spacing-iconsize-sm: clamp(16px, calc(24 / 1920 * 100vw), 24px);
+  --spacing-iconsize-md: clamp(24px, calc(42 / 1920 * 100vw), 42px);
+  --spacing-iconsize-lg: clamp(28px, calc(54 / 1920 * 100vw), 54px);
+  --spacing-iconsize-xl: clamp(32px, calc(58 / 1920 * 100vw), 58px);
+  --spacing-iconsize-2xl: clamp(36px, calc(72 / 1920 * 100vw), 72px);
 
-  --spacing-img-lg: clamp(36px, calc(60 / var(--width) * 100vw), 72px);
+  --spacing-img-lg: clamp(36px, calc(72 / 1920 * 100vw), 72px);
 
-  --spacing-xs: clamp(5px, calc(8 / var(--width) * 100vw), 10px);
-  --spacing-sm: clamp(8px, calc(13 / var(--width) * 100vw), 16px);
-  --spacing-md: clamp(12px, calc(20 / var(--width) * 100vw), 24px);
-  --spacing-lg: clamp(16px, calc(28 / var(--width) * 100vw), 34px);
-  --spacing-xl: clamp(20px, calc(36 / var(--width) * 100vw), 44px);
+  --spacing-xs: clamp(5px, calc(10 / 1920 * 100vw), 10px);
+  --spacing-sm: clamp(8px, calc(16 / 1920 * 100vw), 16px);
+  --spacing-md: clamp(12px, calc(24 / 1920 * 100vw), 24px);
+  --spacing-lg: clamp(16px, calc(34 / 1920 * 100vw), 34px);
+  --spacing-xl: clamp(20px, calc(44 / 1920 * 100vw), 44px);
 
-  --spacing-btn-h: clamp(42px, calc(56 / var(--width) * 100vw), 60px);
+  --spacing-btn-h: clamp(42px, calc(60 / 1920 * 100vw), 60px);
 
   --spacing-div-xl: 6%;
 
@@ -122,11 +122,17 @@
   --shadow-lg: 5px 6px 16px 0px #0668E10A, 18px 23px 29px 0px #0668E108, 41px 51px 39px 0px #0668E105, 72px 91px 46px 0px #0668E103, 113px 142px 51px 0px #0668E100;
   /* -2px 2px 6px 0px #0668E10F, -8px 7px 11px 0px #0668E10D, -18px 16px 15px 0px #0668E108, -32px 29px 17px 0px #0668E103, -51px 45px 19px 0px #0668E100; */
 
-  --radius-xl: clamp(16px, calc(22 / var(--width) * 100vw), 23.5px);
-  --radius-lg: clamp(12px, calc(18 / var(--width) * 100vw), 19.5px);
-  --radius-md: clamp(8px, calc(12 / var(--width) * 100vw), 13.5px);
-  --radius-sm: clamp(6px, calc(8 / var(--width) * 100vw), 9.5px);
-  --radius-xs: clamp(4px, calc(5 / var(--width) * 100vw), 6.5px);
+
+  --radius-xl: clamp(24px, calc(32 / 1920 * 100vw), 32px);
+  /* 32 */
+  --radius-lg: clamp(16px, calc(24 / 1920 * 100vw), 24px);
+  /* 24 */
+  --radius-md: clamp(12px, calc(16 / 1920 * 100vw), 16px);
+  /* 16 */
+  --radius-sm: clamp(8px, calc(12 / 1920 * 100vw), 12px);
+  /* 12 */
+  --radius-xs: clamp(4px, calc(8 / 1920 * 100vw), 8px);
+  /* 8 icon */
 
 
 }
@@ -410,4 +416,19 @@ input::placeholder {
 input::-webkit-input-placeholder {
   color: #6b7280;
   opacity: 1;
+}
+
+.footer-bg {
+  background-color: #006AE9;
+  background-image: linear-gradient(270deg, #0075FF 0%, #006AE9 100%);
+}
+
+@supports (color: color(display-p3 0 0 0)) {
+  .footer-bg {
+    background-image: linear-gradient(
+      270deg,
+      color(display-p3 0.000 0.447 1.000) 0%,
+      color(display-p3 0.024 0.408 0.882) 100%
+    );
+  }
 }

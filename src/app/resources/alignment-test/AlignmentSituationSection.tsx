@@ -132,7 +132,7 @@ const lastWord = words.pop();
 </p>
                 <button
                   onClick={() => handleSingleStart(phase)}
-                  className={`mt-md flex h-[46px] w-full items-center justify-center gap-xs rounded-md md:rounded-sm cursor-pointer text-xl font-medium ${
+                  className={`mt-md flex h-[46px] w-full items-center justify-center gap-xs rounded-[clamp(6px,calc(8/1920*100vw),8px)] md:rounded-[clamp(6px,calc(8/1920*100vw),8px)] cursor-pointer text-xl font-medium ${
                     isCompleted
                       ? "bg-[#E7FFF3] text-[#2B9B43]"
                       : "bg-[#E6F0FC] text-[#0668E1]"
@@ -149,7 +149,7 @@ const lastWord = words.pop();
           {[0, 1, 2].map((item) => (
             <button
               key={item}
-              className={`h-[6px] rounded-full transition-all ${
+              className={`h-[6px] rounded-[clamp(6px,calc(8/1920*100vw),8px)] transition-all ${
                 activeSlide === item
                   ? "w-[24px] bg-[#0668E1]"
                   : "w-[6px] bg-[#D0E5FF]"
@@ -171,7 +171,7 @@ const lastWord = words.pop();
 
         <button
           onClick={handleFullStart}
-          className={`flex h-btn-h mt-md  items-center justify-center gap-sm rounded-[12px] cursor-pointer px-lg text-xl font-medium ${
+          className={`flex h-btn-h mt-md  items-center justify-center gap-sm rounded-[clamp(6px,calc(8/1920*100vw),8px)] cursor-pointer px-lg text-xl font-medium ${
             fullCompleted
               ? "bg-[#E7FFF3] text-[#2B9B43]"
               : "bg-[#0668E1] text-white"

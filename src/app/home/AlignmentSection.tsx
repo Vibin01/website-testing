@@ -53,7 +53,7 @@ export default function AlignmentSection() {
   ];
 
   return (
-    <section className="py-[clamp(24px,5vw,60px)] md:px-[5%]">
+    <section className="py-[clamp(24px,calc(60/1920*100vw),60px)] md:px-[5%]">
       <div className="mx-auto w-full ">
         {/* Header */}
         <div className="text-center">
@@ -128,8 +128,8 @@ export default function AlignmentSection() {
                 <p
                   className={
                     isCenter
-                      ? "mt-sm text-xl font-medium px-[clamp(8px,3vw,20px)]"
-                      : "mt-sm text-xl font-medium px-[clamp(8px,4vw,24px)]"
+                      ? "mt-sm text-xl font-medium px-[clamp(8px,calc(20/1920*100vw),20px)]"
+                      : "mt-sm text-xl font-medium px-[clamp(8px,calc(24/1920*100vw),24px)]"
                   }
                 >
                   {card.description}

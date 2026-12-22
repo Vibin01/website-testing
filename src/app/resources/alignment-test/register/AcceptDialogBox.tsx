@@ -87,7 +87,7 @@ export default function ScrollAcceptDialog({
         <button
           type="button"
           onClick={() => onOpenChange(false)}
-          className="rounded-sm border-2 border-primary text-primary font-medium text-xl px-md py-xs cursor-pointer"
+          className="rounded-[clamp(6px,calc(8/1920*100vw),8px)] border-2 border-primary text-primary font-medium text-xl px-md py-xs cursor-pointer"
         >
           Cancel
         </button>
@@ -99,7 +99,7 @@ export default function ScrollAcceptDialog({
             onAccept();
             onOpenChange(false);
           }}
-          className="rounded-sm text-xl bg-primary px-md py-xs font-medium text-white cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+          className="rounded-[clamp(6px,calc(8/1920*100vw),8px)] text-xl bg-primary px-md py-xs font-medium text-white cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
           Accept
         </button>

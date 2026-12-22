@@ -51,9 +51,9 @@ export default function EasyCalibrator({ onClose }: EasyCalibratorProps) {
       </div>
 
       {/* Summary Cards */}
-      <div className="grid grid-cols-3 gap-[clamp(6px,2vw,20px)] mt-lg">
+      <div className="grid grid-cols-3 gap-[clamp(6px,calc(20/1920*100vw),20px)] mt-lg">
         {/* Card 1: Quarterly Target */}
-        <div className="bg-[#F0F7FF] border border-[#B2D0F6] rounded-md py-[clamp(12px,3vw,24px)] px-[clamp(6px,2vw,16px)] flex flex-col items-center justify-center text-center shadow-xs">
+        <div className="bg-[#F0F7FF] border border-[#B2D0F6] rounded-md py-[clamp(12px,calc(24/1920*100vw),24px)] px-[clamp(6px,calc(16/1920*100vw),16px)] flex flex-col items-center justify-center text-center shadow-xs">
           <span className="text-h2 font-extrabold text-primary exo-2 leading-none">
             {quarterlyTarget}
           </span>
@@ -68,7 +68,7 @@ export default function EasyCalibrator({ onClose }: EasyCalibratorProps) {
             isTargetReached
               ? "bg-[#EEFDF5] border-[#9ADFA9]"
               : "bg-[#FFF4F2] border-[#FFD3CA]"
-          } border rounded-md py-[clamp(12px,3vw,24px)] px-[clamp(6px,2vw,16px)] flex flex-col items-center justify-center text-center shadow-xs`}
+          } border rounded-md py-[clamp(12px,calc(24/1920*100vw),24px)] px-[clamp(6px,calc(16/1920*100vw),16px)] flex flex-col items-center justify-center text-center shadow-xs`}
         >
           <span
             className={`text-h2 font-extrabold exo-2 leading-none ${
@@ -92,7 +92,7 @@ export default function EasyCalibrator({ onClose }: EasyCalibratorProps) {
             isTargetReached
               ? "bg-[#EEFDF5] border-[#9ADFA9]"
               : "bg-[#FFF4F2] border-[#FFD3CA]"
-          } border rounded-md py-[clamp(12px,3vw,24px)] px-[clamp(6px,2vw,16px)] flex flex-col items-center justify-center text-center shadow-xs`}
+          } border rounded-md py-[clamp(12px,calc(24/1920*100vw),24px)] px-[clamp(6px,calc(16/1920*100vw),16px)] flex flex-col items-center justify-center text-center shadow-xs`}
         >
           {isTargetReached ? (
             <div className="flex items-center justify-center">

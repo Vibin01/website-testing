@@ -165,11 +165,11 @@ export default function AboutUsClient() {
     <HomeMotionConfig>
       <main id="main-content" className="overflow-x-clip bg-white text-[#1B1C17]">
         {/* Section 1: Home Light Hero */}
-        <section className="relative w-full overflow-hidden border-b border-[#DEEDFF] bg-[radial-gradient(circle_at_86%_16%,rgba(6,104,225,0.08)_0%,transparent_44%),linear-gradient(180deg,#FFFFFF_0%,#F2F8FF_100%)] py-[clamp(44px,6.5vw,84px)] text-[#1B1C17]">
+        <section className="relative w-full overflow-hidden border-b border-[#DEEDFF] bg-[radial-gradient(circle_at_86%_16%,rgba(6,104,225,0.08)_0%,transparent_44%),linear-gradient(180deg,#FFFFFF_0%,#F2F8FF_100%)] py-[clamp(44px,calc(84/1920*100vw),84px)] text-[#1B1C17]">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="grid grid-cols-1 items-center gap-[clamp(28px,5vw,60px)] px-[clamp(16px,5vw,64px)] lg:grid-cols-[1.12fr_0.88fr]">
+            <div className="grid grid-cols-1 items-start gap-[clamp(28px,calc(60/1920*100vw),60px)] px-[clamp(16px,calc(64/1920*100vw),64px)] lg:grid-cols-[1.12fr_0.88fr]">
               <Reveal immediate y={14}>
-                <span className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   About Connect EC® · The Hiring Alignment System™
                 </span>
 
@@ -188,14 +188,14 @@ export default function AboutUsClient() {
                   a decision has been made.
                 </p>
 
-                <p className="mt-4 inline-block rounded-r-md border-l-[3px] border-[#0668E1] bg-[#EEF6FF] px-3.5 py-2 text-xl font-bold text-[#0668E1]">
+                <p className="mt-4 inline-block rounded-r-md border-l-[2px] border-[#0668E1] bg-[#EEF6FF] px-3.5 py-2 text-xl font-bold text-[#0668E1]">
                   Alignment Preserves Hiring Continuity.
                 </p>
 
-                <div className="mt-[clamp(20px,3vw,28px)]">
+                <div className="mt-[clamp(20px,calc(28/1920*100vw),28px)]">
                   <a
                     href="#hidden-movement"
-                    className="inline-flex min-h-btn-h items-center justify-center gap-2 rounded-md border-[2px] border-[#0668E1] bg-[linear-gradient(203.87deg,#0075FF_15.37%,#004BA6_84.69%)] px-[clamp(16px,3vw,28px)] py-2 text-xl font-bold text-white transition-all hover:brightness-105 hover:shadow-[0_8px_25px_rgba(0,117,255,0.28)]"
+                    className="inline-flex min-h-btn-h items-center justify-center gap-2 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border-[2px] border-[#0668E1] bg-[#0668E1] px-[clamp(16px,calc(28/1920*100vw),28px)] py-2 text-xl font-bold text-white transition-all hover:brightness-105 hover:shadow-[0_8px_25px_rgba(0,117,255,0.28)]"
                   >
                     <span>Discover why we built Connect EC</span>
                     <ArrowDown className="size-iconsize-sm shrink-0" aria-hidden="true" />
@@ -203,17 +203,13 @@ export default function AboutUsClient() {
                 </div>
               </Reveal>
 
-              {/* Right Visual Card: Home Cobalt Radial */}
+              {/* Right Visual Card: Home Clean White Container */}
               <Reveal immediate delay={0.12} y={14} className="min-w-0">
                 <div
                   aria-label="Illustration comparing recorded hiring status and changing conditions"
-                  style={{
-                    background:
-                      "radial-gradient(49% 52.4% at 50% 41.04%, #0074FF 0%, #000689 100%)",
-                  }}
-                  className="rounded-lg border border-[#0046C7]/35 p-[clamp(20px,3vw,30px)] text-white shadow-web-medium"
+                  className="rounded-lg border border-[#B2D0F6] bg-white p-[clamp(20px,calc(30/1920*100vw),30px)] text-[#1B1C17] shadow-web-medium"
                 >
-                  <div className="flex items-center gap-3.5 rounded-md border border-[#DEEDFF] bg-white px-4 py-3.5 text-[#1B1C17] shadow-web-mini">
+                  <div className="flex items-center gap-3.5 rounded-md border-[0.5px] border-[#DEEDFF] bg-[#F2F8FF] px-4 py-3.5 text-[#1B1C17]">
                     <span
                       aria-hidden="true"
                       className="size-3 shrink-0 rounded-full bg-[#16A34A] shadow-[0_0_0_5px_rgba(22,163,74,0.16)]"
@@ -230,10 +226,10 @@ export default function AboutUsClient() {
 
                   <div
                     aria-hidden="true"
-                    className="mx-auto my-2 h-8 w-[2px] bg-[linear-gradient(180deg,#00FFC8_0%,#FFFFFF_100%)]"
+                    className="mx-auto my-2 h-8 w-[2px] bg-[#0668E1]"
                   />
 
-                  <div className="rounded-md border-[1.5px] border-[#00FFC8] bg-white px-4 py-3.5 text-[#1B1C17] shadow-[0_0_28px_rgba(0,255,200,0.22)]">
+                  <div className="rounded-md border border-[#0668E1] bg-[#0668E11A] px-4 py-3.5 text-[#1B1C17]">
                     <b className="block text-sm font-bold uppercase tracking-widest text-[#0668E1]">
                       Conditions changed
                     </b>
@@ -242,7 +238,7 @@ export default function AboutUsClient() {
                     </p>
                   </div>
 
-                  <div className="mt-4 border-t border-white/25 pt-3.5 text-lg font-medium leading-relaxed text-[#DEEDFF]">
+                  <div className="mt-4 border-t border-[#DEEDFF] pt-3.5 text-lg font-medium leading-relaxed text-[#727272]">
                     The record can stay the same while the circumstances behind
                     it move.
                   </div>
@@ -255,12 +251,12 @@ export default function AboutUsClient() {
         {/* Section 2: The Unseen Movement (Interactive Comparison) */}
         <section
           id="hidden-movement"
-          className="scroll-mt-24 w-full border-b border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(40px,6.5vw,84px)]"
+          className="scroll-mt-24 w-full border-b border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(40px,calc(84/1920*100vw),84px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="px-[clamp(16px,5vw,64px)]">
+            <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
               <Reveal className="max-w-[780px]">
-                <span className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   The unseen movement
                 </span>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -276,7 +272,7 @@ export default function AboutUsClient() {
               <div
                 role="tablist"
                 aria-label="Hiring scenario"
-                className="mt-[clamp(20px,3.5vw,32px)] inline-flex flex-wrap gap-1.5 rounded-md border border-[#DEEDFF] bg-white p-xs shadow-web-mini"
+                className="mt-[clamp(20px,calc(32/1920*100vw),32px)] inline-flex flex-wrap gap-1.5 rounded-md border border-[#DEEDFF] bg-white p-xs shadow-web-mini"
               >
                 {SCENARIO_ORDER.map((key, idx) => {
                   const isActive = scenario === key;
@@ -292,7 +288,7 @@ export default function AboutUsClient() {
                       aria-selected={isActive}
                       onClick={() => setScenario(key)}
                       onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                      className={`cursor-pointer rounded-sm px-sm py-xs text-lg font-bold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0668E1] ${
+                      className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] px-sm py-xs text-lg font-bold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0668E1] ${
                         isActive
                           ? "bg-[#0668E1] text-white shadow-web-mini"
                           : "bg-transparent text-[#1B1C17] hover:bg-[#F2F8FF] hover:text-[#0668E1]"
@@ -320,11 +316,7 @@ export default function AboutUsClient() {
                     transition={{ duration: 0.22, ease: SMOOTH_EASE }}
                     className="grid grid-cols-1 gap-md md:grid-cols-2"
                   >
-                    <article className="relative flex flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(20px,3vw,32px)] shadow-web-mini">
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-[linear-gradient(90deg,#3D94FF_0%,#0668E1_100%)]"
-                      />
+                    <article className="relative flex min-h-[250px] flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(20px,calc(32/1920*100vw),32px)] shadow-web-mini md:min-h-[235px]">
                       <span className="text-sm font-bold uppercase tracking-widest text-[#0668E1]">
                         Recorded status
                       </span>
@@ -345,14 +337,8 @@ export default function AboutUsClient() {
                       </p>
                     </article>
 
-                    <article
-                      style={{
-                        background:
-                          "radial-gradient(49% 52.4% at 50% 41.04%, #0074FF 0%, #000689 100%)",
-                      }}
-                      className="flex flex-col rounded-md border border-[#0046C7]/35 p-[clamp(20px,3vw,32px)] text-white shadow-web-medium"
-                    >
-                      <span className="text-sm font-bold uppercase tracking-widest text-[#00FFC8]">
+                    <article className="flex min-h-[250px] flex-col rounded-md border border-[#0668E1] bg-[#0668E1] p-[clamp(20px,calc(32/1920*100vw),32px)] text-white shadow-web-medium md:min-h-[235px]">
+                      <span className="text-sm font-bold uppercase tracking-widest text-[#E5F1FF]">
                         Changing conditions
                       </span>
                       <h3
@@ -375,7 +361,7 @@ export default function AboutUsClient() {
                 </AnimatePresence>
               </div>
 
-              <div className="mt-5 rounded-r-md border-l-[3px] border-[#0668E1] bg-white px-5 py-4 text-xl font-bold text-[#1B1C17] shadow-web-mini">
+              <div className="mt-5 rounded-r-md border-l-[2px] border-[#0668E1] bg-white px-5 py-4 text-xl font-bold text-[#1B1C17] shadow-web-mini">
                 Status shows what was recorded. Changing conditions influence
                 what happens next.
               </div>
@@ -384,11 +370,11 @@ export default function AboutUsClient() {
         </section>
 
         {/* Section 3: Where Continuity Breaks */}
-        <section className="w-full border-b border-[#DEEDFF] bg-white py-[clamp(40px,6.5vw,84px)]">
+        <section className="w-full border-b border-[#DEEDFF] bg-white py-[clamp(40px,calc(84/1920*100vw),84px)]">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="px-[clamp(16px,5vw,64px)]">
+            <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
               <Reveal className="max-w-[780px]">
-                <span className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   Where continuity breaks
                 </span>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -401,20 +387,16 @@ export default function AboutUsClient() {
                 </p>
               </Reveal>
 
-              <div className="mt-[clamp(22px,3.5vw,32px)] grid grid-cols-1 gap-md sm:grid-cols-2 lg:grid-cols-4">
+              <div className="mt-[clamp(22px,calc(32/1920*100vw),32px)] grid grid-cols-1 gap-md sm:grid-cols-2 lg:grid-cols-4">
                 {JOURNEY_STEPS.map((step, i) => (
                   <Reveal key={step.title} delay={i * 0.08} className="h-full">
                     <article
-                      className={`relative flex h-full flex-col justify-between overflow-hidden rounded-md border p-[clamp(18px,2.4vw,26px)] shadow-web-mini ${
+                      className={`relative flex h-full flex-col justify-between overflow-hidden rounded-md border p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini ${
                         step.isHighlight
                           ? "border-[#B2D0F6] bg-[#EEF6FF]"
                           : "border-[#DEEDFF] bg-white"
                       }`}
                     >
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-[linear-gradient(90deg,#3D94FF_0%,#0668E1_100%)]"
-                      />
                       <div>
                         <span className="block text-sm font-bold uppercase tracking-widest text-[#0668E1]">
                           {step.num}
@@ -446,12 +428,12 @@ export default function AboutUsClient() {
         {/* Section 4: Our Philosophy (Home Cobalt Radial Panel on #F2F8FF) */}
         <section
           id="our-philosophy"
-          className="w-full border-b border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(40px,6.5vw,84px)] text-[#1B1C17]"
+          className="w-full border-b border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(40px,calc(84/1920*100vw),84px)] text-[#1B1C17]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="px-[clamp(16px,5vw,64px)]">
+            <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
               <Reveal className="max-w-[780px]">
-                <span className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   Our philosophy
                 </span>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -463,19 +445,13 @@ export default function AboutUsClient() {
                 </p>
               </Reveal>
 
-              <div
-                style={{
-                  background:
-                    "radial-gradient(49% 52.4% at 50% 41.04%, #0074FF 0%, #000689 100%)",
-                }}
-                className="mt-[clamp(24px,4vw,36px)] grid grid-cols-1 items-stretch gap-md rounded-lg border border-[#0046C7]/35 p-[clamp(18px,3vw,32px)] shadow-web-medium lg:grid-cols-[1.1fr_0.9fr]"
-              >
-                <Reveal className="flex flex-col justify-between rounded-md border border-[#DEEDFF] bg-white p-[clamp(20px,3vw,32px)] text-[#1B1C17] shadow-web-mini">
+              <div className="mt-[clamp(24px,calc(36/1920*100vw),36px)] grid grid-cols-1 items-stretch gap-md rounded-lg border border-[#B2D0F6] bg-white p-[clamp(18px,calc(32/1920*100vw),32px)] shadow-web-medium lg:grid-cols-[1.1fr_0.9fr]">
+                <Reveal className="flex flex-col justify-between rounded-md border border-[#DEEDFF] bg-white p-[clamp(20px,calc(32/1920*100vw),32px)] text-[#1B1C17] shadow-web-mini">
                   <div>
                     <span className="block text-sm font-bold uppercase tracking-widest text-[#0668E1]">
                       The alignment definition
                     </span>
-                    <blockquote className="exo-2 mt-3 rounded-r-md border-l-[3px] border-[#0668E1] bg-[#F2F8FF] py-2 pl-4 pr-3 text-h4 font-bold leading-snug text-[#1B1C17]">
+                    <blockquote className="exo-2 mt-3 rounded-r-md border-l-[2px] border-[#0668E1] bg-[#F2F8FF] py-2 pl-4 pr-3 text-h4 font-bold leading-snug text-[#1B1C17]">
                       Alignment is the structural condition that enables
                       behavioural continuity to remain coherent through change.
                     </blockquote>
@@ -510,12 +486,12 @@ export default function AboutUsClient() {
         {/* Section 5: Why Connect EC Exists */}
         <section
           id="our-approach"
-          className="w-full border-b border-[#DEEDFF] bg-white py-[clamp(40px,6.5vw,84px)]"
+          className="w-full border-b border-[#DEEDFF] bg-white py-[clamp(40px,calc(84/1920*100vw),84px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="px-[clamp(16px,5vw,64px)]">
+            <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
               <Reveal className="max-w-[780px]">
-                <span className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   Why Connect EC exists
                 </span>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -528,14 +504,10 @@ export default function AboutUsClient() {
                 </p>
               </Reveal>
 
-              <div className="mt-[clamp(22px,3.5vw,32px)] grid grid-cols-1 gap-md sm:grid-cols-2 lg:grid-cols-4">
+              <div className="mt-[clamp(22px,calc(32/1920*100vw),32px)] grid grid-cols-1 gap-md sm:grid-cols-2 lg:grid-cols-4">
                 {APPROACH_CARDS.map((card, i) => (
                   <Reveal key={card.title} delay={i * 0.08} className="h-full">
-                    <article className="relative h-full overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,2.4vw,26px)] shadow-web-mini">
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-[linear-gradient(90deg,#3D94FF_0%,#0668E1_100%)]"
-                      />
+                    <article className="relative h-full overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini">
                       <span className="block text-sm font-bold uppercase tracking-widest text-[#0668E1]">
                         {card.num}
                       </span>
@@ -550,7 +522,7 @@ export default function AboutUsClient() {
                 ))}
               </div>
 
-              <div className="mt-6 rounded-r-md border-l-[3px] border-[#0668E1] bg-[#F2F8FF] px-5 py-4 text-xl font-medium leading-relaxed text-[#1B1C17]">
+              <div className="mt-6 rounded-r-md border-l-[2px] border-[#0668E1] bg-[#F2F8FF] px-5 py-4 text-xl font-medium leading-relaxed text-[#1B1C17]">
                 <strong className="font-bold text-[#0668E1]">
                   Human judgment stays in control.
                 </strong>{" "}
@@ -564,12 +536,12 @@ export default function AboutUsClient() {
         {/* Section 6: One Hiring System */}
         <section
           id="who-we-serve"
-          className="w-full border-b border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(40px,6.5vw,84px)]"
+          className="w-full border-b border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(40px,calc(84/1920*100vw),84px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="px-[clamp(16px,5vw,64px)]">
+            <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
               <Reveal className="max-w-[780px]">
-                <span className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   One hiring system
                 </span>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -582,14 +554,10 @@ export default function AboutUsClient() {
                 </p>
               </Reveal>
 
-              <div className="mt-[clamp(22px,3.5vw,32px)] grid grid-cols-1 gap-md lg:grid-cols-3">
+              <div className="mt-[clamp(22px,calc(32/1920*100vw),32px)] grid grid-cols-1 gap-md lg:grid-cols-3">
                 {AUDIENCES.map((aud, i) => (
                   <Reveal key={aud.role} delay={i * 0.08} className="h-full">
-                    <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(20px,2.8vw,28px)] shadow-web-mini">
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-[linear-gradient(90deg,#3D94FF_0%,#0668E1_50%,#004BA6_100%)]"
-                      />
+                    <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(20px,calc(28/1920*100vw),28px)] shadow-web-mini">
                       <div className="flex size-10 items-center justify-center rounded-sm border border-[#B2D0F6] bg-[#EEF6FF] text-lg font-extrabold text-[#0668E1]">
                         {aud.num}
                       </div>
@@ -620,12 +588,12 @@ export default function AboutUsClient() {
         {/* Section 7: Built by PRIMETHIC */}
         <section
           id="primethic"
-          className="w-full bg-[#EEF6FF] py-[clamp(40px,6.5vw,84px)]"
+          className="w-full bg-[#EEF6FF] py-[clamp(40px,calc(84/1920*100vw),84px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="grid grid-cols-1 items-center gap-lg px-[clamp(16px,5vw,64px)] lg:grid-cols-[1.15fr_0.85fr]">
+            <div className="grid grid-cols-1 items-center gap-lg px-[clamp(16px,calc(64/1920*100vw),64px)] lg:grid-cols-[1.15fr_0.85fr]">
               <Reveal>
-                <span className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-white px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   The company behind Connect EC®
                 </span>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -658,14 +626,8 @@ export default function AboutUsClient() {
               </Reveal>
 
               <Reveal delay={0.1}>
-                <div
-                  style={{
-                    background:
-                      "radial-gradient(49% 52.4% at 50% 41.04%, #0074FF 0%, #000689 100%)",
-                  }}
-                  className="flex flex-col justify-between rounded-lg border border-[#0046C7]/35 p-[clamp(28px,4vw,44px)] text-white shadow-web-medium"
-                >
-                  <small className="text-sm font-bold uppercase tracking-[0.18em] text-[#00FFC8]">
+                <div className="flex flex-col justify-between rounded-lg border border-[#0668E1] bg-[#0668E1] p-[clamp(28px,calc(44/1920*100vw),44px)] text-white shadow-web-medium">
+                  <small className="text-sm font-bold uppercase tracking-[0.18em] text-[#E5F1FF]">
                     THE FOUNDATION
                   </small>
                   <strong className="exo-2 mt-6 mb-6 block text-h1 font-extrabold leading-[1.06] text-white">
@@ -683,9 +645,9 @@ export default function AboutUsClient() {
         </section>
 
         {/* Section 8: Closing CTA Banner (Home Primary Blue Gradient) */}
-        <section className="w-full border-t border-white/20 bg-[linear-gradient(190.87deg,#0075FF_15.37%,#004BA6_84.69%)] py-[clamp(44px,6.5vw,84px)] text-center text-white">
+        <section className="w-full border-t border-white/20 bg-[#0668E1] py-[clamp(44px,calc(84/1920*100vw),84px)] text-center text-white">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <Reveal className="mx-auto max-w-[920px] px-[clamp(16px,5vw,64px)]">
+            <Reveal className="mx-auto max-w-[920px] px-[clamp(16px,calc(64/1920*100vw),64px)]">
               <span className="mb-md inline-block rounded-full border border-white/30 bg-white/15 px-md py-1 text-xl font-bold uppercase tracking-widest text-white">
                 Why Connect EC exists
               </span>
@@ -708,7 +670,7 @@ export default function AboutUsClient() {
                   type="button"
                   id="about-get-started"
                   onClick={() => setAccessOpen(true)}
-                  className="inline-flex min-h-btn-h cursor-pointer items-center justify-center gap-2 rounded-md border-[2px] border-white bg-white px-[clamp(18px,3.2vw,30px)] py-2 text-xl font-bold text-[#0668E1] shadow-web-mini transition-colors hover:bg-[#F2F8FF]"
+                  className="inline-flex min-h-btn-h cursor-pointer items-center justify-center gap-2 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border-[2px] border-white bg-white px-[clamp(18px,calc(30/1920*100vw),30px)] py-2 text-xl font-bold text-[#0668E1] shadow-web-mini transition-colors hover:bg-[#F2F8FF]"
                 >
                   <span>Unlock Connect EC for Free</span>
                   <ArrowRight className="size-iconsize-sm shrink-0" aria-hidden="true" />

@@ -295,9 +295,9 @@ export default function AlignmentIntentCalculator({
               </div>
 
               {/* Progress Bar */}
-              <div className="relative h-4 sm:h-sm w-full rounded-[6px] bg-[#E8F1FD]">
+              <div className="relative h-4 sm:h-sm w-full rounded-[clamp(4px,calc(6/1920*100vw),6px)] bg-[#E8F1FD]">
                 <div
-                  className="absolute right-0 top-0 bottom-0 rounded-r-[6px] bg-[#1677FF] transition-all duration-300"
+                  className="absolute right-0 top-0 bottom-0 rounded-r-[clamp(4px,calc(6/1920*100vw),6px)] bg-[#1677FF] transition-all duration-300"
                   style={{ width: `${activeTierConfig.percent}%` }}
                 />
                 {/* Boundary Tick Indicator */}
@@ -336,7 +336,7 @@ export default function AlignmentIntentCalculator({
 
               {/* Legend */}
               <div className="mt-xs flex items-center gap-xs">
-                <span className="size-sm rounded-[4px] bg-[#1677FF] shrink-0" />
+                <span className="size-sm rounded-[clamp(3px,calc(4/1920*100vw),4px)] bg-[#1677FF] shrink-0" />
                 <span className="text-lg font-medium text-[#727272]">
                   Potential intervention window
                 </span>
@@ -417,7 +417,7 @@ export default function AlignmentIntentCalculator({
                     key={tab}
                     type="button"
                     onClick={() => handleTabSwitch(tab)}
-                    className={`py-2.5 rounded-[8px] text-xl transition-all cursor-pointer ${isActive
+                    className={`py-2.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] text-xl transition-all cursor-pointer ${isActive
                       ? "bg-[#0668E1] text-white font-bold shadow-xs"
                       : "text-[#1B1C17] hover:text-[#0668E1] font-semibold"
                       }`}
@@ -523,7 +523,7 @@ export default function AlignmentIntentCalculator({
                     key={preset}
                     type="button"
                     onClick={() => updateDuration(preset)}
-                    className={`size-iconsize-md rounded-xs border text-lg font-semibold transition-all cursor-pointer ${isSelected
+                    className={`size-iconsize-md rounded-[clamp(6px,calc(8/1920*100vw),8px)] border text-lg font-semibold transition-all cursor-pointer ${isSelected
                       ? "border-[#0668E1] bg-[#EEF5FF] text-[#0668E1]"
                       : "border-[#C1C1C1] bg-white text-[#C1C1C1] hover:border-[#9EC5FF] hover:text-[#0668E1]"
                       }`}

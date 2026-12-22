@@ -14,7 +14,7 @@ const ease = [0.22, 1, 0.36, 1] as const;
 export default function HeroTextContainerSection({data}:{data:HeroDataType}) {
  const [activeCard, setActiveCard] = useState<number | null>(null);
   return (
-    <section className="w-full bg-white py-[clamp(20px,3.5vw,44px)]">
+    <section className="w-full bg-white py-[clamp(20px,calc(44/1920*100vw),44px)]">
       <div className="mx-auto w-full">
 
         {/* =====================================================

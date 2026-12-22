@@ -1,8 +1,7 @@
 import dynamic from "next/dynamic";
 import HeroPortalHighlightSection from "./HeroPortalHighlightSection";
-import ContinuityTriadSection from "./ContinuityTriadSection";
 import { HomeMotionConfig, Reveal } from "./MotionReveal";
-import ContinuityTriadSectionClone from "@/public/html-page/ContinuityTriadSection";
+import ContinuityTriadSection from "./ContinuityTriadSection";
 
 const AlignmentInPracticeSection = dynamic(
   () => import("./AlignmentInPracticeSection")
@@ -25,19 +24,19 @@ export const HomePage = () => {
 
         {/* Section 2: How Alignment Preserves Continuity + Interactive Triad */}
         <ContinuityTriadSection />
-        <ContinuityTriadSectionClone />
-
-
-        {/* Section 3: Alignment in Practice */}
-        <AlignmentInPracticeSection />
 
         {/* Section 4: The Alignment Engine */}
         <AlignmentEngineShowcase />
 
+        {/* Section 3: Alignment in Practice */}
+        <AlignmentInPracticeSection />
+
+
+
         {/* Section 5: Connect EC in Action (Existing Video Section) */}
-        <div className="w-full bg-white py-[clamp(36px,6vw,76px)]">
+        <div className="w-full bg-white py-[clamp(36px,calc(76/1920*100vw),76px)]">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="px-[clamp(16px,5vw,64px)]">
+            <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
               <Reveal>
                 <ConnectEcVideo />
               </Reveal>

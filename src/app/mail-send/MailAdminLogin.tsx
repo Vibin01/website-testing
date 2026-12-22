@@ -82,7 +82,7 @@ export default function MailAdminLogin() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="abc@gmail.com"
-              className="w-full px-4 py-3 bg-white border border-[#CBD5E1] rounded-[8px] text-[clamp(14px,calc(17/var(--width)*100vw),18.5px)] text-[#1B1C17] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0668E1] focus:ring-1 focus:ring-[#0668E1] transition-all"
+              className="w-full px-4 py-3 bg-white border border-[#CBD5E1] rounded-[clamp(6px,calc(8/1920*100vw),8px)] text-[clamp(14px,calc(17/var(--width)*100vw),18.5px)] text-[#1B1C17] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0668E1] focus:ring-1 focus:ring-[#0668E1] transition-all"
             />
           </div>
 
@@ -103,7 +103,7 @@ export default function MailAdminLogin() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="********"
-                className="w-full px-4 pr-11 py-3 bg-white border border-[#CBD5E1] rounded-[8px] text-[clamp(14px,calc(17/var(--width)*100vw),18.5px)] text-[#1B1C17] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0668E1] focus:ring-1 focus:ring-[#0668E1] transition-all"
+                className="w-full px-4 pr-11 py-3 bg-white border border-[#CBD5E1] rounded-[clamp(6px,calc(8/1920*100vw),8px)] text-[clamp(14px,calc(17/var(--width)*100vw),18.5px)] text-[#1B1C17] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#0668E1] focus:ring-1 focus:ring-[#0668E1] transition-all"
               />
               <button
                 type="button"
@@ -127,7 +127,7 @@ export default function MailAdminLogin() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-3.5 px-4 bg-[#0668E1] hover:bg-[#0557bf] disabled:bg-[#0668E1]/60 text-white font-semibold text-base rounded-[8px] transition-all cursor-pointer disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-sm"
+              className="w-full py-3.5 px-4 bg-[#0668E1] hover:bg-[#0557bf] disabled:bg-[#0668E1]/60 text-white font-semibold text-base rounded-[clamp(6px,calc(8/1920*100vw),8px)] transition-all cursor-pointer disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-sm"
               style={{ fontFamily: "var(--font-exo2), sans-serif" }}
             >
               {isLoading ? (

@@ -189,7 +189,7 @@ function TabButton({
         cursor-pointer
         items-center
         justify-center
-        gap-[clamp(4px,0.4vw,8px)]
+        gap-[clamp(4px,calc(8/1920*100vw),8px)]
         py-sm
         text-[clamp(12px,calc(16/var(--width)*100vw),17.5px)]
         md:text-base
@@ -1600,7 +1600,7 @@ export default function AlignmentTabs() {
           >
             <div
               className="
-                px-[clamp(0px,2.5vw,24px)]
+                px-[clamp(0px,calc(24/1920*100vw),24px)]
               "
             >
               <div
@@ -1672,7 +1672,7 @@ export default function AlignmentTabs() {
         key={animationKey}
         className="
           relative
-          px-[clamp(0px,4vw,64px)]
+          px-[clamp(0px,calc(64/1920*100vw),64px)]
         "
       >
         {/* ==================================================
@@ -1693,7 +1693,7 @@ export default function AlignmentTabs() {
               w-full
               grid-cols-3
               p-md
-              px-[clamp(8px,5vw,80px)]
+              px-[clamp(8px,calc(80/1920*100vw),80px)]
               ${isAligned
                 ? "h-[clamp(68px,calc(105_/_var(--width)*100vw),140px)]"
                 : "h-[clamp(88px,calc(140_/_var(--width)*100vw),180px)]"

@@ -141,10 +141,10 @@ const CANDIDATE_SUITE = [
 ];
 
 const STEP_ACCENTS = [
-  "bg-[#3D94FF]",
   "bg-[#0668E1]",
-  "bg-[#0056C4]",
-  "bg-[#004BA6]",
+  "bg-[#0668E1]",
+  "bg-[#0668E1]",
+  "bg-[#0668E1]",
 ];
 
 export default function RoleSolutionPageView({
@@ -164,11 +164,11 @@ export default function RoleSolutionPageView({
     <HomeMotionConfig>
       <main id="top" className="overflow-x-clip bg-white text-[#1B1C17]">
         {/* Section 1: Home-Style Light Gradient Hero + Interactive Widget */}
-        <section className="w-full border-b border-[#DEEDFF] bg-[radial-gradient(circle_at_86%_16%,rgba(6,104,225,0.08)_0%,transparent_44%),linear-gradient(180deg,#FFFFFF_0%,#F2F8FF_100%)] py-[clamp(44px,6.5vw,84px)]">
+        <section className="w-full border-b border-[#DEEDFF] bg-[radial-gradient(circle_at_86%_16%,rgba(6,104,225,0.08)_0%,transparent_44%),linear-gradient(180deg,#FFFFFF_0%,#F2F8FF_100%)] py-[clamp(44px,calc(84/1920*100vw),84px)]">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="grid grid-cols-1 items-center gap-[clamp(24px,4vw,52px)] px-[clamp(16px,5vw,64px)] lg:grid-cols-[0.94fr_1.06fr]">
+            <div className="grid grid-cols-1 items-start gap-[clamp(24px,calc(52/1920*100vw),52px)] px-[clamp(16px,calc(64/1920*100vw),64px)] lg:grid-cols-[0.94fr_1.06fr]">
               <Reveal immediate y={14}>
-                <p className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   {config.hero.eyebrow}
                 </p>
                 <h1 className="text-h1 font-extrabold leading-[1.06] tracking-tight text-[#1B1C17]">
@@ -181,7 +181,7 @@ export default function RoleSolutionPageView({
                   {config.hero.lead}
                 </p>
 
-                <div className="mt-[clamp(20px,3vw,28px)] flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                <div className="mt-[clamp(20px,calc(28/1920*100vw),28px)] flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                   <GradientButton
                     text="Unlock Connect EC for Free"
                     link={PLAY_STORE_URL}
@@ -208,11 +208,11 @@ export default function RoleSolutionPageView({
         </section>
 
         {/* Section 2: Challenge */}
-        <section className="w-full bg-white py-[clamp(36px,6vw,76px)]">
+        <section className="w-full bg-white py-[clamp(36px,calc(76/1920*100vw),76px)]">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="px-[clamp(16px,5vw,64px)]">
+            <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
               <Reveal className="max-w-[820px]">
-                <p className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   {config.challenge.eyebrow}
                 </p>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -226,10 +226,10 @@ export default function RoleSolutionPageView({
                 </p>
               </Reveal>
 
-              <div className="mt-[clamp(22px,3.5vw,32px)] grid grid-cols-1 gap-md md:grid-cols-3">
+              <div className="mt-[clamp(22px,calc(32/1920*100vw),32px)] grid grid-cols-1 gap-md md:grid-cols-3">
                 {config.challenge.cards.map((card, i) => (
                   <Reveal key={card.title} delay={i * 0.08} className="h-full">
-                    <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,2.4vw,26px)] shadow-web-mini">
+                    <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini">
                       <span
                         aria-hidden="true"
                         className={`absolute inset-x-0 top-0 h-[3px] ${
@@ -256,47 +256,41 @@ export default function RoleSolutionPageView({
                 ))}
               </div>
 
-              <div className="mt-6 rounded-r-md border-l-[3px] border-[#0668E1] bg-[#F2F8FF] px-5 py-4 text-xl font-bold text-[#1B1C17]">
+              <div className="mt-6 rounded-r-md border-l-[2px] border-[#0668E1] bg-[#F2F8FF] px-5 py-4 text-xl font-bold text-[#1B1C17]">
                 {config.challenge.bridge}
               </div>
             </div>
           </div>
         </section>
 
-        {/* Section 3: Cobalt Radial Alignment Stage (ContinuityTriad Home Theme + White Cards) */}
+        {/* Section 3: Home Clean White Alignment Stage */}
         <section
           id={config.workflow.id}
-          className="scroll-mt-24 w-full bg-[#F2F8FF] py-[clamp(36px,6vw,76px)]"
+          className="scroll-mt-24 w-full bg-[#F2F8FF] py-[clamp(36px,calc(76/1920*100vw),76px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="px-[clamp(16px,5vw,64px)]">
-              <div
-                className="rounded-lg border border-[#0046C7]/35 p-[clamp(20px,3.5vw,44px)] text-white shadow-web-medium"
-                style={{
-                  background:
-                    "radial-gradient(49% 52.4% at 50% 41.04%, #0074FF 0%, #000689 100%)",
-                }}
-              >
+            <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
+              <div className="rounded-lg border border-[#B2D0F6] bg-white p-[clamp(20px,calc(44/1920*100vw),44px)] text-[#1B1C17] shadow-web-medium">
                 <Reveal className="max-w-[820px]">
-                  <p className="mb-md inline-block rounded-full border border-white/30 bg-white/15 px-md py-1 text-xl font-bold uppercase tracking-widest text-white">
+                  <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                     {config.workflow.eyebrow}
                   </p>
-                  <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-white">
+                  <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
                     {config.workflow.title}
                   </h2>
-                  <p className="mt-3 text-base font-medium leading-relaxed text-[#DEEDFF]">
+                  <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
                     {config.workflow.lead}
                   </p>
                 </Reveal>
 
-                <div className="mt-[clamp(22px,3.5vw,32px)] grid grid-cols-1 gap-md md:grid-cols-2">
+                <div className="mt-[clamp(22px,calc(32/1920*100vw),32px)] grid grid-cols-1 gap-md md:grid-cols-2">
                   {config.workflow.cards.map((card, i) => (
                     <Reveal
                       key={card.step}
                       delay={i * 0.06}
                       className="h-full"
                     >
-                      <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,2.4vw,26px)] text-[#1B1C17] shadow-web-medium">
+                      <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] text-[#1B1C17] shadow-web-medium">
                         <span
                           aria-hidden="true"
                           className={`absolute inset-y-0 left-0 w-[4px] ${
@@ -354,12 +348,12 @@ export default function RoleSolutionPageView({
         {/* Section 4: Continuity Sequence */}
         <section
           id={config.sequence.id || "alignment"}
-          className="scroll-mt-24 w-full bg-white py-[clamp(36px,6vw,76px)]"
+          className="scroll-mt-24 w-full bg-white py-[clamp(36px,calc(76/1920*100vw),76px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="px-[clamp(16px,5vw,64px)]">
+            <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
               <Reveal className="max-w-[820px]">
-                <p className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   {config.sequence.eyebrow}
                 </p>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -382,9 +376,9 @@ export default function RoleSolutionPageView({
                   return (
                     <div key={step.label} className="relative flex">
                       <article
-                        className={`flex w-full flex-col justify-between rounded-md border p-[clamp(16px,2.2vw,22px)] shadow-web-mini ${
+                        className={`flex w-full flex-col justify-between rounded-md border p-[clamp(16px,calc(22/1920*100vw),22px)] shadow-web-mini ${
                           isFinal
-                            ? "border-[#0668E1] bg-[linear-gradient(203.87deg,#0075FF_15.37%,#004BA6_84.69%)] text-white shadow-web-medium"
+                            ? "border-[#0668E1] bg-[#0668E1] text-white shadow-web-medium"
                             : "border-[#DEEDFF] bg-[#F2F8FF] text-[#1B1C17]"
                         }`}
                       >
@@ -436,7 +430,7 @@ export default function RoleSolutionPageView({
               </div>
 
               {config.sequence.bridge && (
-                <div className="mt-5 rounded-r-md border-l-[3px] border-[#0668E1] bg-[#F2F8FF] px-5 py-4 text-xl font-bold text-[#1B1C17]">
+                <div className="mt-5 rounded-r-md border-l-[2px] border-[#0668E1] bg-[#F2F8FF] px-5 py-4 text-xl font-bold text-[#1B1C17]">
                   {config.sequence.bridge}
                 </div>
               )}
@@ -454,13 +448,13 @@ export default function RoleSolutionPageView({
         <section
           id={isRecruiter ? "recruiter-suite" : "candidate-solutions"}
           aria-labelledby="suite-heading"
-          className="w-full border-t border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(36px,6vw,76px)]"
+          className="w-full border-t border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(36px,calc(76/1920*100vw),76px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="px-[clamp(16px,5vw,64px)]">
+            <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
               <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
                 <div className="max-w-[760px]">
-                  <p className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                  <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                     {isRecruiter
                       ? "CONNECT EC® · RECRUITER ALIGNMENT SYSTEM"
                       : "CONNECT EC® · CANDIDATE ALIGNMENT SYSTEM"}
@@ -501,9 +495,9 @@ export default function RoleSolutionPageView({
                       key={tile.slug}
                       href={tile.href}
                       aria-current={isCurrent ? "page" : undefined}
-                      className={`flex flex-col rounded-md border p-[clamp(16px,2.2vw,24px)] shadow-web-mini transition-colors ${
+                      className={`flex flex-col rounded-md border p-[clamp(16px,calc(24/1920*100vw),24px)] shadow-web-mini transition-colors ${
                         isCurrent
-                          ? "border-[#0668E1] bg-[linear-gradient(203.87deg,#0075FF_15.37%,#004BA6_84.69%)] text-white shadow-web-medium"
+                          ? "border-[#0668E1] bg-[#0668E1] text-white shadow-web-medium"
                           : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#0668E1] hover:bg-[#EEF6FF]"
                       }`}
                     >
@@ -540,9 +534,9 @@ export default function RoleSolutionPageView({
         </section>
 
         {/* Section 6: Home Primary Blue Closing Banner */}
-        <section className="w-full border-t border-white/20 bg-[linear-gradient(190.87deg,#0075FF_15.37%,#004BA6_84.69%)] py-[clamp(44px,6.5vw,84px)] text-center text-white">
+        <section className="w-full border-t border-white/20 bg-[#0668E1] py-[clamp(44px,calc(84/1920*100vw),84px)] text-center text-white">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <Reveal className="mx-auto max-w-[880px] px-[clamp(16px,5vw,64px)]">
+            <Reveal className="mx-auto max-w-[880px] px-[clamp(16px,calc(64/1920*100vw),64px)]">
               <p className="mb-md inline-block rounded-full border border-white/30 bg-white/15 px-md py-1 text-xl font-bold uppercase tracking-widest text-white">
                 {config.closing.eyebrow}
               </p>

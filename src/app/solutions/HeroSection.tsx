@@ -15,7 +15,7 @@ export const HeroSection = ({
   subTitle,
 }: HeroSectionProps) => {
   return (
-    <section className="flex flex-col items-center justify-center py-[clamp(40px,7vw,96px)]">
+    <section className="flex flex-col items-center justify-center py-[clamp(40px,calc(96/1920*100vw),96px)]">
       <motion.div
         initial="hidden"
         animate="visible"

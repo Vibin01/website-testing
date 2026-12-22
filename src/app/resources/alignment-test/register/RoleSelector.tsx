@@ -405,7 +405,7 @@ if (!agree) {
 
   return (
     <div className="flex items-center justify-center py-[5%]">
-      <div className="flex-1 px-[clamp(16px,5vw,64px)] md:pl-[5%] md:pr-0">
+      <div className="flex-1 px-[clamp(16px,calc(64/1920*100vw),64px)] md:pl-[5%] md:pr-0">
         <h3 className="text-base font-bold ">Start Your</h3>
         <h2 className="mb-md text-h2 font-extrabold text-primary">
           Alignment Journey
@@ -603,7 +603,7 @@ const isLocked =
     !termsAccepted ||
     !privacyAccepted
   }
-                  className="w-full rounded-sm cursor-pointer bg-primary px-md py-xs text-xl font-medium text-white disabled:opacity-70"
+                  className="w-full rounded-[clamp(6px,calc(8/1920*100vw),8px)] cursor-pointer bg-primary px-md py-xs text-xl font-medium text-white disabled:opacity-70"
                 >
                   {registerLoading
                     ? "Checking..."

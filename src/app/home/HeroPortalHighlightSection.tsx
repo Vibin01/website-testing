@@ -53,13 +53,13 @@ export default function HeroPortalHighlightSection() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative w-full overflow-hidden border-b border-[#DEEDFF] bg-[radial-gradient(circle_at_50%_0%,rgba(6,104,225,0.06)_0%,transparent_55%),linear-gradient(180deg,#FFFFFF_0%,#F2F8FF_100%)] py-[clamp(44px,7vw,84px)]"
+      className="relative w-full overflow-hidden border-b border-[#DEEDFF] bg-[radial-gradient(circle_at_50%_0%,rgba(6,104,225,0.06)_0%,transparent_55%),linear-gradient(180deg,#FFFFFF_0%,#F2F8FF_100%)] py-[clamp(44px,calc(84/1920*100vw),84px)]"
     >
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-        <div className="mx-auto max-w-[960px] px-[clamp(16px,5vw,64px)] text-center">
+        <div className="mx-auto max-w-[960px] px-[clamp(16px,calc(64/1920*100vw),64px)] text-center">
           {/* Kicker + Main Display Heading */}
           <Reveal immediate y={16}>
-            <p className="mb-[clamp(10px,2vw,16px)] inline-flex items-center justify-center gap-xs text-h5 font-extrabold text-[#0668E1]">
+            <p className="mb-[clamp(10px,calc(16/1920*100vw),16px)] inline-flex items-center justify-center gap-xs text-h5 font-extrabold text-[#0668E1]">
               <span>The Hiring Alignment System</span>
               <img
                 src="/icons/tm-badge.svg"
@@ -70,7 +70,7 @@ export default function HeroPortalHighlightSection() {
 
             <h1
               id="hero-title"
-              className="mx-auto mb-[clamp(20px,3vw,28px)] text-h1 font-extrabold leading-[1.08] tracking-tight text-[#1B1C17]"
+              className="mx-auto mb-[clamp(20px,calc(28/1920*100vw),28px)] text-h1 font-extrabold leading-[1.08] tracking-tight text-[#1B1C17]"
             >
               Alignment Preserves
               <span className="block text-[#0668E1]">Hiring Continuity.</span>
@@ -80,7 +80,7 @@ export default function HeroPortalHighlightSection() {
           {/* Horizontal Actor Portal Strip */}
           <div
             aria-label="Employer, Recruiter, and Candidate portals"
-            className="mx-auto mb-[clamp(14px,2.5vw,20px)] flex max-w-[540px] items-start justify-center gap-[clamp(8px,2.5vw,24px)]"
+            className="mx-auto mb-[clamp(14px,calc(20/1920*100vw),20px)] flex max-w-[540px] items-start justify-center gap-[clamp(8px,calc(24/1920*100vw),24px)]"
           >
             {portalActors.map((actor, index) => (
               <Reveal
@@ -108,7 +108,7 @@ export default function HeroPortalHighlightSection() {
                   </div>
 
                   <span
-                    className={`mt-2 inline-flex max-w-full items-center gap-0.5 whitespace-nowrap rounded-full border border-[#DEEDFF] bg-white px-[clamp(6px,1.8vw,12px)] py-0.5 text-sm font-bold text-[#1B1C17] shadow-xs transition-colors duration-200 sm:gap-1 sm:text-lg ${actor.pillHoverClass}`}
+                    className={`mt-2 inline-flex max-w-full items-center gap-0.5 whitespace-nowrap rounded-full border border-[#DEEDFF] bg-white px-[clamp(6px,calc(12/1920*100vw),12px)] py-0.5 text-sm font-bold text-[#1B1C17] shadow-xs transition-colors duration-200 sm:gap-1 sm:text-lg ${actor.pillHoverClass}`}
                   >
                     <span>{actor.label}</span>
                     <ArrowUpRight className={`size-3 shrink-0 sm:size-3.5 ${actor.arrowClass}`} aria-hidden="true" />
@@ -121,16 +121,13 @@ export default function HeroPortalHighlightSection() {
           <Reveal immediate delay={0.22} y={14}>
             {/* Aligned Status */}
             <div className="my-1 inline-flex items-center gap-2 text-h3 font-extrabold tracking-tight text-[#0668E1]">
-              <span
-                className="size-2.5 rounded-full bg-[#0668E1] shadow-[0_0_0_4px_rgba(6,104,225,0.18)]"
-                aria-hidden="true"
-              />
+
               <span>Aligned</span>
             </div>
 
             {/* Brand Attribution */}
             <p className="mt-1 text-xl font-semibold text-[#727272]">Powered by</p>
-            <div className="mb-[clamp(18px,3vw,26px)] mt-0.5 inline-flex items-start justify-center gap-1 text-h2 font-extrabold leading-tight tracking-tight text-[#0668E1]">
+            <div className="mb-[clamp(18px,calc(26/1920*100vw),26px)] mt-0.5 inline-flex items-start justify-center gap-1 text-h2 font-extrabold leading-tight tracking-tight text-[#0668E1]">
               <span>Connect EC</span>
               <sup className="mt-2 text-base font-bold">®</sup>
             </div>

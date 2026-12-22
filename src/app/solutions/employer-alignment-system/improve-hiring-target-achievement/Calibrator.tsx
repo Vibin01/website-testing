@@ -109,7 +109,7 @@ export default function Calibrator({ ranges, setRanges }: CalibratorProps) {
                 <h3 className="font-bold text-base">{card.title}</h3>
 
                 <div
-                  className={`rounded-[8px] border px-3 py-1 text-xl font-bold ${
+                  className={`rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 py-1 text-xl font-bold ${
                     total > 0
                       ? "bg-[#E7FFF3] border-[#9ADFA9] text-[#2B9B43]"
                       : "bg-[#FFF4F2] border-[#FFD3CA] text-[#F0431D]"

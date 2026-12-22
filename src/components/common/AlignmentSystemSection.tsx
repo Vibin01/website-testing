@@ -294,7 +294,7 @@ export default function AlignmentSystemSection({ data }: { data: RoleData }) {
     group
     min-h-[clamp(56px,6vw,75px)]
     w-full
-    rounded-md
+    rounded-[clamp(6px,calc(8/1920*100vw),8px)]
     bg-white
     p-sm
     text-left

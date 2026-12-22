@@ -7,7 +7,7 @@ import ProgressiveSvgImage from "@/components/common/ProgressiveSvgImage";
 export default function AlignmentHero() {
   return (
     <section className="relative w-full   ">
-      <div className="mx-auto py-[clamp(40px,7vw,96px)] flex flex-col md:flex-row gap-xl items-center justify-between">
+      <div className="mx-auto py-[clamp(40px,calc(96/1920*100vw),96px)] flex flex-col md:flex-row gap-xl items-center justify-between">
         
         {/* ================= LEFT CONTENT ================= */}
         <motion.div
@@ -207,7 +207,7 @@ export default function AlignmentHero() {
       >
         <span
           className="
-            mb-[clamp(5px,0.6vw,9px)]
+            mb-[clamp(5px,calc(9/1920*100vw),9px)]
             whitespace-nowrap
             text-[clamp(10px,calc(12_/_var(--width)*100vw),13.5px)]
             font-bold
@@ -266,7 +266,7 @@ export default function AlignmentHero() {
       >
         <span
           className="
-            mb-[clamp(8px,1vw,14px)]
+            mb-[clamp(8px,calc(14/1920*100vw),14px)]
             whitespace-nowrap
             text-[clamp(14px,calc(24_/_var(--width)*100vw),25.5px)]
             font-bold
@@ -322,7 +322,7 @@ export default function AlignmentHero() {
       >
         <span
           className="
-            mb-[clamp(5px,0.6vw,9px)]
+            mb-[clamp(5px,calc(9/1920*100vw),9px)]
             whitespace-nowrap
              text-[clamp(10px,calc(12_/_var(--width)*100vw),13.5px)]
             font-bold

@@ -17,21 +17,21 @@ export default function GoalsDiagramDesktop() {
         className="
           rounded-lg
           bg-[#F1F7FF]
-          pt-[clamp(40px,10vw,140px)]
-          pb-[clamp(16px,3vw,40px)]
-          px-[clamp(16px,calc(56/1280*100vw),68px)]
+          pt-[clamp(40px,calc(140/1920*100vw),140px)]
+          pb-[clamp(16px,calc(40/1920*100vw),40px)]
+          px-[clamp(16px,calc(68/1920*100vw),68px)]
         "
       >
   
 {/* web version */}
         <div
           className="
-            mb-[clamp(40px,calc(80/1280*100vw),96px)]
+            mb-[clamp(40px,calc(96/1920*100vw),96px)]
             hidden
             sm:flex
             flex-col
             items-center
-            gap-[clamp(16px,calc(40/1280*100vw),48px)]
+            gap-[clamp(16px,calc(48/1920*100vw),48px)]
             sm:flex-row
             sm:justify-between
           "
@@ -85,7 +85,7 @@ export default function GoalsDiagramDesktop() {
               },
             ]}
           >
-            <div className="w-[clamp(130px,calc(220/1280*100vw),260px)] sm:-mt-[clamp(80px,calc(160/1280*100vw),190px)]">
+            <div className="w-[clamp(130px,calc(220/1280*100vw),260px)] sm:-mt-[clamp(80px,calc(190/1920*100vw),190px)]">
               <GoalCard
                 title="Recruiters"
                 position="middle"

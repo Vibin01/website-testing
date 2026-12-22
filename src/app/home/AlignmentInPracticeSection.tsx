@@ -28,40 +28,40 @@ const ROLE_THEME: Record<
   }
 > = {
   candidate: {
-    tabActive: "border-[#3D94FF] bg-[#2585FF] text-white shadow-web-mini",
-    tabHover: "hover:border-[#3D94FF] hover:text-[#0668E1]",
-    banner: "bg-[linear-gradient(193.87deg,#5AA7FF_25.37%,#0668E1_81.69%)]",
+    tabActive: "border-primary bg-primary text-white shadow-web-mini",
+    tabHover: "hover:border-primary hover:text-primary",
+    banner: "bg-primary",
     panelBorder: "border-[#B2D0F6]",
-    eyebrowText: "text-[#EEF6FF]",
+    eyebrowText: "text-[#DEEDFF]",
   },
   recruiter: {
-    tabActive: "border-[#0668E1] bg-[#0668E1] text-white shadow-web-mini",
-    tabHover: "hover:border-[#0668E1] hover:text-[#0668E1]",
-    banner: "bg-[linear-gradient(193.87deg,#0075FF_25.37%,#0056C4_81.69%)]",
-    panelBorder: "border-[#8FC0FA]",
+    tabActive: "border-primary bg-primary text-white shadow-web-mini",
+    tabHover: "hover:border-primary hover:text-primary",
+    banner: "bg-primary",
+    panelBorder: "border-[#B2D0F6]",
     eyebrowText: "text-[#DEEDFF]",
   },
   employer: {
-    tabActive: "border-[#004BA6] bg-[#004BA6] text-white shadow-web-mini",
-    tabHover: "hover:border-[#004BA6] hover:text-[#004BA6]",
-    banner: "bg-[linear-gradient(193.87deg,#0668E1_25.37%,#003A85_81.69%)]",
-    panelBorder: "border-[#74ACEF]",
+    tabActive: "border-primary bg-primary text-white shadow-web-mini",
+    tabHover: "hover:border-primary hover:text-primary",
+    banner: "bg-primary",
+    panelBorder: "border-[#B2D0F6]",
     eyebrowText: "text-[#DEEDFF]",
   },
 };
 
 const STEP_THEME = [
   {
-    card: "border-[#DEEDFF] bg-[#F8FBFF]",
+    card: "bg-[#FCFDFF] border-[#DEEDFF]",
     num: "text-[#0668E1]",
   },
   {
-    card: "border-[#B2D0F6] bg-[#EEF6FF] shadow-web-mini",
+    card: "bg-[#FCFDFF] border-[#DEEDFF] shadow-web-mini",
     num: "text-[#0668E1]",
   },
   {
-    card: "border-[#8FC0FA] bg-[#E6F0FD]",
-    num: "text-[#004BA6]",
+    card: "bg-[#FCFDFF] border-[#DEEDFF]",
+    num: "text-[#0668E1]",
   },
 ];
 
@@ -158,13 +158,13 @@ export default function AlignmentInPracticeSection() {
   return (
     <section
       aria-labelledby="practice-title"
-      className="w-full bg-white py-[clamp(36px,6vw,76px)]"
+      className="w-full bg-[#F5F9FF] py-[clamp(36px,calc(76/1920*100vw),76px)]"
     >
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-        <div className="px-[clamp(16px,5vw,64px)]">
+        <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
           {/* Header */}
-          <Reveal className="mx-auto mb-[clamp(20px,3.5vw,32px)] max-w-[790px] text-center">
-            <span className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+          <Reveal className="mx-auto mb-[clamp(20px,calc(32/1920*100vw),32px)] max-w-[790px] text-center">
+            <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
               Alignment in Practice
             </span>
             <h2
@@ -187,7 +187,7 @@ export default function AlignmentInPracticeSection() {
             <div
               role="tablist"
               aria-label="Select an actor"
-              className="mb-[clamp(16px,2.5vw,24px)] flex flex-wrap justify-center gap-2"
+              className="mb-[clamp(16px,calc(24/1920*100vw),24px)] flex flex-wrap justify-center gap-2 md:gap-xl"
             >
               {PRACTICE_ROLES.map((role, index) => {
                 const isSelected = activeIndex === index;
@@ -206,9 +206,9 @@ export default function AlignmentInPracticeSection() {
                     tabIndex={isSelected ? 0 : -1}
                     onClick={() => setActiveIndex(index)}
                     onKeyDown={(e) => handleKeyDown(e, index)}
-                    className={`cursor-pointer rounded-full border px-[clamp(16px,2.5vw,24px)] py-2 text-xl font-bold transition-all duration-200 ${isSelected
+                    className={`cursor-pointer rounded-md border px-xl py-sm text-xl font-bold transition-all duration-200 ${isSelected
                       ? roleTheme.tabActive
-                      : `border-[#B2D0F6] bg-white text-[#1B1C17] ${roleTheme.tabHover}`
+                      : `border-[#DEEDFF] bg-white text-[#1B1C17] ${roleTheme.tabHover}`
                       }`}
                   >
                     {role.name}
@@ -225,7 +225,7 @@ export default function AlignmentInPracticeSection() {
               className={`overflow-hidden rounded-md border bg-white shadow-web-medium transition-colors duration-300 ${ROLE_THEME[activeRole.id].panelBorder}`}
             >
               <div
-                className={`${ROLE_THEME[activeRole.id].banner} px-[clamp(16px,3vw,28px)] py-[clamp(18px,3vw,26px)] text-white transition-all duration-300`}
+                className={`${ROLE_THEME[activeRole.id].banner} min-h-[174px] px-[clamp(16px,calc(28/1920*100vw),28px)] py-[clamp(18px,calc(26/1920*100vw),26px)] text-white transition-all duration-300 md:min-h-[144px]`}
               >
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -258,14 +258,14 @@ export default function AlignmentInPracticeSection() {
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                   aria-live="polite"
-                  className="grid grid-cols-1 gap-md p-[clamp(16px,3vw,28px)] md:grid-cols-3"
+                  className="grid grid-cols-1 gap-md p-[clamp(16px,calc(28/1920*100vw),28px)] md:grid-cols-3"
                 >
                   {activeRole.steps.map((step, stepIndex) => {
                     const stepStyle = STEP_THEME[stepIndex] || STEP_THEME[0];
                     return (
                       <article
                         key={step.title}
-                        className={`rounded-md border p-[clamp(14px,2vw,20px)] transition-all duration-300 ${stepStyle.card}`}
+                        className={`min-h-[138px] rounded-md border p-[clamp(14px,calc(20/1920*100vw),20px)] transition-all duration-300 md:min-h-[195px] ${stepStyle.card}`}
                       >
                         <span
                           className={`block text-md font-bold uppercase tracking-wider ${stepStyle.num}`}

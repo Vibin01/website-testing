@@ -198,7 +198,7 @@ function EvaluatorWidget() {
       <div
         role="group"
         aria-label="Choose Evaluator preview"
-        className="grid grid-cols-2 gap-1.5 rounded-md border border-[#DEEDFF] bg-[#F2F8FF] p-1"
+        className="grid grid-cols-2 gap-1.5 rounded-sm border border-[#DEEDFF] bg-[#F9F9F9] p-1"
       >
         {(
           [
@@ -211,7 +211,7 @@ function EvaluatorWidget() {
             type="button"
             aria-pressed={mode === k}
             onClick={() => setMode(k)}
-            className={`cursor-pointer rounded-sm py-1.5 text-lg font-bold transition-colors ${
+            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-1.5 text-lg font-bold transition-colors ${
               mode === k
                 ? "bg-[#0668E1] text-white"
                 : "text-[#525252] hover:text-[#0668E1]"
@@ -222,10 +222,15 @@ function EvaluatorWidget() {
         ))}
       </div>
 
-      {mode === "analysis" ? (
+      <div className="mt-4 grid">
         <div
           aria-label="Post-evaluation analysis preview"
-          className="mt-4 space-y-3.5"
+          aria-hidden={mode !== "analysis"}
+          className={`col-start-1 row-start-1 space-y-3.5 ${
+            mode === "analysis"
+              ? ""
+              : "pointer-events-none invisible select-none"
+          }`}
         >
           <p className="text-xs font-bold uppercase tracking-widest text-[#727272]">
             Post-evaluation analysis · Sample data
@@ -247,7 +252,7 @@ function EvaluatorWidget() {
                 type="button"
                 aria-pressed={stage === k}
                 onClick={() => setStage(k)}
-                className={`cursor-pointer rounded-sm border px-3 py-1.5 text-sm font-bold transition-colors ${
+                className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 py-1.5 text-sm font-bold transition-colors ${
                   stage === k
                     ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
                     : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6]"
@@ -315,7 +320,7 @@ function EvaluatorWidget() {
                     type="button"
                     aria-pressed={pattern === k}
                     onClick={() => setPattern(k)}
-                    className={`cursor-pointer rounded-sm border px-2.5 py-1 text-xs font-bold transition-colors ${
+                    className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2.5 py-1 text-xs font-bold transition-colors ${
                       pattern === k
                         ? "border-[#0668E1] bg-[#0668E1] text-white"
                         : "border-[#DEEDFF] bg-white text-[#525252]"
@@ -350,10 +355,15 @@ function EvaluatorWidget() {
             </div>
           </div>
         </div>
-      ) : (
+
         <div
           aria-label="Communication template preview"
-          className="mt-4 space-y-3.5"
+          aria-hidden={mode !== "templates"}
+          className={`col-start-1 row-start-1 space-y-3.5 ${
+            mode === "templates"
+              ? ""
+              : "pointer-events-none invisible select-none"
+          }`}
         >
           <p className="text-xs font-bold uppercase tracking-widest text-[#727272]">
             Inbuilt communication templates
@@ -376,7 +386,7 @@ function EvaluatorWidget() {
                 type="button"
                 aria-pressed={templateStage === k}
                 onClick={() => setTemplateStage(k)}
-                className={`cursor-pointer rounded-sm border px-3 py-1.5 text-sm font-bold transition-colors ${
+                className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 py-1.5 text-sm font-bold transition-colors ${
                   templateStage === k
                     ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
                     : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6]"
@@ -432,7 +442,7 @@ function EvaluatorWidget() {
             </div>
           </div>
         </div>
-      )}
+      </div>
 
       <p className="mt-3 text-xs font-medium leading-relaxed text-[#727272]">
         Illustrative sample data and template placeholders. Analysis summarizes
@@ -481,11 +491,11 @@ export default function EvaluatorPageClient() {
         steps={STEPS}
       />
 
-      <section className="w-full bg-[#F2F8FF] py-[clamp(40px,6vw,78px)]">
+      <section className="w-full bg-[#F2F8FF] py-[clamp(40px,calc(78/1920*100vw),78px)]">
         <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-          <div className="px-[clamp(16px,5vw,64px)]">
+          <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
             <Reveal className="max-w-[780px]">
-              <p className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+              <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                 What the Dashboard Reveals
               </p>
               <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">

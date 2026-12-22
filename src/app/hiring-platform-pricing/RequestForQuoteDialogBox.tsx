@@ -126,14 +126,14 @@ export default function QuoteDialogModal({
             <button
               type="button"
               onClick={() => onOpenChange(false)}
-              className="mt-6 inline-flex min-h-btn-h cursor-pointer items-center justify-center rounded-md bg-[#0668E1] px-6 py-2 text-lg font-bold text-white hover:bg-[#004BA6]"
+              className="mt-6 inline-flex min-h-btn-h cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-6 py-2 text-lg font-bold text-white hover:bg-[#004BA6]"
             >
               Done
             </button>
           </div>
         ) : (
           <>
-            <div className="rounded-md bg-[linear-gradient(203.87deg,#0075FF_15.37%,#004BA6_84.69%)] p-5 text-white">
+            <div className="rounded-md bg-[#0668E1] p-5 text-white">
               <span className="block text-sm font-bold uppercase tracking-widest text-[#DEEDFF]">
                 Connect EC® · Employer Plans
               </span>
@@ -252,7 +252,7 @@ export default function QuoteDialogModal({
                 <button
                   type="submit"
                   disabled={loading}
-                  className="inline-flex min-h-btn-h w-full cursor-pointer items-center justify-center gap-2 rounded-md border-[2px] border-[#0668E1] bg-[linear-gradient(203.87deg,#0075FF_15.37%,#004BA6_84.69%)] px-6 py-2 text-lg font-bold text-white transition-all hover:brightness-105 disabled:opacity-60 sm:w-auto"
+                  className="inline-flex min-h-btn-h w-full cursor-pointer items-center justify-center gap-2 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border-[2px] border-[#0668E1] bg-[#0668E1] px-6 py-2 text-lg font-bold text-white transition-all hover:brightness-105 disabled:opacity-60 sm:w-auto"
                 >
                   {loading ? (
                     <>

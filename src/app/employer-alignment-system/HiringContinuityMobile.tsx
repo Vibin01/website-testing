@@ -1003,7 +1003,7 @@ function AlignmentContinuityMobile({data}: {data: ContinuityData}) {
                   border
                   border-white
                   bg-white/15
-                  px-[clamp(14px,5vw,28px)]
+                  px-[clamp(14px,calc(28/1920*100vw),28px)]
                   py-sm
                   text-xl
                   font-bold

@@ -25,18 +25,18 @@ const SOLUTION_PALETTE: Record<
 > = {
   candidate: {
     cardHover: "border-[#DEEDFF]",
-    iconRing: "border-[#DEEDFF] bg-[#F2F8FF]",
+    iconRing: "border-[#B2D0F6] bg-[#EEF6FF]",
     accentText: "text-[#0668E1]",
   },
   recruiter: {
-    cardHover: "border-[#C9E0FC]",
+    cardHover: "border-[#DEEDFF]",
     iconRing: "border-[#B2D0F6] bg-[#EEF6FF]",
     accentText: "text-[#0668E1]",
   },
   employer: {
-    cardHover: "border-[#B2D0F6]",
-    iconRing: "border-[#8BB9F4] bg-[#E6F0FD]",
-    accentText: "text-[#004BA6]",
+    cardHover: "border-[#DEEDFF]",
+    iconRing: "border-[#B2D0F6] bg-[#EEF6FF]",
+    accentText: "text-[#0668E1]",
   },
 };
 
@@ -80,13 +80,13 @@ export default function RoleSolutionsSection() {
   return (
     <section
       aria-labelledby="solutions-title"
-      className="w-full border-t border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(36px,6vw,76px)]"
+      className="w-full border-t border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(36px,calc(76/1920*100vw),76px)]"
     >
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-        <div className="px-[clamp(16px,5vw,64px)]">
+        <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
           {/* Header */}
-          <Reveal className="mx-auto mb-[clamp(24px,4vw,40px)] max-w-[790px] text-center">
-            <span className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+          <Reveal className="mx-auto mb-[clamp(24px,calc(40/1920*100vw),40px)] max-w-[790px] text-center">
+            <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
               Connect EC® · The Hiring Alignment System™
             </span>
             <h2
@@ -109,7 +109,7 @@ export default function RoleSolutionsSection() {
               return (
                 <Reveal key={item.id} delay={index * 0.1} className="h-full">
                   <article
-                    className={`flex h-full flex-col items-start rounded-md border bg-white p-[clamp(18px,2.2vw,26px)] shadow-web-mini ${roleTheme.cardHover}`}
+                    className={`flex h-full flex-col items-start rounded-md border bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini ${roleTheme.cardHover}`}
                   >
                     <div className="mb-3 flex items-center gap-2.5">
                       <span

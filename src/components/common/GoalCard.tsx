@@ -38,7 +38,7 @@ const remainingText = words.join(" ");
     >
       <h3
         className="
-          pt-[clamp(8px,calc(16/1280*100vw),20px)]
+          pt-[clamp(8px,calc(20/1920*100vw),20px)]
           text-center
           text-[clamp(12px,calc(20/1280*100vw),21.5px)]
           font-semibold
@@ -58,7 +58,7 @@ const remainingText = words.join(" ");
     flex-col
     rounded-md
     bg-white
-    p-[clamp(10px,calc(20/1280*100vw),24px)]
+    p-[clamp(10px,calc(24/1920*100vw),24px)]
     shadow-sm
 
     ${
@@ -97,14 +97,14 @@ const remainingText = words.join(" ");
 >
         <div
           className="
-            mb-[clamp(10px,calc(20/1280*100vw),24px)]
+            mb-[clamp(10px,calc(24/1920*100vw),24px)]
             flex
             size-[clamp(28px,calc(42/1280*100vw),50px)]
             items-center
             justify-center
             rounded-full
             bg-blue-100
-             p-[clamp(2px,calc(5/1280*100vw),8px)]
+             p-[clamp(2px,calc(8/1920*100vw),8px)]
 
           "
         >

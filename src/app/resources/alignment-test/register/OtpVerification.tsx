@@ -30,7 +30,7 @@ export default function OtpVerification({
   handleResendOtp,
 }: OtpVerificationProps) {
   return (
-    <div className="mt-[clamp(24px,8vw,64px)] w-full md:mt-[5%] flex flex-col md:flex-row items-center justify-around py-[5%]">
+    <div className="mt-[clamp(24px,calc(64/1920*100vw),64px)] w-full md:mt-[5%] flex flex-col md:flex-row items-center justify-around py-[5%]">
             <div className="flex justify-center items-center">
               <Image
       src="/verify-image.svg"
@@ -40,7 +40,7 @@ export default function OtpVerification({
                 className="md:max-w-full w-[55%] md:w-[80%]"
               />
             </div>
-            <div className="mt-[clamp(20px,6vw,48px)] w-full max-w-[440px] md:mt-0 rounded-md border border-[#D3E6FF] bg-white p-md shadow-mobile-medium md:shadow-web-medium">
+            <div className="mt-[clamp(20px,calc(48/1920*100vw),48px)] w-full max-w-[440px] md:mt-0 rounded-md border border-[#D3E6FF] bg-white p-md shadow-mobile-medium md:shadow-web-medium">
               <h2 className="mb-md text-h5 font-bold">OTP Verification</h2>
     
               <p className="mb-xs text-xl font-medium">
@@ -54,7 +54,7 @@ export default function OtpVerification({
               )}
     
               <form onSubmit={handleVerifyOtp} className="space-y-md">
-                <div className="flex justify-between gap-[clamp(4px,2vw,13px)]">
+                <div className="flex justify-between gap-[clamp(4px,calc(13/1920*100vw),13px)]">
                   {otpValues.map((value, index) => (
                     <input
                       key={index}
@@ -74,7 +74,7 @@ export default function OtpVerification({
                 <button
                   type="submit"
                   disabled={verifyLoading || otpValues.join("").length < 6}
-                  className="w-full rounded-sm bg-primary px-md py-sm text-xl font-medium text-white disabled:opacity-60"
+                  className="w-full rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-primary px-md py-sm text-xl font-medium text-white disabled:opacity-60"
                 >
                   {verifyLoading ? "Verifying..." : "Verify"}
                 </button>

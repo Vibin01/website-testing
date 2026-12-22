@@ -38,7 +38,7 @@ export default function BlogLayout({
   return (
     <article className="bg-white">
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-      <div className="mx-auto px-[clamp(16px,5vw,64px)] md:px-[10%] py-[clamp(24px,5vw,60px)]">
+      <div className="mx-auto px-[clamp(16px,calc(64/1920*100vw),64px)] md:px-[10%] py-[clamp(24px,calc(60/1920*100vw),60px)]">
         {/* Main Heading */}
         <h1 className="text-h2 font-extrabold tracking-tight leading-tight mb-lg">
           {title}
@@ -52,7 +52,7 @@ export default function BlogLayout({
               alt={title}
               fill
               priority
-              className="object-contain rounded-xl"
+              className="object-contain rounded-md"
               sizes="(max-width: 1024px) 100vw, 1024px"
             />
           </div>

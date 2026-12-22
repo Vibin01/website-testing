@@ -581,7 +581,7 @@ export const FeedbackAlignment = ({
                 flex-col
                 items-center
                 space-y-lg
-                px-[clamp(8px,4vw,24px)]
+                px-[clamp(8px,calc(24/1920*100vw),24px)]
                 md:px-0
               "
             >

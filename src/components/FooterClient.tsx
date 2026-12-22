@@ -35,15 +35,15 @@ export default function FooterClient({
         !pathname.includes("otp-verify") &&
         !pathname.includes("account-verify") && (
           <footer
-            className="overflow-x-hidden no-print w-full text-base text-white pt-[clamp(20px,3vw,40px)]"
+            className="footer-bg overflow-x-hidden no-print w-full text-base text-white pt-[clamp(20px,calc(40/1920*100vw),40px)]"
             style={{
               backgroundColor: "#006AE9",
               backgroundImage:
-                "linear-gradient(298.92deg, #000689 -1.59%, #0074FF 90.12%)",
+                "linear-gradient(270deg, #0075FF 0%, #006AE9 100%)",
             }}
           >
             <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="flex flex-col justify-center items-center xl:justify-between pb-lg px-[clamp(16px,4vw,48px)] mx-auto">
+            <div className="flex flex-col justify-center items-center xl:justify-between pb-lg px-[clamp(16px,calc(48/1920*100vw),48px)] mx-auto">
               <div className=" w-[100%]  flex flex-col lg:flex-row justify-center  md:justify-between  lg:items-end gap-md">
                 <div className=" mt-lg lg:mt-0 mb-2 lg:mb-0">
                   <div className="flex justify-center lg:justify-start mb-4">
@@ -165,8 +165,8 @@ export default function FooterClient({
               </div>
             </div>
             </div>
-            <div className="bg-[#FFFFFF1A] w-full py-[clamp(16px,2.5vw,32px)]">
-              <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px] px-[clamp(16px,4vw,48px)] flex flex-col items-center justify-center">
+            <div className="bg-[#FFFFFF1A] w-full py-[clamp(16px,calc(32/1920*100vw),32px)]">
+              <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px] px-[clamp(16px,calc(48/1920*100vw),48px)] flex flex-col items-center justify-center">
               <p className="text-lg font-normal flex flex-col justify-center items-center">
                 <span>
                   <Link href="https://primethic.com/" target="_blank" aria-label="Primethic Private Limited" className="hover:underline">
@@ -174,7 +174,7 @@ export default function FooterClient({
                   </Link>
                 </span>
               </p>
-              <p className="font-normal md:font-medium text-lg mt-[1%] text-center px-[clamp(4px,3vw,48px)] leading-relaxed">
+              <p className="font-normal md:font-medium text-lg mt-[1%] text-center px-[clamp(4px,calc(48/1920*100vw),48px)] leading-relaxed">
                 Alignment Continuity, the Theory of Alignment Continuity, and the proprietary Alignment Architecture—as expressed and implemented through the original definitions, frameworks, models, methodologies, assessment logic, visual representations, and associated content presented on this website—were developed by Primethic Private Limited. Unauthorized reproduction, adaptation, distribution, or commercial exploitation of these protected materials is prohibited.
               </p>
               <p className="text-[clamp(10px,calc(12/var(--width)*100vw),13.5px)] mt-[1%] text-white/90"> {children}</p>

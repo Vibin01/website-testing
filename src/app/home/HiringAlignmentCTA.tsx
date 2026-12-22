@@ -58,7 +58,7 @@ const actors: ActorCard[] = [
 
 export default function HiringAlignmentCTA() {
   return (
-    <section className="w-full py-[clamp(12px,2.5vw,32px)]">
+    <section className="w-full py-[clamp(12px,calc(32/1920*100vw),32px)]">
       <div
         className="
           relative

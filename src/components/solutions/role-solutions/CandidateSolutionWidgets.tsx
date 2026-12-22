@@ -9,9 +9,9 @@ import {
 } from "@/components/ui/dialog";
 
 const PREVIEW_FRAME_CLS =
-  "relative overflow-hidden rounded-md border border-[#B2D0F6] bg-white shadow-web-medium";
+  "relative overflow-hidden rounded-lg border border-[#B2D0F6] bg-white shadow-web-medium";
 const PREVIEW_HEAD_CLS =
-  "relative flex flex-wrap items-center justify-between gap-2 border-b border-[#DEEDFF] bg-[#F2F8FF] px-5 pt-4 pb-3 text-[#1B1C17] before:pointer-events-none before:absolute before:inset-x-0 before:top-0 before:h-[3px] before:bg-[linear-gradient(90deg,#3D94FF_0%,#0668E1_50%,#004BA6_100%)] before:content-['']";
+  "relative flex flex-wrap items-center justify-between gap-2 border-b border-[#DEEDFF] bg-[#F2F8FF] px-5 pt-4 pb-3 text-[#1B1C17] ";
 
 /* ============================================================================
    1. CANDIDATE EVALUATOR WIDGET
@@ -215,7 +215,7 @@ export function CandidateEvaluatorWidget() {
                 setSelectedReason("");
               }}
               onKeyDown={(e) => handleKey(e, idx)}
-              className={`cursor-pointer rounded-sm py-2 text-xs font-bold transition-colors sm:text-sm ${
+              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-2 text-xs font-bold transition-colors sm:text-sm ${
                 isSel
                   ? "bg-[#0668E1] text-white"
                   : "text-[#525252] hover:bg-white hover:text-[#0668E1]"
@@ -230,7 +230,7 @@ export function CandidateEvaluatorWidget() {
       <div
         role="tabpanel"
         aria-live="polite"
-        className="space-y-3 p-[clamp(16px,2.2vw,24px)]"
+        className="space-y-3 p-[clamp(16px,calc(24/1920*100vw),24px)]"
       >
         <div className="flex items-center justify-between gap-3 rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-3">
           <div>
@@ -259,9 +259,9 @@ export function CandidateEvaluatorWidget() {
           <b className="text-[#1B1C17]">{currentStatus}</b>
         </div>
 
-        {reasons.length > 0 && (
-          <p className="text-xs font-medium text-[#525252]">{outcomeCopy}</p>
-        )}
+        <p className="min-h-[2.8em] text-xs font-medium text-[#525252]">
+          {reasons.length > 0 ? outcomeCopy : "Select an outcome below to preview its status context."}
+        </p>
 
         <div>
           <div className="flex items-center justify-between text-xs">
@@ -273,7 +273,7 @@ export function CandidateEvaluatorWidget() {
           <div
             role="group"
             aria-label={`${cfg.label} outcomes`}
-            className="mt-1.5 flex flex-wrap gap-1.5"
+            className="mt-1.5 flex min-h-[68px] flex-wrap content-start gap-1.5"
           >
             {cfg.statuses.map((st) => (
               <button
@@ -284,7 +284,7 @@ export function CandidateEvaluatorWidget() {
                   setSelectedStatuses((prev) => ({ ...prev, [stage]: st }));
                   setSelectedReason("");
                 }}
-                className={`cursor-pointer rounded-full border px-3 py-1 text-xs font-bold ${
+                className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 py-1 text-xs font-bold ${
                   currentStatus === st
                     ? "border-[#0668E1] bg-[#0668E1] text-white"
                     : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6]"
@@ -296,6 +296,7 @@ export function CandidateEvaluatorWidget() {
           </div>
         </div>
 
+        <div className="min-h-[214px]">
         {reasons.length > 0 ? (
           <div className="space-y-2 rounded-md border border-[#DEEDFF] bg-[#F2F8FF] p-3">
             <div className="flex items-center justify-between text-xs">
@@ -315,7 +316,7 @@ export function CandidateEvaluatorWidget() {
                   type="button"
                   aria-pressed={selectedReason === r}
                   onClick={() => setSelectedReason(r)}
-                  className={`cursor-pointer rounded-sm border px-2.5 py-1 text-xs font-semibold ${
+                  className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2.5 py-1 text-xs font-semibold ${
                     selectedReason === r
                       ? "border-[#0668E1] bg-[#0668E1] text-white"
                       : "border-[#DEEDFF] bg-white text-[#303030] hover:border-[#B2D0F6]"
@@ -338,6 +339,7 @@ export function CandidateEvaluatorWidget() {
             {outcomeCopy}
           </div>
         )}
+        </div>
 
         <p className="text-xs font-medium text-[#727272]">
           Illustrative example · No candidate data or feedback is submitted.
@@ -548,7 +550,7 @@ export function CandidateFacilitatorWidget() {
                 tabIndex={sel ? 0 : -1}
                 onClick={() => enabled && setStep(i)}
                 onKeyDown={(e) => handleTabKey(e, i)}
-                className={`cursor-pointer rounded-sm py-2 text-xs font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-45 sm:text-sm ${
+                className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-2 text-xs font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-45 sm:text-sm ${
                   sel
                     ? "bg-[#0668E1] text-white"
                     : "text-[#525252] hover:bg-white hover:text-[#0668E1]"
@@ -563,7 +565,7 @@ export function CandidateFacilitatorWidget() {
         <div
           role="tabpanel"
           aria-live="polite"
-          className="space-y-3 p-[clamp(16px,2.2vw,24px)]"
+          className="space-y-3 p-[clamp(16px,calc(24/1920*100vw),24px)]"
         >
           {step === 0 && (
             <>
@@ -634,7 +636,7 @@ export function CandidateFacilitatorWidget() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="w-full cursor-pointer rounded-sm border border-[#B2D0F6] bg-white px-3 py-2 text-xs font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
+                  className="w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 py-2 text-xs font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
                 >
                   Reset preview
                 </button>
@@ -681,21 +683,21 @@ export function CandidateFacilitatorWidget() {
                 <button
                   type="button"
                   onClick={() => handleOfferDecision("Accept")}
-                  className="cursor-pointer rounded-sm bg-[#0668E1] py-2 text-xs font-bold text-white hover:bg-[#004BA6]"
+                  className="cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] py-2 text-xs font-bold text-white hover:bg-[#004BA6]"
                 >
                   Accept
                 </button>
                 <button
                   type="button"
                   onClick={() => handleOfferDecision("Evaluate")}
-                  className="cursor-pointer rounded-sm border border-[#B2D0F6] bg-white py-2 text-xs font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
+                  className="cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white py-2 text-xs font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
                 >
                   Evaluate
                 </button>
                 <button
                   type="button"
                   onClick={() => handleOfferDecision("Decline")}
-                  className="cursor-pointer rounded-sm border border-[#DEEDFF] bg-white py-2 text-xs font-bold text-[#525252] hover:border-[#A83D35] hover:text-[#A83D35]"
+                  className="cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#DEEDFF] bg-white py-2 text-xs font-bold text-[#525252] hover:border-[#A83D35] hover:text-[#A83D35]"
                 >
                   Decline
                 </button>
@@ -797,7 +799,7 @@ export function CandidateFacilitatorWidget() {
                         setChatDraft(text);
                         setChatPreview(false);
                       }}
-                      className="cursor-pointer rounded-sm border border-[#B2D0F6] bg-white px-2 py-1 text-xs font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
+                      className="cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-2 py-1 text-xs font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
                     >
                       {lbl}
                     </button>
@@ -824,7 +826,7 @@ export function CandidateFacilitatorWidget() {
                 <button
                   type="button"
                   onClick={() => chatDraft.trim() && setChatPreview(true)}
-                  className="cursor-pointer rounded-sm border border-[#B2D0F6] bg-white px-3 py-1.5 text-xs font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
+                  className="cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 py-1.5 text-xs font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
                 >
                   Preview chat message
                 </button>
@@ -845,14 +847,14 @@ export function CandidateFacilitatorWidget() {
                   <button
                     type="button"
                     onClick={() => handleOfferDecision("Accept")}
-                    className="cursor-pointer rounded-sm bg-[#0668E1] py-2 text-xs font-bold text-white hover:bg-[#004BA6]"
+                    className="cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] py-2 text-xs font-bold text-white hover:bg-[#004BA6]"
                   >
                     Accept
                   </button>
                   <button
                     type="button"
                     onClick={() => handleOfferDecision("Decline")}
-                    className="cursor-pointer rounded-sm border border-[#DEEDFF] bg-white py-2 text-xs font-bold text-[#525252] hover:border-[#A83D35] hover:text-[#A83D35]"
+                    className="cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#DEEDFF] bg-white py-2 text-xs font-bold text-[#525252] hover:border-[#A83D35] hover:text-[#A83D35]"
                   >
                     Decline
                   </button>
@@ -918,7 +920,7 @@ export function CandidateFacilitatorWidget() {
                       setSelectedAsset(k);
                       setDialogAsset(k);
                     }}
-                    className="flex cursor-pointer flex-col items-center rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-2.5 text-center text-xs hover:border-[#0668E1]"
+                    className="flex cursor-pointer flex-col items-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#DEEDFF] bg-[#F8FBFF] p-2.5 text-center text-xs hover:border-[#0668E1]"
                   >
                     <span className="mb-1 text-[#0668E1]">
                       {k === "guide" ? (
@@ -950,7 +952,7 @@ export function CandidateFacilitatorWidget() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="w-full cursor-pointer rounded-sm border border-[#B2D0F6] bg-white px-3 py-2 text-xs font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
+                className="w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 py-2 text-xs font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
               >
                 Reset preview
               </button>
@@ -1025,11 +1027,11 @@ export function CandidateReviewerWidget() {
         </span>
       </div>
 
-      <div className="space-y-3.5 p-[clamp(16px,2.2vw,24px)]">
+      <div className="space-y-3.5 p-[clamp(16px,calc(24/1920*100vw),24px)]">
         <div
           role="group"
           aria-label="Reviewer comparison"
-          className="grid grid-cols-2 gap-1.5 rounded-md border border-[#DEEDFF] bg-[#F2F8FF] p-1"
+          className="grid grid-cols-2 gap-1.5 rounded-sm border border-[#DEEDFF] bg-[#F9F9F9] p-1"
         >
           {(
             [
@@ -1045,7 +1047,7 @@ export function CandidateReviewerWidget() {
                 setMode(m);
                 setChatOpen(false);
               }}
-              className={`cursor-pointer rounded-sm py-1.5 text-xs font-bold transition-colors sm:text-sm ${
+              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-1.5 text-xs font-bold transition-colors sm:text-sm ${
                 mode === m
                   ? "bg-[#0668E1] text-white"
                   : "text-[#525252] hover:text-[#0668E1]"
@@ -1056,9 +1058,15 @@ export function CandidateReviewerWidget() {
           ))}
         </div>
 
-        <div aria-live="polite">
-          {mode === "without" ? (
-            <div className="space-y-2.5">
+        <div aria-live="polite" className="grid">
+          <div
+            aria-hidden={mode !== "without"}
+            className={`col-start-1 row-start-1 space-y-2.5 ${
+              mode === "without"
+                ? ""
+                : "pointer-events-none invisible select-none"
+            }`}
+          >
               <span className="block text-xs font-bold uppercase tracking-wider text-[#895400]">
                 Insight without verified context
               </span>
@@ -1104,9 +1112,16 @@ export function CandidateReviewerWidget() {
                 You can find information, but assessing whether it applies to
                 your interview may take more work.
               </p>
-            </div>
-          ) : (
-            <div className="space-y-3">
+          </div>
+
+          <div
+            aria-hidden={mode !== "with"}
+            className={`col-start-1 row-start-1 space-y-3 ${
+              mode === "with"
+                ? ""
+                : "pointer-events-none invisible select-none"
+            }`}
+          >
               <span className="block text-xs font-bold uppercase tracking-wider text-[#0668E1]">
                 Insight with Easy Reviewer
               </span>
@@ -1178,7 +1193,7 @@ export function CandidateReviewerWidget() {
                     type="button"
                     aria-expanded={chatOpen}
                     onClick={() => setChatOpen((p) => !p)}
-                    className="cursor-pointer rounded-sm bg-[#0668E1] px-2.5 py-1 text-xs font-bold text-white hover:bg-[#004BA6]"
+                    className="cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-2.5 py-1 text-xs font-bold text-white hover:bg-[#004BA6]"
                   >
                     {chatOpen ? "Close preview" : "Preview real-time chat"}
                   </button>
@@ -1200,8 +1215,7 @@ export function CandidateReviewerWidget() {
                   </p>
                 )}
               </div>
-            </div>
-          )}
+          </div>
         </div>
       </div>
 
@@ -1384,7 +1398,7 @@ export function CandidateSchedulerWidget() {
               tabIndex={sel ? 0 : -1}
               onClick={() => goTo(i)}
               onKeyDown={handleKey}
-              className={`cursor-pointer rounded-sm px-1 py-2 text-xs font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
+              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] px-1 py-2 text-xs font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
                 sel
                   ? "bg-[#0668E1] text-white"
                   : "text-[#525252] hover:bg-white hover:text-[#0668E1]"
@@ -1399,7 +1413,7 @@ export function CandidateSchedulerWidget() {
       <div
         role="tabpanel"
         aria-live="polite"
-        className="space-y-3 p-[clamp(16px,2.2vw,24px)]"
+        className="space-y-3 p-[clamp(16px,calc(24/1920*100vw),24px)]"
       >
         {step === 0 && (
           <>
@@ -1497,7 +1511,7 @@ export function CandidateSchedulerWidget() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="w-full cursor-pointer rounded-sm bg-[#0668E1] py-2 text-xs font-bold text-white hover:bg-[#004BA6]"
+                className="w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] py-2 text-xs font-bold text-white hover:bg-[#004BA6]"
               >
                 Reset invitations and start again
               </button>
@@ -1568,7 +1582,7 @@ export function CandidateSchedulerWidget() {
                       setStep(2);
                     }
                   }}
-                  className={`cursor-pointer rounded-sm py-2 text-xs font-bold ${
+                  className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-2 text-xs font-bold ${
                     dec === "Accept"
                       ? "bg-[#0668E1] text-white hover:bg-[#004BA6]"
                       : "border border-[#B2D0F6] bg-white text-[#1B1C17] hover:bg-[#EEF6FF]"
@@ -1621,7 +1635,7 @@ export function CandidateSchedulerWidget() {
                       )
                     );
                   }}
-                  className={`cursor-pointer rounded-sm border px-2.5 py-1.5 text-xs font-bold ${
+                  className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2.5 py-1.5 text-xs font-bold ${
                     clarification === q
                       ? "border-[#0668E1] bg-[#0668E1] text-white"
                       : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#B2D0F6]"
@@ -1644,7 +1658,7 @@ export function CandidateSchedulerWidget() {
                 <button
                   type="button"
                   onClick={() => goTo(3)}
-                  className="w-full cursor-pointer rounded-sm bg-[#0668E1] py-2.5 text-sm font-bold text-white hover:bg-[#004BA6]"
+                  className="w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] py-2.5 text-sm font-bold text-white hover:bg-[#004BA6]"
                 >
                   Show recruiter’s schedule change →
                 </button>
@@ -1702,7 +1716,7 @@ export function CandidateSchedulerWidget() {
                   )
                 )
               }
-              className={`w-full cursor-pointer rounded-sm py-2 text-xs font-bold ${
+              className={`w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-2 text-xs font-bold ${
                 current.updateReviewed
                   ? "bg-[#19734A] text-white"
                   : "bg-[#0668E1] text-white hover:bg-[#004BA6]"
@@ -1727,7 +1741,7 @@ export function CandidateSchedulerWidget() {
             <button
               type="button"
               onClick={() => goTo(0)}
-              className="w-full cursor-pointer rounded-sm border border-[#B2D0F6] bg-white py-2 text-xs font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
+              className="w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white py-2 text-xs font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
             >
               Return to upcoming interviews
             </button>

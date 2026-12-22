@@ -280,7 +280,7 @@ const visibleItems = useMemo(() => {
           onClick={() =>
             router.push(`/resources/alignment-test/${role}/report?mode=full`)
           }
-          className="rounded-md bg-primary px-md py-xs text-white"
+          className="rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-primary px-md py-xs text-white"
         >
           View Overall Report
         </button>
@@ -585,8 +585,8 @@ const startIndex = isMobile
   return (
     <section className="w-full py-[5%]">
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-      <div className="px-[clamp(16px,5vw,64px)] md:px-[7%] grid grid-cols-1 items-center gap-xl md:grid-cols-[0.25fr_1fr]">
-        <aside className="flex flex-row flex-wrap justify-center gap-[clamp(12px,4vw,32px)] md:flex-col md:items-center md:justify-start">
+      <div className="px-[clamp(16px,calc(64/1920*100vw),64px)] md:px-[7%] grid grid-cols-1 items-center gap-xl md:grid-cols-[0.25fr_1fr]">
+        <aside className="flex flex-row flex-wrap justify-center gap-[clamp(12px,calc(32/1920*100vw),32px)] md:flex-col md:items-center md:justify-start">
           {mode === "single"
             ? questions.map((_, index) => {
                 const active = index === questionIndex;
@@ -770,7 +770,7 @@ const startIndex = isMobile
                 <button
                   type="button"
                   onClick={handleBack}
-                  className="flex h-[52px] cursor-pointer items-center rounded-[8px] md:rounded-[12px] border border-[#0668E1] px-md text-xl font-medium text-[#0668E1]"
+                  className="flex h-[52px] cursor-pointer items-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] md:rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] px-md text-xl font-medium text-[#0668E1]"
                 >
                   Back
                 </button>
@@ -782,7 +782,7 @@ const startIndex = isMobile
                 type="button"
                 onClick={handleNext}
                 disabled={!selectedOption || isProcessing}
-                className={`flex h-btn-h cursor-pointer items-center justify-center text-center gap-sm rounded-[8px] md:rounded-[12px] w-[clamp(130px,42vw,170px)] text-xl font-medium text-white
+                className={`flex h-btn-h cursor-pointer items-center justify-center text-center gap-sm rounded-[clamp(6px,calc(8/1920*100vw),8px)] md:rounded-[clamp(6px,calc(8/1920*100vw),8px)] w-[clamp(130px,42vw,170px)] text-xl font-medium text-white
                   ${
                     !selectedOption || isProcessing
                       ? "cursor-not-allowed bg-gray-400"

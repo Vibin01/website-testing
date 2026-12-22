@@ -11,7 +11,7 @@ export default function AboutUsHeroSection() {
   ];
 
   return (
-    <section className="relative w-full py-[clamp(24px,4vw,48px)]">
+    <section className="relative w-full py-[clamp(24px,calc(48/1920*100vw),48px)]">
       <div className="mx-auto flex flex-col items-center text-center">
         {/* Top Tagline */}
         <p className="mb-xs text-base font-bold text-[#1B1C17] tracking-tight">

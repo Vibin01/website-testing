@@ -121,7 +121,7 @@ export const Header = () => {
         className={`${isMenuOpen ? "h-0" : "h-[clamp(60px,calc(92/var(--width)*100vw),100px)]"} no-print fixed left-0 top-0 z-50 flex w-full max-h-[100px] bg-cover bg-no-repeat transition-transform duration-300 ${show ? "translate-y-0 bg-white" : "-translate-y-full"
           }`}
       >
-        <nav className="relative z-[9999] flex w-full items-center justify-center border-b border-[#D1E5FF] bg-[#FFFFFF33] px-[clamp(14px,3vw,32px)] py-[clamp(10px,1.4vw,16px)] md:border-[#E5E5E5] md:bg-[#FFFFFF66] lg:text-[clamp(14px,calc(18/var(--width)*100vw),19.5px)]">
+        <nav className="relative z-[9999] flex w-full items-center justify-center border-b border-[#D1E5FF] bg-[#FFFFFF33] px-[clamp(14px,calc(32/1920*100vw),32px)] py-[clamp(10px,calc(16/1920*100vw),16px)] md:border-[#E5E5E5] md:bg-[#FFFFFF66] lg:text-[clamp(14px,calc(18/var(--width)*100vw),19.5px)]">
           <div className="mx-auto flex w-full max-w-[1900px] min-[1900px]:px-[60px] items-center justify-between">
           <div className="flex items-center lg:w-1/5">
             <Link href="https://connectec.app/" aria-label="Connect EC Home">
@@ -238,7 +238,7 @@ export const Header = () => {
                         {item.name}
 
                         {isActive ? (
-                          <div className="mt-1 rounded-[4px] bg-[#0668E1] lg:h-[4px] lg:w-[40px] 2xl:h-[6px]" />
+                          <div className="mt-1 rounded-[clamp(3px,calc(4/1920*100vw),4px)] bg-[#0668E1] lg:h-[4px] lg:w-[40px] 2xl:h-[6px]" />
                         ) : (
                           <div className="mt-1 w-[85%] lg:h-[4px] 2xl:h-[6px]" />
                         )}
@@ -272,7 +272,7 @@ export const Header = () => {
                           prev === "login" ? null : "login",
                         )
                       }
-                      className="w-[clamp(80px,calc(120/var(--width)*100vw),140px)] py-xs cursor-pointer border border-[#0668E1] text-[#0668E1] rounded-sm"
+                      className="w-[clamp(80px,calc(120/var(--width)*100vw),140px)] py-xs cursor-pointer border border-[#0668E1] text-[#0668E1] rounded-[clamp(6px,calc(8/1920*100vw),8px)]"
                     >
                       Login
                     </button>
@@ -356,7 +356,7 @@ export const Header = () => {
                           prev === "register" ? null : "register",
                         )
                       }
-                      className="w-[clamp(80px,calc(120/var(--width)*100vw),140px)] py-xs cursor-pointer bg-[#0668E1] rounded-sm text-white"
+                      className="w-[clamp(80px,calc(120/var(--width)*100vw),140px)] py-xs cursor-pointer bg-[#0668E1] rounded-[clamp(6px,calc(8/1920*100vw),8px)] text-white"
                     >
                       Register
                     </button>

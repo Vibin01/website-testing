@@ -307,7 +307,7 @@ export default function HiringContinuity() {
                       
                       items-center
                       justify-center
-                      rounded-full
+                      rounded-[clamp(6px,calc(8/1920*100vw),8px)]
                       px-md
                       md:px-lg
                       py-sm

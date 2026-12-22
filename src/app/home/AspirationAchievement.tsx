@@ -183,7 +183,7 @@ className=" object-cover size-[clamp(180px,calc(320_/_var(--width)*100vw),420px)
     grid
     w-full
     grid-cols-3
-    gap-[clamp(6px,2vw,20px)]
+    gap-[clamp(6px,calc(20/1920*100vw),20px)]
     md:w-[55%]
   "
 >
@@ -224,7 +224,7 @@ className=" object-cover size-[clamp(180px,calc(320_/_var(--width)*100vw),420px)
   flex-col
   rounded-md
   items-center
-  p-[clamp(8px,2.5vw,20px)]
+  p-[clamp(8px,calc(20/1920*100vw),20px)]
  
   shadow-web-medium
 

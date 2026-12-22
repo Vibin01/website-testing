@@ -56,7 +56,7 @@ function ChevronStepCard({
       </svg>
 
       {/* Card Content */}
-      <div className="relative z-10 flex items-center gap-sm pl-[clamp(36px,calc(52/var(--width)*100vw),62px)] pr-md w-full">
+      <div className="relative z-10 flex items-center gap-sm pl-[clamp(36px,calc(62/1920*100vw),62px)] pr-md w-full">
         <span className="text-base font-bold text-[#0668E1] tracking-tight">
           {number}
         </span>

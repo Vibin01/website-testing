@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Bell, HeartHandshake, RefreshCw, Search } from "lucide-react";
 import { Reveal } from "@/app/home/MotionReveal";
+import ProgressiveSvgImage from "@/components/common/ProgressiveSvgImage";
 import type { ResourceAudience } from "@/blog_contents";
 
 export interface ResourceBlogCardData {
@@ -16,6 +17,7 @@ export interface ResourceBlogCardData {
   audience?: readonly ResourceAudience[];
   insightNumber?: string;
   coverWord?: string;
+  img_url?: string;
   heading_highlight?: string;
   heading?: string;
 }
@@ -70,13 +72,13 @@ export const BlogSection = ({ blogs }: { blogs: ResourceBlogCardData[] }) => {
   return (
     <section
       id="articles"
-      className="scroll-mt-24 w-full border-y border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(40px,6.5vw,84px)]"
+      className="scroll-mt-24 w-full border-y border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(40px,calc(84/1920*100vw),84px)]"
     >
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-        <div className="px-[clamp(16px,5vw,64px)]">
+        <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
           <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <Reveal className="max-w-[700px]">
-              <p className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+              <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                 The Resource Library
               </p>
               <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -115,7 +117,7 @@ export const BlogSection = ({ blogs }: { blogs: ResourceBlogCardData[] }) => {
                       setHasInteracted(true);
                       setActiveFilter(tab.key);
                     }}
-                    className={`cursor-pointer rounded-sm px-sm py-xs text-lg font-bold transition-colors ${
+                    className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] px-sm py-xs text-lg font-bold transition-colors ${
                       isActive
                         ? "bg-[#0668E1] text-white"
                         : "text-[#1B1C17] hover:bg-[#F2F8FF] hover:text-[#0668E1]"
@@ -156,12 +158,7 @@ export const BlogSection = ({ blogs }: { blogs: ResourceBlogCardData[] }) => {
             >
               {filteredBlogs.map((blog, idx) => {
                 const href = `/resources/blogs/${blog.pathName}`;
-                const coverTheme =
-                  idx % 3 === 0
-                    ? "bg-[radial-gradient(49%_52.4%_at_50%_41.04%,#0074FF_0%,#000689_100%)]"
-                    : idx % 3 === 1
-                      ? "bg-[linear-gradient(190.87deg,#0075FF_15.37%,#004BA6_84.69%)]"
-                      : "bg-[linear-gradient(155deg,#0668E1_0%,#003A85_100%)]";
+                const coverTheme = "bg-[#0668E1]";
 
                 return (
                   <article
@@ -171,27 +168,43 @@ export const BlogSection = ({ blogs }: { blogs: ResourceBlogCardData[] }) => {
                     <Link
                       href={href}
                       aria-label={`Read ${blog.title}`}
-                      className={`flex aspect-[16/9] flex-col justify-between p-5 text-white ${coverTheme}`}
+                      className={
+                        blog.img_url
+                          ? "relative block aspect-[16/9] w-full overflow-hidden border-b border-[#DEEDFF] bg-[#F2F8FF]"
+                          : `flex aspect-[16/9] flex-col justify-between p-5 text-white ${coverTheme}`
+                      }
                     >
-                      <span className="text-sm font-bold uppercase tracking-[0.18em] text-[#DEEDFF]">
-                        CONNECT EC / {blog.insightNumber || `INSIGHTS 0${idx + 1}`}
-                      </span>
+                      {blog.img_url ? (
+                        <ProgressiveSvgImage
+                          src={blog.img_url}
+                          alt={blog.title}
+                          fill
+                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                          className="object-cover"
+                        />
+                      ) : (
+                        <>
+                          <span className="text-sm font-bold uppercase tracking-[0.18em] text-[#DEEDFF]">
+                            CONNECT EC / {blog.insightNumber || `INSIGHTS 0${idx + 1}`}
+                          </span>
 
-                      <div className="my-auto flex flex-col items-center justify-center py-2 text-center">
-                        <div className="mb-2 flex size-16 items-center justify-center rounded-full border border-white/30 bg-white/15">
-                          <CoverArt word={blog.coverWord} />
-                        </div>
-                        <span className="exo-2 text-h5 font-extrabold tracking-[0.14em] text-white">
-                          {blog.coverWord || "INSIGHTS"}
-                        </span>
-                      </div>
+                          <div className="my-auto flex flex-col items-center justify-center py-2 text-center">
+                            <div className="mb-2 flex size-16 items-center justify-center rounded-full border border-white/30 bg-white/15">
+                              <CoverArt word={blog.coverWord} />
+                            </div>
+                            <span className="exo-2 text-h5 font-extrabold tracking-[0.14em] text-white">
+                              {blog.coverWord || "INSIGHTS"}
+                            </span>
+                          </div>
 
-                      <span className="text-center text-sm font-bold uppercase tracking-[0.2em] text-[#DEEDFF]">
-                        ALIGNMENT · CONTINUITY
-                      </span>
+                          <span className="text-center text-sm font-bold uppercase tracking-[0.2em] text-[#DEEDFF]">
+                            ALIGNMENT · CONTINUITY
+                          </span>
+                        </>
+                      )}
                     </Link>
 
-                    <div className="flex flex-1 flex-col p-[clamp(18px,2.4vw,26px)]">
+                    <div className="flex flex-1 flex-col p-[clamp(18px,calc(26/1920*100vw),26px)]">
                       {blog.topic && (
                         <span className="w-fit rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-3 py-0.5 text-sm font-bold text-[#0668E1]">
                           {blog.topic}

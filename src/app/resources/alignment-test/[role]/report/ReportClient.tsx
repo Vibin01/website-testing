@@ -166,7 +166,7 @@ function HeaderBlock({
       <div className="-mx-[6%] border-b border-[#D1E5FF] bg-white px-[6%] py-5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-sm">
-            <div className="flex h-10 w-10 items-center justify-center rounded-[8px] bg-[#E6F0FC] text-h6 font-bold text-[#0668E1]">
+            <div className="flex h-10 w-10 items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#E6F0FC] text-h6 font-bold text-[#0668E1]">
               {firstLetter}
             </div>
 
@@ -285,7 +285,7 @@ function PhaseReport({
             ].map((mode) => (
               <div key={mode} className="flex items-center gap-2">
                 <div
-                  className="size-iconsize-sm rounded-[6px]"
+                  className="size-iconsize-sm rounded-[clamp(4px,calc(6/1920*100vw),6px)]"
                   style={{ backgroundColor: getScoreColor(mode) }}
                 />
 
@@ -477,7 +477,7 @@ function PhaseReport({
               ? router.back()
               : router.push(`/resources/alignment-test`)
           }
-          className="h-btn-h cursor-pointer rounded-[8px] md:rounded-[12px] border border-[#0668E1] px-lg text-xl font-medium text-[#0668E1]"
+          className="h-btn-h cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] md:rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] px-lg text-xl font-medium text-[#0668E1]"
         >
           Back
         </button>
@@ -489,7 +489,7 @@ function PhaseReport({
             onClick={() =>
               router.push(`/resources/alignment-test/${role}?mode=full`)
             }
-            className="flex h-btn-h cursor-pointer items-center gap-sm rounded-[8px] md:rounded-[12px] bg-[#0668E1] px-lg text-xl font-medium text-white"
+            className="flex h-btn-h cursor-pointer items-center gap-sm rounded-[clamp(6px,calc(8/1920*100vw),8px)] md:rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-lg text-xl font-medium text-white"
           >
             Continue Full Test
             <ArrowRight size={20} />
@@ -577,7 +577,7 @@ function OverallReport({
           onClick={() =>
             router.push(`/resources/alignment-test/${role}?mode=full`)
           }
-          className="rounded-sm bg-[#0668E1] px-md py-xs text-white"
+          className="rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-md py-xs text-white"
         >
           Retake Test
         </button>
@@ -611,7 +611,7 @@ function OverallReport({
             ].map((mode) => (
               <div key={mode} className="flex items-center gap-2">
                 <div
-                  className="size-iconsize-sm rounded-[6px]"
+                  className="size-iconsize-sm rounded-[clamp(4px,calc(6/1920*100vw),6px)]"
                   style={{ backgroundColor: getScoreColor(mode) }}
                 />
 
@@ -686,7 +686,7 @@ function OverallReport({
                 `/resources/alignment-test/${role}/report?mode=single&phase=${phase.phaseKey}`,
               )
             }
-            className="rounded-md cursor-pointer border border-[#DEEDFF] bg-white p-sm text-center"
+            className="rounded-[clamp(6px,calc(8/1920*100vw),8px)] cursor-pointer border border-[#DEEDFF] bg-white p-sm text-center"
           >
                 <p className=" text-xl font-medium flex items-center justify-center gap-xs  capitalize text-[#2C2C2C]">
               <img
@@ -838,7 +838,7 @@ function OverallReport({
       <div className="mt-md flex justify-between md:justify-end gap-md">
         <button
           onClick={() => router.push("/resources/alignment-test")}
-          className="h-btn-h cursor-pointer rounded-[8px] md:rounded-[12px] border border-[#0668E1] px-lg text-xl font-medium text-[#0668E1]"
+          className="h-btn-h cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] md:rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] px-lg text-xl font-medium text-[#0668E1]"
         >
           Back
         </button>
@@ -962,7 +962,7 @@ export default function ReportClient({ role }: { role: Role }) {
               `/resources/alignment-test/${role}?mode=${mode}&phase=${phase}`,
             )
           }
-          className="rounded-sm bg-[#0668E1] px-md py-xs text-white"
+          className="rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-md py-xs text-white"
         >
           Retake Test
         </button>

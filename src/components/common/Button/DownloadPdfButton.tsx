@@ -14,12 +14,12 @@ export default function DownloadPdfButton({
   role,
   mode,
   phase,
-  action="download",
+  action = "download",
 }: Props) {
   const [loading, setLoading] = useState(false);
 
   const handleDownload = async () => {
-     const start = performance.now();
+    const start = performance.now();
     try {
       setLoading(true);
 
@@ -60,13 +60,13 @@ export default function DownloadPdfButton({
       alert("PDF download failed");
     } finally {
       // time stamp
-       const end = performance.now();
-    //    console.log("PDF Generated At:", new Date().toISOString());
-    // console.log(
-    //   "PDF Generation Time:",
-    //   ((end - start) / 1000).toFixed(2),
-    //   "seconds"
-    // );
+      const end = performance.now();
+      //    console.log("PDF Generated At:", new Date().toISOString());
+      // console.log(
+      //   "PDF Generation Time:",
+      //   ((end - start) / 1000).toFixed(2),
+      //   "seconds"
+      // );
       setLoading(false);
     }
   };
@@ -76,17 +76,17 @@ export default function DownloadPdfButton({
       onClick={handleDownload}
       disabled={loading}
 
-      className={action==="download" ?"flex h-[clamp(44px,calc(54/var(--width)*100vw),58px)] cursor-pointer items-center justify-center gap-sm rounded-[8px] md:rounded-[12px] bg-[#0668E1] w-[clamp(160px,45vw,200px)] text-xl font-medium text-white disabled:opacity-50"
-        :"flex items-center cursor-pointer gap-2 text-base font-bold"}
+      className={action === "download" ? "flex h-[clamp(44px,calc(54/var(--width)*100vw),58px)] cursor-pointer items-center justify-center gap-sm rounded-[clamp(6px,calc(8/1920*100vw),8px)] md:rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] w-[clamp(160px,45vw,200px)] text-xl font-medium text-white disabled:opacity-50"
+        : "flex items-center cursor-pointer gap-2 text-base font-bold"}
     >
-       {action === "download" ? (
+      {action === "download" ? (
         <>
           {loading ? "Generating PDF..." : "Download PDF"}
         </>
       ) : (
         <>
           <Share2 size={18} />
-                    {loading ? "Sharing..." :"Share"}
+          {loading ? "Sharing..." : "Share"}
         </>
       )}
     </button>

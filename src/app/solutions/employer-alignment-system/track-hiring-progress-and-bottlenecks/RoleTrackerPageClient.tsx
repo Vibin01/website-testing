@@ -259,7 +259,7 @@ function RoleTrackerWidget() {
       <div
         role="group"
         aria-label="Select Role Tracker view"
-        className="grid grid-cols-3 gap-1.5 rounded-md border border-[#DEEDFF] bg-[#F2F8FF] p-1"
+        className="grid grid-cols-3 gap-1.5 rounded-sm border border-[#DEEDFF] bg-[#F9F9F9] p-1"
       >
         {(["overview", "active", "stalled"] as const).map((v) => (
           <button
@@ -267,7 +267,7 @@ function RoleTrackerWidget() {
             type="button"
             aria-pressed={view === v}
             onClick={() => handleSelectView(v)}
-            className={`cursor-pointer rounded-sm py-1.5 text-xs font-bold transition-colors sm:text-sm ${
+            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-1.5 text-xs font-bold transition-colors sm:text-sm ${
               view === v
                 ? "bg-[#0668E1] text-white"
                 : "text-[#525252] hover:text-[#0668E1]"
@@ -278,7 +278,7 @@ function RoleTrackerWidget() {
         ))}
       </div>
 
-      <p className="mt-2.5 text-xs font-medium text-[#525252]">
+      <p className="mt-2.5 min-h-[2.8em] text-xs font-medium text-[#525252]">
         {config.caption}
       </p>
 
@@ -286,7 +286,7 @@ function RoleTrackerWidget() {
         role="region"
         tabIndex={0}
         aria-label="Scrollable sample roles table"
-        className="mt-3 overflow-x-auto rounded-sm border border-[#DEEDFF]"
+        className="mt-3 min-h-[224px] overflow-x-auto rounded-sm border border-[#DEEDFF]"
       >
         <table className="w-full min-w-[460px] border-collapse text-left text-xs">
           <thead className="bg-[#EEF6FF] text-[#004BA6]">
@@ -349,7 +349,7 @@ function RoleTrackerWidget() {
             {config.label}
           </span>
         </div>
-        <div className="mt-2 flex flex-wrap gap-1.5 text-xs font-semibold text-[#525252]">
+        <div className="mt-2 flex min-h-[28px] flex-wrap items-start gap-1.5 text-xs font-semibold text-[#525252]">
           {view === "overview" ? (
             <>
               <span className="rounded-sm bg-white px-2 py-0.5">
@@ -386,9 +386,16 @@ function RoleTrackerWidget() {
         </div>
       </div>
 
-      {/* Follow-up Composer when Stalled view is active */}
-      {view === "stalled" && (
-        <div className="mt-3 rounded-md border border-[#B2D0F6] bg-[#EEF6FF] p-3.5">
+      {/* Follow-up Composer slot (grid-stacked so switching views never jumps) */}
+      <div className="mt-3 grid">
+        <div
+          aria-hidden={view !== "stalled"}
+          className={`col-start-1 row-start-1 rounded-md border border-[#B2D0F6] bg-[#EEF6FF] p-3.5 ${
+            view === "stalled"
+              ? ""
+              : "pointer-events-none invisible select-none"
+          }`}
+        >
           <div className="flex items-center gap-2.5">
             <span className="flex size-8 items-center justify-center rounded-full bg-[#0668E1] text-xs font-extrabold text-white">
               {activeRole.initials}
@@ -418,7 +425,7 @@ function RoleTrackerWidget() {
                 type="button"
                 aria-pressed={intent === item.key}
                 onClick={() => handleSelectIntent(item.key)}
-                className={`cursor-pointer rounded-sm border px-2 py-1 text-xs font-bold ${
+                className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2 py-1 text-xs font-bold ${
                   intent === item.key
                     ? "border-[#0668E1] bg-[#0668E1] text-white"
                     : "border-[#B2D0F6] bg-white text-[#1B1C17]"
@@ -443,7 +450,7 @@ function RoleTrackerWidget() {
             <button
               type="button"
               onClick={() => setPreviewShown(true)}
-              className="w-fit cursor-pointer rounded-sm bg-[#0668E1] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#004BA6]"
+              className="w-fit cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#004BA6]"
             >
               Preview draft
             </button>
@@ -463,7 +470,20 @@ function RoleTrackerWidget() {
             draft is sent.
           </p>
         </div>
-      )}
+
+        {view !== "stalled" && (
+          <div className="col-start-1 row-start-1 flex flex-col items-center justify-center rounded-md border border-dashed border-[#B2D0F6] bg-[#F8FBFF] p-6 text-center">
+            <strong className="text-sm font-extrabold text-[#1B1C17]">
+              Follow-up composer available for stalled roles
+            </strong>
+            <p className="mt-1.5 max-w-[340px] text-xs font-medium text-[#525252]">
+              Select <span className="font-bold text-[#0668E1]">Stalled Roles</span>{" "}
+              above to review stalled context and draft a follow-up note for the
+              assigned recruiter.
+            </p>
+          </div>
+        )}
+      </div>
 
       <p className="mt-3 text-xs font-medium leading-relaxed text-[#727272]">
         Illustrative sample data. Active/Stalled labels are provided as example
@@ -513,12 +533,12 @@ export default function RoleTrackerPageClient() {
 
       <section
         id="views"
-        className="scroll-mt-24 w-full bg-[#F2F8FF] py-[clamp(40px,6vw,78px)]"
+        className="scroll-mt-24 w-full bg-[#F2F8FF] py-[clamp(40px,calc(78/1920*100vw),78px)]"
       >
         <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-          <div className="px-[clamp(16px,5vw,64px)]">
+          <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
             <Reveal className="max-w-[780px]">
-              <p className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+              <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                 What the Dashboard Reveals
               </p>
               <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">

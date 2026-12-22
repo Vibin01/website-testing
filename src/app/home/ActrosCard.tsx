@@ -35,7 +35,7 @@ export default function ActorCards() {
   };
 
   return (
-    <section className="w-full pt-[clamp(20px,5vw,40px)] pb-[clamp(16px,3vw,36px)] md:pt-[1%] md:pb-[5%] mt-lg md:mt-0">
+    <section className="w-full pt-[clamp(20px,calc(40/1920*100vw),40px)] pb-[clamp(16px,calc(36/1920*100vw),36px)] md:pt-[1%] md:pb-[5%] mt-lg md:mt-0">
       <div className="bg-white p-md rounded-md shadow-mobile-medium md:shadow-web-medium">
         <div className="mb-lg text-center">
           <p className="mt-sm mb-xs text-xl font-bold uppercase tracking-wide text-[#0668E1]">
@@ -191,7 +191,7 @@ export default function ActorCards() {
                       items-center
                       justify-center
                       gap-sm
-                      rounded-md
+                      rounded-[clamp(6px,calc(8/1920*100vw),8px)]
                       border
                       border-[#0668E1]
                       bg-[#0668E1]

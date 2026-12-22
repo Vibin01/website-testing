@@ -235,11 +235,11 @@ export default function PricingPage() {
     <HomeMotionConfig>
       <main className="overflow-x-clip bg-white text-[#1B1C17]">
         {/* Section 1: Hero */}
-        <section className="w-full border-b border-[#DEEDFF] bg-[radial-gradient(circle_at_88%_16%,rgba(6,104,225,0.08)_0%,transparent_44%),linear-gradient(180deg,#FFFFFF_0%,#F2F8FF_100%)] py-[clamp(44px,6.5vw,84px)]">
+        <section className="w-full border-b border-[#DEEDFF] bg-[radial-gradient(circle_at_88%_16%,rgba(6,104,225,0.08)_0%,transparent_44%),linear-gradient(180deg,#FFFFFF_0%,#F2F8FF_100%)] py-[clamp(44px,calc(84/1920*100vw),84px)]">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="grid grid-cols-1 items-center gap-[clamp(24px,4.5vw,56px)] px-[clamp(16px,5vw,64px)] lg:grid-cols-[1.06fr_0.94fr]">
+            <div className="grid grid-cols-1 items-start gap-[clamp(24px,calc(56/1920*100vw),56px)] px-[clamp(16px,calc(64/1920*100vw),64px)] lg:grid-cols-[1.06fr_0.94fr]">
               <Reveal immediate y={14}>
-                <span className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   Connect EC® · Employer Plans
                 </span>
                 <h1 className="text-h1 font-extrabold leading-[1.06] tracking-tight text-[#1B1C17]">
@@ -254,7 +254,7 @@ export default function PricingPage() {
                   as hiring complexity grows.
                 </p>
 
-                <div className="mt-[clamp(20px,3vw,28px)] flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                <div className="mt-[clamp(20px,calc(28/1920*100vw),28px)] flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                   <GradientButton
                     text="Explore Plans"
                     link="#plans"
@@ -274,23 +274,19 @@ export default function PricingPage() {
                 </p>
               </Reveal>
 
-              {/* Right Progression Card: Home Cobalt Radial */}
+              {/* Right Progression Card: Home Clean White Container */}
               <Reveal immediate delay={0.12} y={14} className="min-w-0">
                 <aside
                   aria-label="Three connected employer pricing levels"
-                  style={{
-                    background:
-                      "radial-gradient(49% 52.4% at 50% 41.04%, #0074FF 0%, #000689 100%)",
-                  }}
-                  className="rounded-lg border border-[#0046C7]/35 p-[clamp(20px,3vw,30px)] text-white shadow-web-medium"
+                  className="rounded-lg border border-[#B2D0F6] bg-white p-[clamp(20px,calc(30/1920*100vw),30px)] text-[#1B1C17] shadow-web-medium"
                 >
-                  <div className="text-sm font-bold uppercase tracking-widest text-[#00FFC8]">
+                  <div className="text-sm font-bold uppercase tracking-widest text-[#0668E1]">
                     THE CONNECT EC PROGRESSION
                   </div>
-                  <div className="exo-2 mt-1.5 text-h3 font-extrabold text-white">
+                  <div className="exo-2 mt-1.5 text-h3 font-extrabold text-[#1B1C17]">
                     See. Understand. Act.
                   </div>
-                  <p className="mt-1.5 text-xl font-medium text-[#DEEDFF]">
+                  <p className="mt-1.5 text-xl font-medium text-[#525252]">
                     Choose the level of organizational insight that fits your
                     hiring needs.
                   </p>
@@ -301,16 +297,16 @@ export default function PricingPage() {
                         key={row.num}
                         className={`flex items-center justify-between gap-3 rounded-md border px-4 py-3 text-[#1B1C17] ${
                           row.highlighted
-                            ? "border-[1.5px] border-[#00FFC8] bg-white shadow-[0_0_24px_rgba(0,255,200,0.2)]"
-                            : "border-[#DEEDFF] bg-white shadow-web-mini"
+                            ? "border-[#0668E1] bg-[#0668E11A]"
+                            : "border-[0.5px] border-[#DEEDFF] bg-white"
                         }`}
                       >
                         <div className="flex items-center gap-3">
                           <span
-                            className={`flex size-9 shrink-0 items-center justify-center rounded-sm border text-lg font-extrabold ${
+                            className={`flex size-9 shrink-0 items-center justify-center rounded-sm text-lg font-extrabold ${
                               row.highlighted
-                                ? "border-[#0668E1] bg-[#0668E1] text-white"
-                                : "border-[#B2D0F6] bg-[#EEF6FF] text-[#0668E1]"
+                                ? "bg-[#0668E1] text-white"
+                                : "bg-[#E5F1FF] text-[#0668E1]"
                             }`}
                           >
                             {row.num}
@@ -325,10 +321,10 @@ export default function PricingPage() {
                           </div>
                         </div>
                         <span
-                          className={`rounded-full border px-3 py-1 text-sm font-bold uppercase tracking-wider ${
+                          className={`rounded-full px-3 py-1 text-sm font-bold uppercase tracking-wider ${
                             row.highlighted
-                              ? "border-[#0668E1] bg-[#0668E1] text-white"
-                              : "border-[#B2D0F6] bg-[#EEF6FF] text-[#0668E1]"
+                              ? "bg-[#0668E1] text-white"
+                              : "bg-[#E5F1FF] text-[#0668E1]"
                           }`}
                         >
                           {row.tag}
@@ -337,8 +333,8 @@ export default function PricingPage() {
                     ))}
                   </div>
 
-                  <div className="mt-4 flex items-center gap-2 border-t border-white/25 pt-3.5 text-lg font-medium text-[#DEEDFF]">
-                    <span className="text-[#00FFC8]" aria-hidden="true">
+                  <div className="mt-4 flex items-center gap-2 border-t border-[#DEEDFF] pt-3.5 text-lg font-medium text-[#727272]">
+                    <span className="text-[#0668E1]" aria-hidden="true">
                       ✦
                     </span>
                     <span>
@@ -355,12 +351,12 @@ export default function PricingPage() {
         {/* Section 2: 3 Employer Subscription Plans */}
         <section
           id="plans"
-          className="scroll-mt-24 w-full border-b border-[#DEEDFF] bg-white py-[clamp(40px,6.5vw,84px)]"
+          className="scroll-mt-24 w-full border-b border-[#DEEDFF] bg-white py-[clamp(40px,calc(84/1920*100vw),84px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="px-[clamp(16px,5vw,64px)]">
+            <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
               <Reveal className="mx-auto max-w-[780px] text-center">
-                <span className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   Employer subscription plans
                 </span>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -372,33 +368,19 @@ export default function PricingPage() {
                 </p>
               </Reveal>
 
-              <div className="mt-[clamp(24px,4vw,36px)] grid grid-cols-1 gap-md lg:grid-cols-3">
+              <div className="mt-[clamp(24px,calc(36/1920*100vw),36px)] grid grid-cols-1 gap-md lg:grid-cols-3">
                 {PLANS.map((plan, i) => (
                   <Reveal key={plan.id} delay={i * 0.08} className="h-full">
                     <article
-                      style={
+                      className={`relative flex h-full flex-col overflow-hidden rounded-md border p-[clamp(20px,calc(30/1920*100vw),30px)] ${
                         plan.pro
-                          ? {
-                              background:
-                                "radial-gradient(49% 52.4% at 50% 41.04%, #0074FF 0%, #000689 100%)",
-                            }
-                          : undefined
-                      }
-                      className={`relative flex h-full flex-col overflow-hidden rounded-md border p-[clamp(20px,2.8vw,30px)] ${
-                        plan.pro
-                          ? "border-[#0046C7]/35 text-white shadow-web-medium"
+                          ? "border-[#0668E1] bg-[#0668E1] text-white shadow-web-medium"
                           : "border-[#DEEDFF] bg-white text-[#1B1C17] shadow-web-mini"
                       }`}
                     >
-                      {!plan.pro && (
-                        <span
-                          aria-hidden="true"
-                          className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-[linear-gradient(90deg,#3D94FF_0%,#0668E1_100%)]"
-                        />
-                      )}
                       <span
                         className={`text-sm font-bold uppercase tracking-widest ${
-                          plan.pro ? "text-[#00FFC8]" : "text-[#0668E1]"
+                          plan.pro ? "text-[#E5F1FF]" : "text-[#0668E1]"
                         }`}
                       >
                         {plan.tier}
@@ -451,8 +433,8 @@ export default function PricingPage() {
                             <span
                               className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full ${
                                 plan.pro
-                                  ? "bg-white/15 text-[#00FFC8]"
-                                  : "bg-[#EEF6FF] text-[#0668E1]"
+                                  ? "bg-white/20 text-white"
+                                  : "bg-[#E5F1FF] text-[#0668E1]"
                               }`}
                             >
                               <Check className="size-3.5" aria-hidden="true" />
@@ -501,7 +483,7 @@ export default function PricingPage() {
                                 `${plan.name} Tier — Custom Pricing`
                               )
                             }
-                            className={`inline-flex min-h-btn-h w-full cursor-pointer items-center justify-center gap-2 rounded-md border-[2px] px-5 py-2 text-xl font-bold transition-all ${
+                            className={`inline-flex min-h-btn-h w-full cursor-pointer items-center justify-center gap-2 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border-[2px] px-5 py-2 text-xl font-bold transition-all ${
                               plan.pro
                                 ? "border-white bg-white text-[#0668E1] hover:bg-[#F2F8FF]"
                                 : "border-[#0668E1] bg-white text-[#0668E1] hover:bg-[#EEF6FF]"
@@ -527,7 +509,7 @@ export default function PricingPage() {
                 ))}
               </div>
 
-              <div className="mt-6 flex items-start gap-3.5 rounded-r-md border-l-[3px] border-[#0668E1] bg-[#F2F8FF] p-5 text-xl font-medium leading-relaxed text-[#303030]">
+              <div className="mt-6 flex items-start gap-3.5 rounded-r-md border-l-[2px] border-[#0668E1] bg-[#F2F8FF] p-5 text-xl font-medium leading-relaxed text-[#303030]">
                 <span
                   aria-hidden="true"
                   className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#0668E1] text-lg font-bold text-white"
@@ -551,12 +533,12 @@ export default function PricingPage() {
         {/* Section 3: Capabilities Comparison Table */}
         <section
           id="compare"
-          className="scroll-mt-24 w-full border-b border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(40px,6.5vw,84px)]"
+          className="scroll-mt-24 w-full border-b border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(40px,calc(84/1920*100vw),84px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="px-[clamp(16px,5vw,64px)]">
+            <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
               <Reveal className="max-w-[780px]">
-                <span className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   Capabilities by tier
                 </span>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -632,12 +614,12 @@ export default function PricingPage() {
         {/* Section 4: Easy Predictor & Interactive Window Calculator */}
         <section
           id="predictor"
-          className="scroll-mt-24 w-full border-b border-[#DEEDFF] bg-white py-[clamp(40px,6.5vw,84px)]"
+          className="scroll-mt-24 w-full border-b border-[#DEEDFF] bg-white py-[clamp(40px,calc(84/1920*100vw),84px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="grid grid-cols-1 items-center gap-lg px-[clamp(16px,5vw,64px)] lg:grid-cols-[1.05fr_0.95fr]">
+            <div className="grid grid-cols-1 items-center gap-lg px-[clamp(16px,calc(64/1920*100vw),64px)] lg:grid-cols-[1.05fr_0.95fr]">
               <Reveal>
-                <span className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   Easy Predictor · All Employer Tiers
                 </span>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -673,11 +655,7 @@ export default function PricingPage() {
               </Reveal>
 
               <Reveal delay={0.1}>
-                <div className="relative overflow-hidden rounded-md border border-[#B2D0F6] bg-[#F2F8FF] p-[clamp(20px,3vw,30px)] shadow-web-medium">
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-[linear-gradient(90deg,#3D94FF_0%,#0668E1_50%,#004BA6_100%)]"
-                  />
+                <div className="relative overflow-hidden rounded-md border border-[#B2D0F6] bg-[#F2F8FF] p-[clamp(20px,calc(30/1920*100vw),30px)] shadow-web-medium">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DEEDFF] pb-3">
                     <b className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
                       Explore an intervention window
@@ -758,12 +736,12 @@ export default function PricingPage() {
         {/* Section 5: Who Pays for Connect EC */}
         <section
           id="access"
-          className="scroll-mt-24 w-full border-b border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(40px,6.5vw,84px)]"
+          className="scroll-mt-24 w-full border-b border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(40px,calc(84/1920*100vw),84px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="px-[clamp(16px,5vw,64px)]">
+            <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
               <Reveal className="mx-auto max-w-[780px] text-center">
-                <span className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   Who pays for Connect EC?
                 </span>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -775,14 +753,10 @@ export default function PricingPage() {
                 </p>
               </Reveal>
 
-              <div className="mt-[clamp(22px,3.5vw,32px)] grid grid-cols-1 gap-md lg:grid-cols-3">
+              <div className="mt-[clamp(22px,calc(32/1920*100vw),32px)] grid grid-cols-1 gap-md lg:grid-cols-3">
                 {AUDIENCES.map((aud, i) => (
                   <Reveal key={aud.role} delay={i * 0.08} className="h-full">
-                    <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(20px,2.8vw,28px)] shadow-web-mini">
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-[linear-gradient(90deg,#3D94FF_0%,#0668E1_50%,#004BA6_100%)]"
-                      />
+                    <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(20px,calc(28/1920*100vw),28px)] shadow-web-mini">
                       <div className="flex size-11 items-center justify-center rounded-sm border border-[#B2D0F6] bg-[#EEF6FF] text-[#0668E1]">
                         {aud.icon === "employer" && (
                           <Building2 className="size-5" aria-hidden="true" />
@@ -814,12 +788,12 @@ export default function PricingPage() {
         {/* Section 6: Pricing FAQ */}
         <section
           id="faq"
-          className="scroll-mt-24 w-full bg-white py-[clamp(40px,6.5vw,84px)]"
+          className="scroll-mt-24 w-full bg-white py-[clamp(40px,calc(84/1920*100vw),84px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="mx-auto max-w-[920px] px-[clamp(16px,5vw,64px)]">
+            <div className="mx-auto max-w-[920px] px-[clamp(16px,calc(64/1920*100vw),64px)]">
               <Reveal className="text-center">
-                <span className="mb-md inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-md py-1 text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   Pricing questions
                 </span>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -878,9 +852,9 @@ export default function PricingPage() {
         </section>
 
         {/* Section 7: Closing CTA Banner (Home Primary Blue Gradient) */}
-        <section className="w-full border-t border-white/20 bg-[linear-gradient(190.87deg,#0075FF_15.37%,#004BA6_84.69%)] py-[clamp(44px,6.5vw,84px)] text-center text-white">
+        <section className="w-full border-t border-white/20 bg-[#0668E1] py-[clamp(44px,calc(84/1920*100vw),84px)] text-center text-white">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <Reveal className="mx-auto max-w-[820px] px-[clamp(16px,5vw,64px)]">
+            <Reveal className="mx-auto max-w-[820px] px-[clamp(16px,calc(64/1920*100vw),64px)]">
               <span className="mb-md inline-block rounded-full border border-white/30 bg-white/15 px-md py-1 text-xl font-bold uppercase tracking-widest text-white">
                 Connect EC® · The Hiring Alignment System™
               </span>
@@ -911,7 +885,7 @@ export default function PricingPage() {
                       "Discuss Your Hiring Alignment Requirements"
                     )
                   }
-                  className="inline-flex min-h-btn-h w-full cursor-pointer items-center justify-center gap-2 rounded-md border-[2px] border-white bg-transparent px-[clamp(14px,3vw,28px)] py-2 text-xl font-bold text-white transition-colors hover:bg-white/15 sm:w-fit"
+                  className="inline-flex min-h-btn-h w-full cursor-pointer items-center justify-center gap-2 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border-[2px] border-white bg-transparent px-[clamp(14px,calc(28/1920*100vw),28px)] py-2 text-xl font-bold text-white transition-colors hover:bg-white/15 sm:w-fit"
                 >
                   <span>Discuss Your Requirements</span>
                   <ArrowRight

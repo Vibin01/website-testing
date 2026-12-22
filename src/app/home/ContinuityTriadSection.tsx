@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Reveal } from "./MotionReveal";
+import { Reveal } from "@/app/home/MotionReveal";
 
 const SMOOTH_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -29,7 +29,7 @@ const ACTOR_PALETTE: Record<ActorId, ActorPalette> = {
     border: "#8BB9F4",
     ring: "ring-[#004BA6]/25",
     activeSurface:
-      "border-[#004BA6] bg-[linear-gradient(203.87deg,#0668E1_15.37%,#003A85_84.69%)] text-white",
+      "border border-[#0668E1] bg-[linear-gradient(180deg,#0074FF_0%,#000689_100%)] text-white",
     activeShadow:
       "shadow-[0_0_16px_rgba(0,75,166,0.34),0_10px_28px_rgba(0,58,133,0.3)]",
     activeSubtext: "text-[#DEEDFF]",
@@ -42,7 +42,7 @@ const ACTOR_PALETTE: Record<ActorId, ActorPalette> = {
     border: "#B2D0F6",
     ring: "ring-[#0075FF]/25",
     activeSurface:
-      "border-[#0668E1] bg-[linear-gradient(203.87deg,#0075FF_15.37%,#0056C4_84.69%)] text-white",
+      "border border-[#0668E1] bg-[linear-gradient(180deg,#0074FF_0%,#000689_100%)] text-white",
     activeShadow:
       "shadow-[0_0_16px_rgba(0,117,255,0.32),0_10px_28px_rgba(6,104,225,0.28)]",
     activeSubtext: "text-[#DEEDFF]",
@@ -55,7 +55,7 @@ const ACTOR_PALETTE: Record<ActorId, ActorPalette> = {
     border: "#C9E0FC",
     ring: "ring-[#3D94FF]/25",
     activeSurface:
-      "border-[#3D94FF] bg-[linear-gradient(203.87deg,#5AA7FF_15.37%,#0668E1_84.69%)] text-white",
+      "border border-[#0668E1] bg-[linear-gradient(180deg,#0074FF_0%,#000689_100%)] text-white",
     activeShadow:
       "shadow-[0_0_16px_rgba(61,148,255,0.32),0_10px_28px_rgba(6,104,225,0.26)]",
     activeSubtext: "text-[#EEF6FF]",
@@ -79,14 +79,13 @@ const MODE_PALETTE: Record<
 > = {
   within: {
     accentHex: "#3D94FF",
-    accentBar: "bg-[#3D94FF]",
+    accentBar: "bg-[#0668E1]",
     activeCard:
-      "border-[#3D94FF] bg-[linear-gradient(135deg,#FFFFFF_0%,#F2F8FF_100%)] shadow-web-medium",
+      "border-[#DEEDFF] bg-[linear-gradient(135deg,#FFFFFF_0%,#EEF6FF_100%)] shadow-web-medium",
     badgeActive: "bg-[#2585FF] text-white",
     badgeIdle: "bg-[#F2F8FF] text-[#0668E1]",
     subheadText: "text-[#0668E1]",
-    tabActive:
-      "bg-[linear-gradient(203.87deg,#5AA7FF_15.37%,#0668E1_84.69%)] text-white shadow-web-mini",
+    tabActive: "bg-[#0668E1] text-white shadow-web-mini",
     progressBar: "bg-[linear-gradient(90deg,#5AA7FF_0%,#2585FF_100%)]",
     stepNum: "text-[#0668E1]",
   },
@@ -94,25 +93,23 @@ const MODE_PALETTE: Record<
     accentHex: "#0668E1",
     accentBar: "bg-[#0668E1]",
     activeCard:
-      "border-[#0668E1] bg-[linear-gradient(135deg,#FFFFFF_0%,#EEF6FF_100%)] shadow-web-medium",
+      "border-[#DEEDFF] bg-[linear-gradient(135deg,#FFFFFF_0%,#EEF6FF_100%)] shadow-web-medium",
     badgeActive: "bg-[#0668E1] text-white",
     badgeIdle: "bg-[#EEF6FF] text-[#0668E1]",
     subheadText: "text-[#0668E1]",
-    tabActive:
-      "bg-[linear-gradient(203.87deg,#0075FF_15.37%,#0056C4_84.69%)] text-white shadow-web-mini",
+    tabActive: "bg-[#0668E1] text-white shadow-web-mini",
     progressBar: "bg-[linear-gradient(90deg,#0075FF_0%,#0668E1_100%)]",
     stepNum: "text-[#0668E1]",
   },
   intelligence: {
     accentHex: "#004BA6",
-    accentBar: "bg-[#004BA6]",
+    accentBar: "bg-[#0668E1]",
     activeCard:
-      "border-[#004BA6] bg-[linear-gradient(135deg,#FFFFFF_0%,#E6F0FD_100%)] shadow-web-medium",
+      "border-[#DEEDFF] bg-[linear-gradient(135deg,#FFFFFF_0%,#EEF6FF_100%)] shadow-web-medium",
     badgeActive: "bg-[#004BA6] text-white",
     badgeIdle: "bg-[#E6F0FD] text-[#004BA6]",
     subheadText: "text-[#004BA6]",
-    tabActive:
-      "bg-[linear-gradient(203.87deg,#0668E1_15.37%,#003A85_84.69%)] text-white shadow-web-mini",
+    tabActive: "bg-[#0668E1] text-white shadow-web-mini",
     progressBar: "bg-[linear-gradient(90deg,#0668E1_0%,#004BA6_100%)]",
     stepNum: "text-[#004BA6]",
   },
@@ -368,32 +365,24 @@ function ActorChipIcon({ actor }: { actor: ActorId }) {
   );
 }
 
-const HUB_HINTS = [
-  "Select Employer, Recruiter, or Candidate in the triangle to inspect internal coherence.",
-  "Click Employer, Recruiter, or Candidate in the triangle to switch scenarios.",
-  ACROSS_CONFIG.hint,
-];
-
-const ALL_INSPECTOR_STATES = [
-  ...(Object.values(ACTORS) as ActorConfig[]).map((a) => ({
-    title: `${a.name} Focus`,
-    summary: a.summary,
-    steps: a.withinSteps,
-  })),
-  ...Object.values(INTELLIGENCE_EXAMPLES),
-  {
-    title: ACROSS_CONFIG.focusTitle,
-    summary: ACROSS_CONFIG.focusSub,
-    steps: ACROSS_CONFIG.steps,
-  },
-];
-
-const ALL_STEP_ITEMS = ALL_INSPECTOR_STATES.flatMap((s) => s.steps);
-
 export default function ContinuityTriadSection() {
   const [currentMode, setCurrentMode] = useState<LensMode>("within");
   const [currentActor, setCurrentActor] = useState<ActorId>("employer");
   const [currentStep, setCurrentStep] = useState<number>(0);
+
+  const stepsLength =
+    currentMode === "within"
+      ? ACTORS[currentActor].withinSteps.length
+      : currentMode === "intelligence"
+        ? INTELLIGENCE_EXAMPLES[currentActor].steps.length
+        : ACROSS_CONFIG.steps.length;
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setCurrentStep((prev) => (prev + 1) % stepsLength);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [currentMode, currentActor, currentStep, stepsLength]);
 
   const handleSelectMode = (mode: LensMode) => {
     setCurrentMode(mode);
@@ -401,16 +390,10 @@ export default function ContinuityTriadSection() {
   };
 
   const handleSelectActor = (actor: ActorId) => {
+    setCurrentActor(actor);
     if (currentMode !== "within" && currentMode !== "intelligence") {
       setCurrentMode("within");
-      setCurrentActor(actor);
-      setCurrentStep(0);
-      return;
     }
-    if (actor === currentActor) {
-      return;
-    }
-    setCurrentActor(actor);
     setCurrentStep(0);
   };
 
@@ -460,36 +443,35 @@ export default function ContinuityTriadSection() {
     <section
       id="continuity-triad-section"
       aria-labelledby="continuity-triad-title"
-      className="w-full overflow-x-clip bg-[#F2F8FF] py-[18px] sm:py-[20px] min-[1400px]:py-[clamp(36px,6vw,76px)]"
+      className="w-full overflow-x-clip bg-[#F2F8FF] py-[clamp(36px,6vw,76px)]"
     >
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
         <div className="px-[clamp(16px,5vw,64px)]">
           {/* Centered Section Header */}
-          <Reveal className="mx-auto mb-3 max-w-[1220px] text-center min-[1400px]:mb-[clamp(24px,4vw,40px)]">
-            <span className="mb-1.5 inline-block rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-3 py-0.5 text-[11px] font-bold uppercase tracking-widest text-[#0668E1] min-[1400px]:mb-md min-[1400px]:px-md min-[1400px]:py-1 min-[1400px]:text-xl">
+          <Reveal className="mx-auto mb-[clamp(24px,4vw,44px)] max-w-[1200px] text-center">
+            <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-xs text-xl font-bold uppercase tracking-widest text-[#0668E1]">
               HOW ALIGNMENT PRESERVES CONTINUITY
             </span>
             <h2
               id="continuity-triad-title"
-              className="text-[22px] font-extrabold leading-tight tracking-tight text-[#1B1C17] sm:text-[26px] min-[1400px]:text-h2"
+              className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]"
             >
-              Begins Within. Continues Across. Actively Sustained.
+              Begins Within. Continues Across.
+              <span className="text-primary block"> Actively Sustained</span>
             </h2>
-            <p className="mx-auto mt-1.5 max-w-[740px] text-[13.5px] font-medium leading-snug text-[#1B1C17] min-[1400px]:mt-3 min-[1400px]:text-base min-[1400px]:leading-relaxed">
-              Alignment is the structural condition that enables behavioural
-              continuity to remain coherent through change.
-            </p>
+            <p className="text-h6 font-medium mt-sm">Alignment is the structural condition that enables behavioural continuity to remain coherent through change.</p>
           </Reveal>
 
-          {/* Two-Column HTML Section 2 Layout */}
-          <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-[40fr_60fr] min-[1400px]:gap-lg">
-            {/* Left Column: 3 Static Pillar Cards (Click selects mode, no animation) */}
-            <div className="min-w-0">
+          <div className="grid grid-cols-1 items-start gap-[clamp(20px,3vw,32px)] lg:grid-cols-[0.85fr_1.15fr]">
+            {/* Left Column: Alignment Definition + 3 Interactive Pillar Cards */}
+            <Reveal delay={0.06} className="order-2 min-w-0 lg:order-1">
               <div
                 role="tablist"
                 aria-label="Alignment Pillars"
-                className="flex w-full min-w-0 flex-col gap-3 min-[1400px]:gap-md"
+                className="flex min-w-0 flex-col gap-md"
               >
+
+
                 {/* 3 Interactive Pillar Cards */}
                 {PILLAR_CARDS.map((card) => {
                   const isActive = currentMode === card.mode;
@@ -502,49 +484,48 @@ export default function ContinuityTriadSection() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => handleSelectMode(card.mode)}
-                      className={`relative flex w-full cursor-pointer flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-3 text-left min-[1400px]:p-md ${isActive ? "shadow-web-medium" : "shadow-web-mini"
+                      className={`relative flex w-full cursor-pointer flex-col overflow-hidden rounded-md border p-[clamp(16px,2.2vw,24px)] text-left transition-all duration-200 ${isActive
+                        ? modeStyle.activeCard
+                        : "border-[#DEEDFF] bg-white shadow-web-mini hover:-translate-y-0.5 hover:border-[#B2D0F6] hover:shadow-web-small"
                         }`}
                     >
                       <span
                         aria-hidden="true"
-                        className={`absolute inset-y-0 left-0 w-[4px] ${isActive ? modeStyle.accentBar : "bg-transparent"
+                        className={`absolute inset-y-0 left-0 w-[4px] transition-colors duration-200 ${isActive ? modeStyle.accentBar : "bg-transparent"
                           }`}
                       />
-                      <h3 className="mb-1 text-[16px] font-bold tracking-tight text-[#0668E1] min-[1400px]:mb-1.5 min-[1400px]:text-h5">
+                      <h3 className="mb-1 text-h5 font-bold tracking-tight text-[#0668E1]">
                         {card.title}
                       </h3>
-                      <p className="mb-1 text-[13.5px] font-bold text-[#1B1C17] min-[1400px]:mb-2 min-[1400px]:text-base">
+                      <p className="mb-1.5 text-base font-bold text-[#2C2C2C]">
                         {card.subhead}
                       </p>
-                      <p className="text-[12.5px] font-medium leading-snug text-[#525252] min-[1400px]:text-xl min-[1400px]:leading-relaxed">
+                      <p className="text-xl font-medium leading-relaxed text-[#525252]">
                         {card.copy}
                       </p>
                     </button>
                   );
                 })}
               </div>
-            </div>
+            </Reveal>
 
-            {/* Right Column: Dark Cobalt + #00FFC8 Glow Interactive Triad Panel */}
-            <Reveal delay={0.14} className="min-w-0">
+            {/* Right Column: Interactive Triangle Alignment Lens (Project Theme Colors) */}
+            <Reveal delay={0.14} className="order-1 min-w-0 lg:order-2">
               <div
                 aria-live="polite"
-                className="relative w-full min-w-0 overflow-hidden rounded-md border border-[#0046C7]/45 p-3 text-white shadow-web-medium min-[1400px]:p-md"
-                style={{
-                  background:
-                    "radial-gradient(49% 52.4% at 50% 41.04%, #0074FF 0%, #000689 100%)",
-                }}
+                className="relative min-w-0 overflow-hidden rounded-lg border border-[#B2D0F6] bg-white text-[#1B1C17] shadow-web-medium p-md"
               >
                 <div className="relative z-10">
-                  {/* White Segmented Mode Toggle Bar */}
-                  <div className="mb-1.5 min-[1400px]:mb-xs">
+                  {/* Segmented Mode Toggle */}
+                  <div className="mb-2 flex justify-center">
                     <div
                       role="tablist"
                       aria-label="Triangle Lens Mode"
-                      className="grid w-full grid-cols-1 gap-1 rounded-md bg-white p-1 shadow-web-mini sm:grid-cols-3 min-[1400px]:gap-xs min-[1400px]:p-xs"
+                      className="inline-flex flex-wrap justify-center gap-1 rounded-sm border border-[#DEEDFF] bg-[#F9F9F9] p-1"
                     >
                       {PILLAR_CARDS.map((card) => {
                         const isActive = currentMode === card.mode;
+                        const modeStyle = MODE_PALETTE[card.mode];
                         return (
                           <button
                             key={card.mode}
@@ -552,9 +533,9 @@ export default function ContinuityTriadSection() {
                             role="tab"
                             aria-selected={isActive}
                             onClick={() => handleSelectMode(card.mode)}
-                            className={`cursor-pointer rounded-sm px-2 py-1 text-center text-[12px] font-bold transition-all duration-200 min-[1400px]:px-sm min-[1400px]:py-xs min-[1400px]:text-lg min-[1600px]:text-xl ${isActive
-                              ? "bg-[#0668E1] text-white shadow-xs"
-                              : "bg-transparent text-[#1B1C17] hover:bg-[#F2F8FF] hover:text-[#0668E1]"
+                            className={`cursor-pointer rounded-xs px-2.5 py-1 text-sm font-bold transition-all duration-200 sm:px-[clamp(10px,1.5vw,16px)] sm:py-1.5 sm:text-xl ${isActive
+                              ? modeStyle.tabActive
+                              : "text-[#525252] hover:text-[#0668E1]"
                               }`}
                           >
                             {card.title}
@@ -565,366 +546,251 @@ export default function ContinuityTriadSection() {
                   </div>
 
                   {/* Live Drift Signal Pill (Intelligence Mode) */}
-                  <div className="flex min-h-[18px] justify-center min-[1400px]:min-h-[24px]">
+                  <div className="mb-1 flex min-h-[26px] justify-center">
                     <div
-                      className={`inline-flex items-center gap-1.5 rounded-full border border-[#00FFC8]/65 bg-[#00165A]/80 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#00FFC8] transition-all duration-300 min-[1400px]:gap-2 min-[1400px]:px-3 min-[1400px]:text-sm ${currentMode === "intelligence"
+                      className={`inline-flex items-center gap-2 rounded-full bg-[#EEF6FF] px-3 py-1 text-sm font-bold uppercase tracking-wider text-[#0668E1] transition-all duration-300 sm:text-lg ${currentMode === "intelligence"
                         ? "translate-y-0 opacity-100"
                         : "pointer-events-none -translate-y-1 opacity-0"
                         }`}
                     >
-                      <span
-                        aria-hidden="true"
-                        className="size-1.5 rounded-full bg-[#00FFC8] animate-pulse min-[1400px]:size-2"
-                      />
+
                       <span>Drift Signal Monitoring · Active Adaptation</span>
                     </div>
                   </div>
 
-                  {/* SVG + Rectangular Actor Vertices Triangle Canvas */}
-                  <div className="relative mx-auto my-1 aspect-[600/470] w-full max-w-[420px] sm:aspect-[600/420] min-[1400px]:my-xs min-[1400px]:max-w-[560px]">
+                  {/* SVG + Actor Vertices Triangle Canvas */}
+                  <div className="relative mx-auto my-[clamp(4px,calc(10/1920*100vw),10px)] aspect-[600/470] w-full max-w-[560px] sm:aspect-[600/420]">
                     <svg
                       viewBox="0 0 600 420"
                       aria-hidden="true"
                       className="absolute inset-0 size-full overflow-visible"
                     >
-                      {/* Outer Triangle: 3px dashed #00FFC8 when Across/Intelligence, 1px #0072FF in Within */}
+                      <defs>
+                        <linearGradient
+                          id="triadBaseGrad"
+                          x1="0%"
+                          y1="0%"
+                          x2="0%"
+                          y2="100%"
+                        >
+                          <stop offset="0%" stopColor="#0074FF" />
+                          <stop offset="100%" stopColor="#000689" />
+                        </linearGradient>
+                      </defs>
+
+                      {/* Outer Triad Connecting Employer, Recruiter, Candidate */}
                       <path
                         d="M300 62 L102 352 L498 352 Z"
                         fill="none"
-                        stroke={showFlowEdges ? "#00FFC8" : "#0072FF"}
-                        strokeWidth={showFlowEdges ? 3 : 1}
-                        opacity={showFlowEdges ? 0.96 : 0.75}
+                        stroke={
+                          currentMode === "within"
+                            ? "#DEEDFF"
+                            : "url(#triadBaseGrad)"
+                        }
+                        strokeWidth={3}
+                        opacity={1}
                         strokeDasharray={showFlowEdges ? "10 8" : undefined}
                         className={`transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${showFlowEdges ? "animate-triad-flow" : ""
                           }`}
                       />
 
-                      {/* Inside Spokes: 1px #0072FF idle, 3px #01FFC8 dashed on active Within actor, 2px #0072FF dashed on active Intelligence actor */}
+                      {/* Spokes */}
                       {(Object.values(ACTORS) as ActorConfig[]).map((actor) => {
                         const isSelected = actor.id === currentActor;
-                        const isActiveWithinSpoke =
-                          currentMode === "within" && isSelected;
-                        const isActiveSpoke =
-                          isActiveWithinSpoke ||
-                          (currentMode === "intelligence" && isSelected);
+                        const isSpokeActive =
+                          currentMode === "within"
+                            ? isSelected
+                            : currentMode === "intelligence"
+                              ? isSelected
+                              : false;
 
                         return (
                           <line
                             key={actor.id}
-                            x1={300}
-                            y1={240}
-                            x2={actor.spokeX1}
-                            y2={actor.spokeY1}
-                            stroke={isActiveWithinSpoke ? "#01FFC8" : "#0072FF"}
-                            strokeWidth={
-                              isActiveWithinSpoke ? 3 : isActiveSpoke ? 2 : 1
-                            }
-                            strokeDasharray={
-                              isActiveSpoke ? "6 6" : undefined
-                            }
-                            opacity={
-                              isActiveSpoke
-                                ? 1
-                                : currentMode === "within" ||
-                                  currentMode === "intelligence"
-                                  ? 0.55
-                                  : 0.75
-                            }
-                            className={`transition-all duration-500 ease-out ${isActiveSpoke ? "animate-triad-flow" : ""
-                              }`}
+                            x1={actor.spokeX1}
+                            y1={actor.spokeY1}
+                            x2={300}
+                            y2={240}
+                            stroke={isSpokeActive ? "#0668E1" : "#B2D0F6"}
+                            strokeWidth={2}
+                            strokeDasharray="4 5"
+                            opacity={1}
+                            className="transition-colors duration-300 ease-out"
                           />
                         );
                       })}
                     </svg>
 
-                    {/* Interactive Rectangular Actor Nodes */}
+                    {/* Interactive Actor Vertices */}
                     {(Object.values(ACTORS) as ActorConfig[]).map((actor) => {
                       const isSelected = actor.id === currentActor;
+                      const palette = ACTOR_PALETTE[actor.id];
                       const isHighlighted =
                         (currentMode === "within" ||
                           currentMode === "intelligence") &&
                         isSelected;
-                      const isIntelligenceIdle =
-                        currentMode === "intelligence" && !isSelected;
                       const isAcross = currentMode === "across";
+                      const isBrandActive = isHighlighted || isAcross;
+                      const showOuterActive =
+                        (currentMode === "within" ||
+                          currentMode === "intelligence") &&
+                        isSelected;
 
                       return (
                         <div
                           key={actor.id}
-                          className={`absolute z-20 -translate-x-1/2 -translate-y-1/2 ${actor.vertexPosition}`}
+                          className={`absolute z-20 -translate-x-1/2 -translate-y-1/2 p-[8px] ${actor.vertexPosition}`}
                         >
-                          <div
-                            className="relative rounded-md p-1.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] min-[1400px]:p-2"
-
+                          <svg
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 size-full overflow-visible"
                           >
-                            {(isHighlighted || isIntelligenceIdle) && (
-                              <svg
-                                aria-hidden="true"
-                                className="pointer-events-none absolute inset-0 size-full overflow-visible"
-                              >
-                                <rect
-                                  x={0}
-                                  y={0}
-                                  width="100%"
-                                  height="100%"
-                                  rx={10}
-                                  ry={10}
-                                  fill="none"
-                                  stroke={isHighlighted ? "#00FFC8" : "#0072FF"}
-                                  strokeWidth={1.5}
-                                  strokeDasharray="6 6"
-                                  className={
-                                    isHighlighted
-                                      ? "animate-triad-flow"
-                                      : undefined
-                                  }
-                                  style={{
-                                    rx: "var(--radius-md)",
-                                    ry: "var(--radius-md)",
-                                  }}
-                                />
-                              </svg>
-                            )}
-                            <button
-                              type="button"
-                              aria-pressed={isSelected}
-                              onClick={() => handleSelectActor(actor.id)}
-                              className={`flex w-[clamp(74px,23vw,98px)] cursor-pointer items-center gap-1 rounded-sm border px-1.5 py-1 text-left text-[#1B1C17] shadow-web-mini sm:w-[154px] sm:gap-1.5 sm:px-2 sm:py-1 min-[1400px]:w-[clamp(158px,13.5vw,184px)] min-[1400px]:gap-2 min-[1400px]:px-2.5 min-[1400px]:py-1.5 ${isIntelligenceIdle
-                                ? "border-[#FFFFFF33] bg-[#FFFFFFCC] backdrop-blur-[4px]"
-                                : "border-[#00FFC8] bg-white"
-                                }`}
+                            <rect
+                              x={1}
+                              y={1}
+                              rx={12}
+                              ry={12}
+                              fill="none"
+                              stroke={showOuterActive ? "#0668E1" : "#B2D0F6"}
+                              strokeWidth={showOuterActive ? 2 : 1.5}
+                              strokeDasharray="10 8"
                               style={{
-                                boxShadow: isHighlighted
-                                  ? "0px 0px 100px 10px #00FFC899"
-                                  : isAcross
-                                    ? "0px 0px 40px 5px #00FFC866"
-                                    : undefined,
+                                width: "calc(100% - 2px)",
+                                height: "calc(100% - 2px)",
                               }}
+                              className={`transition-colors duration-300 ${showOuterActive ? "animate-triad-flow" : ""
+                                }`}
+                            />
+                          </svg>
+                          <button
+                            type="button"
+                            aria-pressed={isSelected}
+                            onClick={() => handleSelectActor(actor.id)}
+                            className={`relative z-10 flex w-[clamp(80px,24.5vw,106px)] cursor-pointer items-center gap-1 rounded-sm border px-1.5 py-1 text-left transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-[clamp(172px,14.8vw,206px)] sm:gap-2 sm:px-3 sm:py-2 ${isBrandActive
+                              ? palette.activeSurface
+                              : "border-[#DEEDFF] bg-white text-[#1B1C17] shadow-web-mini"
+                              }`}
+                          >
+                            <span
+                              className={`flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-sm border transition-colors sm:size-9 ${isBrandActive
+                                ? "border-white/80 bg-white"
+                                : "border-[#DEEDFF] bg-[#F2F8FF]"
+                                }`}
                             >
-                              <span className="flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] sm:size-7 min-[1400px]:size-9">
-                                <ActorChipIcon actor={actor.id} />
-                              </span>
-                              <span className="min-w-0">
-                                <strong className="block truncate text-xs font-bold leading-tight text-[#0668E1] sm:text-[12px] min-[1400px]:text-base">
-                                  {actor.name}
-                                </strong>
-                                <small className="hidden truncate font-medium text-[#525252] sm:block sm:text-[9px] min-[1400px]:whitespace-nowrap min-[1400px]:text-sm">
-                                  {actor.subtitle}
-                                </small>
-                              </span>
-                            </button>
-                          </div>
+                              <ActorChipIcon actor={actor.id} />
+                            </span>
+                            <span className="min-w-0">
+                              <strong
+                                className={`block truncate text-xs font-bold leading-tight sm:text-base ${isBrandActive ? "text-white" : "text-[#1B1C17]"
+                                  }`}
+                              >
+                                {actor.name}
+                              </strong>
+                              <small
+                                className={`hidden whitespace-nowrap text-lg font-medium sm:block ${isBrandActive
+                                  ? palette.activeSubtext
+                                  : "text-[#525252]"
+                                  }`}
+                              >
+                                {actor.subtitle}
+                              </small>
+                            </span>
+                          </button>
                         </div>
                       );
                     })}
 
-                    {/* Pure White Center Circle with #00FFC866 Cyan Glow */}
+                    {/* Center Hub */}
                     <div
-                      className="absolute left-1/2 top-[57%] z-10 flex size-[clamp(72px,18vw,96px)] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border-2 border-white bg-white p-1.5 text-center transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:size-[100px] sm:p-2 min-[1400px]:size-[clamp(108px,14vw,148px)] min-[1400px]:p-3"
-                      style={{
-                        boxShadow:
-                          currentMode === "within"
-                            ? "0px 0px 40px 20px #00FFC866"
-                            : "0px 0px 40px 5px #00FFC866",
-                      }}
+                      className={`absolute left-1/2 top-[57%] z-10 size-[clamp(64px,17vw,84px)] -translate-x-1/2 -translate-y-1/2 rounded-full p-[1px] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:size-[clamp(96px,13.5vw,144px)] ${currentMode === "within"
+                        ? "bg-[linear-gradient(180deg,#006AE9_0%,#AAD1FA_100%)] shadow-[0px_0px_30px_5px_#0668E11A]"
+                        : currentMode === "across"
+                          ? "bg-[#B2D0F6] shadow-none"
+                          : "bg-[linear-gradient(62.69deg,#006AE9_12.52%,#A5CDF9_86.66%)] shadow-[0px_0px_30px_5px_#0668E11A]"
+                        }`}
                     >
-                      <AnimatePresence mode="wait">
-                        <motion.div
-                          key={currentMode}
-                          initial={{ opacity: 0, y: 4 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -4 }}
-                          transition={{ duration: 0.22, ease: SMOOTH_EASE }}
-                          className="flex flex-col items-center"
-                        >
-                          <span className="text-4xs font-bold uppercase tracking-wider text-[#1B1C17] sm:text-[9.5px] min-[1400px]:text-sm">
-                            {hubMeta.top}
-                          </span>
-                          <strong className="mt-0.5 text-sm font-extrabold leading-tight text-[#0668E1] sm:text-[13.5px] min-[1400px]:text-h6">
-                            {hubMeta.main}
-                          </strong>
-                          <em className="mt-0.5 text-5xs font-medium not-italic leading-tight text-[#525252] sm:text-[9px] min-[1400px]:text-xs">
-                            {hubMeta.sub}
-                          </em>
-                        </motion.div>
-                      </AnimatePresence>
-                    </div>
-                  </div>
-
-                  {/* Crisp White Inspector Card Directly Below Triangle */}
-                  <div className="rounded-md border border-[#DEEDFF] bg-white p-2.5 text-[#1B1C17] shadow-web-medium min-[1400px]:p-md">
-                    <div className="grid">
-                      {/* Invisible full-height sizer so switching actors/modes keeps card height locked */}
-                      <div
-                        aria-hidden="true"
-                        className="pointer-events-none invisible col-start-1 row-start-1 select-none"
-                      >
-                        <div className="mb-1.5 grid border-b border-transparent pb-1 min-[1400px]:mb-sm min-[1400px]:pb-xs">
-                          {ALL_INSPECTOR_STATES.map((state) => (
-                            <div
-                              key={`sizer-${state.title}-${state.summary}`}
-                              className="col-start-1 row-start-1 flex flex-col items-start justify-between gap-1 sm:flex-row sm:items-center min-[1400px]:gap-xs"
-                            >
-                              <div className="inline-flex items-center gap-xs text-[12px] font-extrabold uppercase tracking-wider sm:text-[12.5px] min-[1400px]:text-xl">
-                                <span>{state.title}</span>
-                              </div>
-                              <span className="text-[11.5px] font-medium sm:text-right sm:text-[12px] min-[1400px]:text-lg min-[1600px]:text-xl">
-                                {state.summary}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-
-                        <div className="mb-1.5 grid grid-cols-1 gap-1.5 sm:grid-cols-3 min-[1400px]:mb-sm min-[1400px]:gap-xs">
-                          {[0, 1, 2].map((index) => (
-                            <div
-                              key={`sizer-step-${index}`}
-                              className="rounded-sm border border-transparent px-2 py-1 min-[1400px]:px-sm min-[1400px]:py-xs"
-                            >
-                              <div className="mb-0.5 text-[11.5px] font-bold min-[1400px]:text-lg">
-                                <span>{index + 1}</span>
-                              </div>
-                              <span className="grid">
-                                {ALL_INSPECTOR_STATES.map((state) => (
-                                  <strong
-                                    key={`sizer-${state.title}-step-${index}`}
-                                    className="col-start-1 row-start-1 block text-[12px] font-bold leading-snug min-[1400px]:text-lg min-[1600px]:text-xl"
-                                  >
-                                    {state.steps[index]?.title}
-                                  </strong>
-                                ))}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-
-                        <div className="grid">
-                          {ALL_STEP_ITEMS.map((item, idx) => (
-                            <div
-                              key={`sizer-${item.title}-${idx}`}
-                              className="col-start-1 row-start-1 text-[12px] leading-snug min-[1400px]:text-lg min-[1400px]:leading-relaxed min-[1600px]:text-xl"
-                            >
-                              <strong>{item.title}:</strong> {item.question}
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Animated Inspector Content (hides & shows on actor/mode switch) */}
-                      <AnimatePresence mode="wait" initial={false}>
-                        <motion.div
-                          key={
-                            currentMode === "across"
-                              ? "across"
-                              : `${currentMode}-${currentActor}`
-                          }
-                          initial={{ opacity: 0, y: 6 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          exit={{ opacity: 0, y: -6 }}
-                          transition={{ duration: 0.2, ease: SMOOTH_EASE }}
-                          className="col-start-1 row-start-1"
-                        >
-                          <div className="mb-1.5 flex flex-col items-start justify-between gap-1 border-b border-[#DEEDFF] pb-1 sm:flex-row sm:items-center min-[1400px]:mb-sm min-[1400px]:gap-xs min-[1400px]:pb-xs">
-                            <div className="inline-flex items-center gap-xs text-[12px] font-extrabold uppercase tracking-wider text-[#0668E1] sm:text-[12.5px] min-[1400px]:text-xl">
-                              <span>{inspector.title}</span>
-                            </div>
-                            <span className="text-[11.5px] font-medium text-[#525252] sm:text-right sm:text-[12px] min-[1400px]:text-lg min-[1600px]:text-xl">
-                              {inspector.summary}
-                            </span>
-                          </div>
-
-                          <div
-                            role="group"
-                            aria-label="Alignment progression steps"
-                            className="mb-1.5 grid grid-cols-1 gap-1.5 sm:grid-cols-3 min-[1400px]:mb-sm min-[1400px]:gap-xs"
+                      <div className="flex size-full flex-col items-center justify-center rounded-full bg-[#FFFFFF] p-1 text-center sm:p-3">
+                        <AnimatePresence mode="wait">
+                          <motion.div
+                            key={currentMode}
+                            initial={{ opacity: 0, y: 4 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -4 }}
+                            transition={{ duration: 0.22, ease: SMOOTH_EASE }}
+                            className="flex flex-col items-center"
                           >
-                            {inspector.steps.map((step, index) => {
-                              const isActiveStep = currentStep === index;
-                              return (
-                                <button
-                                  key={step.title}
-                                  type="button"
-                                  aria-pressed={isActiveStep}
-                                  onClick={() => setCurrentStep(index)}
-                                  className={`relative cursor-pointer overflow-hidden rounded-sm border border-[#DEEDFF] px-2 py-1 text-left transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] min-[1400px]:px-sm min-[1400px]:py-xs ${isActiveStep
-                                    ? "bg-[#EEF6FF]/70 text-[#0668E1] shadow-web-mini"
-                                    : "bg-[#F8FBFF] text-[#1B1C17] hover:border-[#B2D0F6] hover:bg-white"
-                                    }`}
-                                >
-                                  <div
-                                    className={`mb-0.5 text-[11.5px] font-bold min-[1400px]:text-lg ${isActiveStep ? "text-[#0668E1]" : "text-[#1B1C17]"
-                                      }`}
-                                  >
-                                    <span>{index + 1}</span>
-                                  </div>
-                                  <span className="grid">
-                                    {ALL_INSPECTOR_STATES.map((state) => (
-                                      <strong
-                                        key={`${state.title}-step-${index}`}
-                                        aria-hidden="true"
-                                        className="pointer-events-none invisible col-start-1 row-start-1 block select-none text-[12px] font-bold leading-snug min-[1400px]:text-lg min-[1600px]:text-xl"
-                                      >
-                                        {state.steps[index]?.title}
-                                      </strong>
-                                    ))}
-                                    <strong
-                                      className={`col-start-1 row-start-1 block text-[12px] font-bold leading-snug min-[1400px]:text-lg min-[1600px]:text-xl ${isActiveStep ? "text-[#0668E1]" : "text-[#1B1C17]"
-                                        }`}
-                                    >
-                                      {step.title}
-                                    </strong>
-                                  </span>
-                                </button>
-                              );
-                            })}
-                          </div>
-
-                          <div className="grid">
-                            {ALL_STEP_ITEMS.map((item, idx) => (
-                              <div
-                                key={`${item.title}-${idx}`}
-                                aria-hidden="true"
-                                className="pointer-events-none invisible col-start-1 row-start-1 select-none text-[12px] leading-snug min-[1400px]:text-lg min-[1400px]:leading-relaxed min-[1600px]:text-xl"
-                              >
-                                <strong>{item.title}:</strong> {item.question}
-                              </div>
-                            ))}
-                            <AnimatePresence mode="wait" initial={false}>
-                              <motion.div
-                                key={`${currentMode}-${currentActor}-${currentStep}`}
-                                initial={{ opacity: 0, y: 5 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, y: -4 }}
-                                transition={{ duration: 0.22, ease: SMOOTH_EASE }}
-                                className="col-start-1 row-start-1 text-[12px] leading-snug text-[#303030] min-[1400px]:text-lg min-[1400px]:leading-relaxed min-[1600px]:text-xl"
-                              >
-                                <strong className="text-[#1B1C17]">
-                                  {activeStep.title}:
-                                </strong>{" "}
-                                {activeStep.question}
-                              </motion.div>
-                            </AnimatePresence>
-                          </div>
-                        </motion.div>
-                      </AnimatePresence>
+                            <span className="text-4xs font-bold uppercase tracking-wider text-[#1B1C17] sm:text-sm">
+                              {hubMeta.top}
+                            </span>
+                            <strong className="mt-0.5 text-sm font-extrabold leading-tight text-[#0668E1] sm:text-xl">
+                              {hubMeta.main}
+                            </strong>
+                            <em className="mt-0.5 text-5xs font-medium not-italic leading-tight text-[#525252] sm:text-xs">
+                              {hubMeta.sub}
+                            </em>
+                          </motion.div>
+                        </AnimatePresence>
+                      </div>
                     </div>
                   </div>
 
-                  {/* Subtle Guidance Line on Dark Cobalt Base */}
-                  <div className="mt-1.5 grid min-[1400px]:mt-sm">
-                    {HUB_HINTS.map((hintText) => (
-                      <p
-                        key={hintText}
-                        aria-hidden="true"
-                        className="pointer-events-none invisible col-start-1 row-start-1 select-none text-[11.5px] font-medium sm:text-[12px] min-[1400px]:text-lg min-[1600px]:text-xl"
-                      >
-                        {hintText}
-                      </p>
-                    ))}
-                    <p className="col-start-1 row-start-1 text-[11.5px] font-medium text-[#DEEDFF] sm:text-[12px] min-[1400px]:text-lg min-[1600px]:text-xl">
-                      {hubMeta.hint}
-                    </p>
+                  {/* Inspector Card Directly Below Triangle */}
+                  <div className="rounded-md border border-[#DEEDFF] bg-[#FFFFFF] p-[clamp(14px,1.8vw,20px)] shadow-web-mini transition-all duration-300">
+                    <div className="mb-3 flex flex-col items-start justify-between gap-1 sm:flex-row sm:items-center">
+                      <div className="text-base font-extrabold uppercase tracking-wide text-[#0668E1]">
+                        {inspector.title}
+                      </div>
+                      <span className="min-h-[2.6em] text-lg font-medium text-[#727272] sm:min-h-[1.4em] sm:text-right">
+                        {inspector.summary}
+                      </span>
+                    </div>
+
+                    <div
+                      role="group"
+                      aria-label="Alignment progression steps"
+                      className="mb-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3"
+                    >
+                      {inspector.steps.map((step, index) => {
+                        const isActiveStep = currentStep === index;
+                        return (
+                          <button
+                            key={step.title}
+                            type="button"
+                            aria-pressed={isActiveStep}
+                            onClick={() => setCurrentStep(index)}
+                            className={`flex cursor-pointer items-center gap-2 rounded-sm px-3.5 py-2.5 text-left transition-colors duration-200 ${isActiveStep
+                              ? "border border-[#0668E1] bg-[#0668E11A] text-[#0668E1]"
+                              : "border-[0.5px] border-[#DEEDFF] bg-[#FFFFFF] text-[#1B1C17] hover:border-[#B2D0F6]"
+                              }`}
+                          >
+                            <span
+                              className={`shrink-0 text-xl font-bold ${isActiveStep ? "text-[#0668E1]" : "text-[#1B1C17]"
+                                }`}
+                            >
+                              {index + 1}
+                            </span>
+                            <strong
+                              className={`text-xl font-bold leading-snug ${isActiveStep ? "text-[#0668E1]" : "text-[#1B1C17]"
+                                }`}
+                            >
+                              {step.title}
+                            </strong>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <div className="min-h-[6.8em] text-xl leading-relaxed text-[#303030] sm:min-h-[4.8em]">
+                      <strong className="text-[#1B1C17]">
+                        {activeStep.title}:
+                      </strong>{" "}
+                      {activeStep.question}
+                    </div>
                   </div>
+
+                  <p className="mt-2.5 min-h-[2.6em] text-lg font-medium text-[#727272] sm:min-h-[1.4em]">
+                    {hubMeta.hint}
+                  </p>
                 </div>
               </div>
             </Reveal>

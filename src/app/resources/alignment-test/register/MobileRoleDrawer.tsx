@@ -78,7 +78,7 @@ export function MobileRoleDrawer({
       </DrawerDescription>
     </DrawerHeader>
 
-        <div className="rounded-t-[30px] border border-[#D3E6FF] bg-white p-5">
+        <div className="rounded-t-[clamp(18px,calc(30/1920*100vw),30px)] border border-[#D3E6FF] bg-white p-5">
           <h3 className="text-base font-bold mt-2">
             {role.title} Alignment Test 
           </h3>
@@ -173,7 +173,7 @@ export function MobileRoleDrawer({
             <button
               type="submit"
               disabled={loading}
-              className="mt-2 mb-5 h-12 w-full rounded-md bg-primary text-xl font-semibold text-white disabled:opacity-70"
+              className="mt-2 mb-5 h-12 w-full rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-primary text-xl font-semibold text-white disabled:opacity-70"
             >
               {loading
                 ? "Please wait..."

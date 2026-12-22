@@ -82,7 +82,7 @@ export default function MobileMenu({
           }`}
       >
         <div
-          className={`flex items-center justify-between border-b border-[#DCEBFF] px-[clamp(16px,5vw,24px)] py-[clamp(14px,4vw,24px)]`}
+          className={`flex items-center justify-between border-b border-[#DCEBFF] px-[clamp(16px,calc(24/1920*100vw),24px)] py-[clamp(14px,calc(24/1920*100vw),24px)]`}
         >
           <div className="flex items-center gap-md">
             <Image
@@ -99,7 +99,7 @@ export default function MobileMenu({
             type="button"
             onClick={() => setIsMenuOpen(false)}
             aria-label="Close navigation menu"
-            className="p-1 rounded-sm text-[#1B1C17] hover:text-[#0668E1] cursor-pointer"
+            className="p-1 rounded-[clamp(6px,calc(8/1920*100vw),8px)] text-[#1B1C17] hover:text-[#0668E1] cursor-pointer"
           >
             <X className="size-iconsize-xl" />
           </button>
@@ -107,7 +107,7 @@ export default function MobileMenu({
 
         {/* Menu */}
         <div
-          className={`px-[clamp(16px,5vw,24px)] ${showAuthSheet && "pointer-events-none  bg-black/10 "}`}
+          className={`px-[clamp(16px,calc(24/1920*100vw),24px)] ${showAuthSheet && "pointer-events-none  bg-black/10 "}`}
         >
           <nav className="flex flex-col">
             {/* Home */}
@@ -410,7 +410,7 @@ export default function MobileMenu({
                   <Link
                     href="/resources/blogs"
                     onClick={handleCloseMenu}
-                    className=" flex gap-xs rounded-2xl border border-transparent  p-sm transition-all hover:border-[#D3E6FF] hover:bg-[#F7FBFF]"
+                    className=" flex gap-xs rounded-md border border-transparent  p-sm transition-all hover:border-[#D3E6FF] hover:bg-[#F7FBFF]"
                   >
                     <img
                       src={"/resources/icons/blogs-icon.svg"}
@@ -432,7 +432,7 @@ export default function MobileMenu({
                   <Link
                     href="/resources/alignment-test"
                     onClick={handleCloseMenu}
-                    className="flex gap-xs rounded-2xl border border-transparent hover:border-[#D3E6FF] hover:bg-[#F4F9FF] p-sm"
+                    className="flex gap-xs rounded-md border border-transparent hover:border-[#D3E6FF] hover:bg-[#F4F9FF] p-sm"
                   >
                     <img
                       src={"/resources/icons/alignment-test-icon.svg"}
@@ -472,10 +472,10 @@ export default function MobileMenu({
           </nav>
         </div>
         {!showAuthSheet && (
-          <div className="px-[clamp(16px,5vw,24px)]">
+          <div className="px-[clamp(16px,calc(24/1920*100vw),24px)]">
             <button
               onClick={() => setShowAuthSheet(true)}
-              className="mt-xl w-full rounded-md bg-[#0668E1] py-sm text-xl font-semibold text-white"
+              className="mt-xl w-full rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] py-sm text-xl font-semibold text-white"
             >
               Log in / Sign up
             </button>
@@ -488,7 +488,7 @@ export default function MobileMenu({
               : "hidden! translate-y-full opacity-0"
             }`}
         >
-          <div className="flex items-center justify-between border-b border-[#E5E5E5] px-[clamp(16px,5vw,24px)] py-[clamp(14px,4vw,20px)]">
+          <div className="flex items-center justify-between border-b border-[#E5E5E5] px-[clamp(16px,calc(24/1920*100vw),24px)] py-[clamp(14px,calc(20/1920*100vw),20px)]">
             <h2 className="text-base font-bold text-[#1B1C17]">
               Log in/Sign up
             </h2>
@@ -497,7 +497,7 @@ export default function MobileMenu({
               type="button"
               onClick={() => setShowAuthSheet(false)}
               aria-label="Close login options"
-              className="p-1 rounded-sm cursor-pointer text-[#B3B3B3] hover:text-[#1B1C17]"
+              className="p-1 rounded-[clamp(6px,calc(8/1920*100vw),8px)] cursor-pointer text-[#B3B3B3] hover:text-[#1B1C17]"
             >
               <X className="size-[clamp(24px,6vw,32px)]" />
             </button>
@@ -509,7 +509,7 @@ export default function MobileMenu({
                 key={item.label}
                 href={item.login}
                 aria-label={`Log in as ${item.label}`}
-                className={`flex items-center gap-[clamp(10px,3vw,16px)] rounded-md border p-[clamp(10px,3vw,16px)] transition hover:border hover:border-[#B9D8FF] hover:bg-[#F4F8FF]  border-transparent`}
+                className={`flex items-center gap-[clamp(10px,calc(16/1920*100vw),16px)] rounded-md border p-[clamp(10px,calc(16/1920*100vw),16px)] transition hover:border hover:border-[#B9D8FF] hover:bg-[#F4F8FF]  border-transparent`}
               >
                 <ProgressiveSvgImage
                   src={item.icon}
