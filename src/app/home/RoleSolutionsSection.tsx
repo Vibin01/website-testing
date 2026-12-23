@@ -86,19 +86,19 @@ export default function RoleSolutionsSection() {
         <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
           {/* Header */}
           <Reveal className="mb-[clamp(24px,calc(40/1920*100vw),40px)] max-w-[790px] text-left">
+            <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+              CONNECT EC® · THE HIRING ALIGNMENT SYSTEM™
+            </span>
             <h2
               id="solutions-title"
               className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]"
             >
-              Alignment for{" "}
-              <span className="text-[#0668E1]">Every Actor</span>
+              Three Actors. Three Journeys.{" "}
+              <span className="text-[#0668E1]">All Aligned.</span>
             </h2>
             <p className="mt-2.5 text-base font-medium text-[#525252]">
-              The{" "}
-              <strong className="font-bold text-[#1B1C17]">
-                Alignment Architecture
-              </strong>{" "}
-              supports three distinct goals across the hiring ecosystem.
+              Choose your role to explore how Connect EC supports your hiring
+              journey.
             </p>
           </Reveal>
 

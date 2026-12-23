@@ -312,9 +312,8 @@ export default function RoleSolutionPageView({
                       <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(14px,calc(20/1920*100vw),20px)] text-[#1B1C17] shadow-web-medium">
                         <span
                           aria-hidden="true"
-                          className={`absolute inset-y-0 left-0 w-[4px] ${
-                            STEP_ACCENTS[i] || STEP_ACCENTS[1]
-                          }`}
+                          className={`absolute inset-y-0 left-0 w-[4px] ${STEP_ACCENTS[i] || STEP_ACCENTS[1]
+                            }`}
                         />
                         <span className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                           {card.step.replace(/^\d+\s*·\s*/, "")}
@@ -403,19 +402,17 @@ export default function RoleSolutionPageView({
                   return (
                     <div key={step.label} className="relative flex">
                       <article
-                        className={`flex w-full flex-col justify-between rounded-md border p-[clamp(16px,calc(22/1920*100vw),22px)] shadow-web-mini ${
-                          isFinal
-                            ? "border-[#0668E1] bg-[#0668E1] text-white shadow-web-medium"
-                            : "border-[#DEEDFF] bg-[#F2F8FF] text-[#1B1C17]"
-                        }`}
+                        className={`flex w-full flex-col justify-between rounded-md border p-[clamp(16px,calc(22/1920*100vw),22px)] shadow-web-mini ${isFinal
+                          ? "border-[#0668E1] bg-[#0668E1] text-white shadow-web-medium"
+                          : "border-[#DEEDFF] bg-[#F2F8FF] text-[#1B1C17]"
+                          }`}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span
-                            className={`flex size-9 items-center justify-center rounded-sm text-lg font-extrabold ${
-                              isFinal
-                                ? "bg-white/20 text-white"
-                                : "border border-[#B2D0F6] bg-white text-[#0668E1]"
-                            }`}
+                            className={`flex size-9 items-center justify-center rounded-sm text-lg font-extrabold ${isFinal
+                              ? "bg-white/20 text-white"
+                              : "border border-[#B2D0F6] bg-white text-[#0668E1]"
+                              }`}
                           >
                             {step.num}
                           </span>
@@ -434,17 +431,15 @@ export default function RoleSolutionPageView({
 
                         <div className="mt-4">
                           <h3
-                            className={`exo-2 text-h5 font-extrabold ${
-                              isFinal ? "text-white" : "text-[#1B1C17]"
-                            }`}
+                            className={`exo-2 text-h5 font-extrabold ${isFinal ? "text-white" : "text-[#1B1C17]"
+                              }`}
                           >
                             {step.label}
                           </h3>
                           {step.sub && (
                             <p
-                              className={`mt-1 text-lg font-medium leading-snug ${
-                                isFinal ? "text-[#DEEDFF]" : "text-[#525252]"
-                              }`}
+                              className={`mt-1 text-lg font-medium leading-snug ${isFinal ? "text-[#DEEDFF]" : "text-[#525252]"
+                                }`}
                             >
                               {step.sub}
                             </p>
@@ -457,15 +452,31 @@ export default function RoleSolutionPageView({
               </div>
 
               {config.sequence.bridge && (
-                <div className="mt-5 rounded-r-md border-l-[2px] border-[#0668E1] bg-[#F2F8FF] px-5 py-4 text-xl font-bold text-[#1B1C17]">
-                  {config.sequence.bridge}
+                <div className="mt-5 flex items-start gap-3 rounded-md border border-[#B2D0F6] border-l-[4px] border-l-[#0668E1] bg-[#EEF6FF] p-[clamp(14px,calc(20/1920*100vw),20px)] sm:items-center">
+                  <span
+                    aria-hidden="true"
+                    className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#0668E1] text-white"
+                  >
+                    <ArrowUpRight className="size-4" />
+                  </span>
+                  <p className="text-xl font-semibold leading-relaxed text-[#1B1C17]">
+                    {config.sequence.bridge}
+                  </p>
                 </div>
               )}
 
               {config.sequence.takeaway && (
-                <p className="mt-5 text-center text-base font-bold text-[#0668E1]">
-                  {config.sequence.takeaway}
-                </p>
+                <div className="mt-5 flex items-start gap-3 rounded-md border border-[#B2D0F6] border-l-[4px] border-l-[#0668E1] bg-[#EEF6FF] p-[clamp(14px,calc(20/1920*100vw),20px)] sm:items-center">
+                  <span
+                    aria-hidden="true"
+                    className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#0668E1] text-white"
+                  >
+                    <ArrowUpRight className="size-4" />
+                  </span>
+                  <p className="text-xl font-semibold leading-relaxed text-[#1B1C17]">
+                    {config.sequence.takeaway}
+                  </p>
+                </div>
               )}
             </div>
           </div>
@@ -525,16 +536,14 @@ export default function RoleSolutionPageView({
                       key={tile.slug}
                       href={tile.href}
                       aria-current={isCurrent ? "page" : undefined}
-                      className={`flex flex-col rounded-md border p-[clamp(16px,calc(24/1920*100vw),24px)] shadow-web-mini transition-shadow ${
-                        isCurrent
-                          ? "border-[#0668E1] bg-[#0668E1] text-white shadow-web-medium"
-                          : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:shadow-web-medium"
-                      }`}
+                      className={`flex flex-col rounded-md border p-[clamp(16px,calc(24/1920*100vw),24px)] shadow-web-mini transition-shadow ${isCurrent
+                        ? "border-[#0668E1] bg-[#0668E1] text-white shadow-web-medium"
+                        : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:shadow-web-medium"
+                        }`}
                     >
                       <small
-                        className={`text-lg font-bold uppercase tracking-widest ${
-                          isCurrent ? "text-[#DEEDFF]" : "text-[#0668E1]"
-                        }`}
+                        className={`text-lg font-bold uppercase tracking-widest ${isCurrent ? "text-[#DEEDFF]" : "text-[#0668E1]"
+                          }`}
                       >
                         {tile.num.replace(/^\d+\s*·\s*/, "")}
                       </small>
@@ -542,16 +551,14 @@ export default function RoleSolutionPageView({
                         {tile.title}
                       </strong>
                       <span
-                        className={`mt-1 text-lg font-medium ${
-                          isCurrent ? "text-[#EEF6FF]" : "text-[#525252]"
-                        }`}
+                        className={`mt-1 text-lg font-medium ${isCurrent ? "text-[#EEF6FF]" : "text-[#525252]"
+                          }`}
                       >
                         {tile.desc}
                       </span>
                       <span
-                        className={`mt-auto inline-flex items-center gap-1.5 pt-4 text-lg font-bold ${
-                          isCurrent ? "text-white" : "text-[#0668E1]"
-                        }`}
+                        className={`mt-auto inline-flex items-center gap-1.5 pt-4 text-lg font-bold ${isCurrent ? "text-white" : "text-[#0668E1]"
+                          }`}
                       >
                         {isCurrent ? (
                           <>

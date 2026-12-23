@@ -175,7 +175,7 @@ export default function FooterClient({
                 </span>
               </p>
               <p className="font-normal md:font-medium text-lg mt-[1%] text-center px-[clamp(4px,calc(48/1920*100vw),48px)] leading-relaxed">
-                Alignment Continuity, the Theory of Alignment Continuity, and the proprietary Alignment Architecture—as expressed and implemented through the original definitions, frameworks, models, methodologies, assessment logic, visual representations, and associated content presented on this website—were developed by Primethic Private Limited. Unauthorized reproduction, adaptation, distribution, or commercial exploitation of these protected materials is prohibited.
+                The original content, frameworks and visual representations of Alignment Continuity presented on this website were developed by Primethic Private Limited. Unauthorized reproduction or distribution of protected materials is prohibited.
               </p>
               <p className="text-[clamp(10px,calc(12/var(--width)*100vw),13.5px)] mt-[1%] text-white/90"> {children}</p>
               </div>

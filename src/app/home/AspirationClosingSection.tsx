@@ -38,6 +38,9 @@ export default function AspirationClosingSection() {
           <div className="grid grid-cols-1 items-center gap-[clamp(24px,calc(48/1920*100vw),48px)] lg:grid-cols-[0.9fr_1.1fr]">
             {/* Left Intro */}
             <Reveal className="min-w-0 text-left">
+              <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+                FROM ASPIRATION TO ACHIEVEMENT
+              </span>
               <h2
                 id="aspiration-title"
                 className="text-h2 font-extrabold leading-snug tracking-normal text-[#1B1C17]"
