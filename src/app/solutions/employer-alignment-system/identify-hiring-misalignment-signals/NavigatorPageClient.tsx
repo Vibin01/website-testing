@@ -368,7 +368,7 @@ export default function NavigatorPageClient() {
           <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
             <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
               <Reveal className="max-w-[780px]">
-                <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   What Navigator helps you examine
                 </p>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -458,7 +458,7 @@ export default function NavigatorPageClient() {
                     {drv.copy}
                   </p>
                   <p className="mt-auto rounded-sm border-l-4 border-[#0668E1] bg-[#F2F8FF] p-3 text-lg font-medium text-[#303030]">
-                    <strong className="block font-bold text-[#004BA6]">
+                    <strong className="block font-bold text-[#0668E1]">
                       Leadership question:
                     </strong>
                     {drv.question}

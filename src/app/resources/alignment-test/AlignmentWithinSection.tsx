@@ -73,7 +73,7 @@ const alignmentCards = [
   key={card.id}
   className={
     isCenter
-      ? "flex md:-mt-md flex-col items-center rounded-md bg-[linear-gradient(193.87deg,#0075FF_25.37%,#004BA6_81.69%)] p-lg md:p-md text-center text-white shadow-web-medium"
+      ? "flex md:-mt-md flex-col items-center rounded-md bg-[linear-gradient(193.87deg,#0075FF_25.37%,#0668E1_81.69%)] p-lg md:p-md text-center text-white shadow-web-medium"
       : "flex flex-col items-center justify-between rounded-md border border-[#DEEDFF] bg-white p-lg md:p-md text-center shadow-web-medium"
   }
 >

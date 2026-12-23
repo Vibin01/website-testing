@@ -214,7 +214,7 @@ function VaultArtwork({ type, title }: { type: VaultKey; title: string }) {
         <div className="flex size-12 items-center justify-center rounded-full bg-white text-[#0668E1] shadow-web-mini">
           <ImageIcon className="size-6" aria-hidden="true" />
         </div>
-        <span className="mt-3 text-lg font-extrabold uppercase tracking-[0.16em] text-[#004BA6]">
+        <span className="mt-3 text-lg font-extrabold uppercase tracking-[0.16em] text-[#0668E1]">
           TEAM · WORKPLACE · CULTURE
         </span>
       </div>
@@ -446,7 +446,7 @@ function FacilitatorVaultWidget() {
                       )}
                       <p>{v.description}</p>
                       {v.emphasis && (
-                        <p className="font-bold text-[#004BA6]">{v.emphasis}</p>
+                        <p className="font-bold text-[#0668E1]">{v.emphasis}</p>
                       )}
                     </div>
                   );
@@ -473,7 +473,7 @@ function FacilitatorVaultWidget() {
                 <button
                   type="button"
                   onClick={() => setModalFile(file)}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-3 py-1.5 text-lg font-bold text-white hover:bg-[#004BA6]"
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-3 py-1.5 text-lg font-bold text-white hover:bg-[#0668E1]"
                 >
                   <Eye className="size-3.5" aria-hidden="true" />
                   <span>Preview file</span>
@@ -594,7 +594,7 @@ export default function FacilitatorPageClient() {
         <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
           <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
             <Reveal className="max-w-[780px]">
-              <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+              <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                 What the Dashboard Reveals
               </p>
               <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -616,7 +616,7 @@ export default function FacilitatorPageClient() {
                     <h3 className="exo-2 mt-1.5 text-h5 font-extrabold text-[#1B1C17]">
                       {view.title}
                     </h3>
-                    <p className="mt-3 text-lg font-extrabold uppercase tracking-wider text-[#004BA6]">
+                    <p className="mt-3 text-lg font-extrabold uppercase tracking-wider text-[#0668E1]">
                       Makes visible
                     </p>
                     <p className="mt-1 text-xl font-medium leading-relaxed text-[#525252]">
@@ -643,7 +643,7 @@ export default function FacilitatorPageClient() {
         <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
           <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
             <Reveal className="max-w-[780px]">
-              <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+              <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                 Shared Employer Content
               </p>
               <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">

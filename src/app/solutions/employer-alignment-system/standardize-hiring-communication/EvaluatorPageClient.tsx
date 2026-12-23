@@ -189,7 +189,7 @@ function EvaluatorWidget() {
   const currentAnalysis = ANALYSIS_DATA[stage];
   const rows = currentAnalysis[pattern];
   const maxCount = Math.max(...rows.map((r) => r.count));
-  const distColors = ["bg-[#004BA6]", "bg-[#0668E1]", "bg-[#3D94FF]"];
+  const distColors = ["bg-[#0668E1]", "bg-[#0668E1]", "bg-[#3D94FF]"];
 
   const tmpl = TEMPLATE_DATA[templateStage];
 
@@ -495,7 +495,7 @@ export default function EvaluatorPageClient() {
         <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
           <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
             <Reveal className="max-w-[780px]">
-              <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+              <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                 What the Dashboard Reveals
               </p>
               <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">

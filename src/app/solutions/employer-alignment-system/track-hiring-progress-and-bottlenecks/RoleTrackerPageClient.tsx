@@ -289,7 +289,7 @@ function RoleTrackerWidget() {
         className="mt-3 min-h-[224px] overflow-x-auto rounded-sm border border-[#DEEDFF]"
       >
         <table className="w-full min-w-[460px] border-collapse text-left text-lg">
-          <thead className="bg-[#EEF6FF] text-[#004BA6]">
+          <thead className="bg-[#EEF6FF] text-[#0668E1]">
             <tr>
               {config.fields.map((f) => (
                 <th key={f.label} scope="col" className="px-3 py-2 font-bold">
@@ -450,7 +450,7 @@ function RoleTrackerWidget() {
             <button
               type="button"
               onClick={() => setPreviewShown(true)}
-              className="w-fit cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-3 py-1.5 text-lg font-bold text-white hover:bg-[#004BA6]"
+              className="w-fit cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-3 py-1.5 text-lg font-bold text-white hover:bg-[#0668E1]"
             >
               Preview draft
             </button>
@@ -538,7 +538,7 @@ export default function RoleTrackerPageClient() {
         <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
           <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
             <Reveal className="max-w-[780px]">
-              <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+              <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                 What the Dashboard Reveals
               </p>
               <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">

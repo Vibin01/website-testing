@@ -401,7 +401,7 @@ export default function ConnectEcVideo() {
         </h2>
 
         <p className="mx-auto font-medium text-base mt-1">
-          See how <span className="font-bold">Connect EC </span>helps you stay aligned as hiring conditions change.
+          Meet Jo, your Alignment Intelligence Specialist. See how Connect EC makes hiring changes and follow-through visible.
         </p>
       </div>
 

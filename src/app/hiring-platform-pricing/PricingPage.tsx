@@ -236,7 +236,7 @@ export default function PricingPage() {
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="grid grid-cols-1 items-start gap-[clamp(24px,calc(56/1920*100vw),56px)] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[1.06fr_0.94fr]">
               <Reveal immediate y={14}>
-                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   Connect EC® · Employer Plans
                 </span>
                 <h1 className="text-h1 font-extrabold leading-[1.06] tracking-tight text-[#1B1C17]">
@@ -353,7 +353,7 @@ export default function PricingPage() {
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <Reveal className="mx-auto max-w-[780px] text-center">
-                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   Employer subscription plans
                 </span>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -535,7 +535,7 @@ export default function PricingPage() {
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <Reveal className="max-w-[780px]">
-                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   Capabilities by tier
                 </span>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -616,7 +616,7 @@ export default function PricingPage() {
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="grid grid-cols-1 items-center gap-lg px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[1.05fr_0.95fr]">
               <Reveal>
-                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   Easy Predictor · All Employer Tiers
                 </span>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -738,7 +738,7 @@ export default function PricingPage() {
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <Reveal className="mx-auto max-w-[780px] text-center">
-                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   Who pays for Connect EC?
                 </span>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -805,7 +805,7 @@ export default function PricingPage() {
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="mx-auto max-w-[920px] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <Reveal className="text-center">
-                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   Pricing questions
                 </span>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">

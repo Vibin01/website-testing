@@ -285,7 +285,7 @@ function CalibratorSimulatorWidget() {
         aria-live="polite"
         className="mt-3 rounded-sm border-l-4 border-[#0668E1] bg-[#EEF6FF] px-3.5 py-2.5"
       >
-        <strong className="block text-lg font-extrabold text-[#004BA6]">
+        <strong className="block text-lg font-extrabold text-[#0668E1]">
           {focusHeading}
         </strong>
         <p className="mt-0.5 text-lg font-medium leading-snug text-[#303030]">
@@ -359,7 +359,7 @@ export default function CalibratorPageClient() {
         <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
           <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
             <Reveal className="max-w-[780px]">
-              <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+              <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                 Actions to reach target
               </p>
               <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">

@@ -425,10 +425,85 @@ input::-webkit-input-placeholder {
 
 @supports (color: color(display-p3 0 0 0)) {
   .footer-bg {
+    background-image: linear-gradient(270deg,
+        color(display-p3 0.000 0.447 1.000) 0%,
+        color(display-p3 0.024 0.408 0.882) 100%);
+  }
+}
+
+button[class*="bg-[#0668E1]"]:not([role="tab"]),
+button[class*="bg-primary"]:not([role="tab"]),
+button[class*="border-[#0668E1]"]:not([role="tab"]),
+a[class*="bg-[#0668E1]"],
+a[class*="bg-primary"],
+a[class*="border-[#0668E1]"] {
+  min-height: var(--spacing-btn-h);
+}
+
+button.rounded-md:not([role="tab"]):not([class*="bg-[#0668E1]"]):not([class*="bg-primary"]):hover,
+button.rounded-lg:not([role="tab"]):not([class*="bg-[#0668E1]"]):not([class*="bg-primary"]):hover {
+  box-shadow: var(--shadow-web-medium);
+}
+
+[role="tab"][aria-selected="true"]:not(.triad-pillar-card):not(.stage-rail-btn),
+[role="group"] button[aria-pressed="true"]:not(.triad-pillar-card):not(.stage-rail-btn),
+button[class*="bg-[#0668E1]"]:not([role="tab"]):not(:disabled):hover,
+button[class*="bg-primary"]:not([role="tab"]):not(:disabled):hover,
+button[class*="border-[#0668E1]"]:not([role="tab"]):not(:disabled):hover,
+a[class*="bg-[#0668E1]"]:hover,
+a[class*="bg-primary"]:hover,
+a[class*="border-[#0668E1]"]:hover {
+  background-color: #006AE9 !important;
+  background-image: linear-gradient(270deg, #0075FF 0%, #006AE9 100%) !important;
+  border-color: #0668E1 !important;
+  color: #FFFFFF !important;
+}
+
+[role="tab"][aria-selected="true"]:not(.triad-pillar-card) span,
+[role="tab"][aria-selected="true"]:not(.triad-pillar-card) strong,
+[role="tab"][aria-selected="true"]:not(.triad-pillar-card) small,
+[role="group"] button[aria-pressed="true"]:not(.triad-pillar-card):not(.stage-rail-btn) span,
+[role="group"] button[aria-pressed="true"]:not(.triad-pillar-card):not(.stage-rail-btn) strong,
+[role="group"] button[aria-pressed="true"]:not(.triad-pillar-card):not(.stage-rail-btn) small,
+button[class*="bg-[#0668E1]"]:not([role="tab"]):not(:disabled):hover span,
+button[class*="bg-primary"]:not([role="tab"]):not(:disabled):hover span,
+button[class*="border-[#0668E1]"]:not([role="tab"]):not(:disabled):hover span,
+a[class*="bg-[#0668E1]"]:hover span,
+a[class*="bg-primary"]:hover span,
+a[class*="border-[#0668E1]"]:hover span {
+  color: #FFFFFF !important;
+}
+
+[role="tab"]:not([aria-selected="true"]):not(:disabled):not(.triad-pillar-card):not(.stage-rail-btn):hover,
+[role="group"] button:not([aria-pressed="true"]):not(:disabled):not(.triad-pillar-card):not(.stage-rail-btn):hover {
+  background-color: #0668E11A !important;
+  background-image: none !important;
+  border-color: #0668E1 !important;
+  color: #0668E1 !important;
+}
+
+[role="tab"]:not([aria-selected="true"]):not(:disabled):not(.triad-pillar-card):not(.stage-rail-btn):hover span,
+[role="tab"]:not([aria-selected="true"]):not(:disabled):not(.triad-pillar-card):not(.stage-rail-btn):hover strong,
+[role="tab"]:not([aria-selected="true"]):not(:disabled):not(.triad-pillar-card):not(.stage-rail-btn):hover small,
+[role="group"] button:not([aria-pressed="true"]):not(:disabled):not(.triad-pillar-card):not(.stage-rail-btn):hover span,
+[role="group"] button:not([aria-pressed="true"]):not(:disabled):not(.triad-pillar-card):not(.stage-rail-btn):hover strong,
+[role="group"] button:not([aria-pressed="true"]):not(:disabled):not(.triad-pillar-card):not(.stage-rail-btn):hover small {
+  color: #0668E1 !important;
+}
+
+@supports (color: color(display-p3 0 0 0)) {
+  [role="tab"][aria-selected="true"]:not(.triad-pillar-card):not(.stage-rail-btn),
+  [role="group"] button[aria-pressed="true"]:not(.triad-pillar-card):not(.stage-rail-btn),
+  button[class*="bg-[#0668E1]"]:not([role="tab"]):not(:disabled):hover,
+  button[class*="bg-primary"]:not([role="tab"]):not(:disabled):hover,
+  button[class*="border-[#0668E1]"]:not([role="tab"]):not(:disabled):hover,
+  a[class*="bg-[#0668E1]"]:hover,
+  a[class*="bg-primary"]:hover,
+  a[class*="border-[#0668E1]"]:hover {
     background-image: linear-gradient(
       270deg,
       color(display-p3 0.000 0.447 1.000) 0%,
       color(display-p3 0.024 0.408 0.882) 100%
-    );
+    ) !important;
   }
 }

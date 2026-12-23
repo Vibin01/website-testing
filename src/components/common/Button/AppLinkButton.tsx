@@ -35,7 +35,7 @@ export const AppLinkButton = ({ url, text }: AppLinkButtonProps) => {
         <Link
           href={PLAY_STORE_URL}
           target="_blank"
-          className="md:hidden h-btn-h text-nowrap group bg-[linear-gradient(203.87deg,#0075FF_15.37%,#004BA6_84.69%)]  cursor-pointer rounded-md px-md py-sm flex items-center justify-center gap-sm"
+          className="md:hidden h-btn-h text-nowrap group bg-[linear-gradient(203.87deg,#0075FF_15.37%,#0668E1_84.69%)]  cursor-pointer rounded-md px-md py-sm flex items-center justify-center gap-sm"
         >
           <span className="font-bold text-xl text-white">{text}</span>
 
@@ -59,7 +59,7 @@ export const AppLinkButton = ({ url, text }: AppLinkButtonProps) => {
         <button
           type="button"
           onClick={showDesktopWarning}
-          className="md:hidden h-btn-h text-nowrap group  bg-[linear-gradient(203.87deg,#0075FF_15.37%,#004BA6_84.69%)] cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] px-md py-sm flex items-center justify-center gap-sm"
+          className="md:hidden h-btn-h text-nowrap group  bg-[linear-gradient(203.87deg,#0075FF_15.37%,#0668E1_84.69%)] cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] px-md py-sm flex items-center justify-center gap-sm"
         >
           <span className="font-bold text-xl text-white">{text}</span>
 
@@ -82,7 +82,7 @@ export const AppLinkButton = ({ url, text }: AppLinkButtonProps) => {
       <Link
         href={url}
         target="_blank"
-        className="hidden md:flex h-btn-h w-fit text-nowrap group  bg-[linear-gradient(203.87deg,#0075FF_15.37%,#004BA6_84.69%)] cursor-pointer rounded-md px-md py-sm items-center justify-center gap-sm"
+        className="hidden md:flex h-btn-h w-fit text-nowrap group  bg-[linear-gradient(203.87deg,#0075FF_15.37%,#0668E1_84.69%)] cursor-pointer rounded-md px-md py-sm items-center justify-center gap-sm"
       >
         <span className="font-bold text-xl text-white">{text}</span>
 

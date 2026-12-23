@@ -282,7 +282,7 @@ export default function AlignmentSystemSection({ data }: { data: RoleData }) {
       rounded-md
       md:bg-gradient-to-b
       from-[#0074FF]
-      to-[#004BA6]
+      to-[#0668E1]
       md:p-[2px]
       border-[#B2D0F6]
       border md:border-0

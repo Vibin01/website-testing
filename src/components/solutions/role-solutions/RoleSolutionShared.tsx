@@ -168,7 +168,7 @@ export default function RoleSolutionPageView({
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="grid grid-cols-1 items-start gap-[clamp(24px,calc(52/1920*100vw),52px)] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[0.94fr_1.06fr]">
               <Reveal immediate y={14}>
-                <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   {config.hero.eyebrow}
                 </p>
                 <h1 className="text-h1 font-extrabold leading-[1.06] tracking-tight text-[#1B1C17]">
@@ -212,7 +212,7 @@ export default function RoleSolutionPageView({
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <Reveal className="max-w-[820px]">
-                <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   {config.challenge.eyebrow}
                 </p>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -272,7 +272,7 @@ export default function RoleSolutionPageView({
             <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <div className="rounded-lg border border-[#B2D0F6] bg-white p-[clamp(20px,calc(44/1920*100vw),44px)] text-[#1B1C17] shadow-web-medium">
                 <Reveal className="max-w-[820px]">
-                  <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                  <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                     {config.workflow.eyebrow}
                   </p>
                   <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -320,7 +320,7 @@ export default function RoleSolutionPageView({
                           </div>
 
                           <div className="rounded-sm border border-[#B2D0F6] bg-[#EEF6FF] p-3.5">
-                            <b className="block text-lg font-extrabold uppercase tracking-widest text-[#004BA6]">
+                            <b className="block text-lg font-extrabold uppercase tracking-widest text-[#0668E1]">
                               ACT
                             </b>
                             <ul className="mt-1.5 space-y-1 text-lg font-medium leading-snug text-[#1B1C17]">
@@ -353,7 +353,7 @@ export default function RoleSolutionPageView({
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <Reveal className="max-w-[820px]">
-                <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   {config.sequence.eyebrow}
                 </p>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -436,7 +436,7 @@ export default function RoleSolutionPageView({
               )}
 
               {config.sequence.takeaway && (
-                <p className="mt-5 text-center text-base font-bold text-[#004BA6]">
+                <p className="mt-5 text-center text-base font-bold text-[#0668E1]">
                   {config.sequence.takeaway}
                 </p>
               )}
@@ -454,7 +454,7 @@ export default function RoleSolutionPageView({
             <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
                 <div className="max-w-[760px]">
-                  <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                  <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                     {isRecruiter
                       ? "CONNECT EC® · RECRUITER ALIGNMENT SYSTEM"
                       : "CONNECT EC® · CANDIDATE ALIGNMENT SYSTEM"}
@@ -495,10 +495,10 @@ export default function RoleSolutionPageView({
                       key={tile.slug}
                       href={tile.href}
                       aria-current={isCurrent ? "page" : undefined}
-                      className={`flex flex-col rounded-md border p-[clamp(16px,calc(24/1920*100vw),24px)] shadow-web-mini transition-colors ${
+                      className={`flex flex-col rounded-md border p-[clamp(16px,calc(24/1920*100vw),24px)] shadow-web-mini transition-shadow ${
                         isCurrent
                           ? "border-[#0668E1] bg-[#0668E1] text-white shadow-web-medium"
-                          : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#0668E1] hover:bg-[#EEF6FF]"
+                          : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:shadow-web-medium"
                       }`}
                     >
                       <small
@@ -519,11 +519,27 @@ export default function RoleSolutionPageView({
                         {tile.desc}
                       </span>
                       <span
-                        className={`mt-auto pt-4 text-lg font-bold ${
+                        className={`mt-auto inline-flex items-center gap-1.5 pt-4 text-lg font-bold ${
                           isCurrent ? "text-white" : "text-[#0668E1]"
                         }`}
                       >
-                        {isCurrent ? "Current Solution" : "Explore solution →"}
+                        {isCurrent ? (
+                          <>
+                            <span>Current Solution</span>
+                            <ArrowRight
+                              className="size-4 shrink-0 text-white"
+                              aria-hidden="true"
+                            />
+                          </>
+                        ) : (
+                          <>
+                            <span>Explore solution</span>
+                            <ArrowRight
+                              className="size-4 shrink-0"
+                              aria-hidden="true"
+                            />
+                          </>
+                        )}
                       </span>
                     </Link>
                   );

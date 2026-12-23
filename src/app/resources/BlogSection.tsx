@@ -78,7 +78,7 @@ export const BlogSection = ({ blogs }: { blogs: ResourceBlogCardData[] }) => {
         <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
           <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <Reveal className="max-w-[700px]">
-              <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+              <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                 The Resource Library
               </p>
               <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -218,7 +218,7 @@ export const BlogSection = ({ blogs }: { blogs: ResourceBlogCardData[] }) => {
                       </h3>
 
                       {blog.subtitle && (
-                        <p className="mt-1.5 text-xl font-bold leading-snug text-[#004BA6]">
+                        <p className="mt-1.5 text-xl font-bold leading-snug text-[#0668E1]">
                           {blog.subtitle}
                         </p>
                       )}

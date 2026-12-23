@@ -35,7 +35,7 @@ const MECHANISM_PALETTE: Record<
   3: {
     tabActive: "border-primary bg-primary text-white shadow-web-mini",
     tabIdleHover: "hover:border-[#74ACEF] hover:bg-[#E6F0FD]",
-    headingText: "text-[#004BA6]",
+    headingText: "text-[#0668E1]",
   },
 };
 
@@ -96,7 +96,7 @@ export default function AlignmentEngineShowcase() {
         <div className="grid grid-cols-1 items-start gap-[clamp(24px,calc(64/1920*100vw),64px)] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[0.88fr_1.12fr]">
           {/* Left Column: Intro */}
           <Reveal className="min-w-0 md:pr-xl md:ml-xl">
-            <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+            <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
               Connect EC · Alignment Architecture
             </span>
             <h2

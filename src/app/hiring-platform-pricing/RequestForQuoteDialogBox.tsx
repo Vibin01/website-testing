@@ -126,7 +126,7 @@ export default function QuoteDialogModal({
             <button
               type="button"
               onClick={() => onOpenChange(false)}
-              className="mt-6 inline-flex min-h-btn-h cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-6 py-2 text-lg font-bold text-white hover:bg-[#004BA6]"
+              className="mt-6 inline-flex min-h-btn-h cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-6 py-2 text-lg font-bold text-white hover:bg-[#0668E1]"
             >
               Done
             </button>

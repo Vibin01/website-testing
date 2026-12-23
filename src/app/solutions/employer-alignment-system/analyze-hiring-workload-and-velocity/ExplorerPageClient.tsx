@@ -476,7 +476,7 @@ export default function ExplorerPageClient() {
           <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
             <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
               <Reveal className="max-w-[780px]">
-                <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+                <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   What Explorer Helps You Examine
                 </p>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -550,7 +550,7 @@ export default function ExplorerPageClient() {
                       <p className="text-[#303030]">{ind.means}</p>
                     </div>
                     <div>
-                      <span className="block font-bold text-[#004BA6]">
+                      <span className="block font-bold text-[#0668E1]">
                         What you can examine
                       </span>
                       <p className="text-[#303030]">{ind.examine}</p>

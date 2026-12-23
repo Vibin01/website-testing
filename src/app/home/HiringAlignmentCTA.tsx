@@ -74,7 +74,7 @@ export default function HiringAlignmentCTA() {
         "
         style={{
           background:
-            "linear-gradient(190.87deg, #0075FF 15.37%, #004BA6 84.69%)",
+            "linear-gradient(190.87deg, #0075FF 15.37%, #0668E1 84.69%)",
         }}
       >
         {/* ====================================================

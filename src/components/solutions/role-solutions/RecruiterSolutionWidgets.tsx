@@ -1,10 +1,10 @@
 "use client";
 
 import { KeyboardEvent, useEffect, useRef, useState } from "react";
-import { Check, Copy } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Copy } from "lucide-react";
 
 const PREVIEW_FRAME_CLS =
-  "relative overflow-hidden rounded-lg border border-[#B2D0F6] bg-white shadow-web-medium";
+  "relative overflow-hidden rounded-lg border border-[#B2D0F6] bg-white";
 const PREVIEW_HEAD_CLS =
   "relative flex flex-wrap items-center justify-between gap-2 border-b border-[#DEEDFF] bg-[#F2F8FF] px-5 pt-4 pb-3 text-[#1B1C17] ";
 
@@ -141,11 +141,10 @@ export function RecruiterEvaluatorWidget() {
                 setCopied("idle");
               }}
               onKeyDown={(e) => handleTabKey(e, i)}
-              className={`flex cursor-pointer flex-col items-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] px-1.5 py-2 text-center transition-colors sm:flex-row sm:justify-center sm:gap-1.5 ${
-                isSel
-                  ? "bg-[#0668E1] text-white"
-                  : "text-[#525252] hover:bg-white hover:text-[#0668E1]"
-              }`}
+              className={`flex cursor-pointer flex-col items-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] px-1.5 py-2 text-center transition-colors sm:flex-row sm:justify-center sm:gap-1.5 ${isSel
+                ? "bg-[#0668E1] text-white"
+                : "text-[#525252] hover:bg-white hover:text-[#0668E1]"
+                }`}
             >
               <span className="text-lg font-extrabold opacity-85">
                 0{i + 1}
@@ -169,9 +168,8 @@ export function RecruiterEvaluatorWidget() {
           {/* Steps 0–2 share the panel counter bar above */}
           <div
             aria-hidden={step >= 3}
-            className={`col-start-1 row-start-1 ${
-              step < 3 ? "" : "pointer-events-none invisible select-none"
-            }`}
+            className={`col-start-1 row-start-1 ${step < 3 ? "" : "pointer-events-none invisible select-none"
+              }`}
           >
             <div className="grid grid-cols-3 gap-2">
               <div className="rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] p-2.5 text-center">
@@ -203,345 +201,374 @@ export function RecruiterEvaluatorWidget() {
             <div className="mt-3 grid">
               <div
                 aria-hidden={step !== 0}
-                className={`col-start-1 row-start-1 space-y-3 ${
-                  step === 0 ? "" : "pointer-events-none invisible select-none"
-                }`}
-              >
-            <h3 className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
-              Bring panel feedback together.
-            </h3>
-            <p className="text-lg font-medium text-[#525252]">
-              Select a panel slot to toggle its illustrative evaluation status.
-            </p>
-
-            <div>
-              <div className="h-2.5 overflow-hidden rounded-full bg-[#EEF6FF]">
-                <div
-                  className="h-full rounded-full bg-[#0668E1] transition-all duration-200"
-                  style={{ width: `${pct}%` }}
-                />
-              </div>
-              <div className="mt-1 flex justify-between text-lg font-semibold text-[#525252]">
-                <span>{pct}% submitted</span>
-                <span>{pending} waiting</span>
-              </div>
-            </div>
-
-            <div
-              role="group"
-              aria-label="Panel evaluation completion"
-              className="grid grid-cols-2 gap-2"
-            >
-              {submitted.map((yes, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  aria-pressed={yes}
-                  onClick={() =>
-                    setSubmitted((prev) =>
-                      prev.map((v, idx) => (idx === i ? !v : v))
-                    )
-                  }
-                  className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 py-2 text-left text-lg font-bold transition-colors ${
-                    yes
-                      ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
-                      : "border-[#DEEDFF] bg-white text-[#525252]"
+                className={`col-start-1 row-start-1 space-y-3 ${step === 0 ? "" : "pointer-events-none invisible select-none"
                   }`}
+              >
+                <h3 className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
+                  Bring panel feedback together.
+                </h3>
+                <p className="text-lg font-medium text-[#525252]">
+                  Select a panel slot to toggle its illustrative evaluation status.
+                </p>
+
+                <div>
+                  <div className="h-2.5 overflow-hidden rounded-full bg-[#EEF6FF]">
+                    <div
+                      className="h-full rounded-full bg-[#0668E1] transition-all duration-200"
+                      style={{ width: `${pct}%` }}
+                    />
+                  </div>
+                  <div className="mt-1 flex justify-between text-lg font-semibold text-[#525252]">
+                    <span>{pct}% submitted</span>
+                    <span>{pending} waiting</span>
+                  </div>
+                </div>
+
+                <div
+                  role="group"
+                  aria-label="Panel evaluation completion"
+                  className="grid grid-cols-2 gap-2"
                 >
-                  Panel 0{i + 1} · {yes ? "Submitted" : "Pending"}
+                  {submitted.map((yes, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      aria-pressed={yes}
+                      onClick={() =>
+                        setSubmitted((prev) =>
+                          prev.map((v, idx) => (idx === i ? !v : v))
+                        )
+                      }
+                      className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 py-2 text-left text-lg font-bold transition-colors ${yes
+                        ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
+                        : "border-[#DEEDFF] bg-white text-[#525252]"
+                        }`}
+                    >
+                      Panel 0{i + 1} · {yes ? "Submitted" : "Pending"}
+                    </button>
+                  ))}
+                </div>
+
+                <div
+                  role="status"
+                  className={`rounded-sm border px-3 py-2 text-lg font-semibold ${pending
+                    ? "border-[#F59E0B]/40 bg-[#FFF4DF] text-[#895400]"
+                    : "border-[#19734A]/30 bg-[#E8F7EF] text-[#19734A]"
+                    }`}
+                >
+                  {pending
+                    ? `${pending} panel ${pending === 1 ? "input is" : "inputs are"} still pending. Review the feedback that has arrived and follow up where needed.`
+                    : "All illustrative panel inputs are in. Feedback is ready for review."}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setStep(1)}
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-4 py-2.5 text-lg font-bold text-white hover:bg-[#0668E1]"
+                >
+                  <span>Check evaluation progress</span>
+                  <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
                 </button>
-              ))}
-            </div>
-
-            <div
-              role="status"
-              className={`rounded-sm border px-3 py-2 text-lg font-semibold ${
-                pending
-                  ? "border-[#F59E0B]/40 bg-[#FFF4DF] text-[#895400]"
-                  : "border-[#19734A]/30 bg-[#E8F7EF] text-[#19734A]"
-              }`}
-            >
-              {pending
-                ? `${pending} panel ${pending === 1 ? "input is" : "inputs are"} still pending. Review the feedback that has arrived and follow up where needed.`
-                : "All illustrative panel inputs are in. Feedback is ready for review."}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setStep(1)}
-              className="w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-4 py-2.5 text-lg font-bold text-white hover:bg-[#004BA6]"
-            >
-              Check evaluation progress →
-            </button>
-          </div>
+              </div>
 
               <div
                 aria-hidden={step !== 1}
-                className={`col-start-1 row-start-1 space-y-3 ${
-                  step === 1 ? "" : "pointer-events-none invisible select-none"
-                }`}
+                className={`col-start-1 row-start-1 space-y-3 ${step === 1 ? "" : "pointer-events-none invisible select-none"
+                  }`}
               >
-            <h3 className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
-              Make pending feedback visible.
-            </h3>
-            <p className="text-lg font-medium text-[#525252]">
-              See which evaluations are complete and where the recruiter may
-              need to follow up.
-            </p>
+                <h3 className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
+                  Make pending feedback visible.
+                </h3>
+                <p className="text-lg font-medium text-[#525252]">
+                  See which evaluations are complete and where the recruiter may
+                  need to follow up.
+                </p>
 
-            <div>
-              <div className="h-2.5 overflow-hidden rounded-full bg-[#EEF6FF]">
+                <div>
+                  <div className="h-2.5 overflow-hidden rounded-full bg-[#EEF6FF]">
+                    <div
+                      className="h-full rounded-full bg-[#0668E1] transition-all duration-200"
+                      style={{ width: `${pct}%` }}
+                    />
+                  </div>
+                  <div className="mt-1 flex justify-between text-lg font-semibold text-[#525252]">
+                    <span>Evaluation progress</span>
+                    <span>
+                      {complete} of {total} complete
+                    </span>
+                  </div>
+                </div>
+
                 <div
-                  className="h-full rounded-full bg-[#0668E1] transition-all duration-200"
-                  style={{ width: `${pct}%` }}
-                />
-              </div>
-              <div className="mt-1 flex justify-between text-lg font-semibold text-[#525252]">
-                <span>Evaluation progress</span>
-                <span>
-                  {complete} of {total} complete
-                </span>
-              </div>
-            </div>
+                  className={`rounded-sm border px-3 py-2.5 text-lg font-semibold ${pending
+                    ? "border-[#F59E0B]/40 bg-[#FFF4DF] text-[#895400]"
+                    : "border-[#19734A]/30 bg-[#E8F7EF] text-[#19734A]"
+                    }`}
+                >
+                  <strong>
+                    {pending ? `${pending} pending` : "All feedback received"}
+                  </strong>{" "}
+                  ·{" "}
+                  {pending
+                    ? "Identify missing inputs and focus follow-up before the outcome stalls."
+                    : "The panel feedback is ready to support a decision."}
+                </div>
 
-            <div
-              className={`rounded-sm border px-3 py-2.5 text-lg font-semibold ${
-                pending
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setStep(0)}
+                    className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 py-2 text-lg font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
+                  >
+                    <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
+                    <span>Review panel inputs</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setStep(2)}
+                    className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-3 py-2 text-lg font-bold text-white hover:bg-[#0668E1]"
+                  >
+                    <span>Review outcome options</span>
+                    <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+                  </button>
+                </div>
+              </div>
+
+              <div
+                className={`rounded-sm border px-3 py-2.5 text-lg font-semibold ${pending
                   ? "border-[#F59E0B]/40 bg-[#FFF4DF] text-[#895400]"
                   : "border-[#19734A]/30 bg-[#E8F7EF] text-[#19734A]"
-              }`}
-            >
-              <strong>
-                {pending ? `${pending} pending` : "All feedback received"}
-              </strong>{" "}
-              ·{" "}
-              {pending
-                ? "Identify missing inputs and focus follow-up before the outcome stalls."
-                : "The panel feedback is ready to support a decision."}
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => setStep(0)}
-                className="flex-1 cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 py-2 text-lg font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
+                  }`}
               >
-                ← Review panel inputs
-              </button>
-              <button
-                type="button"
-                onClick={() => setStep(2)}
-                className="flex-1 cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-3 py-2 text-lg font-bold text-white hover:bg-[#004BA6]"
-              >
-                Review outcome options →
-              </button>
-            </div>
-          </div>
-
-              <div
-                aria-hidden={step !== 2}
-                className={`col-start-1 row-start-1 space-y-3 ${
-                  step === 2 ? "" : "pointer-events-none invisible select-none"
-                }`}
-              >
-            <h3 className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
-              Move the interview toward an outcome.
-            </h3>
-            <p className="text-lg font-medium text-[#525252]">
-              Review the feedback summary, then record the recruiter’s decision.
-              The preview does not infer an outcome from feedback.
-            </p>
-
-            <div>
-              <span
-                id="outcomeLabel"
-                className="block text-lg font-bold uppercase tracking-wider text-[#525252]"
-              >
-                Select an outcome
-              </span>
-              <div
-                role="group"
-                aria-labelledby="outcomeLabel"
-                className="mt-1.5 grid grid-cols-2 gap-2 sm:grid-cols-4"
-              >
-                {(["Shortlist", "On Hold", "Reject", "Offer"] as const).map(
-                  (o) => (
-                    <button
-                      key={o}
-                      type="button"
-                      aria-pressed={outcome === o}
-                      onClick={() => setOutcome(o)}
-                      className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2 py-2 text-lg font-bold ${
-                        outcome === o
-                          ? "border-[#0668E1] bg-[#0668E1] text-white"
-                          : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#B2D0F6]"
-                      }`}
-                    >
-                      {o}
-                    </button>
-                  )
-                )}
+                <strong>
+                  {pending ? `${pending} pending` : "All feedback received"}
+                </strong>{" "}
+                ·{" "}
+                {pending
+                  ? "Identify missing inputs and focus follow-up before the outcome stalls."
+                  : "The panel feedback is ready to support a decision."}
               </div>
-            </div>
 
-            <div className="grid">
-              <div
-                aria-hidden={!needsReason}
-                className={`col-start-1 row-start-1 ${
-                  needsReason
-                    ? ""
-                    : "pointer-events-none invisible select-none"
-                }`}
-              >
-                <label
-                  htmlFor="reasonSelect"
-                  className="block text-lg font-bold uppercase tracking-wider text-[#525252]"
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => setStep(0)}
+                  className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 py-2 text-lg font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
                 >
-                  {outcome === "On Hold"
-                    ? "Follow-up context"
-                    : "Relevant feedback area or reason"}
-                </label>
-                <select
-                  id="reasonSelect"
-                  value={reason}
-                  onChange={(e) => setReason(e.target.value)}
-                  className="mt-1.5 w-full rounded-sm border border-[#B2D0F6] bg-[#F2F8FF] px-3 py-2 text-lg font-bold text-[#1B1C17] outline-none focus:border-[#0668E1]"
+                  <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
+                  <span>Review panel inputs</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStep(2)}
+                  className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-3 py-2 text-lg font-bold text-white hover:bg-[#0668E1]"
                 >
-                  {REASONS.map((r) => (
-                    <option key={r} value={r}>
-                      {r}
-                    </option>
-                  ))}
-                </select>
+                  <span>Review outcome options</span>
+                  <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+                </button>
               </div>
-              <div
-                aria-hidden={needsReason}
-                className={`col-start-1 row-start-1 flex items-center rounded-sm border border-dashed border-[#DEEDFF] bg-[#F8FBFF] px-3 text-lg font-medium text-[#727272] ${
-                  !needsReason
-                    ? ""
-                    : "pointer-events-none invisible select-none"
-                }`}
-              >
-                No additional reason required for {outcomeLabel}.
-              </div>
-            </div>
-
-            <div className="rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-3 text-lg font-medium text-[#303030]">
-              <strong className="block font-bold text-[#1B1C17]">
-                Decision readiness
-              </strong>
-              {pending
-                ? `${pending} panel inputs remain pending. Review the available feedback before confirming the outcome.`
-                : "All illustrative panel inputs are complete. Review the feedback before confirming the outcome."}
             </div>
 
             <div
-              role="status"
-              className={`rounded-sm border px-3 py-2 text-lg font-semibold ${toneCls}`}
+              aria-hidden={step !== 2}
+              className={`col-start-1 row-start-1 space-y-3 ${step === 2 ? "" : "pointer-events-none invisible select-none"
+                }`}
             >
-              Selected outcome: <strong>{outcomeLabel}</strong>
-              {needsReason ? ` · ${reason}` : ""}
-            </div>
+              <h3 className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
+                Move the interview toward an outcome.
+              </h3>
+              <p className="text-lg font-medium text-[#525252]">
+                Review the feedback summary, then record the recruiter’s decision.
+                The preview does not infer an outcome from feedback.
+              </p>
 
-            <button
-              type="button"
-              onClick={() => setStep(3)}
-              className="w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-4 py-2.5 text-lg font-bold text-white hover:bg-[#004BA6]"
-            >
-              Preview candidate communication →
-            </button>
-          </div>
-            </div>
-          </div>
-
-          <div
-            aria-hidden={step !== 3}
-            className={`col-start-1 row-start-1 space-y-3 ${
-              step === 3 ? "" : "pointer-events-none invisible select-none"
-            }`}
-          >
-            <h3 className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
-              Communicate the outcome clearly.
-            </h3>
-            <p className="text-lg font-medium text-[#525252]">
-              Preview the built-in message with its outcome and selected context
-              before sending.
-            </p>
-
-            <div className={`rounded-sm border px-3 py-2 text-lg font-bold ${toneCls}`}>
-              <strong>{outcomeLabel}</strong>
-              {needsReason ? ` · ${reason}` : ""}
-            </div>
-
-            <div className="rounded-md border border-[#DEEDFF] bg-[#F8FBFF] p-3.5">
-              <div className="flex items-center justify-between gap-2 border-b border-[#DEEDFF] pb-2">
-                <b className="text-lg font-extrabold text-[#1B1C17]">
-                  {outcomeLabel} · message preview
-                </b>
-                <span className="rounded-sm bg-[#EEF6FF] px-2 py-0.5 text-lg font-bold text-[#0668E1]">
-                  Connect EC template
+              <div>
+                <span
+                  id="outcomeLabel"
+                  className="block text-lg font-bold uppercase tracking-wider text-[#525252]"
+                >
+                  Select an outcome
                 </span>
-              </div>
-              <div className="mt-2.5 grid">
-                {(["Shortlist", "On Hold", "Reject", "Offer"] as const).map(
-                  (o) => {
-                    const ghostReason =
-                      o === "On Hold" || o === "Reject"
-                        ? `\n\nContext: ${reason}.`
-                        : "";
-                    const ghostText = baseMessages[o].replace(
-                      /\n\nRegards,/,
-                      `${ghostReason}\n\nRegards,`
-                    );
-                    return (
-                      <pre
+                <div
+                  role="group"
+                  aria-labelledby="outcomeLabel"
+                  className="mt-1.5 grid grid-cols-2 gap-2 sm:grid-cols-4"
+                >
+                  {(["Shortlist", "On Hold", "Reject", "Offer"] as const).map(
+                    (o) => (
+                      <button
                         key={o}
-                        aria-hidden="true"
-                        className="pointer-events-none invisible col-start-1 row-start-1 select-none whitespace-pre-wrap font-[family-name:var(--font-ibm)] text-lg font-medium leading-relaxed"
+                        type="button"
+                        aria-pressed={outcome === o}
+                        onClick={() => setOutcome(o)}
+                        className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2 py-2 text-lg font-bold ${outcome === o
+                          ? "border-[#0668E1] bg-[#0668E1] text-white"
+                          : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#B2D0F6]"
+                          }`}
                       >
-                        {ghostText}
-                      </pre>
-                    );
-                  }
-                )}
-                <pre className="col-start-1 row-start-1 whitespace-pre-wrap font-[family-name:var(--font-ibm)] text-lg font-medium leading-relaxed text-[#303030]">
-                  {messageText}
-                </pre>
+                        {o}
+                      </button>
+                    )
+                  )}
+                </div>
               </div>
+
+              <div className="grid">
+                <div
+                  aria-hidden={!needsReason}
+                  className={`col-start-1 row-start-1 ${needsReason
+                    ? ""
+                    : "pointer-events-none invisible select-none"
+                    }`}
+                >
+                  <label
+                    htmlFor="reasonSelect"
+                    className="block text-lg font-bold uppercase tracking-wider text-[#525252]"
+                  >
+                    {outcome === "On Hold"
+                      ? "Follow-up context"
+                      : "Relevant feedback area or reason"}
+                  </label>
+                  <select
+                    id="reasonSelect"
+                    value={reason}
+                    onChange={(e) => setReason(e.target.value)}
+                    className="mt-1.5 w-full rounded-sm border border-[#B2D0F6] bg-[#F2F8FF] px-3 py-2 text-lg font-bold text-[#1B1C17] outline-none focus:border-[#0668E1]"
+                  >
+                    {REASONS.map((r) => (
+                      <option key={r} value={r}>
+                        {r}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div
+                  aria-hidden={needsReason}
+                  className={`col-start-1 row-start-1 flex items-center rounded-sm border border-dashed border-[#DEEDFF] bg-[#F8FBFF] px-3 text-lg font-medium text-[#727272] ${!needsReason
+                    ? ""
+                    : "pointer-events-none invisible select-none"
+                    }`}
+                >
+                  No additional reason required for {outcomeLabel}.
+                </div>
+              </div>
+
+              <div className="rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-3 text-lg font-medium text-[#303030]">
+                <strong className="block font-bold text-[#1B1C17]">
+                  Decision readiness
+                </strong>
+                {pending
+                  ? `${pending} panel inputs remain pending. Review the available feedback before confirming the outcome.`
+                  : "All illustrative panel inputs are complete. Review the feedback before confirming the outcome."}
+              </div>
+
+              <div
+                role="status"
+                className={`rounded-sm border px-3 py-2 text-lg font-semibold ${toneCls}`}
+              >
+                Selected outcome: <strong>{outcomeLabel}</strong>
+                {needsReason ? ` · ${reason}` : ""}
+              </div>
+
               <button
                 type="button"
-                onClick={copyPreview}
-                className="mt-3 inline-flex cursor-pointer items-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 py-1.5 text-lg font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
+                onClick={() => setStep(3)}
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-4 py-2.5 text-lg font-bold text-white hover:bg-[#0668E1]"
               >
-                {copied === "copied" ? (
-                  <>
-                    <Check className="size-3.5" aria-hidden="true" />
-                    <span>Copied</span>
-                  </>
-                ) : copied === "fallback" ? (
-                  <span>Select and copy the preview</span>
-                ) : (
-                  <>
-                    <Copy className="size-3.5" aria-hidden="true" />
-                    <span>Copy sample text</span>
-                  </>
-                )}
+                <span>Preview candidate communication</span>
+                <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
               </button>
             </div>
+          </div>
+        </div>
 
-            <div className="rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] p-2.5 text-lg font-medium text-[#525252]">
-              This illustrative template uses the selected outcome and context.
-              Review and personalize it before communicating with a candidate.
+        <div
+          aria-hidden={step !== 3}
+          className={`col-start-1 row-start-1 space-y-3 ${step === 3 ? "" : "pointer-events-none invisible select-none"
+            }`}
+        >
+          <h3 className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
+            Communicate the outcome clearly.
+          </h3>
+          <p className="text-lg font-medium text-[#525252]">
+            Preview the built-in message with its outcome and selected context
+            before sending.
+          </p>
+
+          <div className={`rounded-sm border px-3 py-2 text-lg font-bold ${toneCls}`}>
+            <strong>{outcomeLabel}</strong>
+            {needsReason ? ` · ${reason}` : ""}
+          </div>
+
+          <div className="rounded-md border border-[#DEEDFF] bg-[#F8FBFF] p-3.5">
+            <div className="flex items-center justify-between gap-2 border-b border-[#DEEDFF] pb-2">
+              <b className="text-lg font-extrabold text-[#1B1C17]">
+                {outcomeLabel} · message preview
+              </b>
+              <span className="rounded-sm bg-[#EEF6FF] px-2 py-0.5 text-lg font-bold text-[#0668E1]">
+                Connect EC template
+              </span>
             </div>
-
+            <div className="mt-2.5 grid">
+              {(["Shortlist", "On Hold", "Reject", "Offer"] as const).map(
+                (o) => {
+                  const ghostReason =
+                    o === "On Hold" || o === "Reject"
+                      ? `\n\nContext: ${reason}.`
+                      : "";
+                  const ghostText = baseMessages[o].replace(
+                    /\n\nRegards,/,
+                    `${ghostReason}\n\nRegards,`
+                  );
+                  return (
+                    <pre
+                      key={o}
+                      aria-hidden="true"
+                      className="pointer-events-none invisible col-start-1 row-start-1 select-none whitespace-pre-wrap font-[family-name:var(--font-ibm)] text-lg font-medium leading-relaxed"
+                    >
+                      {ghostText}
+                    </pre>
+                  );
+                }
+              )}
+              <pre className="col-start-1 row-start-1 whitespace-pre-wrap font-[family-name:var(--font-ibm)] text-lg font-medium leading-relaxed text-[#303030]">
+                {messageText}
+              </pre>
+            </div>
             <button
               type="button"
-              onClick={() => setStep(2)}
-              className="w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 py-2 text-lg font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
+              onClick={copyPreview}
+              className="mt-3 inline-flex cursor-pointer items-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 py-1.5 text-lg font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
             >
-              ← Adjust outcome
+              {copied === "copied" ? (
+                <>
+                  <Check className="size-3.5" aria-hidden="true" />
+                  <span>Copied</span>
+                </>
+              ) : copied === "fallback" ? (
+                <span>Select and copy the preview</span>
+              ) : (
+                <>
+                  <Copy className="size-3.5" aria-hidden="true" />
+                  <span>Copy sample text</span>
+                </>
+              )}
             </button>
           </div>
+
+          <div className="rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] p-2.5 text-lg font-medium text-[#525252]">
+            This illustrative template uses the selected outcome and context.
+            Review and personalize it before communicating with a candidate.
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setStep(2)}
+            className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 py-2 text-lg font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
+          >
+            <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
+            <span>Adjust outcome</span>
+          </button>
         </div>
       </div>
 
@@ -556,7 +583,7 @@ export function RecruiterEvaluatorWidget() {
       <div className="border-t border-[#DEEDFF] bg-[#F8FBFF] px-5 py-2.5 text-lg font-medium text-[#727272]">
         Illustrative preview · No candidate data or messages are sent.
       </div>
-    </aside>
+    </aside >
   );
 }
 
@@ -649,11 +676,10 @@ export function RecruiterFacilitatorWidget() {
             </strong>
           </div>
           <span
-            className={`rounded-full px-3 py-1 text-lg font-bold ${
-              activeState === "accepted"
-                ? "bg-[#E8F7EF] text-[#19734A]"
-                : "bg-[#FFF4DF] text-[#895400]"
-            }`}
+            className={`rounded-full px-3 py-1 text-lg font-bold ${activeState === "accepted"
+              ? "bg-[#E8F7EF] text-[#19734A]"
+              : "bg-[#FFF4DF] text-[#895400]"
+              }`}
           >
             {st.label}
           </span>
@@ -670,11 +696,10 @@ export function RecruiterFacilitatorWidget() {
               type="button"
               aria-pressed={activeState === k}
               onClick={() => setActiveState(k)}
-              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-1.5 text-lg font-bold transition-colors ${
-                activeState === k
-                  ? "bg-[#0668E1] text-white"
-                  : "text-[#525252] hover:text-[#0668E1]"
-              }`}
+              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-1.5 text-lg font-bold transition-colors ${activeState === k
+                ? "bg-[#0668E1] text-white"
+                : "text-[#525252] hover:text-[#0668E1]"
+                }`}
             >
               {states[k].label}
             </button>
@@ -727,11 +752,10 @@ export function RecruiterFacilitatorWidget() {
                   setActiveVault(v);
                   setSelected(false);
                 }}
-                className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border py-1.5 text-lg font-bold ${
-                  activeVault === v
-                    ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
-                    : "border-[#DEEDFF] bg-white text-[#525252]"
-                }`}
+                className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border py-1.5 text-lg font-bold ${activeVault === v
+                  ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
+                  : "border-[#DEEDFF] bg-white text-[#525252]"
+                  }`}
               >
                 {v.toUpperCase()} Vault
               </button>
@@ -750,11 +774,10 @@ export function RecruiterFacilitatorWidget() {
             <button
               type="button"
               onClick={() => setSelected((s) => !s)}
-              className={`shrink-0 cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] px-3 py-1.5 text-lg font-bold ${
-                selected
-                  ? "bg-[#19734A] text-white"
-                  : "bg-[#0668E1] text-white hover:bg-[#004BA6]"
-              }`}
+              className={`shrink-0 cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] px-3 py-1.5 text-lg font-bold ${selected
+                ? "bg-[#19734A] text-white"
+                : "bg-[#0668E1] text-white hover:bg-[#0668E1]"
+                }`}
             >
               {selected ? "Selected" : "Select"}
             </button>
@@ -895,11 +918,10 @@ export function RecruiterPredictorWidget() {
               setView("without");
               setRunKey((k) => k + 1);
             }}
-            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-1.5 text-lg font-bold transition-colors sm:text-lg ${
-              view === "without"
-                ? "bg-[#0668E1] text-white"
-                : "text-[#525252] hover:text-[#0668E1]"
-            }`}
+            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-1.5 text-lg font-bold transition-colors sm:text-lg ${view === "without"
+              ? "bg-[#0668E1] text-white"
+              : "text-[#525252] hover:text-[#0668E1]"
+              }`}
           >
             Without Predictor
           </button>
@@ -908,11 +930,10 @@ export function RecruiterPredictorWidget() {
             role="tab"
             aria-selected={view === "with"}
             onClick={() => setView("with")}
-            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-1.5 text-lg font-bold transition-colors sm:text-lg ${
-              view === "with"
-                ? "bg-[#0668E1] text-white"
-                : "text-[#525252] hover:text-[#0668E1]"
-            }`}
+            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-1.5 text-lg font-bold transition-colors sm:text-lg ${view === "with"
+              ? "bg-[#0668E1] text-white"
+              : "text-[#525252] hover:text-[#0668E1]"
+              }`}
           >
             With Predictor
           </button>
@@ -949,11 +970,10 @@ export function RecruiterPredictorWidget() {
         <div aria-live="polite" className="grid">
           <div
             aria-hidden={view !== "without"}
-            className={`col-start-1 row-start-1 ${
-              view === "without"
-                ? ""
-                : "pointer-events-none invisible select-none"
-            }`}
+            className={`col-start-1 row-start-1 ${view === "without"
+              ? ""
+              : "pointer-events-none invisible select-none"
+              }`}
           >
             {phase === "no-show" ? (
               <div className="rounded-md border border-[#A83D35]/30 bg-[#FFF0EE] p-4">
@@ -992,11 +1012,10 @@ export function RecruiterPredictorWidget() {
             ) : (
               <div className="space-y-2.5">
                 <div
-                  className={`rounded-md border p-4 text-center ${
-                    phase === "not-present"
-                      ? "border-[#F59E0B]/45 bg-[#FFF4DF] text-[#895400]"
-                      : "border-[#DEEDFF] bg-[#F2F8FF] text-[#1B1C17]"
-                  }`}
+                  className={`rounded-md border p-4 text-center ${phase === "not-present"
+                    ? "border-[#F59E0B]/45 bg-[#FFF4DF] text-[#895400]"
+                    : "border-[#DEEDFF] bg-[#F2F8FF] text-[#1B1C17]"
+                    }`}
                 >
                   <div className="exo-2 text-h3 font-extrabold">
                     {phase === "waiting"
@@ -1018,118 +1037,116 @@ export function RecruiterPredictorWidget() {
 
           <div
             aria-hidden={view !== "with"}
-            className={`col-start-1 row-start-1 rounded-md border border-[#B2D0F6] bg-[#F2F8FF] p-4 space-y-3 ${
-              view === "with"
-                ? ""
-                : "pointer-events-none invisible select-none"
-            }`}
+            className={`col-start-1 row-start-1 rounded-md border border-[#B2D0F6] bg-[#F2F8FF] p-4 space-y-3 ${view === "with"
+              ? ""
+              : "pointer-events-none invisible select-none"
+              }`}
           >
-              <span className="block text-lg font-bold uppercase tracking-wider text-[#0668E1]">
-                WITH PREDICTOR · {activeTier.name.toUpperCase()} ·{" "}
-                {activeTier.rate}%
-              </span>
-              <h4 className="exo-2 text-h6 font-extrabold text-[#1B1C17]">
-                Potential attendance concern surfaces before interview time.
-              </h4>
+            <span className="block text-lg font-bold uppercase tracking-wider text-[#0668E1]">
+              WITH PREDICTOR · {activeTier.name.toUpperCase()} ·{" "}
+              {activeTier.rate}%
+            </span>
+            <h4 className="exo-2 text-h6 font-extrabold text-[#1B1C17]">
+              Potential attendance concern surfaces before interview time.
+            </h4>
 
-              {/* Highlighted Intervention Window Readout ("1 day" highlighted prominently per Changes document) */}
-              <div className="rounded-md border-2 border-[#0668E1] bg-[linear-gradient(135deg,#FFFFFF_0%,#E6F1FF_100%)] p-3.5 shadow-web-mini">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 rounded-full bg-[#0668E1] px-3.5 py-1 text-h5 font-extrabold text-white shadow-xs">
-                    {windowText}
-                  </span>
-                  <span className="text-lg font-bold uppercase tracking-wider text-[#004BA6]">
-                    Intervention Window ({activeTier.rate}%)
-                  </span>
-                </div>
-
-                {/* Visual right-aligned intervention window track */}
-                <div
-                  aria-hidden="true"
-                  className="relative mt-2.5 h-2.5 overflow-hidden rounded-full bg-[#DEEDFF]"
-                >
-                  <span
-                    className="absolute inset-y-0 right-0 rounded-full bg-[#0668E1] transition-all duration-200"
-                    style={{ width: `${activeTier.rate}%` }}
-                  />
-                </div>
-
-                <p className="mt-2.5 text-lg font-medium leading-relaxed text-[#303030]">
-                  <strong className="font-bold text-[#1B1C17]">
-                    Potential intervention time
-                  </strong>{" "}
-                  on this illustrative {totalDays}-day interview timeline.
-                  <br />
-                  Window opens {opensText} after the schedule is accepted,
-                  leaving{" "}
-                  <span className="inline-block rounded-sm bg-[#0668E1]/15 px-1.5 py-0.5 font-extrabold text-[#004BA6] ring-1 ring-[#0668E1]/35">
-                    {windowText}
-                  </span>{" "}
-                  before interview time.
-                </p>
+            {/* Highlighted Intervention Window Readout ("1 day" highlighted prominently per Changes document) */}
+            <div className="rounded-md border-2 border-[#0668E1] bg-[linear-gradient(135deg,#FFFFFF_0%,#E6F1FF_100%)] p-3.5 shadow-web-mini">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#0668E1] px-3.5 py-1 text-h5 font-extrabold text-white shadow-xs">
+                  {windowText}
+                </span>
+                <span className="text-lg font-bold uppercase tracking-wider text-[#0668E1]">
+                  Intervention Window ({activeTier.rate}%)
+                </span>
               </div>
 
+              {/* Visual right-aligned intervention window track */}
               <div
-                role="group"
-                aria-label="Select illustrative Predictor tier"
-                className="grid grid-cols-3 gap-1.5"
+                aria-hidden="true"
+                className="relative mt-2.5 h-2.5 overflow-hidden rounded-full bg-[#DEEDFF]"
               >
-                {PREDICTOR_TIERS.map((tier, index) => (
-                  <button
-                    key={tier.name}
-                    type="button"
-                    aria-pressed={tierIdx === index}
-                    onClick={() => setTierIdx(index)}
-                    className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2 py-2 text-center text-lg font-bold transition-colors ${
-                      tierIdx === index
-                        ? "border-[#0668E1] bg-[#0668E1] text-white"
-                        : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#B2D0F6]"
-                    }`}
-                  >
-                    <span className="block">{tier.name}</span>
-                    <span className="block text-lg opacity-85">
-                      {tier.rate}% window
-                    </span>
-                  </button>
-                ))}
+                <span
+                  className="absolute inset-y-0 right-0 rounded-full bg-[#0668E1] transition-all duration-200"
+                  style={{ width: `${activeTier.rate}%` }}
+                />
               </div>
 
-              <div className="space-y-2 text-lg">
-                {[
-                  [
-                    "1",
-                    "Contact the candidate",
-                    "to clarify whether their situation has changed and confirm attendance.",
-                  ],
-                  [
-                    "2",
-                    "If participation remains unclear,",
-                    "coordinate the candidate’s one-time reschedule or review an alternative.",
-                  ],
-                  [
-                    "3",
-                    "Keep the panel informed",
-                    "early enough to use the time well.",
-                  ],
-                ].map(([num, bold, rest]) => (
-                  <div
-                    key={num}
-                    className="flex items-start gap-2.5 rounded-sm border border-[#DEEDFF] bg-white p-2.5"
-                  >
-                    <b className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[#EEF6FF] text-lg font-extrabold text-[#0668E1]">
-                      {num}
-                    </b>
-                    <span className="text-[#303030]">
-                      <strong className="text-[#1B1C17]">{bold}</strong> {rest}
-                    </span>
-                  </div>
-                ))}
-              </div>
-
-              <p className="text-lg font-medium text-[#727272]">
-                A potential participation signal prompts timely follow-up; it
-                does not guarantee a no-show. No model criteria are shown.
+              <p className="mt-2.5 text-lg font-medium leading-relaxed text-[#303030]">
+                <strong className="font-bold text-[#1B1C17]">
+                  Potential intervention time
+                </strong>{" "}
+                on this illustrative {totalDays}-day interview timeline.
+                <br />
+                Window opens {opensText} after the schedule is accepted,
+                leaving{" "}
+                <span className="inline-block rounded-sm bg-[#0668E1]/15 px-1.5 py-0.5 font-extrabold text-[#0668E1] ring-1 ring-[#0668E1]/35">
+                  {windowText}
+                </span>{" "}
+                before interview time.
               </p>
+            </div>
+
+            <div
+              role="group"
+              aria-label="Select illustrative Predictor tier"
+              className="grid grid-cols-3 gap-1.5"
+            >
+              {PREDICTOR_TIERS.map((tier, index) => (
+                <button
+                  key={tier.name}
+                  type="button"
+                  aria-pressed={tierIdx === index}
+                  onClick={() => setTierIdx(index)}
+                  className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2 py-2 text-center text-lg font-bold transition-colors ${tierIdx === index
+                    ? "border-[#0668E1] bg-[#0668E1] text-white"
+                    : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#B2D0F6]"
+                    }`}
+                >
+                  <span className="block">{tier.name}</span>
+                  <span className="block text-lg opacity-85">
+                    {tier.rate}% window
+                  </span>
+                </button>
+              ))}
+            </div>
+
+            <div className="space-y-2 text-lg">
+              {[
+                [
+                  "1",
+                  "Contact the candidate",
+                  "to clarify whether their situation has changed and confirm attendance.",
+                ],
+                [
+                  "2",
+                  "If participation remains unclear,",
+                  "coordinate the candidate’s one-time reschedule or review an alternative.",
+                ],
+                [
+                  "3",
+                  "Keep the panel informed",
+                  "early enough to use the time well.",
+                ],
+              ].map(([num, bold, rest]) => (
+                <div
+                  key={num}
+                  className="flex items-start gap-2.5 rounded-sm border border-[#DEEDFF] bg-white p-2.5"
+                >
+                  <b className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[#EEF6FF] text-lg font-extrabold text-[#0668E1]">
+                    {num}
+                  </b>
+                  <span className="text-[#303030]">
+                    <strong className="text-[#1B1C17]">{bold}</strong> {rest}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            <p className="text-lg font-medium text-[#727272]">
+              A potential participation signal prompts timely follow-up; it
+              does not guarantee a no-show. No model criteria are shown.
+            </p>
           </div>
         </div>
       </div>
@@ -1225,10 +1242,10 @@ export function RecruiterSchedulerWidget() {
 
   const dateText = date
     ? new Date(`${date}T00:00:00`).toLocaleDateString("en-US", {
-        weekday: "short",
-        month: "short",
-        day: "numeric",
-      })
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+    })
     : "Date pending";
   const timeText = time ? formatTime12(time) : "Time not set";
   const planSummary = `Level ${level} · ${dateText} · ${timeText}`;
@@ -1277,11 +1294,10 @@ export function RecruiterSchedulerWidget() {
               tabIndex={isSel ? 0 : -1}
               onClick={() => setStep(i)}
               onKeyDown={(e) => handleTabKey(e, i)}
-              className={`flex cursor-pointer flex-col items-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] px-1.5 py-2 text-center transition-colors sm:flex-row sm:justify-center sm:gap-1.5 ${
-                isSel
-                  ? "bg-[#0668E1] text-white"
-                  : "text-[#525252] hover:bg-white hover:text-[#0668E1]"
-              }`}
+              className={`flex cursor-pointer flex-col items-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] px-1.5 py-2 text-center transition-colors sm:flex-row sm:justify-center sm:gap-1.5 ${isSel
+                ? "bg-[#0668E1] text-white"
+                : "text-[#525252] hover:bg-white hover:text-[#0668E1]"
+                }`}
             >
               <span className="text-lg font-extrabold opacity-85">
                 0{i + 1}
@@ -1304,9 +1320,8 @@ export function RecruiterSchedulerWidget() {
         <div className="mt-2 grid">
           <div
             aria-hidden={step !== 0}
-            className={`col-start-1 row-start-1 space-y-3 ${
-              step === 0 ? "" : "pointer-events-none invisible select-none"
-            }`}
+            className={`col-start-1 row-start-1 space-y-3 ${step === 0 ? "" : "pointer-events-none invisible select-none"
+              }`}
           >
             <h3 className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
               Start with the interview schedule.
@@ -1398,17 +1413,17 @@ export function RecruiterSchedulerWidget() {
                 }
                 setStep(1);
               }}
-              className="w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-4 py-2.5 text-lg font-bold text-white hover:bg-[#004BA6]"
+              className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-4 py-2.5 text-lg font-bold text-white hover:bg-[#0668E1]"
             >
-              Review candidate responses →
+              <span>Review candidate responses</span>
+              <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
             </button>
           </div>
 
           <div
             aria-hidden={step !== 1}
-            className={`col-start-1 row-start-1 space-y-3 ${
-              step === 1 ? "" : "pointer-events-none invisible select-none"
-            }`}
+            className={`col-start-1 row-start-1 space-y-3 ${step === 1 ? "" : "pointer-events-none invisible select-none"
+              }`}
           >
             <h3 className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
               Know who has responded.
@@ -1436,11 +1451,10 @@ export function RecruiterSchedulerWidget() {
                   type="button"
                   aria-pressed={response === r}
                   onClick={() => setResponse(r)}
-                  className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border py-2 text-lg font-bold ${
-                    response === r
-                      ? "border-[#0668E1] bg-[#0668E1] text-white"
-                      : "border-[#DEEDFF] bg-white text-[#1B1C17]"
-                  }`}
+                  className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border py-2 text-lg font-bold ${response === r
+                    ? "border-[#0668E1] bg-[#0668E1] text-white"
+                    : "border-[#DEEDFF] bg-white text-[#1B1C17]"
+                    }`}
                 >
                   {r}
                 </button>
@@ -1449,13 +1463,12 @@ export function RecruiterSchedulerWidget() {
 
             <div
               role="status"
-              className={`rounded-sm border px-3 py-2 text-lg font-semibold ${
-                response === "Accepted"
-                  ? "border-[#19734A]/30 bg-[#E8F7EF] text-[#19734A]"
-                  : response === "Pending"
-                    ? "border-[#F59E0B]/40 bg-[#FFF4DF] text-[#895400]"
-                    : "border-[#DEEDFF] bg-[#F2F8FF] text-[#303030]"
-              }`}
+              className={`rounded-sm border px-3 py-2 text-lg font-semibold ${response === "Accepted"
+                ? "border-[#19734A]/30 bg-[#E8F7EF] text-[#19734A]"
+                : response === "Pending"
+                  ? "border-[#F59E0B]/40 bg-[#FFF4DF] text-[#895400]"
+                  : "border-[#DEEDFF] bg-[#F2F8FF] text-[#303030]"
+                }`}
             >
               <strong>{response}</strong> ·{" "}
               {response === "Accepted"
@@ -1468,17 +1481,17 @@ export function RecruiterSchedulerWidget() {
             <button
               type="button"
               onClick={() => setStep(2)}
-              className="w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-4 py-2.5 text-lg font-bold text-white hover:bg-[#004BA6]"
+              className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-4 py-2.5 text-lg font-bold text-white hover:bg-[#0668E1]"
             >
-              Review candidate decision →
+              <span>Review candidate decision</span>
+              <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
             </button>
           </div>
 
           <div
             aria-hidden={step !== 2}
-            className={`col-start-1 row-start-1 space-y-3 ${
-              step === 2 ? "" : "pointer-events-none invisible select-none"
-            }`}
+            className={`col-start-1 row-start-1 space-y-3 ${step === 2 ? "" : "pointer-events-none invisible select-none"
+              }`}
           >
             <h3 className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
               Make every candidate decision visible.
@@ -1500,11 +1513,10 @@ export function RecruiterSchedulerWidget() {
                   type="button"
                   aria-pressed={decision === dKey}
                   onClick={() => setDecision(dKey)}
-                  className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border p-2.5 text-lg ${
-                    decision === dKey
-                      ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
-                      : "border-[#DEEDFF] bg-white text-[#1B1C17]"
-                  }`}
+                  className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border p-2.5 text-lg ${decision === dKey
+                    ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
+                    : "border-[#DEEDFF] bg-white text-[#1B1C17]"
+                    }`}
                 >
                   <strong className="block font-extrabold">{dKey}</strong>
                   <small className="text-lg font-medium opacity-80">
@@ -1538,17 +1550,17 @@ export function RecruiterSchedulerWidget() {
             <button
               type="button"
               onClick={() => setStep(3)}
-              className="w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-4 py-2.5 text-lg font-bold text-white hover:bg-[#004BA6]"
+              className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-4 py-2.5 text-lg font-bold text-white hover:bg-[#0668E1]"
             >
-              Carry decision into schedule coordination →
+              <span>Carry decision into schedule coordination</span>
+              <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
             </button>
           </div>
 
           <div
             aria-hidden={step !== 3}
-            className={`col-start-1 row-start-1 space-y-3 ${
-              step === 3 ? "" : "pointer-events-none invisible select-none"
-            }`}
+            className={`col-start-1 row-start-1 space-y-3 ${step === 3 ? "" : "pointer-events-none invisible select-none"
+              }`}
           >
             <h3 className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
               Move everyone with the change.
@@ -1617,11 +1629,10 @@ export function RecruiterSchedulerWidget() {
                   type="button"
                   aria-pressed={action === aKey}
                   onClick={() => setAction(aKey)}
-                  className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border p-2.5 text-left text-lg ${
-                    action === aKey
-                      ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
-                      : "border-[#DEEDFF] bg-white text-[#1B1C17]"
-                  }`}
+                  className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border p-2.5 text-left text-lg ${action === aKey
+                    ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
+                    : "border-[#DEEDFF] bg-white text-[#1B1C17]"
+                    }`}
                 >
                   <strong className="block font-extrabold">{aKey}</strong>
                   <small className="text-lg font-medium opacity-80">
@@ -1645,9 +1656,10 @@ export function RecruiterSchedulerWidget() {
             <button
               type="button"
               onClick={() => setStep(2)}
-              className="w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 py-2 text-lg font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
+              className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 py-2 text-lg font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
             >
-              ← Review candidate decision
+              <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
+              <span>Review candidate decision</span>
             </button>
           </div>
         </div>

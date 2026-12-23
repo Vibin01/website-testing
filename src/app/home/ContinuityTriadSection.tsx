@@ -23,17 +23,17 @@ type ActorPalette = {
 
 const ACTOR_PALETTE: Record<ActorId, ActorPalette> = {
   employer: {
-    primary: "#004BA6",
-    text: "#004BA6",
+    primary: "#0668E1",
+    text: "#0668E1",
     softBg: "#E6F0FD",
     border: "#8BB9F4",
-    ring: "ring-[#004BA6]/25",
+    ring: "ring-[#0668E1]/25",
     activeSurface:
       "border border-[#0668E1] bg-[linear-gradient(180deg,#0074FF_0%,#000689_100%)] text-white",
     activeShadow:
       "shadow-[0_0_16px_rgba(0,75,166,0.34),0_10px_28px_rgba(0,58,133,0.3)]",
     activeSubtext: "text-[#DEEDFF]",
-    hoverBorder: "hover:border-[#004BA6]",
+    hoverBorder: "hover:border-[#0668E1]",
   },
   recruiter: {
     primary: "#0668E1",
@@ -102,16 +102,16 @@ const MODE_PALETTE: Record<
     stepNum: "text-[#0668E1]",
   },
   intelligence: {
-    accentHex: "#004BA6",
+    accentHex: "#0668E1",
     accentBar: "bg-[#0668E1]",
     activeCard:
       "border-[#DEEDFF]  shadow-web-medium",
-    badgeActive: "bg-[#004BA6] text-white",
-    badgeIdle: "bg-[#E6F0FD] text-[#004BA6]",
-    subheadText: "text-[#004BA6]",
+    badgeActive: "bg-[#0668E1] text-white",
+    badgeIdle: "bg-[#E6F0FD] text-[#0668E1]",
+    subheadText: "text-[#0668E1]",
     tabActive: "bg-[#0668E1] text-white shadow-web-mini",
-    progressBar: "bg-[linear-gradient(90deg,#0668E1_0%,#004BA6_100%)]",
-    stepNum: "text-[#004BA6]",
+    progressBar: "bg-[linear-gradient(90deg,#0668E1_0%,#0668E1_100%)]",
+    stepNum: "text-[#0668E1]",
   },
 };
 
@@ -449,7 +449,7 @@ export default function ContinuityTriadSection() {
         <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
           {/* Centered Section Header */}
           <Reveal className="mx-auto mb-[clamp(24px,4vw,44px)] max-w-[1200px] text-center">
-            <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-xs text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+            <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-xs text-lg font-bold uppercase tracking-widest text-[#0668E1]">
               HOW ALIGNMENT PRESERVES CONTINUITY
             </span>
             <h2
@@ -484,16 +484,9 @@ export default function ContinuityTriadSection() {
                       role="tab"
                       aria-selected={isActive}
                       onClick={() => handleSelectMode(card.mode)}
-                      className={`relative flex w-full cursor-pointer flex-col overflow-hidden rounded-md border p-[clamp(16px,2.2vw,24px)] text-left transition-all duration-200 ${isActive
-                        ? modeStyle.activeCard
-                        : "border-[#DEEDFF] bg-white shadow-web-mini hover:-translate-y-0.5 hover:border-[#B2D0F6] hover:shadow-web-small"
+                      className={`triad-pillar-card relative flex w-full cursor-pointer flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(16px,2.2vw,24px)] text-left shadow-web-mini transition-all duration-200 hover:shadow-web-medium ${isActive ? "border-l-[4px] border-l-[#0668E1]" : ""
                         }`}
                     >
-                      <span
-                        aria-hidden="true"
-                        className={`absolute inset-y-0 left-0 w-[4px] transition-colors duration-200 ${isActive ? modeStyle.accentBar : "bg-transparent"
-                          }`}
-                      />
                       <h3 className="mb-1 text-h5 font-bold tracking-tight text-[#0668E1]">
                         {card.title}
                       </h3>
@@ -704,15 +697,14 @@ export default function ContinuityTriadSection() {
 
                     {/* Center Hub */}
                     <div
-                      className={`absolute left-1/2 top-[57%] z-10 size-[clamp(86px,22vw,106px)] -translate-x-1/2 -translate-y-1/2 rounded-full p-[1px] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:size-[clamp(96px,13.5vw,144px)] ${
-                        currentMode === "across"
-                          ? "bg-[#B2D0F6] shadow-none"
-                          : currentActor === "employer"
-                            ? "bg-[linear-gradient(180deg,#006AE9_0%,#AAD1FA_100%)] shadow-[0px_0px_30px_5px_#0668E11A]"
-                            : currentActor === "recruiter"
-                              ? "bg-[linear-gradient(62.69deg,#006AE9_12.52%,#A5CDF9_86.66%)] shadow-[0px_0px_30px_5px_#0668E11A]"
-                              : "bg-[linear-gradient(297.31deg,#006AE9_12.52%,#A5CDF9_86.66%)] shadow-[0px_0px_30px_5px_#0668E11A]"
-                      }`}
+                      className={`absolute left-1/2 top-[57%] z-10 size-[clamp(86px,22vw,106px)] -translate-x-1/2 -translate-y-1/2 rounded-full p-[1px] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:size-[clamp(96px,13.5vw,144px)] ${currentMode === "across"
+                        ? "bg-[#B2D0F6] shadow-none"
+                        : currentActor === "employer"
+                          ? "bg-[linear-gradient(180deg,#006AE9_0%,#AAD1FA_100%)] shadow-[0px_0px_30px_5px_#0668E11A]"
+                          : currentActor === "recruiter"
+                            ? "bg-[linear-gradient(62.69deg,#006AE9_12.52%,#A5CDF9_86.66%)] shadow-[0px_0px_30px_5px_#0668E11A]"
+                            : "bg-[linear-gradient(297.31deg,#006AE9_12.52%,#A5CDF9_86.66%)] shadow-[0px_0px_30px_5px_#0668E11A]"
+                        }`}
                     >
                       <div className="flex size-full flex-col items-center justify-center rounded-full bg-[#FFFFFF] p-1 text-center sm:p-3">
                         <AnimatePresence mode="wait">

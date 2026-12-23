@@ -109,7 +109,7 @@ export function EmployerHeroSection({
 }) {
   const copyCol = (
     <Reveal immediate y={14}>
-      <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+      <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
         {eyebrow}
       </span>
       <h1 className="text-h1 font-extrabold leading-[1.06] tracking-tight text-[#1B1C17]">
@@ -179,7 +179,7 @@ export function EmployerWidgetFrame({
   children: ReactNode;
 }) {
   return (
-    <aside className="relative overflow-hidden rounded-lg border border-[#B2D0F6] bg-white shadow-web-medium">
+    <aside className="relative overflow-hidden rounded-lg border border-[#B2D0F6] bg-white">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DEEDFF] bg-[#F2F8FF] px-5 pt-4 pb-3">
         <strong className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
           {title}
@@ -209,7 +209,7 @@ export function EmployerChallengeSplit({
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
         <div className="grid grid-cols-1 items-start gap-lg px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[0.95fr_1.05fr]">
           <Reveal>
-            <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+            <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
               {eyebrow}
             </p>
             <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -247,7 +247,7 @@ export function EmployerChallengeCards({
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
         <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
           <Reveal className="max-w-[780px]">
-            <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+            <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
               {eyebrow}
             </p>
             <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -315,7 +315,7 @@ export function EmployerStepsSection({
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
         <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
           <Reveal className="max-w-[780px]">
-            <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+            <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
               {eyebrow}
             </p>
             <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
@@ -440,7 +440,7 @@ export function EmployerAccordionList({
                         </p>
                       </div>
                       <div className="rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] p-4">
-                        <span className="block text-lg font-bold uppercase tracking-widest text-[#004BA6]">
+                        <span className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                           {item.rightLabel}
                         </span>
                         <p className="mt-1.5 text-xl font-medium leading-relaxed text-[#303030]">
@@ -451,7 +451,7 @@ export function EmployerAccordionList({
 
                     {item.recommendationCopy && (
                       <div className="mt-4 rounded-r-sm border-l-[2px] border-[#0668E1] bg-[#EEF6FF] px-4 py-3">
-                        <strong className="block text-lg font-extrabold text-[#004BA6]">
+                        <strong className="block text-lg font-extrabold text-[#0668E1]">
                           {item.recommendationTitle || "What you can do"}
                         </strong>
                         <p className="mt-1 text-xl font-medium leading-relaxed text-[#1B1C17]">
@@ -519,7 +519,7 @@ export function EmployerSuiteBar({
         <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
           <div className="flex flex-col items-start justify-between gap-3 md:flex-row md:items-end">
             <div>
-              <p className="mb-sm inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
+              <p className="mb-sm inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                 Connect EC® · Employer Alignment System
               </p>
               <h3 className="exo-2 mt-1 text-h3 font-extrabold text-[#1B1C17]">

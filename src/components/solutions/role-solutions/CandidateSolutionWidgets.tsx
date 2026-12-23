@@ -1,7 +1,7 @@
 "use client";
 
 import { KeyboardEvent, useEffect, useRef, useState } from "react";
-import { FileText, Image as ImageIcon, Play } from "lucide-react";
+import { ArrowRight, FileText, Image as ImageIcon, Play } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/dialog";
 
 const PREVIEW_FRAME_CLS =
-  "relative overflow-hidden rounded-lg border border-[#B2D0F6] bg-white shadow-web-medium";
+  "relative overflow-hidden rounded-lg border border-[#B2D0F6] bg-white";
 const PREVIEW_HEAD_CLS =
   "relative flex flex-wrap items-center justify-between gap-2 border-b border-[#DEEDFF] bg-[#F2F8FF] px-5 pt-4 pb-3 text-[#1B1C17] ";
 
@@ -683,7 +683,7 @@ export function CandidateFacilitatorWidget() {
                 <button
                   type="button"
                   onClick={() => handleOfferDecision("Accept")}
-                  className="cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] py-2 text-lg font-bold text-white hover:bg-[#004BA6]"
+                  className="cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] py-2 text-lg font-bold text-white hover:bg-[#0668E1]"
                 >
                   Accept
                 </button>
@@ -847,7 +847,7 @@ export function CandidateFacilitatorWidget() {
                   <button
                     type="button"
                     onClick={() => handleOfferDecision("Accept")}
-                    className="cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] py-2 text-lg font-bold text-white hover:bg-[#004BA6]"
+                    className="cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] py-2 text-lg font-bold text-white hover:bg-[#0668E1]"
                   >
                     Accept
                   </button>
@@ -1193,7 +1193,7 @@ export function CandidateReviewerWidget() {
                     type="button"
                     aria-expanded={chatOpen}
                     onClick={() => setChatOpen((p) => !p)}
-                    className="cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-2.5 py-1 text-lg font-bold text-white hover:bg-[#004BA6]"
+                    className="cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-2.5 py-1 text-lg font-bold text-white hover:bg-[#0668E1]"
                   >
                     {chatOpen ? "Close preview" : "Preview real-time chat"}
                   </button>
@@ -1481,12 +1481,22 @@ export function CandidateSchedulerWidget() {
                       <span className="block rounded-full bg-white px-2.5 py-0.5 text-lg font-bold text-[#0668E1]">
                         {responseFor(item)}
                       </span>
-                      <span className="mt-1 block text-lg font-bold text-[#0668E1]">
-                        {disabled
-                          ? "Closed"
-                          : item.scheduleChanged
-                            ? "Open update →"
-                            : "Review invitation →"}
+                      <span className="mt-1 inline-flex items-center gap-1 text-lg font-bold text-[#0668E1]">
+                        {disabled ? (
+                          "Closed"
+                        ) : (
+                          <>
+                            <span>
+                              {item.scheduleChanged
+                                ? "Open update"
+                                : "Review invitation"}
+                            </span>
+                            <ArrowRight
+                              className="size-4 shrink-0"
+                              aria-hidden="true"
+                            />
+                          </>
+                        )}
                       </span>
                     </div>
                   </button>
@@ -1511,7 +1521,7 @@ export function CandidateSchedulerWidget() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] py-2 text-lg font-bold text-white hover:bg-[#004BA6]"
+                className="w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] py-2 text-lg font-bold text-white hover:bg-[#0668E1]"
               >
                 Reset invitations and start again
               </button>
@@ -1584,7 +1594,7 @@ export function CandidateSchedulerWidget() {
                   }}
                   className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-2 text-lg font-bold ${
                     dec === "Accept"
-                      ? "bg-[#0668E1] text-white hover:bg-[#004BA6]"
+                      ? "bg-[#0668E1] text-white hover:bg-[#0668E1]"
                       : "border border-[#B2D0F6] bg-white text-[#1B1C17] hover:bg-[#EEF6FF]"
                   }`}
                 >
@@ -1658,9 +1668,10 @@ export function CandidateSchedulerWidget() {
                 <button
                   type="button"
                   onClick={() => goTo(3)}
-                  className="w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] py-2.5 text-lg font-bold text-white hover:bg-[#004BA6]"
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] py-2.5 text-lg font-bold text-white hover:bg-[#0668E1]"
                 >
-                  Show recruiter’s schedule change →
+                  <span>Show recruiter’s schedule change</span>
+                  <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
                 </button>
               </>
             ) : (
@@ -1719,7 +1730,7 @@ export function CandidateSchedulerWidget() {
               className={`w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-2 text-lg font-bold ${
                 current.updateReviewed
                   ? "bg-[#19734A] text-white"
-                  : "bg-[#0668E1] text-white hover:bg-[#004BA6]"
+                  : "bg-[#0668E1] text-white hover:bg-[#0668E1]"
               }`}
             >
               {current.updateReviewed ? "Reviewed" : "Review schedule change"}

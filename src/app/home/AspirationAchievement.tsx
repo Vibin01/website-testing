@@ -251,7 +251,7 @@ className=" object-cover size-[clamp(180px,calc(320_/_var(--width)*100vw),420px)
         `
         : `
           md:scale-x-110
-          bg-[linear-gradient(203.87deg,#0075FF_15.37%,#004BA6_84.69%)]
+          bg-[linear-gradient(203.87deg,#0075FF_15.37%,#0668E1_84.69%)]
           border-[#0668E1]
           border-4
           md:ml-xs

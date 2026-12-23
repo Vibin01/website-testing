@@ -27,7 +27,7 @@ type GradientButtonProps = {
 
 const VARIANT_STYLES: Record<GradientButtonVariant, string> = {
   primary:
-    "border-[2px] border-[#0668E1] bg-[linear-gradient(203.87deg,#0075FF_15.37%,#004BA6_84.69%)] text-white hover:shadow-[0_8px_25px_rgba(0,117,255,0.35)] hover:brightness-105",
+    "border-[2px] border-[#0668E1] bg-[linear-gradient(203.87deg,#0075FF_15.37%,#0668E1_84.69%)] text-white hover:shadow-[0_8px_25px_rgba(0,117,255,0.35)] hover:brightness-105",
   outline:
     "border-[2px] border-[#0668E1] bg-white text-[#0668E1] shadow-web-mini hover:bg-[#EEF6FF] hover:shadow-[0_8px_25px_rgba(6,104,225,0.16)]",
   white:

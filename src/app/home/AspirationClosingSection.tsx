@@ -35,7 +35,7 @@ export default function AspirationClosingSection() {
       <div className="relative z-10 mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
         <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
           {/* Top Row: Left Headline & Copy + Right 3 White Cards */}
-          <div className="grid grid-cols-1 items-center gap-[clamp(24px,calc(48/1920*100vw),48px)] lg:grid-cols-[0.74fr_1.26fr]">
+          <div className="grid grid-cols-1 items-center gap-[clamp(24px,calc(48/1920*100vw),48px)] lg:grid-cols-[0.9fr_1.1fr]">
             {/* Left Intro */}
             <Reveal className="min-w-0 text-left">
               <h2
@@ -56,7 +56,7 @@ export default function AspirationClosingSection() {
             </Reveal>
 
             {/* Right 3 White Cards */}
-            <div className="grid grid-cols-1 gap-md sm:grid-cols-3">
+            <div className="grid w-full grid-cols-1 gap-md sm:grid-cols-3 lg:ml-auto lg:max-w-[600px]">
               {ASPIRATION_FLOW.map((step, index) => (
                 <Reveal
                   key={step.label}
