@@ -76,6 +76,17 @@ const STEP_ACCENTS = [
   "bg-[#0668E1]",
 ];
 
+function splitDotLines(text: ReactNode) {
+  if (typeof text !== "string") return text;
+  const parts = text.split(/(?<=\.)\s+(?=[A-Z])/);
+  if (parts.length <= 1) return text;
+  return parts.map((part, i) => (
+    <span key={i} className="block">
+      {part}
+    </span>
+  ));
+}
+
 export function EmployerPageShell({ children }: { children: ReactNode }) {
   return (
     <HomeMotionConfig>
@@ -121,17 +132,17 @@ export function EmployerHeroSection({
           <div key={i}>{node}</div>
         ))}
       </div>
-      <div className="mt-[clamp(20px,calc(28/1920*100vw),28px)] flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+      <div className="mt-[clamp(20px,calc(28/1920*100vw),28px)] flex flex-col items-stretch gap-3 sm:max-w-[360px]">
         <GradientButton
           text="Create an Employer Account"
           link={EMPLOYER_REGISTER_URL}
-          className="w-full sm:w-fit"
+          className="w-full"
         />
         <GradientButton
           text={anchorLabel}
           link={anchorHref}
           variant="outline"
-          className="w-full sm:w-fit"
+          className="w-full"
         />
       </div>
       <small className="mt-3 block text-xl font-medium text-[#727272]">
@@ -180,7 +191,7 @@ export function EmployerWidgetFrame({
 }) {
   return (
     <aside className="relative overflow-hidden rounded-lg border border-[#B2D0F6] bg-white">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DEEDFF] bg-[#F2F8FF] px-5 pt-4 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-white px-4 pt-3.5 pb-1">
         <strong className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
           {title}
         </strong>
@@ -188,7 +199,7 @@ export function EmployerWidgetFrame({
           {badge}
         </small>
       </div>
-      <div className="p-[clamp(16px,calc(24/1920*100vw),24px)]">{children}</div>
+      <div className="p-[clamp(12px,calc(18/1920*100vw),18px)]">{children}</div>
     </aside>
   );
 }
@@ -213,7 +224,7 @@ export function EmployerChallengeSplit({
               {eyebrow}
             </p>
             <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-              {title}
+              {splitDotLines(title)}
             </h2>
           </Reveal>
           <Reveal
@@ -251,7 +262,7 @@ export function EmployerChallengeCards({
               {eyebrow}
             </p>
             <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-              {title}
+              {splitDotLines(title)}
             </h2>
             <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
               {lead}
@@ -262,17 +273,23 @@ export function EmployerChallengeCards({
             {cards.map((card, i) => (
               <Reveal key={card.tag} delay={i * 0.08} className="h-full">
                 <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini">
-                  <span
-                    aria-hidden="true"
-                    className={`absolute inset-x-0 top-0 h-[3px] ${
-                      STEP_ACCENTS[i] || STEP_ACCENTS[1]
-                    }`}
-                  />
                   <span className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
-                    {card.tag}
+                    {card.tag.replace(/^\d+\s*·\s*/, "")}
                   </span>
-                  <h3 className="exo-2 mt-2 text-h5 font-extrabold text-[#1B1C17]">
-                    {card.title}
+                  <h3 className="exo-2 mt-2 text-h5 font-extrabold leading-snug text-[#1B1C17]">
+                    {(() => {
+                      const parts = card.title.split(
+                        /(?<=\.)\s+(?=[^.]+\.?$)/
+                      );
+                      return parts.length === 2 ? (
+                        <>
+                          <span className="block">{parts[0]}</span>
+                          <span className="block">{parts[1]}</span>
+                        </>
+                      ) : (
+                        card.title
+                      );
+                    })()}
                   </h3>
                   <p className="mt-2 text-xl font-medium leading-relaxed text-[#525252]">
                     {card.copy}
@@ -319,7 +336,7 @@ export function EmployerStepsSection({
               {eyebrow}
             </p>
             <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-              {title}
+              {splitDotLines(title)}
             </h2>
             {lead && (
               <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
@@ -334,17 +351,23 @@ export function EmployerStepsSection({
             {steps.map((step, i) => (
               <Reveal key={step.tag} delay={i * 0.08} className="h-full">
                 <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-[#F2F8FF] p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini">
-                  <span
-                    aria-hidden="true"
-                    className={`absolute inset-x-0 top-0 h-[3px] ${
-                      STEP_ACCENTS[i] || STEP_ACCENTS[1]
-                    }`}
-                  />
                   <p className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
-                    {step.tag}
+                    {step.tag.replace(/^\d+\s*·\s*/, "")}
                   </p>
-                  <h3 className="exo-2 mt-2 text-h5 font-extrabold text-[#1B1C17]">
-                    {step.title}
+                  <h3 className="exo-2 mt-2 text-h5 font-extrabold leading-snug text-[#1B1C17]">
+                    {(() => {
+                      const parts = step.title.split(
+                        /(?<=\.)\s+(?=[^.]+\.?$)/
+                      );
+                      return parts.length === 2 ? (
+                        <>
+                          <span className="block">{parts[0]}</span>
+                          <span className="block">{parts[1]}</span>
+                        </>
+                      ) : (
+                        step.title
+                      );
+                    })()}
                   </h3>
                   <p className="mt-2 text-xl font-medium leading-relaxed text-[#525252]">
                     {step.copy}
@@ -588,7 +611,7 @@ export function EmployerClosingSection({
             {eyebrow}
           </p>
           <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-white">
-            {title}
+            {splitDotLines(title)}
           </h2>
           <p className="mx-auto mt-3 max-w-[680px] text-base font-medium leading-relaxed text-[#EEF6FF]">
             {copy}

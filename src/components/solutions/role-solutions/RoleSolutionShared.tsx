@@ -147,6 +147,17 @@ const STEP_ACCENTS = [
   "bg-[#0668E1]",
 ];
 
+function splitDotLines(text: ReactNode) {
+  if (typeof text !== "string") return text;
+  const parts = text.split(/(?<=\.)\s+(?=[A-Z])/);
+  if (parts.length <= 1) return text;
+  return parts.map((part, i) => (
+    <span key={i} className="block">
+      {part}
+    </span>
+  ));
+}
+
 export default function RoleSolutionPageView({
   config,
   heroWidget,
@@ -166,7 +177,7 @@ export default function RoleSolutionPageView({
         {/* Section 1: Home-Style Light Gradient Hero + Interactive Widget */}
         <section className="w-full border-b border-[#DEEDFF] bg-[radial-gradient(circle_at_86%_16%,rgba(6,104,225,0.08)_0%,transparent_44%),linear-gradient(180deg,#FFFFFF_0%,#F2F8FF_100%)] py-[clamp(44px,calc(84/1920*100vw),84px)]">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="grid grid-cols-1 items-start gap-[clamp(24px,calc(52/1920*100vw),52px)] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[0.94fr_1.06fr]">
+            <div className="grid grid-cols-1 items-start gap-[clamp(24px,calc(52/1920*100vw),52px)] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[1.16fr_0.84fr]">
               <Reveal immediate y={14}>
                 <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   {config.hero.eyebrow}
@@ -177,21 +188,21 @@ export default function RoleSolutionPageView({
                     {config.hero.titleAccent}
                   </span>
                 </h1>
-                <p className="mt-4 max-w-[560px] text-base font-medium leading-relaxed text-[#525252]">
+                <p className="mt-4 max-w-[700px] text-base font-medium leading-relaxed text-[#525252]">
                   {config.hero.lead}
                 </p>
 
-                <div className="mt-[clamp(20px,calc(28/1920*100vw),28px)] flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                <div className="mt-[clamp(20px,calc(28/1920*100vw),28px)] flex flex-col items-stretch gap-3 sm:max-w-[380px]">
                   <GradientButton
                     text="Unlock Connect EC for Free"
                     link={PLAY_STORE_URL}
-                    className="w-full sm:w-fit"
+                    className="w-full"
                   />
                   <GradientButton
                     text={config.hero.secondaryLabel}
                     link={config.hero.secondaryHref}
                     variant="outline"
-                    className="w-full sm:w-fit"
+                    className="w-full"
                   />
                 </div>
 
@@ -230,23 +241,23 @@ export default function RoleSolutionPageView({
                 {config.challenge.cards.map((card, i) => (
                   <Reveal key={card.title} delay={i * 0.08} className="h-full">
                     <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini">
-                      <span
-                        aria-hidden="true"
-                        className={`absolute inset-x-0 top-0 h-[3px] ${
-                          STEP_ACCENTS[i] || STEP_ACCENTS[1]
-                        }`}
-                      />
-                      <div className="flex items-center gap-2 text-lg font-bold uppercase tracking-widest text-[#0668E1]">
-                        <span>{card.num}</span>
-                        {card.label && (
-                          <>
-                            <span aria-hidden="true">·</span>
-                            <span>{card.label}</span>
-                          </>
-                        )}
-                      </div>
+                      <span className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+                        {card.label || card.num.replace(/^\d+\s*·?\s*/, "")}
+                      </span>
                       <h3 className="exo-2 mt-2.5 text-h5 font-extrabold leading-snug text-[#1B1C17]">
-                        {card.title}
+                        {(() => {
+                          const parts = card.title.split(
+                            /(?<=\.)\s+(?=[^.]+\.?$)/
+                          );
+                          return parts.length === 2 ? (
+                            <>
+                              <span className="block">{parts[0]}</span>
+                              <span className="block">{parts[1]}</span>
+                            </>
+                          ) : (
+                            card.title
+                          );
+                        })()}
                       </h3>
                       <p className="mt-2 text-xl font-medium leading-relaxed text-[#525252]">
                         {card.copy}
@@ -256,8 +267,16 @@ export default function RoleSolutionPageView({
                 ))}
               </div>
 
-              <div className="mt-6 rounded-r-md border-l-[2px] border-[#0668E1] bg-[#F2F8FF] px-5 py-4 text-xl font-bold text-[#1B1C17]">
-                {config.challenge.bridge}
+              <div className="mt-6 flex items-start gap-3 rounded-md border border-[#B2D0F6] border-l-[4px] border-l-[#0668E1] bg-[#EEF6FF] p-[clamp(14px,calc(20/1920*100vw),20px)] sm:items-center">
+                <span
+                  aria-hidden="true"
+                  className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#0668E1] text-white"
+                >
+                  <ArrowUpRight className="size-4" />
+                </span>
+                <p className="text-xl font-semibold leading-relaxed text-[#1B1C17]">
+                  {config.challenge.bridge}
+                </p>
               </div>
             </div>
           </div>
@@ -276,21 +295,21 @@ export default function RoleSolutionPageView({
                     {config.workflow.eyebrow}
                   </p>
                   <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-                    {config.workflow.title}
+                    {splitDotLines(config.workflow.title)}
                   </h2>
                   <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
                     {config.workflow.lead}
                   </p>
                 </Reveal>
 
-                <div className="mt-[clamp(22px,calc(32/1920*100vw),32px)] grid grid-cols-1 gap-md md:grid-cols-2">
+                <div className="mt-5 grid grid-cols-1 gap-3.5 md:grid-cols-2">
                   {config.workflow.cards.map((card, i) => (
                     <Reveal
                       key={card.step}
                       delay={i * 0.06}
                       className="h-full"
                     >
-                      <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] text-[#1B1C17] shadow-web-medium">
+                      <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(14px,calc(20/1920*100vw),20px)] text-[#1B1C17] shadow-web-medium">
                         <span
                           aria-hidden="true"
                           className={`absolute inset-y-0 left-0 w-[4px] ${
@@ -298,32 +317,32 @@ export default function RoleSolutionPageView({
                           }`}
                         />
                         <span className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
-                          {card.step}
+                          {card.step.replace(/^\d+\s*·\s*/, "")}
                         </span>
-                        <h3 className="exo-2 mt-1.5 text-h5 font-extrabold text-[#1B1C17]">
-                          {card.title}
+                        <h3 className="exo-2 mt-1 text-h5 font-extrabold text-[#1B1C17]">
+                          {splitDotLines(card.title)}
                         </h3>
-                        <p className="mt-2 text-xl font-medium leading-relaxed text-[#525252]">
+                        <p className="mt-1.5 text-xl font-medium leading-snug text-[#525252]">
                           {card.copy}
                         </p>
 
-                        <div className="mt-auto grid grid-cols-1 gap-3 pt-5 sm:grid-cols-2">
-                          <div className="rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] p-3.5">
+                        <div className="mt-auto grid grid-cols-1 gap-2.5 pt-3.5 sm:grid-cols-2">
+                          <div className="rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] p-2.5">
                             <b className="block text-lg font-extrabold uppercase tracking-widest text-[#0668E1]">
                               SEE
                             </b>
-                            <ul className="mt-1.5 space-y-1 text-lg font-medium leading-snug text-[#303030]">
+                            <ul className="mt-1 space-y-0.5 text-lg font-medium leading-snug text-[#303030]">
                               {card.see.map((item) => (
                                 <li key={item}>{item}</li>
                               ))}
                             </ul>
                           </div>
 
-                          <div className="rounded-sm border border-[#B2D0F6] bg-[#EEF6FF] p-3.5">
+                          <div className="rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] p-2.5">
                             <b className="block text-lg font-extrabold uppercase tracking-widest text-[#0668E1]">
                               ACT
                             </b>
-                            <ul className="mt-1.5 space-y-1 text-lg font-medium leading-snug text-[#1B1C17]">
+                            <ul className="mt-1 space-y-0.5 text-lg font-medium leading-snug text-[#303030]">
                               {card.act.map((item) => (
                                 <li key={item}>{item}</li>
                               ))}
@@ -336,8 +355,16 @@ export default function RoleSolutionPageView({
                 </div>
 
                 {config.workflow.bridge && (
-                  <div className="mt-6 rounded-r-md border-l-[3px] border-white bg-white/15 px-5 py-4 text-xl font-medium text-white backdrop-blur-xs">
-                    {config.workflow.bridge}
+                  <div className="mt-6 flex items-start gap-3 rounded-md border border-[#B2D0F6] border-l-[4px] border-l-[#0668E1] bg-[#EEF6FF] p-[clamp(14px,calc(20/1920*100vw),20px)] sm:items-center">
+                    <span
+                      aria-hidden="true"
+                      className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#0668E1] text-white"
+                    >
+                      <ArrowUpRight className="size-4" />
+                    </span>
+                    <p className="text-xl font-semibold leading-relaxed text-[#1B1C17]">
+                      {config.workflow.bridge}
+                    </p>
                   </div>
                 )}
               </div>
@@ -357,7 +384,7 @@ export default function RoleSolutionPageView({
                   {config.sequence.eyebrow}
                 </p>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-                  {config.sequence.title}
+                  {splitDotLines(config.sequence.title)}
                 </h2>
                 <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
                   {config.sequence.lead}
@@ -463,9 +490,12 @@ export default function RoleSolutionPageView({
                     id="suite-heading"
                     className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]"
                   >
-                    {isRecruiter
-                      ? "Four Capabilities. One Connected Recruiting Flow."
-                      : "Four Capabilities. One Connected Career Journey."}
+                    Four Capabilities.
+                    <span className="block">
+                      {isRecruiter
+                        ? "One Connected Recruiting Flow."
+                        : "One Connected Career Journey."}
+                    </span>
                   </h2>
                   <p className="mt-2.5 text-base font-medium leading-relaxed text-[#525252]">
                     {isRecruiter
@@ -506,7 +536,7 @@ export default function RoleSolutionPageView({
                           isCurrent ? "text-[#DEEDFF]" : "text-[#0668E1]"
                         }`}
                       >
-                        {tile.num}
+                        {tile.num.replace(/^\d+\s*·\s*/, "")}
                       </small>
                       <strong className="exo-2 mt-2 text-h5 font-extrabold">
                         {tile.title}
@@ -557,7 +587,7 @@ export default function RoleSolutionPageView({
                 {config.closing.eyebrow}
               </p>
               <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-white">
-                {config.closing.title}
+                {splitDotLines(config.closing.title)}
               </h2>
 
               <div
@@ -566,7 +596,7 @@ export default function RoleSolutionPageView({
               />
 
               <h3 className="exo-2 text-h4 font-extrabold text-[#DEEDFF]">
-                {config.closing.principle}
+                {splitDotLines(config.closing.principle)}
               </h3>
 
               <p className="mx-auto mt-3 max-w-[660px] text-base font-medium leading-relaxed text-[#EEF6FF]">

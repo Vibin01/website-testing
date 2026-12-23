@@ -11,7 +11,7 @@ import {
 const PREVIEW_FRAME_CLS =
   "relative overflow-hidden rounded-lg border border-[#B2D0F6] bg-white";
 const PREVIEW_HEAD_CLS =
-  "relative flex flex-wrap items-center justify-between gap-2 border-b border-[#DEEDFF] bg-[#F2F8FF] px-5 pt-4 pb-3 text-[#1B1C17] ";
+  "relative flex flex-wrap items-center justify-between gap-2 bg-white px-4 pt-3.5 pb-1 text-[#1B1C17] ";
 
 /* ============================================================================
    1. CANDIDATE EVALUATOR WIDGET
@@ -230,25 +230,25 @@ export function CandidateEvaluatorWidget() {
       <div
         role="tabpanel"
         aria-live="polite"
-        className="space-y-3 p-[clamp(16px,calc(24/1920*100vw),24px)]"
+        className="space-y-2 p-[clamp(12px,calc(18/1920*100vw),18px)]"
       >
-        <div className="flex items-center justify-between gap-3 rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-3">
+        <div className="flex items-center justify-between gap-2 rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-2.5">
           <div>
-            <div className="text-lg font-bold uppercase tracking-wider text-[#0668E1]">
+            <div className="text-sm font-bold uppercase tracking-wider text-[#0668E1]">
               {cfg.company}
             </div>
-            <div className="text-lg font-extrabold text-[#1B1C17]">
+            <div className="mt-0.5 text-xl font-extrabold leading-snug text-[#1B1C17]">
               {cfg.role}
             </div>
-            <div className="text-lg font-medium text-[#525252]">
+            <div className="mt-0.5 text-sm font-medium text-[#525252]">
               {cfg.label} stage
             </div>
           </div>
-          <div className="text-right">
-            <span className="inline-block rounded-full bg-[#EEF6FF] px-3 py-1 text-lg font-bold text-[#0668E1]">
+          <div className="shrink-0 text-right">
+            <span className="inline-block rounded-full bg-white px-2.5 py-0.5 text-sm font-bold text-[#0668E1]">
               {currentStatus}
             </span>
-            <span className="mt-1 block text-lg font-bold uppercase tracking-wider text-[#727272]">
+            <span className="mt-1 block text-sm font-bold uppercase tracking-wider text-[#727272]">
               Outcome
             </span>
           </div>
@@ -565,7 +565,7 @@ export function CandidateFacilitatorWidget() {
         <div
           role="tabpanel"
           aria-live="polite"
-          className="space-y-3 p-[clamp(16px,calc(24/1920*100vw),24px)]"
+          className="space-y-2 p-[clamp(12px,calc(18/1920*100vw),18px)]"
         >
           {step === 0 && (
             <>
@@ -596,18 +596,18 @@ export function CandidateFacilitatorWidget() {
                         setChatPreview(false);
                         setStep(1);
                       }}
-                      className="flex w-full cursor-pointer flex-col rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-3 text-left transition-colors hover:border-[#0668E1] disabled:cursor-not-allowed disabled:opacity-50"
+                      className="card-hover-shadow flex w-full cursor-pointer flex-col rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-2.5 text-left transition-shadow hover:shadow-web-medium disabled:cursor-not-allowed disabled:opacity-50"
                     >
-                      <span className="flex w-full items-center justify-between text-lg font-bold uppercase tracking-wider text-[#0668E1]">
+                      <span className="flex w-full items-center justify-between text-sm font-bold uppercase tracking-wider text-[#0668E1]">
                         <span>{o.company}</span>
-                        <span className="rounded-full bg-[#EEF6FF] px-2 py-0.5 text-[#0668E1]">
+                        <span className="rounded-full bg-white px-2.5 py-0.5 text-sm font-bold text-[#0668E1]">
                           {o.status}
                         </span>
                       </span>
-                      <span className="mt-0.5 text-lg font-extrabold text-[#1B1C17]">
+                      <span className="mt-0.5 text-xl font-extrabold leading-snug text-[#1B1C17]">
                         {o.role}
                       </span>
-                      <span className="mt-1 flex flex-wrap gap-3 text-lg font-medium text-[#525252]">
+                      <span className="mt-0.5 flex flex-wrap gap-3 text-sm font-medium text-[#525252]">
                         <span>
                           Decision by <b>{formatOffsetDate(o.decisionDays)}</b>
                         </span>
@@ -656,15 +656,17 @@ export function CandidateFacilitatorWidget() {
                 Choose the response that reflects where you are with this offer.
               </p>
 
-              <div className="rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-3">
-                <div className="flex justify-between text-lg font-bold uppercase tracking-wider text-[#0668E1]">
+              <div className="rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-2.5">
+                <div className="flex items-center justify-between text-sm font-bold uppercase tracking-wider text-[#0668E1]">
                   <span>{current.company}</span>
-                  <span>{current.status}</span>
+                  <span className="rounded-full bg-white px-2.5 py-0.5 text-sm font-bold text-[#0668E1]">
+                    {current.status}
+                  </span>
                 </div>
-                <div className="mt-0.5 text-lg font-extrabold text-[#1B1C17]">
+                <div className="mt-0.5 text-xl font-extrabold leading-snug text-[#1B1C17]">
                   {current.role}
                 </div>
-                <div className="mt-1 flex flex-wrap gap-3 text-lg text-[#525252]">
+                <div className="mt-0.5 flex flex-wrap gap-3 text-sm font-medium text-[#525252]">
                   <span>
                     Decision by <b>{formatOffsetDate(current.decisionDays)}</b>
                   </span>
@@ -683,21 +685,21 @@ export function CandidateFacilitatorWidget() {
                 <button
                   type="button"
                   onClick={() => handleOfferDecision("Accept")}
-                  className="cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] py-2 text-lg font-bold text-white hover:bg-[#0668E1]"
+                  className="inline-flex h-8 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-transparent bg-[#0668E1] text-sm font-bold leading-none text-white hover:bg-[#0668E1]"
                 >
                   Accept
                 </button>
                 <button
                   type="button"
                   onClick={() => handleOfferDecision("Evaluate")}
-                  className="cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white py-2 text-lg font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
+                  className="inline-flex h-8 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white text-sm font-bold leading-none text-[#0668E1] hover:bg-[#EEF6FF]"
                 >
                   Evaluate
                 </button>
                 <button
                   type="button"
                   onClick={() => handleOfferDecision("Decline")}
-                  className="cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#DEEDFF] bg-white py-2 text-lg font-bold text-[#525252] hover:border-[#A83D35] hover:text-[#A83D35]"
+                  className="inline-flex h-8 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#DEEDFF] bg-white text-sm font-bold leading-none text-[#525252] hover:border-[#A83D35] hover:text-[#A83D35]"
                 >
                   Decline
                 </button>
@@ -764,12 +766,12 @@ export function CandidateFacilitatorWidget() {
                   </small>
                 </div>
 
-                {chatDraft ? (
-                  <div className="rounded-sm border border-[#B2D0F6] bg-white p-2.5 text-lg">
+                {chatPreview && chatDraft.trim() ? (
+                  <div className="rounded-sm border border-[#0668E1] bg-[#0668E11A] p-2.5 text-lg">
                     <b className="block text-[#0668E1]">
-                      You · {chatPreview ? "Message preview" : "Draft"}
+                      You · Message preview
                     </b>
-                    <span className="text-[#303030]">{chatDraft}</span>
+                    <span className="text-[#1B1C17]">{chatDraft}</span>
                   </div>
                 ) : (
                   <p className="text-lg text-[#727272]">
@@ -847,14 +849,14 @@ export function CandidateFacilitatorWidget() {
                   <button
                     type="button"
                     onClick={() => handleOfferDecision("Accept")}
-                    className="cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] py-2 text-lg font-bold text-white hover:bg-[#0668E1]"
+                    className="inline-flex h-8 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-transparent bg-[#0668E1] text-sm font-bold leading-none text-white hover:bg-[#0668E1]"
                   >
                     Accept
                   </button>
                   <button
                     type="button"
                     onClick={() => handleOfferDecision("Decline")}
-                    className="cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#DEEDFF] bg-white py-2 text-lg font-bold text-[#525252] hover:border-[#A83D35] hover:text-[#A83D35]"
+                    className="inline-flex h-8 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#DEEDFF] bg-white text-sm font-bold leading-none text-[#525252] hover:border-[#A83D35] hover:text-[#A83D35]"
                   >
                     Decline
                   </button>
@@ -1027,7 +1029,7 @@ export function CandidateReviewerWidget() {
         </span>
       </div>
 
-      <div className="space-y-3.5 p-[clamp(16px,calc(24/1920*100vw),24px)]">
+      <div className="space-y-2 p-[clamp(12px,calc(18/1920*100vw),18px)]">
         <div
           role="group"
           aria-label="Reviewer comparison"
@@ -1058,15 +1060,9 @@ export function CandidateReviewerWidget() {
           ))}
         </div>
 
-        <div aria-live="polite" className="grid">
-          <div
-            aria-hidden={mode !== "without"}
-            className={`col-start-1 row-start-1 space-y-2.5 ${
-              mode === "without"
-                ? ""
-                : "pointer-events-none invisible select-none"
-            }`}
-          >
+        <div aria-live="polite" className="min-h-[290px]">
+          {mode === "without" ? (
+          <div className="space-y-2.5">
               <span className="block text-lg font-bold uppercase tracking-wider text-[#895400]">
                 Insight without verified context
               </span>
@@ -1113,15 +1109,8 @@ export function CandidateReviewerWidget() {
                 your interview may take more work.
               </p>
           </div>
-
-          <div
-            aria-hidden={mode !== "with"}
-            className={`col-start-1 row-start-1 space-y-3 ${
-              mode === "with"
-                ? ""
-                : "pointer-events-none invisible select-none"
-            }`}
-          >
+          ) : (
+          <div className="space-y-2.5">
               <span className="block text-lg font-bold uppercase tracking-wider text-[#0668E1]">
                 Insight with Easy Reviewer
               </span>
@@ -1216,6 +1205,7 @@ export function CandidateReviewerWidget() {
                 )}
               </div>
           </div>
+          )}
         </div>
       </div>
 
@@ -1341,12 +1331,7 @@ export function CandidateSchedulerWidget() {
     setDeclineNotice("");
   };
 
-  const stepTabs = [
-    "01 · Organize",
-    "02 · Respond",
-    "03 · Clarify",
-    "04 · Adapt",
-  ];
+  const stepTabs = ["Organize", "Respond", "Clarify", "Adapt"];
 
   const handleKey = (e: KeyboardEvent<HTMLButtonElement>) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
@@ -1398,10 +1383,10 @@ export function CandidateSchedulerWidget() {
               tabIndex={sel ? 0 : -1}
               onClick={() => goTo(i)}
               onKeyDown={handleKey}
-              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] px-1 py-2 text-lg font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
+              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-1 py-2 text-lg font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
                 sel
-                  ? "bg-[#0668E1] text-white"
-                  : "text-[#525252] hover:bg-white hover:text-[#0668E1]"
+                  ? "border-[#0668E1] bg-[#0668E1] text-white"
+                  : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#0668E1] hover:text-[#0668E1]"
               }`}
             >
               {lbl}
@@ -1413,7 +1398,7 @@ export function CandidateSchedulerWidget() {
       <div
         role="tabpanel"
         aria-live="polite"
-        className="space-y-3 p-[clamp(16px,calc(24/1920*100vw),24px)]"
+        className="space-y-2 p-[clamp(12px,calc(18/1920*100vw),18px)]"
       >
         {step === 0 && (
           <>
@@ -1460,28 +1445,28 @@ export function CandidateSchedulerWidget() {
                         setStep(1);
                       }
                     }}
-                    className={`flex w-full cursor-pointer items-center justify-between gap-2 rounded-sm border p-3 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+                    className={`card-hover-shadow flex w-full cursor-pointer items-center justify-between gap-2 rounded-sm border p-2.5 text-left transition-shadow disabled:cursor-not-allowed disabled:opacity-50 ${
                       selectedId === item.id
-                        ? "border-[#0668E1] bg-[#EEF6FF]"
-                        : "border-[#DEEDFF] bg-[#F8FBFF] hover:border-[#0668E1]"
+                        ? "border-[#0668E1] bg-[#EEF6FF] hover:shadow-web-medium"
+                        : "border-[#DEEDFF] bg-[#F8FBFF] hover:shadow-web-medium"
                     }`}
                   >
                     <div>
-                      <div className="text-lg font-bold uppercase tracking-wider text-[#0668E1]">
+                      <div className="text-sm font-bold uppercase tracking-wider text-[#0668E1]">
                         Interview invitation · {item.company}
                       </div>
-                      <div className="text-lg font-extrabold text-[#1B1C17]">
+                      <div className="mt-0.5 text-xl font-extrabold leading-snug text-[#1B1C17]">
                         {item.role}
                       </div>
-                      <div className="text-lg text-[#525252]">
+                      <div className="mt-0.5 text-sm font-medium text-[#525252]">
                         {displayedDate} · {item.location}
                       </div>
                     </div>
                     <div className="shrink-0 text-right">
-                      <span className="block rounded-full bg-white px-2.5 py-0.5 text-lg font-bold text-[#0668E1]">
+                      <span className="block rounded-full bg-white px-2.5 py-0.5 text-sm font-bold text-[#0668E1]">
                         {responseFor(item)}
                       </span>
-                      <span className="mt-1 inline-flex items-center gap-1 text-lg font-bold text-[#0668E1]">
+                      <span className="mt-1 inline-flex items-center gap-1 text-sm font-bold text-[#0668E1]">
                         {disabled ? (
                           "Closed"
                         ) : (
@@ -1542,19 +1527,28 @@ export function CandidateSchedulerWidget() {
               available once for an emergency.
             </p>
 
-            <div className="rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-3 text-lg">
-              <strong className="text-[#0668E1]">{current.company}</strong> ·{" "}
-              <strong className="text-[#1B1C17]">{current.role}</strong>
-              <span className="block text-[#525252]">
-                {formatInviteDate(current.offsetDays, current.time)} ·{" "}
-                {current.location}
+            <div className="flex items-center justify-between gap-2 rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-2.5 text-left">
+              <div>
+                <div className="text-sm font-bold uppercase tracking-wider text-[#0668E1]">
+                  Interview invitation · {current.company}
+                </div>
+                <div className="mt-0.5 text-xl font-extrabold leading-snug text-[#1B1C17]">
+                  {current.role}
+                </div>
+                <div className="mt-0.5 text-sm font-medium text-[#525252]">
+                  {formatInviteDate(current.offsetDays, current.time)} ·{" "}
+                  {current.location}
+                </div>
+              </div>
+              <span className="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-sm font-bold text-[#0668E1]">
+                {responseFor(current)}
               </span>
             </div>
 
             <div
               role="group"
               aria-label="Choose an interview response"
-              className="grid grid-cols-3 gap-2"
+              className="flex flex-wrap gap-2"
             >
               {(["Accept", "Decline", "Reschedule"] as const).map((dec) => (
                 <button
@@ -1592,10 +1586,10 @@ export function CandidateSchedulerWidget() {
                       setStep(2);
                     }
                   }}
-                  className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-2 text-lg font-bold ${
+                  className={`inline-flex h-8 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3.5 text-sm font-bold leading-none ${
                     dec === "Accept"
-                      ? "bg-[#0668E1] text-white hover:bg-[#0668E1]"
-                      : "border border-[#B2D0F6] bg-white text-[#1B1C17] hover:bg-[#EEF6FF]"
+                      ? "border-transparent bg-[#0668E1] text-white hover:bg-[#0668E1]"
+                      : "border-[#B2D0F6] bg-white text-[#1B1C17] hover:bg-[#EEF6FF]"
                   }`}
                 >
                   {dec}
@@ -1622,6 +1616,24 @@ export function CandidateSchedulerWidget() {
               Choose a detail to clarify with the recruiter about your selected
               interview.
             </p>
+
+            <div className="flex items-center justify-between gap-2 rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-2.5 text-left">
+              <div>
+                <div className="text-sm font-bold uppercase tracking-wider text-[#0668E1]">
+                  Interview invitation · {current.company}
+                </div>
+                <div className="mt-0.5 text-xl font-extrabold leading-snug text-[#1B1C17]">
+                  {current.role}
+                </div>
+                <div className="mt-0.5 text-sm font-medium text-[#525252]">
+                  {formatInviteDate(current.offsetDays, current.time)} ·{" "}
+                  {current.location}
+                </div>
+              </div>
+              <span className="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-sm font-bold text-[#0668E1]">
+                {responseFor(current)}
+              </span>
+            </div>
 
             <div
               role="group"
@@ -1668,7 +1680,7 @@ export function CandidateSchedulerWidget() {
                 <button
                   type="button"
                   onClick={() => goTo(3)}
-                  className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] py-2.5 text-lg font-bold text-white hover:bg-[#0668E1]"
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] py-2 text-lg font-bold text-white hover:bg-[#0668E1]"
                 >
                   <span>Show recruiter’s schedule change</span>
                   <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
@@ -1696,15 +1708,19 @@ export function CandidateSchedulerWidget() {
               is now reflected in Organize.
             </p>
 
-            <div className="rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-3 text-lg space-y-1.5">
-              <div className="flex justify-between font-bold">
-                <span className="text-[#0668E1]">{current.company}</span>
-                <span>{responseFor(current)}</span>
+            <div className="rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-2.5 space-y-1">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-sm font-bold uppercase tracking-wider text-[#0668E1]">
+                  Interview invitation · {current.company}
+                </span>
+                <span className="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-sm font-bold text-[#0668E1]">
+                  {responseFor(current)}
+                </span>
               </div>
-              <div className="text-lg font-extrabold text-[#1B1C17]">
+              <div className="text-xl font-extrabold leading-snug text-[#1B1C17]">
                 {current.role}
               </div>
-              <div className="flex flex-wrap gap-3 text-lg text-[#525252]">
+              <div className="flex flex-wrap gap-3 text-sm font-medium text-[#525252]">
                 <span>
                   Previous ·{" "}
                   <b>{formatInviteDate(current.offsetDays, current.time)}</b>

@@ -222,15 +222,11 @@ function EvaluatorWidget() {
         ))}
       </div>
 
-      <div className="mt-4 grid">
+      <div className="mt-4 min-h-[340px]">
+        {mode === "analysis" ? (
         <div
           aria-label="Post-evaluation analysis preview"
-          aria-hidden={mode !== "analysis"}
-          className={`col-start-1 row-start-1 space-y-3.5 ${
-            mode === "analysis"
-              ? ""
-              : "pointer-events-none invisible select-none"
-          }`}
+          className="space-y-3"
         >
           <p className="text-lg font-bold uppercase tracking-widest text-[#727272]">
             Post-evaluation analysis · Sample data
@@ -355,15 +351,10 @@ function EvaluatorWidget() {
             </div>
           </div>
         </div>
-
+        ) : (
         <div
           aria-label="Communication template preview"
-          aria-hidden={mode !== "templates"}
-          className={`col-start-1 row-start-1 space-y-3.5 ${
-            mode === "templates"
-              ? ""
-              : "pointer-events-none invisible select-none"
-          }`}
+          className="space-y-3"
         >
           <p className="text-lg font-bold uppercase tracking-widest text-[#727272]">
             Inbuilt communication templates
@@ -442,6 +433,7 @@ function EvaluatorWidget() {
             </div>
           </div>
         </div>
+        )}
       </div>
 
       <p className="mt-3 text-lg font-medium leading-relaxed text-[#727272]">

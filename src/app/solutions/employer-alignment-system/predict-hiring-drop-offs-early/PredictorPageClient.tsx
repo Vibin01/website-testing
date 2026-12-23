@@ -340,7 +340,7 @@ export default function PredictorPageClient() {
                         type="button"
                         aria-pressed={stage === s}
                         onClick={() => setStage(s)}
-                        className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border py-2.5 text-lg font-bold transition-colors ${
+                        className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border py-2 text-lg font-bold transition-colors ${
                           stage === s
                             ? "border-[#0668E1] bg-[#0668E1] text-white"
                             : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#B2D0F6]"

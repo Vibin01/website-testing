@@ -19,6 +19,16 @@ import type {
 
 const SMOOTH_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
+function splitDotLines(text: string) {
+  const parts = text.split(/(?<=\.)\s+(?=[A-Z])/);
+  if (parts.length <= 1) return text;
+  return parts.map((part, i) => (
+    <span key={i} className="block">
+      {part}
+    </span>
+  ));
+}
+
 /** Uniform primary blue tokens for stage pills, badges, and bars. */
 const STAGE_SHADES = [
   {
@@ -390,10 +400,6 @@ export default function RoleAlignmentPageView({
                   return (
                     <Reveal key={card.id} delay={index * 0.08} className="h-full">
                       <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini transition-colors duration-200 hover:border-[#B2D0F6] hover:shadow-web-medium">
-                        <span
-                          aria-hidden="true"
-                          className={`pointer-events-none absolute inset-x-0 top-0 h-[3px] ${shade.bar}`}
-                        />
                         <div className="mb-4 flex flex-col items-start gap-2.5">
                           <span className="flex size-10 items-center justify-center">
                             <PressureIcon icon={card.icon} />
@@ -563,7 +569,7 @@ export default function RoleAlignmentPageView({
                               {state.stateOverline}
                             </span>
                             <h3 className="exo-2 mt-2 text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-                              {state.title}
+                              {splitDotLines(state.title)}
                             </h3>
                             <p className="mt-3 text-xl font-medium leading-relaxed text-[#525252]">
                               {state.description}
@@ -694,8 +700,8 @@ export default function RoleAlignmentPageView({
                     <span className="mb-1.5 inline-block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                       {data.continuity.prioritiesEyebrow}
                     </span>
-                    <h3 className="exo-2 text-h3 font-extrabold leading-tight text-[#1B1C17]">
-                      {data.continuity.prioritiesTitle}
+                    <h3 className="exo-2 mt-0 text-h3 font-extrabold leading-tight text-[#1B1C17]">
+                      {splitDotLines(data.continuity.prioritiesTitle)}
                     </h3>
                   </div>
                   <p className="max-w-[380px] text-base font-medium text-[#525252]">
@@ -774,7 +780,7 @@ export default function RoleAlignmentPageView({
                     id="solutions-section-title"
                     className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]"
                   >
-                    {data.solutions.title}
+                    {splitDotLines(data.solutions.title)}
                   </h2>
                   <p className="mt-2.5 text-base font-medium leading-relaxed text-[#525252]">
                     {data.solutions.lead}
@@ -961,7 +967,7 @@ export default function RoleAlignmentPageView({
                   id="questions-section-title"
                   className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]"
                 >
-                  {data.questions.title}
+                  {splitDotLines(data.questions.title)}
                 </h2>
                 <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
                   {data.questions.lead}

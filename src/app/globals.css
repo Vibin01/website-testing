@@ -431,25 +431,40 @@ input::-webkit-input-placeholder {
   }
 }
 
-button[class*="bg-[#0668E1]"]:not([role="tab"]),
-button[class*="bg-primary"]:not([role="tab"]),
-button[class*="border-[#0668E1]"]:not([role="tab"]),
+button[class*="bg-[#0668E1]"]:not([role="tab"]):not(.card-hover-shadow),
+button[class*="bg-primary"]:not([role="tab"]):not(.card-hover-shadow),
+button[class*="border-[#0668E1]"]:not([role="tab"]):not(.card-hover-shadow),
 a[class*="bg-[#0668E1]"],
 a[class*="bg-primary"],
 a[class*="border-[#0668E1]"] {
   min-height: var(--spacing-btn-h);
 }
 
+aside button[class*="bg-[#0668E1]"]:not([role="tab"]):not(.card-hover-shadow),
+aside button[class*="bg-primary"]:not([role="tab"]):not(.card-hover-shadow),
+aside button[class*="border-[#0668E1]"]:not([role="tab"]):not(.card-hover-shadow) {
+  min-height: 0 !important;
+}
+
+aside [role="tabpanel"] > span,
+aside [role="tabpanel"] > h3,
+aside [role="tabpanel"] > div > span,
+aside [role="tabpanel"] > div > h3 {
+  margin-bottom: 2px !important;
+  line-height: 1.25;
+}
+
 button.rounded-md:not([role="tab"]):not([class*="bg-[#0668E1]"]):not([class*="bg-primary"]):hover,
-button.rounded-lg:not([role="tab"]):not([class*="bg-[#0668E1]"]):not([class*="bg-primary"]):hover {
+button.rounded-lg:not([role="tab"]):not([class*="bg-[#0668E1]"]):not([class*="bg-primary"]):hover,
+button.card-hover-shadow:hover {
   box-shadow: var(--shadow-web-medium);
 }
 
 [role="tab"][aria-selected="true"]:not(.triad-pillar-card):not(.stage-rail-btn),
 [role="group"] button[aria-pressed="true"]:not(.triad-pillar-card):not(.stage-rail-btn),
-button[class*="bg-[#0668E1]"]:not([role="tab"]):not(:disabled):hover,
-button[class*="bg-primary"]:not([role="tab"]):not(:disabled):hover,
-button[class*="border-[#0668E1]"]:not([role="tab"]):not(:disabled):hover,
+button[class*="bg-[#0668E1]"]:not([role="tab"]):not(:disabled):not(.card-hover-shadow):hover,
+button[class*="bg-primary"]:not([role="tab"]):not(:disabled):not(.card-hover-shadow):hover,
+button[class*="border-[#0668E1]"]:not([role="tab"]):not(:disabled):not(.card-hover-shadow):hover,
 a[class*="bg-[#0668E1]"]:hover,
 a[class*="bg-primary"]:hover,
 a[class*="border-[#0668E1]"]:hover {
@@ -465,9 +480,9 @@ a[class*="border-[#0668E1]"]:hover {
 [role="group"] button[aria-pressed="true"]:not(.triad-pillar-card):not(.stage-rail-btn) span,
 [role="group"] button[aria-pressed="true"]:not(.triad-pillar-card):not(.stage-rail-btn) strong,
 [role="group"] button[aria-pressed="true"]:not(.triad-pillar-card):not(.stage-rail-btn) small,
-button[class*="bg-[#0668E1]"]:not([role="tab"]):not(:disabled):hover span,
-button[class*="bg-primary"]:not([role="tab"]):not(:disabled):hover span,
-button[class*="border-[#0668E1]"]:not([role="tab"]):not(:disabled):hover span,
+button[class*="bg-[#0668E1]"]:not([role="tab"]):not(:disabled):not(.card-hover-shadow):hover span,
+button[class*="bg-primary"]:not([role="tab"]):not(:disabled):not(.card-hover-shadow):hover span,
+button[class*="border-[#0668E1]"]:not([role="tab"]):not(:disabled):not(.card-hover-shadow):hover span,
 a[class*="bg-[#0668E1]"]:hover span,
 a[class*="bg-primary"]:hover span,
 a[class*="border-[#0668E1]"]:hover span {
@@ -494,9 +509,9 @@ a[class*="border-[#0668E1]"]:hover span {
 @supports (color: color(display-p3 0 0 0)) {
   [role="tab"][aria-selected="true"]:not(.triad-pillar-card):not(.stage-rail-btn),
   [role="group"] button[aria-pressed="true"]:not(.triad-pillar-card):not(.stage-rail-btn),
-  button[class*="bg-[#0668E1]"]:not([role="tab"]):not(:disabled):hover,
-  button[class*="bg-primary"]:not([role="tab"]):not(:disabled):hover,
-  button[class*="border-[#0668E1]"]:not([role="tab"]):not(:disabled):hover,
+  button[class*="bg-[#0668E1]"]:not([role="tab"]):not(:disabled):not(.card-hover-shadow):hover,
+  button[class*="bg-primary"]:not([role="tab"]):not(:disabled):not(.card-hover-shadow):hover,
+  button[class*="border-[#0668E1]"]:not([role="tab"]):not(:disabled):not(.card-hover-shadow):hover,
   a[class*="bg-[#0668E1]"]:hover,
   a[class*="bg-primary"]:hover,
   a[class*="border-[#0668E1]"]:hover {

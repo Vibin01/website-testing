@@ -43,7 +43,9 @@ export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showSolutions, setShowSolutions] = useState(false);
   const [showAccess, setShowAccess] = useState(false);
+  const [showHeader, setShowHeader] = useState(true);
 
+  const lastScrollY = useRef(0);
   const solutionsTimer = useRef<NodeJS.Timeout | null>(null);
   const accessTimer = useRef<NodeJS.Timeout | null>(null);
 
@@ -94,7 +96,35 @@ export const Header = () => {
   useEffect(() => {
     setShowSolutions(false);
     setShowAccess(false);
+    setShowHeader(true);
   }, [pathname]);
+
+  useEffect(() => {
+    lastScrollY.current = window.scrollY;
+    const onScroll = () => {
+      const currentY = Math.max(0, window.scrollY);
+      if (currentY <= 80) {
+        setShowHeader(true);
+        lastScrollY.current = currentY;
+        return;
+      }
+
+      const diff = currentY - lastScrollY.current;
+      if (Math.abs(diff) < 6) return;
+
+      if (diff < 0) {
+        setShowHeader(true);
+      } else {
+        setShowHeader(false);
+        setShowSolutions(false);
+        setShowAccess(false);
+      }
+      lastScrollY.current = currentY;
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const hideNavLinks =
     pathname.includes("login") ||
@@ -105,9 +135,17 @@ export const Header = () => {
 
   return (
     <>
+      <div
+        aria-hidden="true"
+        className="no-print h-[72px] w-full lg:h-[76px]"
+      />
       <header
         id="ce-site-header"
-        className="no-print sticky top-0 z-[1000] w-full border-b border-[#DEEDFF] bg-white/95 shadow-[0_2px_18px_rgba(6,104,225,0.06)] backdrop-blur-md"
+        className={`no-print fixed left-0 right-0 top-0 z-[1000] w-full border-b border-[#DEEDFF] bg-white/95 shadow-[0_2px_18px_rgba(6,104,225,0.06)] backdrop-blur-md transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+          showHeader || showSolutions || showAccess || isMenuOpen
+            ? "translate-y-0"
+            : "-translate-y-full"
+        }`}
       >
         <div className="mx-auto flex min-h-[72px] w-full max-w-[1900px] items-center justify-between gap-6 px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:min-h-[76px] min-[1900px]:px-[60px]">
           <Link
