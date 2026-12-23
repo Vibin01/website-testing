@@ -150,7 +150,7 @@ export function EmployerHeroSection({
     <section className="w-full border-b border-[#DEEDFF] bg-[radial-gradient(circle_at_86%_16%,rgba(6,104,225,0.08)_0%,transparent_44%),linear-gradient(180deg,#FFFFFF_0%,#F2F8FF_100%)] py-[clamp(44px,calc(84/1920*100vw),84px)]">
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
         <div
-          className={`grid grid-cols-1 items-start gap-[clamp(24px,calc(52/1920*100vw),52px)] px-[clamp(16px,calc(64/1920*100vw),64px)] ${gridClass}`}
+          className={`grid grid-cols-1 items-start gap-[clamp(24px,calc(52/1920*100vw),52px)] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] ${gridClass}`}
         >
           {reverseDesktop ? (
             <>
@@ -184,7 +184,7 @@ export function EmployerWidgetFrame({
         <strong className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
           {title}
         </strong>
-        <small className="rounded-sm border border-[#B2D0F6] bg-white px-2.5 py-0.5 text-sm font-bold text-[#0668E1]">
+        <small className="rounded-sm border border-[#B2D0F6] bg-white px-2.5 py-0.5 text-lg font-bold text-[#0668E1]">
           {badge}
         </small>
       </div>
@@ -207,7 +207,7 @@ export function EmployerChallengeSplit({
   return (
     <section className="w-full bg-[#F2F8FF] py-[clamp(36px,calc(76/1920*100vw),76px)]">
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-        <div className="grid grid-cols-1 items-start gap-lg px-[clamp(16px,calc(64/1920*100vw),64px)] lg:grid-cols-[0.95fr_1.05fr]">
+        <div className="grid grid-cols-1 items-start gap-lg px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[0.95fr_1.05fr]">
           <Reveal>
             <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
               {eyebrow}
@@ -245,7 +245,7 @@ export function EmployerChallengeCards({
   return (
     <section className="w-full bg-[#F2F8FF] py-[clamp(36px,calc(76/1920*100vw),76px)]">
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-        <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
+        <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
           <Reveal className="max-w-[780px]">
             <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
               {eyebrow}
@@ -268,7 +268,7 @@ export function EmployerChallengeCards({
                       STEP_ACCENTS[i] || STEP_ACCENTS[1]
                     }`}
                   />
-                  <span className="text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                  <span className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                     {card.tag}
                   </span>
                   <h3 className="exo-2 mt-2 text-h5 font-extrabold text-[#1B1C17]">
@@ -313,7 +313,7 @@ export function EmployerStepsSection({
       className="scroll-mt-24 w-full bg-white py-[clamp(36px,calc(76/1920*100vw),76px)]"
     >
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-        <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
+        <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
           <Reveal className="max-w-[780px]">
             <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
               {eyebrow}
@@ -340,7 +340,7 @@ export function EmployerStepsSection({
                       STEP_ACCENTS[i] || STEP_ACCENTS[1]
                     }`}
                   />
-                  <p className="text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                  <p className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                     {step.tag}
                   </p>
                   <h3 className="exo-2 mt-2 text-h5 font-extrabold text-[#1B1C17]">
@@ -398,7 +398,7 @@ export function EmployerAccordionList({
               className="flex w-full cursor-pointer flex-wrap items-center justify-between gap-3 px-5 py-4 text-left transition-colors hover:bg-[#F2F8FF]"
             >
               <div className="min-w-0 flex-1">
-                <span className="block text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                <span className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   {item.tag}
                 </span>
                 <strong className="exo-2 mt-0.5 block text-h5 font-extrabold text-[#1B1C17]">
@@ -407,7 +407,7 @@ export function EmployerAccordionList({
               </div>
               <div className="flex shrink-0 items-center gap-2.5">
                 {item.pill && (
-                  <span className="rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-3 py-1 text-sm font-bold text-[#0668E1]">
+                  <span className="rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-3 py-1 text-lg font-bold text-[#0668E1]">
                     {item.pill}
                   </span>
                 )}
@@ -432,7 +432,7 @@ export function EmployerAccordionList({
                   <div className="border-t border-[#DEEDFF] px-5 py-5">
                     <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                       <div className="rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] p-4">
-                        <span className="block text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                        <span className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                           {item.leftLabel}
                         </span>
                         <p className="mt-1.5 text-xl font-medium leading-relaxed text-[#303030]">
@@ -440,7 +440,7 @@ export function EmployerAccordionList({
                         </p>
                       </div>
                       <div className="rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] p-4">
-                        <span className="block text-sm font-bold uppercase tracking-widest text-[#004BA6]">
+                        <span className="block text-lg font-bold uppercase tracking-widest text-[#004BA6]">
                           {item.rightLabel}
                         </span>
                         <p className="mt-1.5 text-xl font-medium leading-relaxed text-[#303030]">
@@ -516,7 +516,7 @@ export function EmployerSuiteBar({
       className="w-full border-t border-[#DEEDFF] bg-white py-[clamp(36px,calc(64/1920*100vw),64px)]"
     >
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-        <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
+        <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
           <div className="flex flex-col items-start justify-between gap-3 md:flex-row md:items-end">
             <div>
               <p className="mb-sm inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
@@ -583,7 +583,7 @@ export function EmployerClosingSection({
   return (
     <section className="w-full border-t border-white/20 bg-[#0668E1] py-[clamp(44px,calc(84/1920*100vw),84px)] text-center text-white">
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-        <Reveal className="mx-auto max-w-[900px] px-[clamp(16px,calc(64/1920*100vw),64px)]">
+        <Reveal className="mx-auto max-w-[900px] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
           <p className="mb-md inline-block rounded-full border border-white/30 bg-white/15 px-md py-1 text-xl font-bold uppercase tracking-widest text-white">
             {eyebrow}
           </p>

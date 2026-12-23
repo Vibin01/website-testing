@@ -47,7 +47,7 @@ export default function AlignmentEngine() {
   return (
     <section className="w-full py-[clamp(32px,calc(72/1920*100vw),72px)]">
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-      <div className="px-[clamp(16px,calc(64/1920*100vw),64px)] mx-auto grid grid-cols-1 gap-md md:grid-cols-[1.1fr_0.6fr_1fr] md:items-center">
+      <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] mx-auto grid grid-cols-1 gap-md md:grid-cols-[1.1fr_0.6fr_1fr] md:items-center">
         {/* =====================================================
             LEFT CONTENT
         ===================================================== */}

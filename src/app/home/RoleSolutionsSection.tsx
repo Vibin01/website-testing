@@ -83,7 +83,7 @@ export default function RoleSolutionsSection() {
       className="w-full border-t border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(36px,calc(76/1920*100vw),76px)]"
     >
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-        <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
+        <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
           {/* Header */}
           <Reveal className="mx-auto mb-[clamp(24px,calc(40/1920*100vw),40px)] max-w-[790px] text-center">
             <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">

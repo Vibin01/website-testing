@@ -585,7 +585,7 @@ const startIndex = isMobile
   return (
     <section className="w-full py-[5%]">
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-      <div className="px-[clamp(16px,calc(64/1920*100vw),64px)] md:px-[7%] grid grid-cols-1 items-center gap-xl md:grid-cols-[0.25fr_1fr]">
+      <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] md:px-[7%] grid grid-cols-1 items-center gap-xl md:grid-cols-[0.25fr_1fr]">
         <aside className="flex flex-row flex-wrap justify-center gap-[clamp(12px,calc(32/1920*100vw),32px)] md:flex-col md:items-center md:justify-start">
           {mode === "single"
             ? questions.map((_, index) => {

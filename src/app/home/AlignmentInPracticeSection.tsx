@@ -161,7 +161,7 @@ export default function AlignmentInPracticeSection() {
       className="w-full bg-[#F5F9FF] py-[clamp(36px,calc(76/1920*100vw),76px)]"
     >
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-        <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
+        <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
           {/* Header */}
           <Reveal className="mx-auto mb-[clamp(20px,calc(32/1920*100vw),32px)] max-w-[790px] text-center">
             <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
@@ -187,7 +187,7 @@ export default function AlignmentInPracticeSection() {
             <div
               role="tablist"
               aria-label="Select an actor"
-              className="mb-[clamp(16px,calc(24/1920*100vw),24px)] flex flex-wrap justify-center gap-2 md:gap-xl"
+              className="mb-[clamp(16px,calc(24/1920*100vw),24px)] flex flex-wrap justify-center gap-2 md:gap-md"
             >
               {PRACTICE_ROLES.map((role, index) => {
                 const isSelected = activeIndex === index;
@@ -225,7 +225,7 @@ export default function AlignmentInPracticeSection() {
               className={`overflow-hidden rounded-md border bg-white shadow-web-medium transition-colors duration-300 ${ROLE_THEME[activeRole.id].panelBorder}`}
             >
               <div
-                className={`${ROLE_THEME[activeRole.id].banner} min-h-[174px] px-[clamp(16px,calc(28/1920*100vw),28px)] py-[clamp(18px,calc(26/1920*100vw),26px)] text-white transition-all duration-300 md:min-h-[144px]`}
+                className={`${ROLE_THEME[activeRole.id].banner} min-h-[120px] px-[clamp(16px,calc(28/1920*100vw),28px)] py-[clamp(18px,calc(26/1920*100vw),26px)] text-white transition-all duration-300 md:min-h-[118px]`}
               >
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -265,7 +265,7 @@ export default function AlignmentInPracticeSection() {
                     return (
                       <article
                         key={step.title}
-                        className={`min-h-[138px] rounded-md border p-[clamp(14px,calc(20/1920*100vw),20px)] transition-all duration-300 md:min-h-[195px] ${stepStyle.card}`}
+                        className={`rounded-md border p-[clamp(14px,calc(20/1920*100vw),20px)] transition-all duration-300 md:min-h-[160px] ${stepStyle.card}`}
                       >
                         <span
                           className={`block text-md font-bold uppercase tracking-wider ${stepStyle.num}`}

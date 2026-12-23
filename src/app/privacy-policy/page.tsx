@@ -11,7 +11,7 @@ export default function page() {
   return (
     <>
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-      <div className="text-base py-[clamp(24px,calc(60/1920*100vw),60px)] px-[clamp(16px,calc(64/1920*100vw),64px)] md:px-[15%]">
+      <div className="text-base py-[clamp(24px,calc(60/1920*100vw),60px)] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] md:px-[15%]">
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-sm mb-lg">
           <h1 className="font-bold text-h5 sm:mb-xl">
             <span className="text-base">

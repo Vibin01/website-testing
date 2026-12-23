@@ -7,17 +7,8 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  BarChart3,
-  Briefcase,
-  CalendarClock,
   Check,
   ChevronDown,
-  Compass,
-  FileText,
-  GitBranch,
-  ListChecks,
-  TrendingUp,
-  Users,
 } from "lucide-react";
 import { GradientButton } from "@/components/common/Button/GradientButton";
 import { HomeMotionConfig, Reveal } from "@/app/home/MotionReveal";
@@ -52,29 +43,44 @@ const STAGE_SHADES = [
   },
 ];
 
+const PRESSURE_ICON_MAP: Record<RolePressureIconKey, string> = {
+  conversations: "/candidate/icons/multiple-calls-icon.svg",
+  interviews: "/candidate/icons/multiple-interviews-icon.svg",
+  schedules: "/recruiters/icons/multiple-schedules-icon.svg",
+  opportunities: "/candidate/icons/multiple-opportunities-icon.svg",
+  positions: "/recruiters/icons/multiple-positions-icon.svg",
+  panels: "/recruiters/icons/multiple-panels-icon.svg",
+  market: "/employer/icons/markets-shift-icon.svg",
+  direction: "/employer/icons/priorities-evolve-icon.svg",
+  execution: "/employer/icons/pipelines-move-icon.svg",
+};
+
+const SOLUTION_CARD_ICON_MAP: Record<string, string> = {
+  calibrator: "/solutions/employer/calibrator-icon.svg",
+  explorer: "/solutions/employer/explorer-icon.svg",
+  navigator: "/solutions/employer/navigator-icon.svg",
+  "role-tracker": "/solutions/employer/tracker-icon.svg",
+  evaluator: "/solutions/employer/evaluator-icon.svg",
+  facilitator: "/solutions/recruiter/joining-icon.svg",
+  predictor: "/solutions/employer/predictor-icon.svg",
+  scheduler: "/solutions/recruiter/schedules-icon.svg",
+  reviewer: "/solutions/candidate/understanding-icon.svg",
+  calibrate: "/solutions/employer/calibrator-icon.svg",
+  diagnose: "/solutions/employer/navigator-icon.svg",
+  standardize: "/solutions/employer/evaluator-icon.svg",
+  protect: "/solutions/employer/predictor-icon.svg",
+};
+
 function PressureIcon({ icon }: { icon: RolePressureIconKey }) {
-  const cls = "size-5";
-  switch (icon) {
-    case "conversations":
-      return <FileText className={cls} aria-hidden="true" />;
-    case "interviews":
-    case "schedules":
-      return <CalendarClock className={cls} aria-hidden="true" />;
-    case "opportunities":
-      return <ListChecks className={cls} aria-hidden="true" />;
-    case "positions":
-      return <Briefcase className={cls} aria-hidden="true" />;
-    case "panels":
-      return <Users className={cls} aria-hidden="true" />;
-    case "market":
-      return <TrendingUp className={cls} aria-hidden="true" />;
-    case "direction":
-      return <GitBranch className={cls} aria-hidden="true" />;
-    case "execution":
-      return <BarChart3 className={cls} aria-hidden="true" />;
-    default:
-      return <Compass className={cls} aria-hidden="true" />;
-  }
+  const src = PRESSURE_ICON_MAP[icon] || "/employer/icons/target-icon.svg";
+  return (
+    <img
+      src={src}
+      alt=""
+      aria-hidden="true"
+      className="size-6 object-contain"
+    />
+  );
 }
 
 function ActionAnchor({
@@ -178,7 +184,7 @@ export default function RoleAlignmentPageView({
           className="relative w-full overflow-hidden border-b border-[#DEEDFF] bg-[radial-gradient(circle_at_86%_16%,rgba(6,104,225,0.08)_0%,transparent_44%),linear-gradient(180deg,#FFFFFF_0%,#F2F8FF_100%)] py-[clamp(44px,calc(84/1920*100vw),84px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="grid grid-cols-1 items-start gap-[clamp(24px,calc(52/1920*100vw),52px)] px-[clamp(16px,calc(64/1920*100vw),64px)] lg:grid-cols-[1.02fr_0.98fr]">
+            <div className="grid grid-cols-1 items-start gap-[clamp(24px,calc(52/1920*100vw),52px)] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[1.02fr_0.98fr]">
               {/* Left Copy Column (Outside Box -> larger text-base / text-xl eyebrow) */}
               <Reveal immediate y={14}>
                 <p className="mb-md inline-flex items-center gap-2 rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
@@ -230,7 +236,7 @@ export default function RoleAlignmentPageView({
                     <h2 className="exo-2 text-h5 font-bold text-[#1B1C17]">
                       {data.hero.journeyHeading}
                     </h2>
-                    <span className="inline-flex items-center gap-1.5 rounded-sm border border-[#B2D0F6] bg-[#EEF6FF] px-2.5 py-0.5 text-sm font-bold text-[#0668E1]">
+                    <span className="inline-flex items-center gap-1.5 rounded-sm border border-[#B2D0F6] bg-[#EEF6FF] px-2.5 py-0.5 text-lg font-bold text-[#0668E1]">
                       <span
                         aria-hidden="true"
                         className="size-2 rounded-full bg-[#0668E1]"
@@ -305,7 +311,7 @@ export default function RoleAlignmentPageView({
                         exit={{ opacity: 0, y: -4 }}
                         transition={{ duration: 0.24, ease: SMOOTH_EASE }}
                       >
-                        <span className="block text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                        <span className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                           {activeStage.kicker}
                         </span>
                         <h3 className="mt-1 text-h5 font-bold leading-snug text-[#1B1C17]">
@@ -334,7 +340,7 @@ export default function RoleAlignmentPageView({
           className="w-full bg-white py-[clamp(36px,calc(76/1920*100vw),76px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
+            <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <Reveal className="max-w-[820px]">
                 <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   {data.reality.eyebrow}
@@ -366,7 +372,7 @@ export default function RoleAlignmentPageView({
                           >
                             <PressureIcon icon={card.icon} />
                           </span>
-                          <span className="text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                          <span className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                             {card.badge}
                           </span>
                         </div>
@@ -400,7 +406,7 @@ export default function RoleAlignmentPageView({
                     aria-label={data.reality.changeStrip.ariaLabel}
                     className="mt-4 flex flex-col items-start justify-between gap-3 rounded-md border border-[#DEEDFF] bg-[#F2F8FF] px-[clamp(14px,calc(20/1920*100vw),20px)] py-3.5 sm:flex-row sm:items-center"
                   >
-                    <span className="text-sm font-bold uppercase tracking-widest text-[#004BA6]">
+                    <span className="text-lg font-bold uppercase tracking-widest text-[#004BA6]">
                       {data.reality.changeStrip.label}
                     </span>
                     <div className="flex flex-wrap gap-2">
@@ -427,7 +433,7 @@ export default function RoleAlignmentPageView({
           className="w-full border-y border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(36px,calc(76/1920*100vw),76px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
+            <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <Reveal className="max-w-[840px]">
                 <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   {data.continuity.eyebrow}
@@ -481,7 +487,7 @@ export default function RoleAlignmentPageView({
                           }`}
                         >
                           <span
-                            className={`text-sm font-bold tracking-widest ${
+                            className={`text-lg font-bold tracking-widest ${
                               isSelected ? "text-[#0668E1]" : "text-[#727272]"
                             }`}
                           >
@@ -527,7 +533,7 @@ export default function RoleAlignmentPageView({
                           }`}
                         >
                           <div>
-                            <span className="text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                            <span className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                               {state.stateOverline}
                             </span>
                             <h3 className="mt-2 text-h4 font-extrabold leading-tight text-[#1B1C17]">
@@ -551,7 +557,7 @@ export default function RoleAlignmentPageView({
 
                           {/* Diagram Frame */}
                           <div className="min-w-0 rounded-md border border-[#DEEDFF] bg-[radial-gradient(circle_at_85%_15%,rgba(6,104,225,0.06),transparent_60%),#F2F8FF] p-[clamp(16px,calc(24/1920*100vw),24px)]">
-                            <span className="mb-4 block text-sm font-bold uppercase tracking-widest text-[#004BA6]">
+                            <span className="mb-4 block text-lg font-bold uppercase tracking-widest text-[#004BA6]">
                               {state.diagramLabel}
                             </span>
 
@@ -562,7 +568,7 @@ export default function RoleAlignmentPageView({
                                     key={row.step}
                                     className="grid grid-cols-[24px_1fr] items-center gap-x-2.5 gap-y-1.5 rounded-sm border border-[#B2D0F6] bg-white p-3 shadow-web-mini sm:grid-cols-[28px_1fr_auto] sm:gap-3"
                                   >
-                                    <span className="text-sm font-bold text-[#0668E1]">
+                                    <span className="text-lg font-bold text-[#0668E1]">
                                       {row.step}
                                     </span>
                                     <div className="min-w-0">
@@ -573,7 +579,7 @@ export default function RoleAlignmentPageView({
                                         {row.detail}
                                       </span>
                                     </div>
-                                    <span className="col-start-2 justify-self-start rounded-sm border border-[#B2D0F6] bg-[#EEF6FF] px-2.5 py-1 text-sm font-bold text-[#004BA6] sm:col-start-auto sm:justify-self-end">
+                                    <span className="col-start-2 justify-self-start rounded-sm border border-[#B2D0F6] bg-[#EEF6FF] px-2.5 py-1 text-lg font-bold text-[#004BA6] sm:col-start-auto sm:justify-self-end">
                                       {row.tag}
                                     </span>
                                   </div>
@@ -595,7 +601,7 @@ export default function RoleAlignmentPageView({
                                         }`}
                                       >
                                         <div className="mb-1 flex items-center justify-between">
-                                          <span className="text-sm font-bold text-[#0668E1]">
+                                          <span className="text-lg font-bold text-[#0668E1]">
                                             {node.step}
                                           </span>
                                           {i < 3 && (
@@ -614,7 +620,7 @@ export default function RoleAlignmentPageView({
                                         <strong className="text-lg font-bold text-[#1B1C17]">
                                           {node.title}
                                         </strong>
-                                        <span className="mt-0.5 text-sm font-medium text-[#525252]">
+                                        <span className="mt-0.5 text-lg font-medium text-[#525252]">
                                           {node.meta}
                                         </span>
                                       </div>
@@ -667,7 +673,7 @@ export default function RoleAlignmentPageView({
               <Reveal delay={0.14}>
                 <div className="mt-[clamp(28px,calc(44/1920*100vw),44px)] flex flex-col items-start justify-between gap-3 md:flex-row md:items-end">
                   <div>
-                    <span className="mb-1.5 inline-block text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                    <span className="mb-1.5 inline-block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                       {data.continuity.prioritiesEyebrow}
                     </span>
                     <h3 className="exo-2 text-h3 font-extrabold leading-tight text-[#1B1C17]">
@@ -710,7 +716,7 @@ export default function RoleAlignmentPageView({
                             />
                           )}
                         </div>
-                        <span className="text-sm font-bold uppercase tracking-wider text-[#0668E1]">
+                        <span className="text-lg font-bold uppercase tracking-wider text-[#0668E1]">
                           {item.stage}
                         </span>
                         <h4 className="mt-1 text-h4 font-extrabold text-[#1B1C17]">
@@ -740,7 +746,7 @@ export default function RoleAlignmentPageView({
           className="w-full bg-white py-[clamp(36px,calc(76/1920*100vw),76px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
+            <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <Reveal className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
                 <div className="max-w-[720px]">
                   <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
@@ -782,14 +788,22 @@ export default function RoleAlignmentPageView({
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                          <span className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                             {card.category}
                           </span>
                           <span
                             aria-hidden="true"
-                            className={`flex size-9 items-center justify-center rounded-sm border text-h5 font-bold ${shade.badge}`}
+                            className={`flex size-10 items-center justify-center rounded-sm border p-1.5 ${shade.badge}`}
                           >
-                            {card.symbol}
+                            {SOLUTION_CARD_ICON_MAP[card.id] ? (
+                              <img
+                                src={SOLUTION_CARD_ICON_MAP[card.id]}
+                                alt=""
+                                className="size-full object-contain"
+                              />
+                            ) : (
+                              card.symbol
+                            )}
                           </span>
                         </div>
 
@@ -799,7 +813,7 @@ export default function RoleAlignmentPageView({
                         <h4 className="mt-1 text-h6 font-bold leading-snug text-[#004BA6]">
                           {card.headline}
                         </h4>
-                        <span className="mt-1 block text-sm font-bold tracking-wide text-[#727272]">
+                        <span className="mt-1 block text-lg font-bold tracking-wide text-[#727272]">
                           {card.dimension}
                         </span>
 
@@ -871,7 +885,7 @@ export default function RoleAlignmentPageView({
                           <div className="mt-auto space-y-3 pt-4">
                             {card.connectedLinks && card.connectedLinks.length > 0 && (
                               <div className="border-t border-[#DEEDFF] pt-3.5">
-                                <span className="mb-2 block text-sm font-bold uppercase tracking-widest text-[#727272]">
+                                <span className="mb-2 block text-lg font-bold uppercase tracking-widest text-[#727272]">
                                   {card.connectedLinksTitle || "Connected solutions"}
                                 </span>
                                 <div className="grid gap-1.5">
@@ -920,7 +934,7 @@ export default function RoleAlignmentPageView({
           className="w-full border-t border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(36px,calc(76/1920*100vw),76px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="grid grid-cols-1 items-start gap-[clamp(24px,calc(52/1920*100vw),52px)] px-[clamp(16px,calc(64/1920*100vw),64px)] lg:grid-cols-[0.88fr_1.12fr]">
+            <div className="grid grid-cols-1 items-start gap-[clamp(24px,calc(52/1920*100vw),52px)] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[0.88fr_1.12fr]">
               <Reveal>
                 <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   {data.questions.eyebrow}
@@ -975,7 +989,7 @@ export default function RoleAlignmentPageView({
           className="w-full border-t border-white/20 bg-[#0668E1] py-[clamp(44px,calc(84/1920*100vw),84px)] text-center text-white"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
+            <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <Reveal>
                 <span className="mb-md inline-block rounded-full border border-white/30 bg-white/15 px-md py-1 text-xl font-bold uppercase tracking-widest text-white">
                   {data.closing.eyebrow}

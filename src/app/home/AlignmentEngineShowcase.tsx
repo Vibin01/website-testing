@@ -93,7 +93,7 @@ export default function AlignmentEngineShowcase() {
       className="w-full border-y border-[#DEEDFF] bg-white py-[clamp(36px,calc(84/1920*100vw),84px)]"
     >
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-        <div className="grid grid-cols-1 items-start gap-[clamp(24px,calc(64/1920*100vw),64px)] px-[clamp(16px,calc(64/1920*100vw),64px)] lg:grid-cols-[0.88fr_1.12fr]">
+        <div className="grid grid-cols-1 items-start gap-[clamp(24px,calc(64/1920*100vw),64px)] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[0.88fr_1.12fr]">
           {/* Left Column: Intro */}
           <Reveal className="min-w-0 md:pr-xl md:ml-xl">
             <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
@@ -189,7 +189,7 @@ export default function AlignmentEngineShowcase() {
                   exit={{ opacity: 0, y: -4 }}
                   transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                   aria-live="polite"
-                  className="mt-4 min-h-[8.8em] pt-3.5 sm:min-h-[5.4em]"
+                  className="mt-4 min-h-[5.4em] pt-3.5 sm:min-h-[4.4em]"
                 >
                   <h3
                     className={`text-h5 font-bold transition-colors duration-300  text-primary`}

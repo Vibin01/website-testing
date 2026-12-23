@@ -110,7 +110,7 @@ export default function PredictorPageClient() {
 
   const heroWidget = (
     <EmployerWidgetFrame title="Intervention Window Preview" badge="Quick preview">
-      <p className="text-sm font-medium leading-snug text-[#525252]">
+      <p className="text-lg font-medium leading-snug text-[#525252]">
         Select a hiring stage and timeline to see how intervention time varies
         with the selected plan.
       </p>
@@ -126,7 +126,7 @@ export default function PredictorPageClient() {
             type="button"
             aria-pressed={stage === s}
             onClick={() => setStage(s)}
-            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-1.5 text-xs font-bold transition-colors sm:text-sm ${
+            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-1.5 text-lg font-bold transition-colors sm:text-lg ${
               stage === s
                 ? "bg-[#0668E1] text-white"
                 : "text-[#525252] hover:text-[#0668E1]"
@@ -138,7 +138,7 @@ export default function PredictorPageClient() {
       </div>
 
       <div className="mt-3.5">
-        <div className="flex items-center justify-between text-sm font-bold text-[#1B1C17]">
+        <div className="flex items-center justify-between text-lg font-bold text-[#1B1C17]">
           <label htmlFor="mini-days">Timeline duration</label>
           <output htmlFor="mini-days" className="text-[#0668E1]">
             {d} {d === 1 ? "day" : "days"}
@@ -154,7 +154,7 @@ export default function PredictorPageClient() {
           onChange={(e) => handleDaysChange(Number(e.target.value))}
           className="mt-1.5 h-2 w-full cursor-pointer accent-[#0668E1]"
         />
-        <div className="mt-1 flex items-center justify-between text-xs font-semibold text-[#727272]">
+        <div className="mt-1 flex items-center justify-between text-lg font-semibold text-[#727272]">
           <span>1 day</span>
           <span>{max} days</span>
         </div>
@@ -165,13 +165,13 @@ export default function PredictorPageClient() {
         aria-live="polite"
         className="mt-3.5 rounded-md border border-[#B2D0F6] bg-[#EEF6FF] p-4"
       >
-        <p className="text-xs font-bold uppercase tracking-widest text-[#0668E1]">
+        <p className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
           Illustrative estimate · {PLANS[tier]}
         </p>
         <output className="exo-2 mt-1 block text-h4 font-extrabold text-[#1B1C17]">
           {formatPreviewDuration(windowDays)}
         </output>
-        <span className="block text-xs font-bold uppercase tracking-wider text-[#525252]">
+        <span className="block text-lg font-bold uppercase tracking-wider text-[#525252]">
           Potential intervention time
         </span>
 
@@ -185,7 +185,7 @@ export default function PredictorPageClient() {
           />
         </div>
 
-        <div className="mt-2 flex min-h-[2.6em] items-start justify-between gap-2 text-xs font-bold text-[#525252]">
+        <div className="mt-2 flex min-h-[2.6em] items-start justify-between gap-2 text-lg font-bold text-[#525252]">
           <span>
             {interview ? "Interview Notification" : "Offer release"} · Day 0
           </span>
@@ -194,7 +194,7 @@ export default function PredictorPageClient() {
           </span>
         </div>
 
-        <p className="mt-2.5 min-h-[2.8em] text-xs font-semibold text-[#004BA6]">
+        <p className="mt-2.5 min-h-[2.8em] text-lg font-semibold text-[#004BA6]">
           The potential window opens {formatPreviewDuration(opensAfterDays)}{" "}
           after {interview ? "Interview Notification." : "offer release."}
         </p>
@@ -202,12 +202,12 @@ export default function PredictorPageClient() {
 
       <a
         href="#calculator"
-        className="mt-3 inline-block text-sm font-bold text-[#0668E1] hover:underline"
+        className="mt-3 inline-block text-lg font-bold text-[#0668E1] hover:underline"
       >
         Explore the detailed calculator ↓
       </a>
 
-      <p className="mt-2 text-xs font-medium leading-relaxed text-[#727272]">
+      <p className="mt-2 text-lg font-medium leading-relaxed text-[#727272]">
         Illustrative time-window calculation · The window percentage is
         plan-based, not a probability of no-show or offer loss. Separate from the
         live dashboard.
@@ -262,7 +262,7 @@ export default function PredictorPageClient() {
         className="scroll-mt-24 w-full bg-[#F2F8FF] py-[clamp(40px,calc(78/1920*100vw),78px)]"
       >
         <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-          <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
+          <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
             <Reveal className="max-w-[780px]">
               <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                 Predictor signals
@@ -287,7 +287,7 @@ export default function PredictorPageClient() {
               {SIGNALS.map((sig, i) => (
                 <Reveal key={sig.tag} delay={i * 0.08} className="h-full">
                   <article className="flex h-full flex-col rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini">
-                    <p className="text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                    <p className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                       {sig.tag}
                     </p>
                     <h3 className="exo-2 mt-2 text-h5 font-extrabold text-[#1B1C17]">
@@ -310,7 +310,7 @@ export default function PredictorPageClient() {
         className="scroll-mt-24 w-full bg-white py-[clamp(40px,calc(84/1920*100vw),84px)]"
       >
         <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-          <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
+          <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
             <Reveal className="max-w-[780px]">
               <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                 Intervention window calculator
@@ -330,7 +330,7 @@ export default function PredictorPageClient() {
               {/* Controls Column */}
               <div className="space-y-5">
                 <fieldset>
-                  <legend className="mb-2 text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                  <legend className="mb-2 text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                     Hiring stage
                   </legend>
                   <div className="grid grid-cols-2 gap-2">
@@ -353,7 +353,7 @@ export default function PredictorPageClient() {
                 </fieldset>
 
                 <fieldset>
-                  <legend className="mb-2 text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                  <legend className="mb-2 text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                     Plan tier
                   </legend>
                   <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
@@ -363,7 +363,7 @@ export default function PredictorPageClient() {
                         type="button"
                         aria-pressed={tier === i}
                         onClick={() => setTier(i)}
-                        className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 py-2 text-sm font-bold transition-colors ${
+                        className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 py-2 text-lg font-bold transition-colors ${
                           tier === i
                             ? "border-[#0668E1] bg-[#0668E1] text-white"
                             : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#B2D0F6]"
@@ -378,7 +378,7 @@ export default function PredictorPageClient() {
                 <div>
                   <label
                     htmlFor="days"
-                    className="block text-sm font-bold uppercase tracking-widest text-[#0668E1]"
+                    className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]"
                   >
                     Hiring timeline duration (days)
                   </label>
@@ -413,7 +413,7 @@ export default function PredictorPageClient() {
                         key={v}
                         type="button"
                         onClick={() => handleDaysChange(v)}
-                        className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3.5 py-1 text-sm font-bold transition-colors ${
+                        className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3.5 py-1 text-lg font-bold transition-colors ${
                           d === v
                             ? "border-[#0668E1] bg-[#0668E1] text-white"
                             : "border-[#B2D0F6] bg-white text-[#0668E1] hover:bg-[#EEF6FF]"
@@ -424,7 +424,7 @@ export default function PredictorPageClient() {
                     ))}
                   </div>
 
-                  <p className="mt-2.5 text-sm font-medium text-[#727272]">
+                  <p className="mt-2.5 text-lg font-medium text-[#727272]">
                     {interview
                       ? "Interview Notification to scheduled interview · 1–30 days"
                       : "Offer release to scheduled joining · 1–90 days"}
@@ -434,7 +434,7 @@ export default function PredictorPageClient() {
 
               {/* Output Column */}
               <div className="rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini">
-                <p className="text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                <p className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   {stage} · {PLANS[tier]}
                 </p>
                 <output
@@ -443,7 +443,7 @@ export default function PredictorPageClient() {
                 >
                   {formatDuration(windowDays)}
                 </output>
-                <strong className="block text-sm font-bold uppercase tracking-wider text-[#525252]">
+                <strong className="block text-lg font-bold uppercase tracking-wider text-[#525252]">
                   Estimated intervention time
                 </strong>
 
@@ -488,7 +488,7 @@ export default function PredictorPageClient() {
                   {PLANS.map((name, i) => (
                     <div
                       key={name}
-                      className={`flex items-center justify-between rounded-sm border px-3.5 py-2 text-sm font-bold ${
+                      className={`flex items-center justify-between rounded-sm border px-3.5 py-2 text-lg font-bold ${
                         tier === i
                           ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
                           : "border-[#DEEDFF] bg-[#F8FBFF] text-[#303030]"
@@ -502,7 +502,7 @@ export default function PredictorPageClient() {
                   ))}
                 </div>
 
-                <p className="mt-4 text-xs font-medium leading-relaxed text-[#727272]">
+                <p className="mt-4 text-lg font-medium leading-relaxed text-[#727272]">
                   Illustrative, plan-based time calculation using the selected
                   timeline and 10% / 20% / 40% windows. These percentages
                   represent portions of time, not candidate risk probabilities.

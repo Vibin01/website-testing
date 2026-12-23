@@ -81,7 +81,7 @@ const MODE_PALETTE: Record<
     accentHex: "#3D94FF",
     accentBar: "bg-[#0668E1]",
     activeCard:
-      "border-[#DEEDFF] bg-[linear-gradient(135deg,#FFFFFF_0%,#EEF6FF_100%)] shadow-web-medium",
+      "border-[#DEEDFF]  shadow-web-medium",
     badgeActive: "bg-[#2585FF] text-white",
     badgeIdle: "bg-[#F2F8FF] text-[#0668E1]",
     subheadText: "text-[#0668E1]",
@@ -93,7 +93,7 @@ const MODE_PALETTE: Record<
     accentHex: "#0668E1",
     accentBar: "bg-[#0668E1]",
     activeCard:
-      "border-[#DEEDFF] bg-[linear-gradient(135deg,#FFFFFF_0%,#EEF6FF_100%)] shadow-web-medium",
+      "border-[#DEEDFF]  shadow-web-medium",
     badgeActive: "bg-[#0668E1] text-white",
     badgeIdle: "bg-[#EEF6FF] text-[#0668E1]",
     subheadText: "text-[#0668E1]",
@@ -105,7 +105,7 @@ const MODE_PALETTE: Record<
     accentHex: "#004BA6",
     accentBar: "bg-[#0668E1]",
     activeCard:
-      "border-[#DEEDFF] bg-[linear-gradient(135deg,#FFFFFF_0%,#EEF6FF_100%)] shadow-web-medium",
+      "border-[#DEEDFF]  shadow-web-medium",
     badgeActive: "bg-[#004BA6] text-white",
     badgeIdle: "bg-[#E6F0FD] text-[#004BA6]",
     subheadText: "text-[#004BA6]",
@@ -446,7 +446,7 @@ export default function ContinuityTriadSection() {
       className="w-full overflow-x-clip bg-[#F2F8FF] py-[clamp(36px,6vw,76px)]"
     >
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-        <div className="px-[clamp(16px,5vw,64px)]">
+        <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
           {/* Centered Section Header */}
           <Reveal className="mx-auto mb-[clamp(24px,4vw,44px)] max-w-[1200px] text-center">
             <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-xs text-xl font-bold uppercase tracking-widest text-[#0668E1]">
@@ -521,7 +521,7 @@ export default function ContinuityTriadSection() {
                     <div
                       role="tablist"
                       aria-label="Triangle Lens Mode"
-                      className="inline-flex flex-wrap justify-center gap-1 rounded-sm border border-[#DEEDFF] bg-[#F9F9F9] p-1"
+                      className="inline-flex flex-wrap justify-center gap-1 rounded-sm  bg-[#F9F9F9] p-xs"
                     >
                       {PILLAR_CARDS.map((card) => {
                         const isActive = currentMode === card.mode;
@@ -589,7 +589,7 @@ export default function ContinuityTriadSection() {
                         }
                         strokeWidth={3}
                         opacity={1}
-                        strokeDasharray={showFlowEdges ? "10 8" : undefined}
+                        strokeDasharray="10 8"
                         className={`transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${showFlowEdges ? "animate-triad-flow" : ""
                           }`}
                       />
@@ -641,27 +641,29 @@ export default function ContinuityTriadSection() {
                           key={actor.id}
                           className={`absolute z-20 -translate-x-1/2 -translate-y-1/2 p-[8px] ${actor.vertexPosition}`}
                         >
-                          <svg
-                            aria-hidden="true"
-                            className="pointer-events-none absolute inset-0 size-full overflow-visible"
-                          >
-                            <rect
-                              x={1}
-                              y={1}
-                              rx={12}
-                              ry={12}
-                              fill="none"
-                              stroke={showOuterActive ? "#0668E1" : "#B2D0F6"}
-                              strokeWidth={showOuterActive ? 2 : 1.5}
-                              strokeDasharray="10 8"
-                              style={{
-                                width: "calc(100% - 2px)",
-                                height: "calc(100% - 2px)",
-                              }}
-                              className={`transition-colors duration-300 ${showOuterActive ? "animate-triad-flow" : ""
-                                }`}
-                            />
-                          </svg>
+                          {(showOuterActive || currentMode === "intelligence") && (
+                            <svg
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-0 size-full overflow-visible"
+                            >
+                              <rect
+                                x={1}
+                                y={1}
+                                rx={12}
+                                ry={12}
+                                fill="none"
+                                stroke={showOuterActive ? "#0668E1" : "#B2D0F6"}
+                                strokeWidth={showOuterActive ? 2 : 1.5}
+                                strokeDasharray="10 8"
+                                style={{
+                                  width: "calc(100% - 2px)",
+                                  height: "calc(100% - 2px)",
+                                }}
+                                className={`transition-colors duration-300 ${showOuterActive ? "animate-triad-flow" : ""
+                                  }`}
+                              />
+                            </svg>
+                          )}
                           <button
                             type="button"
                             aria-pressed={isSelected}
@@ -702,12 +704,15 @@ export default function ContinuityTriadSection() {
 
                     {/* Center Hub */}
                     <div
-                      className={`absolute left-1/2 top-[57%] z-10 size-[clamp(64px,17vw,84px)] -translate-x-1/2 -translate-y-1/2 rounded-full p-[1px] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:size-[clamp(96px,13.5vw,144px)] ${currentMode === "within"
-                        ? "bg-[linear-gradient(180deg,#006AE9_0%,#AAD1FA_100%)] shadow-[0px_0px_30px_5px_#0668E11A]"
-                        : currentMode === "across"
+                      className={`absolute left-1/2 top-[57%] z-10 size-[clamp(86px,22vw,106px)] -translate-x-1/2 -translate-y-1/2 rounded-full p-[1px] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:size-[clamp(96px,13.5vw,144px)] ${
+                        currentMode === "across"
                           ? "bg-[#B2D0F6] shadow-none"
-                          : "bg-[linear-gradient(62.69deg,#006AE9_12.52%,#A5CDF9_86.66%)] shadow-[0px_0px_30px_5px_#0668E11A]"
-                        }`}
+                          : currentActor === "employer"
+                            ? "bg-[linear-gradient(180deg,#006AE9_0%,#AAD1FA_100%)] shadow-[0px_0px_30px_5px_#0668E11A]"
+                            : currentActor === "recruiter"
+                              ? "bg-[linear-gradient(62.69deg,#006AE9_12.52%,#A5CDF9_86.66%)] shadow-[0px_0px_30px_5px_#0668E11A]"
+                              : "bg-[linear-gradient(297.31deg,#006AE9_12.52%,#A5CDF9_86.66%)] shadow-[0px_0px_30px_5px_#0668E11A]"
+                      }`}
                     >
                       <div className="flex size-full flex-col items-center justify-center rounded-full bg-[#FFFFFF] p-1 text-center sm:p-3">
                         <AnimatePresence mode="wait">
@@ -719,13 +724,13 @@ export default function ContinuityTriadSection() {
                             transition={{ duration: 0.22, ease: SMOOTH_EASE }}
                             className="flex flex-col items-center"
                           >
-                            <span className="text-4xs font-bold uppercase tracking-wider text-[#1B1C17] sm:text-sm">
+                            <span className="text-[8px] font-bold uppercase tracking-wider text-[#1B1C17] sm:text-sm">
                               {hubMeta.top}
                             </span>
-                            <strong className="mt-0.5 text-sm font-extrabold leading-tight text-[#0668E1] sm:text-xl">
+                            <strong className="mt-0.5 text-[10px] font-extrabold leading-tight text-[#0668E1] sm:text-xl">
                               {hubMeta.main}
                             </strong>
-                            <em className="mt-0.5 text-5xs font-medium not-italic leading-tight text-[#525252] sm:text-xs">
+                            <em className="mt-0.5 text-[8px] font-medium not-italic leading-tight text-[#525252] sm:text-xs">
                               {hubMeta.sub}
                             </em>
                           </motion.div>
@@ -740,7 +745,7 @@ export default function ContinuityTriadSection() {
                       <div className="text-base font-extrabold uppercase tracking-wide text-[#0668E1]">
                         {inspector.title}
                       </div>
-                      <span className="min-h-[2.6em] text-lg font-medium text-[#727272] sm:min-h-[1.4em] sm:text-right">
+                      <span className="text-lg font-medium text-[#727272] sm:min-h-[1.4em] sm:text-right">
                         {inspector.summary}
                       </span>
                     </div>
@@ -780,7 +785,7 @@ export default function ContinuityTriadSection() {
                       })}
                     </div>
 
-                    <div className="min-h-[6.8em] text-xl leading-relaxed text-[#303030] sm:min-h-[4.8em]">
+                    <div className="min-h-[4.2em] text-xl leading-relaxed text-[#303030] sm:min-h-[3.2em]">
                       <strong className="text-[#1B1C17]">
                         {activeStep.title}:
                       </strong>{" "}
@@ -788,7 +793,7 @@ export default function ContinuityTriadSection() {
                     </div>
                   </div>
 
-                  <p className="mt-2.5 min-h-[2.6em] text-lg font-medium text-[#727272] sm:min-h-[1.4em]">
+                  <p className="mt-2.5 min-h-[1.4em] text-lg font-medium text-[#727272]">
                     {hubMeta.hint}
                   </p>
                 </div>

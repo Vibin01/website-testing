@@ -232,7 +232,7 @@ function EvaluatorWidget() {
               : "pointer-events-none invisible select-none"
           }`}
         >
-          <p className="text-xs font-bold uppercase tracking-widest text-[#727272]">
+          <p className="text-lg font-bold uppercase tracking-widest text-[#727272]">
             Post-evaluation analysis · Sample data
           </p>
 
@@ -252,7 +252,7 @@ function EvaluatorWidget() {
                 type="button"
                 aria-pressed={stage === k}
                 onClick={() => setStage(k)}
-                className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 py-1.5 text-sm font-bold transition-colors ${
+                className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 py-1.5 text-lg font-bold transition-colors ${
                   stage === k
                     ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
                     : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6]"
@@ -275,10 +275,10 @@ function EvaluatorWidget() {
                 <strong className="exo-2 block text-h5 font-extrabold text-[#1B1C17]">
                   {o.count}
                 </strong>
-                <span className="block text-xs font-semibold text-[#525252]">
+                <span className="block text-lg font-semibold text-[#525252]">
                   {o.label}
                 </span>
-                <em className="mt-0.5 block text-xs font-bold not-italic text-[#0668E1]">
+                <em className="mt-0.5 block text-lg font-bold not-italic text-[#0668E1]">
                   {o.pct}
                 </em>
               </div>
@@ -301,7 +301,7 @@ function EvaluatorWidget() {
 
           <div className="rounded-md border border-[#DEEDFF] bg-[#F8FBFF] p-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <strong className="text-sm font-extrabold text-[#1B1C17]">
+              <strong className="text-lg font-extrabold text-[#1B1C17]">
                 Rejection patterns by
               </strong>
               <div
@@ -320,7 +320,7 @@ function EvaluatorWidget() {
                     type="button"
                     aria-pressed={pattern === k}
                     onClick={() => setPattern(k)}
-                    className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2.5 py-1 text-xs font-bold transition-colors ${
+                    className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2.5 py-1 text-lg font-bold transition-colors ${
                       pattern === k
                         ? "border-[#0668E1] bg-[#0668E1] text-white"
                         : "border-[#DEEDFF] bg-white text-[#525252]"
@@ -336,7 +336,7 @@ function EvaluatorWidget() {
               {rows.map((row) => (
                 <div
                   key={row.label}
-                  className="grid grid-cols-[110px_1fr_24px] items-center gap-2.5 text-sm font-semibold"
+                  className="grid grid-cols-[110px_1fr_24px] items-center gap-2.5 text-lg font-semibold"
                 >
                   <span className="truncate text-[#303030]">{row.label}</span>
                   <span className="block h-2.5 overflow-hidden rounded-full bg-[#DEEDFF]">
@@ -365,7 +365,7 @@ function EvaluatorWidget() {
               : "pointer-events-none invisible select-none"
           }`}
         >
-          <p className="text-xs font-bold uppercase tracking-widest text-[#727272]">
+          <p className="text-lg font-bold uppercase tracking-widest text-[#727272]">
             Inbuilt communication templates
           </p>
 
@@ -386,7 +386,7 @@ function EvaluatorWidget() {
                 type="button"
                 aria-pressed={templateStage === k}
                 onClick={() => setTemplateStage(k)}
-                className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 py-1.5 text-sm font-bold transition-colors ${
+                className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 py-1.5 text-lg font-bold transition-colors ${
                   templateStage === k
                     ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
                     : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6]"
@@ -403,19 +403,19 @@ function EvaluatorWidget() {
           >
             <div className="flex items-start justify-between gap-2 border-b border-[#DEEDFF] pb-2.5">
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#0668E1]">
+                <p className="text-lg font-bold uppercase tracking-wider text-[#0668E1]">
                   Connect EC Template
                 </p>
                 <h4 className="exo-2 text-h6 font-extrabold text-[#1B1C17]">
                   {tmpl.title}
                 </h4>
               </div>
-              <span className="rounded-full border border-[#DEEDFF] bg-white px-2.5 py-0.5 text-xs font-bold text-[#727272]">
+              <span className="rounded-full border border-[#DEEDFF] bg-white px-2.5 py-0.5 text-lg font-bold text-[#727272]">
                 Preview
               </span>
             </div>
 
-            <div className="mt-3 space-y-2 text-sm font-medium leading-relaxed text-[#303030]">
+            <div className="mt-3 space-y-2 text-lg font-medium leading-relaxed text-[#303030]">
               <p>
                 <strong className="text-[#1B1C17]">Subject:</strong>{" "}
                 {tmpl.subject}
@@ -425,7 +425,7 @@ function EvaluatorWidget() {
               ))}
             </div>
 
-            <p className="mt-3.5 text-xs font-bold uppercase tracking-wider text-[#727272]">
+            <p className="mt-3.5 text-lg font-bold uppercase tracking-wider text-[#727272]">
               Context carried into the template
             </p>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -433,7 +433,7 @@ function EvaluatorWidget() {
                 (chip) => (
                   <span
                     key={chip}
-                    className="rounded-full border border-[#B2D0F6] bg-white px-2.5 py-0.5 text-xs font-bold text-[#0668E1]"
+                    className="rounded-full border border-[#B2D0F6] bg-white px-2.5 py-0.5 text-lg font-bold text-[#0668E1]"
                   >
                     {chip}
                   </span>
@@ -444,7 +444,7 @@ function EvaluatorWidget() {
         </div>
       </div>
 
-      <p className="mt-3 text-xs font-medium leading-relaxed text-[#727272]">
+      <p className="mt-3 text-lg font-medium leading-relaxed text-[#727272]">
         Illustrative sample data and template placeholders. Analysis summarizes
         recorded outcomes; templates assist recruiter communication and do not
         send messages automatically.
@@ -493,7 +493,7 @@ export default function EvaluatorPageClient() {
 
       <section className="w-full bg-[#F2F8FF] py-[clamp(40px,calc(78/1920*100vw),78px)]">
         <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-          <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
+          <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
             <Reveal className="max-w-[780px]">
               <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                 What the Dashboard Reveals

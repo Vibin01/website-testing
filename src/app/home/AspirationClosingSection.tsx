@@ -33,9 +33,9 @@ export default function AspirationClosingSection() {
     >
 
       <div className="relative z-10 mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-        <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
+        <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
           {/* Top Row: Left Headline & Copy + Right 3 White Cards */}
-          <div className="grid grid-cols-1 items-center gap-[clamp(24px,calc(56/1920*100vw),56px)] lg:grid-cols-[0.82fr_1.18fr]">
+          <div className="grid grid-cols-1 items-center gap-[clamp(24px,calc(48/1920*100vw),48px)] lg:grid-cols-[0.74fr_1.26fr]">
             {/* Left Intro */}
             <Reveal className="min-w-0 text-left">
               <h2
@@ -63,11 +63,11 @@ export default function AspirationClosingSection() {
                   delay={0.06 + index * 0.08}
                   className="h-full"
                 >
-                  <article className="flex h-full  flex-col rounded-md border border-[#DEEDFF] bg-white p-md text-left shadow-web-medium">
-                    <strong className="mb-sm block text-h6 font-bold text-[#0668E1]">
+                  <article className="flex h-full min-h-[clamp(190px,calc(240/1920*100vw),240px)] flex-col justify-between rounded-md border border-[#DEEDFF] bg-white p-[clamp(20px,calc(32/1920*100vw),32px)] text-left shadow-web-medium">
+                    <strong className="mb-sm block text-h5 font-bold text-[#0668E1]">
                       {step.label}
                     </strong>
-                    <span className="block text-h6 font-bold leading-snug text-[#1B1C17]">
+                    <span className="block text-h5 font-bold leading-snug text-[#1B1C17]">
                       {step.lines.map((line) => (
                         <span key={line} className="block whitespace-nowrap">
                           {line}

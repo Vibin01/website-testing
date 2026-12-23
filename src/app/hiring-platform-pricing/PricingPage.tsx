@@ -4,12 +4,9 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowRight,
-  Building2,
   Check,
-  Compass,
   Minus,
   Plus,
-  Users,
 } from "lucide-react";
 import { HomeMotionConfig, Reveal } from "@/app/home/MotionReveal";
 import { GradientButton } from "@/components/common/Button/GradientButton";
@@ -237,7 +234,7 @@ export default function PricingPage() {
         {/* Section 1: Hero */}
         <section className="w-full border-b border-[#DEEDFF] bg-[radial-gradient(circle_at_88%_16%,rgba(6,104,225,0.08)_0%,transparent_44%),linear-gradient(180deg,#FFFFFF_0%,#F2F8FF_100%)] py-[clamp(44px,calc(84/1920*100vw),84px)]">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="grid grid-cols-1 items-start gap-[clamp(24px,calc(56/1920*100vw),56px)] px-[clamp(16px,calc(64/1920*100vw),64px)] lg:grid-cols-[1.06fr_0.94fr]">
+            <div className="grid grid-cols-1 items-start gap-[clamp(24px,calc(56/1920*100vw),56px)] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[1.06fr_0.94fr]">
               <Reveal immediate y={14}>
                 <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   Connect EC® · Employer Plans
@@ -280,7 +277,7 @@ export default function PricingPage() {
                   aria-label="Three connected employer pricing levels"
                   className="rounded-lg border border-[#B2D0F6] bg-white p-[clamp(20px,calc(30/1920*100vw),30px)] text-[#1B1C17] shadow-web-medium"
                 >
-                  <div className="text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                  <div className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                     THE CONNECT EC PROGRESSION
                   </div>
                   <div className="exo-2 mt-1.5 text-h3 font-extrabold text-[#1B1C17]">
@@ -321,7 +318,7 @@ export default function PricingPage() {
                           </div>
                         </div>
                         <span
-                          className={`rounded-full px-3 py-1 text-sm font-bold uppercase tracking-wider ${
+                          className={`rounded-full px-3 py-1 text-lg font-bold uppercase tracking-wider ${
                             row.highlighted
                               ? "bg-[#0668E1] text-white"
                               : "bg-[#E5F1FF] text-[#0668E1]"
@@ -354,7 +351,7 @@ export default function PricingPage() {
           className="scroll-mt-24 w-full border-b border-[#DEEDFF] bg-white py-[clamp(40px,calc(84/1920*100vw),84px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
+            <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <Reveal className="mx-auto max-w-[780px] text-center">
                 <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   Employer subscription plans
@@ -379,7 +376,7 @@ export default function PricingPage() {
                       }`}
                     >
                       <span
-                        className={`text-sm font-bold uppercase tracking-widest ${
+                        className={`text-lg font-bold uppercase tracking-widest ${
                           plan.pro ? "text-[#E5F1FF]" : "text-[#0668E1]"
                         }`}
                       >
@@ -417,7 +414,7 @@ export default function PricingPage() {
                       />
 
                       <p
-                        className={`text-sm font-bold uppercase tracking-widest ${
+                        className={`text-lg font-bold uppercase tracking-widest ${
                           plan.pro ? "text-[#DEEDFF]" : "text-[#0668E1]"
                         }`}
                       >
@@ -497,7 +494,7 @@ export default function PricingPage() {
                           </button>
                         )}
                         <p
-                          className={`mt-2.5 text-center text-sm font-medium ${
+                          className={`mt-2.5 text-center text-lg font-medium ${
                             plan.pro ? "text-[#DEEDFF]" : "text-[#727272]"
                           }`}
                         >
@@ -536,7 +533,7 @@ export default function PricingPage() {
           className="scroll-mt-24 w-full border-b border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(40px,calc(84/1920*100vw),84px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
+            <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <Reveal className="max-w-[780px]">
                 <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   Capabilities by tier
@@ -571,7 +568,7 @@ export default function PricingPage() {
                         className="px-5 py-4 text-center text-xl font-extrabold text-[#1B1C17]"
                       >
                         Visibility
-                        <small className="block text-sm font-bold text-[#0668E1]">
+                        <small className="block text-lg font-bold text-[#0668E1]">
                           Free
                         </small>
                       </th>
@@ -580,7 +577,7 @@ export default function PricingPage() {
                         className="px-5 py-4 text-center text-xl font-extrabold text-[#1B1C17]"
                       >
                         Diagnosis
-                        <small className="block text-sm font-bold text-[#0668E1]">
+                        <small className="block text-lg font-bold text-[#0668E1]">
                           Custom
                         </small>
                       </th>
@@ -589,7 +586,7 @@ export default function PricingPage() {
                         className="bg-[#0668E1] px-5 py-4 text-center text-xl font-extrabold text-white"
                       >
                         Alignment
-                        <small className="block text-sm font-bold text-[#DEEDFF]">
+                        <small className="block text-lg font-bold text-[#DEEDFF]">
                           Custom
                         </small>
                       </th>
@@ -617,7 +614,7 @@ export default function PricingPage() {
           className="scroll-mt-24 w-full border-b border-[#DEEDFF] bg-white py-[clamp(40px,calc(84/1920*100vw),84px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="grid grid-cols-1 items-center gap-lg px-[clamp(16px,calc(64/1920*100vw),64px)] lg:grid-cols-[1.05fr_0.95fr]">
+            <div className="grid grid-cols-1 items-center gap-lg px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[1.05fr_0.95fr]">
               <Reveal>
                 <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   Easy Predictor · All Employer Tiers
@@ -660,7 +657,7 @@ export default function PricingPage() {
                     <b className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
                       Explore an intervention window
                     </b>
-                    <small className="rounded-full border border-[#B2D0F6] bg-white px-3 py-0.5 text-sm font-bold text-[#0668E1]">
+                    <small className="rounded-full border border-[#B2D0F6] bg-white px-3 py-0.5 text-lg font-bold text-[#0668E1]">
                       Illustrative example
                     </small>
                   </div>
@@ -739,7 +736,7 @@ export default function PricingPage() {
           className="scroll-mt-24 w-full border-b border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(40px,calc(84/1920*100vw),84px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
+            <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <Reveal className="mx-auto max-w-[780px] text-center">
                 <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   Who pays for Connect EC?
@@ -757,15 +754,30 @@ export default function PricingPage() {
                 {AUDIENCES.map((aud, i) => (
                   <Reveal key={aud.role} delay={i * 0.08} className="h-full">
                     <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(20px,calc(28/1920*100vw),28px)] shadow-web-mini">
-                      <div className="flex size-11 items-center justify-center rounded-sm border border-[#B2D0F6] bg-[#EEF6FF] text-[#0668E1]">
+                      <div className="flex size-11 items-center justify-center rounded-sm border border-[#B2D0F6] bg-[#EEF6FF] p-1.5">
                         {aud.icon === "employer" && (
-                          <Building2 className="size-5" aria-hidden="true" />
+                          <img
+                            src="/icons/employer-round-icon.svg"
+                            alt=""
+                            aria-hidden="true"
+                            className="size-full object-contain"
+                          />
                         )}
                         {aud.icon === "recruiter" && (
-                          <Users className="size-5" aria-hidden="true" />
+                          <img
+                            src="/icons/recruiters-round-icon.svg"
+                            alt=""
+                            aria-hidden="true"
+                            className="size-full object-contain"
+                          />
                         )}
                         {aud.icon === "candidate" && (
-                          <Compass className="size-5" aria-hidden="true" />
+                          <img
+                            src="/icons/candidate-round-icon.svg"
+                            alt=""
+                            aria-hidden="true"
+                            className="size-full object-contain"
+                          />
                         )}
                       </div>
                       <h3 className="exo-2 mt-4 text-h4 font-extrabold text-[#1B1C17]">
@@ -791,7 +803,7 @@ export default function PricingPage() {
           className="scroll-mt-24 w-full bg-white py-[clamp(40px,calc(84/1920*100vw),84px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="mx-auto max-w-[920px] px-[clamp(16px,calc(64/1920*100vw),64px)]">
+            <div className="mx-auto max-w-[920px] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <Reveal className="text-center">
                 <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   Pricing questions
@@ -854,7 +866,7 @@ export default function PricingPage() {
         {/* Section 7: Closing CTA Banner (Home Primary Blue Gradient) */}
         <section className="w-full border-t border-white/20 bg-[#0668E1] py-[clamp(44px,calc(84/1920*100vw),84px)] text-center text-white">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <Reveal className="mx-auto max-w-[820px] px-[clamp(16px,calc(64/1920*100vw),64px)]">
+            <Reveal className="mx-auto max-w-[820px] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <span className="mb-md inline-block rounded-full border border-white/30 bg-white/15 px-md py-1 text-xl font-bold uppercase tracking-widest text-white">
                 Connect EC® · The Hiring Alignment System™
               </span>
@@ -924,7 +936,7 @@ function FragmentGroup({
         <th
           colSpan={4}
           scope="rowgroup"
-          className="px-5 py-3 text-sm font-bold uppercase tracking-widest text-[#0668E1]"
+          className="px-5 py-3 text-lg font-bold uppercase tracking-widest text-[#0668E1]"
         >
           {group.category}
         </th>

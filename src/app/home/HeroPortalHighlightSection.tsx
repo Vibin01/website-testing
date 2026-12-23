@@ -23,9 +23,9 @@ const portalActors: PortalActor[] = [
     href: "https://employer.connectec.app/login",
     ariaLabel: "Continue to employer login (opens in a new tab)",
     avatar: "/icons/employer-round-icon.svg",
-    ringClass: "border-[#004BA6]",
-    pillHoverClass: "group-hover:border-[#004BA6] group-hover:text-[#004BA6]",
-    arrowClass: "text-[#004BA6]",
+    ringClass: "border-[#0668E1]",
+    pillHoverClass: "group-hover:border-[#0668E1] group-hover:text-[#0668E1]",
+    arrowClass: "text-[#0668E1]",
   },
   {
     id: "recruiter",
@@ -43,9 +43,9 @@ const portalActors: PortalActor[] = [
     href: "https://play.google.com/store/apps/details?id=com.primethic.connectec",
     ariaLabel: "Continue to candidate app on Google Play (opens in a new tab)",
     avatar: "/icons/candidate-round-icon.svg",
-    ringClass: "border-[#3D94FF]",
-    pillHoverClass: "group-hover:border-[#3D94FF] group-hover:text-[#0668E1]",
-    arrowClass: "text-[#3D94FF]",
+    ringClass: "border-[#0668E1]",
+    pillHoverClass: "group-hover:border-[#0668E1] group-hover:text-[#0668E1]",
+    arrowClass: "text-[#0668E1]",
   },
 ];
 
@@ -56,7 +56,7 @@ export default function HeroPortalHighlightSection() {
       className="relative w-full overflow-hidden border-b border-[#DEEDFF] bg-[radial-gradient(circle_at_50%_0%,rgba(6,104,225,0.06)_0%,transparent_55%),linear-gradient(180deg,#FFFFFF_0%,#F2F8FF_100%)] py-[clamp(44px,calc(84/1920*100vw),84px)]"
     >
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-        <div className="mx-auto max-w-[960px] px-[clamp(16px,calc(64/1920*100vw),64px)] text-center">
+        <div className="mx-auto max-w-[960px] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] text-center">
           {/* Kicker + Main Display Heading */}
           <Reveal immediate y={16}>
             <p className="mb-[clamp(10px,calc(16/1920*100vw),16px)] inline-flex items-center justify-center gap-xs text-h5 font-extrabold text-[#0668E1]">
@@ -127,10 +127,10 @@ export default function HeroPortalHighlightSection() {
 
             {/* Brand Attribution */}
             <p className="mt-1 text-xl font-semibold text-[#727272]">Powered by</p>
-            <div className="mb-[clamp(18px,calc(26/1920*100vw),26px)] mt-0.5 inline-flex items-start justify-center gap-1 text-h2 font-extrabold leading-tight tracking-tight text-[#0668E1]">
+            <h2 className="mb-[clamp(18px,calc(26/1920*100vw),26px)] mt-0.5 inline-flex items-start justify-center gap-1 text-h2 font-extrabold leading-tight tracking-tight text-[#0668E1]">
               <span>Connect EC</span>
               <sup className="mt-2 text-base font-bold">®</sup>
-            </div>
+            </h2>
 
             {/* Anchor CTA */}
             <div className="flex justify-center">

@@ -109,7 +109,7 @@ export const Header = () => {
         id="ce-site-header"
         className="no-print sticky top-0 z-[1000] w-full border-b border-[#DEEDFF] bg-white/95 shadow-[0_2px_18px_rgba(6,104,225,0.06)] backdrop-blur-md"
       >
-        <div className="mx-auto flex min-h-[72px] w-full max-w-[1900px] items-center justify-between gap-6 px-[clamp(16px,calc(64/1920*100vw),64px)] lg:min-h-[76px] min-[1900px]:px-[60px]">
+        <div className="mx-auto flex min-h-[72px] w-full max-w-[1900px] items-center justify-between gap-6 px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:min-h-[76px] min-[1900px]:px-[60px]">
           <Link
             href="/"
             aria-label="Connect EC home"
@@ -158,7 +158,7 @@ export const Header = () => {
                             setShowAccess(false);
                             setShowSolutions((prev) => !prev);
                           }}
-                          className={`flex cursor-pointer items-center gap-1 whitespace-nowrap py-3 text-lg font-semibold leading-snug transition-colors ${
+                          className={`flex cursor-pointer items-center gap-1 whitespace-nowrap py-3 text-xl font-semibold leading-snug transition-colors ${
                             showSolutions || isActive
                               ? "text-[#0668E1]"
                               : "text-[#303030] hover:text-[#0668E1]"
@@ -192,7 +192,7 @@ export const Header = () => {
                       key={item.name}
                       href={item.link}
                       aria-current={isActive ? "page" : undefined}
-                      className={`whitespace-nowrap py-3 text-lg font-semibold leading-snug transition-colors ${
+                      className={`whitespace-nowrap py-3 text-xl font-semibold leading-snug transition-colors ${
                         isActive
                           ? "text-[#0668E1]"
                           : "text-[#303030] hover:text-[#0668E1]"
@@ -220,7 +220,7 @@ export const Header = () => {
                       setShowSolutions(false);
                       setShowAccess((prev) => !prev);
                     }}
-                    className="cursor-pointer whitespace-nowrap rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-4 py-2.5 text-lg font-bold leading-none text-white shadow-[0_6px_16px_rgba(6,104,225,0.16)] transition-colors hover:bg-[#0559bd]"
+                    className="cursor-pointer whitespace-nowrap rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-4.5 py-2.5 text-xl font-bold leading-none text-white shadow-[0_6px_16px_rgba(6,104,225,0.16)] transition-colors hover:bg-[#0559bd]"
                   >
                     Get Started Free
                   </button>
@@ -235,7 +235,7 @@ export const Header = () => {
                       <h2 className="exo-2 text-h6 font-extrabold text-[#1B1C17]">
                         Choose your access
                       </h2>
-                      <p className="mt-1 mb-3 text-sm font-medium text-[#525252]">
+                      <p className="mt-1 mb-3 text-lg font-medium text-[#525252]">
                         Connect to the workspace or app that fits your role.
                       </p>
                       <div className="space-y-2">
@@ -249,10 +249,10 @@ export const Header = () => {
                             className="flex items-center justify-between gap-2 rounded-sm border border-[#DEEDFF] bg-white px-3 py-2.5 text-[#1B1C17] transition-colors hover:border-[#B2D0F6] hover:bg-[#EEF6FF] hover:text-[#0668E1]"
                           >
                             <span>
-                              <span className="block text-sm font-bold leading-snug">
+                              <span className="block text-lg font-bold leading-snug">
                                 {opt.label}
                               </span>
-                              <small className="block text-xs font-medium text-[#525252]">
+                              <small className="block text-sm font-medium text-[#525252]">
                                 {opt.subtitle}
                               </small>
                             </span>

@@ -10,7 +10,7 @@ export const metadata = {
 export default function page() {
   return (
     <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-    <div className="text-base py-[clamp(24px,calc(60/1920*100vw),60px)] px-[clamp(16px,calc(64/1920*100vw),64px)] md:px-[15%]">
+    <div className="text-base py-[clamp(24px,calc(60/1920*100vw),60px)] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] md:px-[15%]">
       <h1 className=" font-bold  mb-xl ">
         <span className="text-h5">
           CONNECT <span className="text-[#0668E1]">EC</span>

@@ -75,7 +75,7 @@ export const BlogSection = ({ blogs }: { blogs: ResourceBlogCardData[] }) => {
       className="scroll-mt-24 w-full border-y border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(40px,calc(84/1920*100vw),84px)]"
     >
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-        <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
+        <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
           <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <Reveal className="max-w-[700px]">
               <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
@@ -184,7 +184,7 @@ export const BlogSection = ({ blogs }: { blogs: ResourceBlogCardData[] }) => {
                         />
                       ) : (
                         <>
-                          <span className="text-sm font-bold uppercase tracking-[0.18em] text-[#DEEDFF]">
+                          <span className="text-lg font-bold uppercase tracking-[0.18em] text-[#DEEDFF]">
                             CONNECT EC / {blog.insightNumber || `INSIGHTS 0${idx + 1}`}
                           </span>
 
@@ -197,7 +197,7 @@ export const BlogSection = ({ blogs }: { blogs: ResourceBlogCardData[] }) => {
                             </span>
                           </div>
 
-                          <span className="text-center text-sm font-bold uppercase tracking-[0.2em] text-[#DEEDFF]">
+                          <span className="text-center text-lg font-bold uppercase tracking-[0.2em] text-[#DEEDFF]">
                             ALIGNMENT · CONTINUITY
                           </span>
                         </>
@@ -206,7 +206,7 @@ export const BlogSection = ({ blogs }: { blogs: ResourceBlogCardData[] }) => {
 
                     <div className="flex flex-1 flex-col p-[clamp(18px,calc(26/1920*100vw),26px)]">
                       {blog.topic && (
-                        <span className="w-fit rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-3 py-0.5 text-sm font-bold text-[#0668E1]">
+                        <span className="w-fit rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-3 py-0.5 text-lg font-bold text-[#0668E1]">
                           {blog.topic}
                         </span>
                       )}

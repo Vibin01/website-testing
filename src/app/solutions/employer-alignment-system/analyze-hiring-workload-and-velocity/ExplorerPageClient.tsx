@@ -156,12 +156,12 @@ function ExplorerWidget() {
   return (
     <EmployerWidgetFrame title="Easy Explorer" badge="Interactive preview">
       <div aria-label="Interactive illustrative comparison">
-        <p className="text-sm font-medium text-[#525252]">
+        <p className="text-lg font-medium text-[#525252]">
           Choose a hiring view and an organizational dimension to explore how
           activity and outcomes differ.
         </p>
 
-        <p className="mt-3 text-xs font-bold uppercase tracking-widest text-[#0668E1]">
+        <p className="mt-3 text-lg font-bold uppercase tracking-widest text-[#0668E1]">
           View
         </p>
         <div
@@ -180,7 +180,7 @@ function ExplorerWidget() {
               type="button"
               aria-pressed={view === k}
               onClick={() => setView(k)}
-              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-1.5 text-xs font-bold transition-colors sm:text-sm ${
+              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-1.5 text-lg font-bold transition-colors sm:text-lg ${
                 view === k
                   ? "bg-[#0668E1] text-white"
                   : "text-[#525252] hover:text-[#0668E1]"
@@ -191,7 +191,7 @@ function ExplorerWidget() {
           ))}
         </div>
 
-        <p className="mt-3 text-xs font-bold uppercase tracking-widest text-[#0668E1]">
+        <p className="mt-3 text-lg font-bold uppercase tracking-widest text-[#0668E1]">
           Compare by
         </p>
         <div
@@ -205,7 +205,7 @@ function ExplorerWidget() {
               type="button"
               aria-pressed={factor === f}
               onClick={() => setFactor(f)}
-              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2.5 py-1 text-xs font-bold transition-colors ${
+              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2.5 py-1 text-lg font-bold transition-colors ${
                 factor === f
                   ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
                   : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6]"
@@ -217,7 +217,7 @@ function ExplorerWidget() {
         </div>
 
         <div className="mt-3.5 rounded-md border border-[#DEEDFF] bg-[#F8FBFF] p-3">
-          <p className="text-sm font-extrabold text-[#1B1C17]">{chartTitle}</p>
+          <p className="text-lg font-extrabold text-[#1B1C17]">{chartTitle}</p>
 
           <svg
             role="img"
@@ -369,7 +369,7 @@ function ExplorerWidget() {
 
           <div
             aria-label="Chart legend"
-            className="mt-2 flex flex-wrap gap-3 text-xs font-semibold text-[#525252]"
+            className="mt-2 flex flex-wrap gap-3 text-lg font-semibold text-[#525252]"
           >
             {legendItems.map((item) => (
               <span key={item} className="inline-flex items-center gap-1.5">
@@ -384,7 +384,7 @@ function ExplorerWidget() {
           </div>
         </div>
 
-        <p className="mt-3 text-xs font-medium leading-relaxed text-[#727272]">
+        <p className="mt-3 text-lg font-medium leading-relaxed text-[#727272]">
           Illustrative data, not your organization&apos;s results. Hiring
           Landscape displays counts; Hiring Flow compares joins with joins/day
           using separate relative scales. This visual comparison does not imply
@@ -473,7 +473,7 @@ export default function ExplorerPageClient() {
         className="scroll-mt-24 w-full bg-[#F2F8FF] py-[clamp(40px,calc(78/1920*100vw),78px)]"
       >
         <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-          <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
+          <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
             <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
               <Reveal className="max-w-[780px]">
                 <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
@@ -532,7 +532,7 @@ export default function ExplorerPageClient() {
                   key={ind.tag}
                   className="flex w-[86%] shrink-0 snap-start flex-col rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini sm:w-[48%] lg:w-[32%] min-[1440px]:w-[28%]"
                 >
-                  <p className="text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                  <p className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                     {ind.tag}
                   </p>
                   <h3 className="exo-2 mt-2 text-h5 font-extrabold text-[#1B1C17]">

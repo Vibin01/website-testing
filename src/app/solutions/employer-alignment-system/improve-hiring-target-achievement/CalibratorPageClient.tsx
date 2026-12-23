@@ -245,7 +245,7 @@ function CalibratorSimulatorWidget() {
             style={{ width: `${Math.min(100, completion)}%` }}
           />
         </div>
-        <div className="mt-1.5 flex items-center justify-between text-xs font-semibold text-[#727272]">
+        <div className="mt-1.5 flex items-center justify-between text-lg font-semibold text-[#727272]">
           <span>0%</span>
           <span>Target: 100%</span>
         </div>
@@ -261,7 +261,7 @@ function CalibratorSimulatorWidget() {
           <b className="exo-2 block text-h5 font-extrabold text-[#1B1C17]">
             {remaining}
           </b>
-          <span className="text-xs font-medium text-[#525252]">
+          <span className="text-lg font-medium text-[#525252]">
             Joiners remaining
           </span>
         </div>
@@ -269,13 +269,13 @@ function CalibratorSimulatorWidget() {
           <b className="exo-2 block text-h5 font-extrabold text-[#1B1C17]">
             {remaining === 0 ? "0" : weekly.toFixed(1)}
           </b>
-          <span className="text-xs font-medium text-[#525252]">
+          <span className="text-lg font-medium text-[#525252]">
             Required joiners per week
           </span>
         </div>
         <div className={`rounded-sm border p-3 ${badgeColors}`}>
           <b className="block text-lg font-extrabold">{label}</b>
-          <span className="text-xs font-medium opacity-90">
+          <span className="text-lg font-medium opacity-90">
             Illustrative target pace comparison
           </span>
         </div>
@@ -288,12 +288,12 @@ function CalibratorSimulatorWidget() {
         <strong className="block text-lg font-extrabold text-[#004BA6]">
           {focusHeading}
         </strong>
-        <p className="mt-0.5 text-sm font-medium leading-snug text-[#303030]">
+        <p className="mt-0.5 text-lg font-medium leading-snug text-[#303030]">
           {focusCopy}
         </p>
       </div>
 
-      <p className="mt-3 text-xs font-medium leading-relaxed text-[#727272]">
+      <p className="mt-3 text-lg font-medium leading-relaxed text-[#727272]">
         Illustrative 90-day quarter; required weekly pace assumes an even
         distribution of remaining joiners over the remaining days. Not a
         forecast, predictive risk score or complete Calibrator diagnosis. Your
@@ -357,7 +357,7 @@ export default function CalibratorPageClient() {
         className="scroll-mt-24 w-full bg-[#F2F8FF] py-[clamp(40px,calc(78/1920*100vw),78px)]"
       >
         <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-          <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
+          <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
             <Reveal className="max-w-[780px]">
               <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                 Actions to reach target

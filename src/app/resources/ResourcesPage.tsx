@@ -40,7 +40,7 @@ export const ResourcesPage = () => {
         {/* Section 1: Hero */}
         <section className="w-full border-b border-[#DEEDFF] bg-[radial-gradient(circle_at_88%_16%,rgba(6,104,225,0.08)_0%,transparent_44%),linear-gradient(180deg,#FFFFFF_0%,#F2F8FF_100%)] py-[clamp(44px,calc(84/1920*100vw),84px)]">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="grid grid-cols-1 items-start gap-[clamp(24px,calc(56/1920*100vw),56px)] px-[clamp(16px,calc(64/1920*100vw),64px)] lg:grid-cols-[1.06fr_0.94fr]">
+            <div className="grid grid-cols-1 items-start gap-[clamp(24px,calc(56/1920*100vw),56px)] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[1.06fr_0.94fr]">
               <Reveal immediate y={14}>
                 <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   Connect EC® · Insights &amp; Resources
@@ -76,7 +76,7 @@ export const ResourcesPage = () => {
                   aria-label="The relationship between awareness, decision and action"
                   className="rounded-lg border border-[#B2D0F6] bg-white p-[clamp(20px,calc(32/1920*100vw),32px)] text-[#1B1C17] shadow-web-medium"
                 >
-                  <span className="block text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                  <span className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                     The idea behind the insights
                   </span>
                   <h2 className="exo-2 mt-2 text-h3 font-extrabold leading-tight text-[#1B1C17]">
@@ -93,7 +93,7 @@ export const ResourcesPage = () => {
                     ].map((node, i) => (
                       <div key={node.num} className="contents">
                         <div className="rounded-md border-[0.5px] border-[#DEEDFF] bg-[#F2F8FF] px-2.5 py-3 text-center text-[#1B1C17]">
-                          <strong className="block text-sm font-extrabold text-[#0668E1]">
+                          <strong className="block text-lg font-extrabold text-[#0668E1]">
                             {node.num}
                           </strong>
                           <span className="mt-0.5 block text-lg font-bold text-[#1B1C17]">
@@ -125,7 +125,7 @@ export const ResourcesPage = () => {
         {/* Section 2: Beyond Best Practices Intro */}
         <section className="w-full bg-white py-[clamp(40px,calc(76/1920*100vw),76px)]">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="grid grid-cols-1 items-center gap-lg px-[clamp(16px,calc(64/1920*100vw),64px)] lg:grid-cols-[0.95fr_1.05fr]">
+            <div className="grid grid-cols-1 items-center gap-lg px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[0.95fr_1.05fr]">
               <Reveal>
                 <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   Beyond best practices
@@ -164,7 +164,7 @@ export const ResourcesPage = () => {
         {/* Section 4: A Perspective for Every Actor */}
         <section className="w-full bg-white py-[clamp(40px,calc(84/1920*100vw),84px)]">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
+            <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <Reveal className="max-w-[780px]">
                 <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   A Perspective for Every Actor
@@ -182,7 +182,7 @@ export const ResourcesPage = () => {
                 {ACTOR_CARDS.map((card, i) => (
                   <Reveal key={card.eyebrow} delay={i * 0.08} className="h-full">
                     <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-[#F2F8FF] p-[clamp(20px,calc(28/1920*100vw),28px)] shadow-web-mini">
-                      <span className="text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                      <span className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                         {card.eyebrow}
                       </span>
                       <h3 className="exo-2 mt-2 text-h4 font-extrabold text-[#1B1C17]">
@@ -209,7 +209,7 @@ export const ResourcesPage = () => {
         {/* Section 5: Home Primary Blue Closing CTA Banner */}
         <section className="w-full border-t border-white/20 bg-[#0668E1] py-[clamp(44px,calc(84/1920*100vw),84px)] text-center text-white">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <Reveal className="mx-auto max-w-[840px] px-[clamp(16px,calc(64/1920*100vw),64px)]">
+            <Reveal className="mx-auto max-w-[840px] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <p className="mb-md inline-block rounded-full border border-white/30 bg-white/15 px-md py-1 text-xl font-bold uppercase tracking-widest text-white">
                 Connect EC® · The Hiring Alignment System™
               </p>

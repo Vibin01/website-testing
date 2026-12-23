@@ -141,7 +141,7 @@ function NavigatorWidget() {
 
   return (
     <EmployerWidgetFrame title="Easy Navigator" badge="Interactive preview">
-      <p className="text-sm font-medium leading-snug text-[#525252]">
+      <p className="text-lg font-medium leading-snug text-[#525252]">
         Select a hiring stage and organizational dimension to compare sample
         decline counts. Counts alone do not establish risk rates or causes.
       </p>
@@ -157,7 +157,7 @@ function NavigatorWidget() {
             type="button"
             aria-pressed={stage === s}
             onClick={() => setStage(s)}
-            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-1.5 text-xs font-bold transition-colors sm:text-sm ${
+            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-1.5 text-lg font-bold transition-colors sm:text-lg ${
               stage === s
                 ? "bg-[#0668E1] text-white"
                 : "text-[#525252] hover:text-[#0668E1]"
@@ -168,7 +168,7 @@ function NavigatorWidget() {
         ))}
       </div>
 
-      <span className="mt-3 block text-xs font-bold uppercase tracking-widest text-[#0668E1]">
+      <span className="mt-3 block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
         View patterns by
       </span>
       <div
@@ -182,7 +182,7 @@ function NavigatorWidget() {
             type="button"
             aria-pressed={view === k}
             onClick={() => setView(k)}
-            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2.5 py-1 text-xs font-bold transition-colors ${
+            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2.5 py-1 text-lg font-bold transition-colors ${
               view === k
                 ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
                 : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6]"
@@ -198,7 +198,7 @@ function NavigatorWidget() {
         aria-live="polite"
         className="mt-4 rounded-md border border-[#DEEDFF] bg-[#F8FBFF] p-4"
       >
-        <p className="text-xs font-bold uppercase tracking-widest text-[#0668E1]">
+        <p className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
           {stage} · {VIEW_LABELS[view]}
         </p>
 
@@ -206,7 +206,7 @@ function NavigatorWidget() {
           {d.labels.map((label, i) => (
             <div
               key={label}
-              className="grid grid-cols-[88px_1fr_24px] items-center gap-2.5 text-sm font-semibold"
+              className="grid grid-cols-[88px_1fr_24px] items-center gap-2.5 text-lg font-semibold"
             >
               <span className="truncate text-[#1B1C17]">{label}</span>
               <span
@@ -225,16 +225,16 @@ function NavigatorWidget() {
           ))}
         </div>
 
-        <p className="mt-3 rounded-sm border-l-4 border-[#0668E1] bg-white px-3 py-2 text-xs font-semibold leading-relaxed text-[#303030]">
+        <p className="mt-3 rounded-sm border-l-4 border-[#0668E1] bg-white px-3 py-2 text-lg font-semibold leading-relaxed text-[#303030]">
           {d.insight}
         </p>
       </div>
 
-      <p className="mt-3 text-xs font-semibold text-[#525252]">
+      <p className="mt-3 text-lg font-semibold text-[#525252]">
         Illustrative decline counts · Fixed 0–10 record scale · Compare with
         interview or offer volume before interpreting.
       </p>
-      <p className="mt-1 text-xs font-medium text-[#727272]">
+      <p className="mt-1 text-lg font-medium text-[#727272]">
         Illustrative records only · Categories and patterns are based on
         recorded decline reasons, not inferred causes.
       </p>
@@ -365,7 +365,7 @@ export default function NavigatorPageClient() {
         className="scroll-mt-24 w-full bg-[#F2F8FF] py-[clamp(40px,calc(78/1920*100vw),78px)]"
       >
         <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-          <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
+          <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
             <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
               <Reveal className="max-w-[780px]">
                 <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
@@ -406,7 +406,7 @@ export default function NavigatorPageClient() {
                       : "Pause automatic driver scroll"
                   }
                   onClick={() => setPaused((p) => !p)}
-                  className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-4 text-sm font-bold text-[#0668E1] shadow-web-mini hover:bg-[#EEF6FF]"
+                  className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-4 text-lg font-bold text-[#0668E1] shadow-web-mini hover:bg-[#EEF6FF]"
                 >
                   {paused ? (
                     <Play className="size-3.5" aria-hidden="true" />
@@ -448,7 +448,7 @@ export default function NavigatorPageClient() {
                   key={drv.tag}
                   className="flex w-[86%] shrink-0 snap-start flex-col rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini sm:w-[48%] lg:w-auto"
                 >
-                  <p className="text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                  <p className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                     {drv.tag}
                   </p>
                   <h3 className="exo-2 mt-2 text-h5 font-extrabold text-[#1B1C17]">

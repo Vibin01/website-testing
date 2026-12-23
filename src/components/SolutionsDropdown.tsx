@@ -148,7 +148,7 @@ export default function SolutionsDropdown({ onClose }: SolutionsDropdownProps) {
               <span className="exo-2">{col.label}</span>
             </Link>
 
-            <p className="mt-1.5 mb-2.5 text-sm font-medium text-[#727272]">
+            <p className="mt-1.5 mb-2.5 text-lg font-medium text-[#727272]">
               {col.subtitle}
             </p>
 
@@ -164,7 +164,7 @@ export default function SolutionsDropdown({ onClose }: SolutionsDropdownProps) {
                   key={item.href}
                   href={item.href}
                   onClick={onClose}
-                  className="block rounded-xs px-2 py-1.5 text-sm font-semibold leading-snug text-[#303030] transition-colors hover:bg-[#EEF6FF] hover:text-[#0668E1] focus-visible:bg-[#EEF6FF] focus-visible:text-[#0668E1]"
+                  className="block rounded-xs px-2 py-1.5 text-lg font-semibold leading-snug text-[#303030] transition-colors hover:bg-[#EEF6FF] hover:text-[#0668E1] focus-visible:bg-[#EEF6FF] focus-visible:text-[#0668E1]"
                 >
                   {item.title}
                 </Link>
@@ -174,7 +174,7 @@ export default function SolutionsDropdown({ onClose }: SolutionsDropdownProps) {
             <Link
               href={col.overviewHref}
               onClick={onClose}
-              className="mt-3 inline-block text-sm font-bold text-[#0668E1] hover:underline"
+              className="mt-3 inline-block text-lg font-bold text-[#0668E1] hover:underline"
             >
               {col.ctaLabel}
             </Link>

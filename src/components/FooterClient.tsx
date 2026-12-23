@@ -43,7 +43,7 @@ export default function FooterClient({
             }}
           >
             <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="flex flex-col justify-center items-center xl:justify-between pb-lg px-[clamp(16px,calc(48/1920*100vw),48px)] mx-auto">
+            <div className="flex flex-col justify-center items-center xl:justify-between pb-lg px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] mx-auto">
               <div className=" w-[100%]  flex flex-col lg:flex-row justify-center  md:justify-between  lg:items-end gap-md">
                 <div className=" mt-lg lg:mt-0 mb-2 lg:mb-0">
                   <div className="flex justify-center lg:justify-start mb-4">
@@ -166,7 +166,7 @@ export default function FooterClient({
             </div>
             </div>
             <div className="bg-[#FFFFFF1A] w-full py-[clamp(16px,calc(32/1920*100vw),32px)]">
-              <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px] px-[clamp(16px,calc(48/1920*100vw),48px)] flex flex-col items-center justify-center">
+              <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] flex flex-col items-center justify-center">
               <p className="text-lg font-normal flex flex-col justify-center items-center">
                 <span>
                   <Link href="https://primethic.com/" target="_blank" aria-label="Primethic Private Limited" className="hover:underline">

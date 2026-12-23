@@ -5,7 +5,7 @@ import Link from "next/link";
 const ChroniclesPage = () => {
   return (
     <>
-      <section className="py-[clamp(28px,calc(64/1920*100vw),64px)] lg:py-[5%] px-[clamp(16px,calc(64/1920*100vw),64px)] flex flex-col md:items-center">
+      <section className="py-[clamp(28px,calc(64/1920*100vw),64px)] lg:py-[5%] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] flex flex-col md:items-center">
         <h2 className="text-[clamp(20px,calc(38/var(--width)*100vw),39.5px)] font-bold text-center mb-6 md:mb-8">
           Curated content Tailored to your role
         </h2>

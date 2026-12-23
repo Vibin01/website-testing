@@ -167,7 +167,7 @@ export default function AboutUsClient() {
         {/* Section 1: Home Light Hero */}
         <section className="relative w-full overflow-hidden border-b border-[#DEEDFF] bg-[radial-gradient(circle_at_86%_16%,rgba(6,104,225,0.08)_0%,transparent_44%),linear-gradient(180deg,#FFFFFF_0%,#F2F8FF_100%)] py-[clamp(44px,calc(84/1920*100vw),84px)] text-[#1B1C17]">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="grid grid-cols-1 items-start gap-[clamp(28px,calc(60/1920*100vw),60px)] px-[clamp(16px,calc(64/1920*100vw),64px)] lg:grid-cols-[1.12fr_0.88fr]">
+            <div className="grid grid-cols-1 items-start gap-[clamp(28px,calc(60/1920*100vw),60px)] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[1.12fr_0.88fr]">
               <Reveal immediate y={14}>
                 <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   About Connect EC® · The Hiring Alignment System™
@@ -230,7 +230,7 @@ export default function AboutUsClient() {
                   />
 
                   <div className="rounded-md border border-[#0668E1] bg-[#0668E11A] px-4 py-3.5 text-[#1B1C17]">
-                    <b className="block text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                    <b className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                       Conditions changed
                     </b>
                     <p className="mt-1 text-h6 font-bold text-[#1B1C17]">
@@ -254,7 +254,7 @@ export default function AboutUsClient() {
           className="scroll-mt-24 w-full border-b border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(40px,calc(84/1920*100vw),84px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
+            <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <Reveal className="max-w-[780px]">
                 <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   The unseen movement
@@ -316,8 +316,8 @@ export default function AboutUsClient() {
                     transition={{ duration: 0.22, ease: SMOOTH_EASE }}
                     className="grid grid-cols-1 gap-md md:grid-cols-2"
                   >
-                    <article className="relative flex min-h-[250px] flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(20px,calc(32/1920*100vw),32px)] shadow-web-mini md:min-h-[235px]">
-                      <span className="text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                    <article className="relative flex min-h-[190px] flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(20px,calc(32/1920*100vw),32px)] shadow-web-mini md:min-h-[200px]">
+                      <span className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                         Recorded status
                       </span>
                       <h3
@@ -337,8 +337,8 @@ export default function AboutUsClient() {
                       </p>
                     </article>
 
-                    <article className="flex min-h-[250px] flex-col rounded-md border border-[#0668E1] bg-[#0668E1] p-[clamp(20px,calc(32/1920*100vw),32px)] text-white shadow-web-medium md:min-h-[235px]">
-                      <span className="text-sm font-bold uppercase tracking-widest text-[#E5F1FF]">
+                    <article className="flex min-h-[190px] flex-col rounded-md border border-[#0668E1] bg-[#0668E1] p-[clamp(20px,calc(32/1920*100vw),32px)] text-white shadow-web-medium md:min-h-[200px]">
+                      <span className="text-lg font-bold uppercase tracking-widest text-[#E5F1FF]">
                         Changing conditions
                       </span>
                       <h3
@@ -372,7 +372,7 @@ export default function AboutUsClient() {
         {/* Section 3: Where Continuity Breaks */}
         <section className="w-full border-b border-[#DEEDFF] bg-white py-[clamp(40px,calc(84/1920*100vw),84px)]">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
+            <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <Reveal className="max-w-[780px]">
                 <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   Where continuity breaks
@@ -398,7 +398,7 @@ export default function AboutUsClient() {
                       }`}
                     >
                       <div>
-                        <span className="block text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                        <span className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                           {step.num}
                         </span>
                         <h3 className="exo-2 mt-2 text-h4 font-extrabold text-[#1B1C17]">
@@ -431,7 +431,7 @@ export default function AboutUsClient() {
           className="w-full border-b border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(40px,calc(84/1920*100vw),84px)] text-[#1B1C17]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
+            <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <Reveal className="max-w-[780px]">
                 <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   Our philosophy
@@ -448,7 +448,7 @@ export default function AboutUsClient() {
               <div className="mt-[clamp(24px,calc(36/1920*100vw),36px)] grid grid-cols-1 items-stretch gap-md rounded-lg border border-[#B2D0F6] bg-white p-[clamp(18px,calc(32/1920*100vw),32px)] shadow-web-medium lg:grid-cols-[1.1fr_0.9fr]">
                 <Reveal className="flex flex-col justify-between rounded-md border border-[#DEEDFF] bg-white p-[clamp(20px,calc(32/1920*100vw),32px)] text-[#1B1C17] shadow-web-mini">
                   <div>
-                    <span className="block text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                    <span className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                       The alignment definition
                     </span>
                     <blockquote className="exo-2 mt-3 rounded-r-md border-l-[2px] border-[#0668E1] bg-[#F2F8FF] py-2 pl-4 pr-3 text-h4 font-bold leading-snug text-[#1B1C17]">
@@ -489,7 +489,7 @@ export default function AboutUsClient() {
           className="w-full border-b border-[#DEEDFF] bg-white py-[clamp(40px,calc(84/1920*100vw),84px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
+            <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <Reveal className="max-w-[780px]">
                 <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   Why Connect EC exists
@@ -508,7 +508,7 @@ export default function AboutUsClient() {
                 {APPROACH_CARDS.map((card, i) => (
                   <Reveal key={card.title} delay={i * 0.08} className="h-full">
                     <article className="relative h-full overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini">
-                      <span className="block text-sm font-bold uppercase tracking-widest text-[#0668E1]">
+                      <span className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                         {card.num}
                       </span>
                       <h3 className="exo-2 mt-2 text-h4 font-extrabold text-[#1B1C17]">
@@ -539,7 +539,7 @@ export default function AboutUsClient() {
           className="w-full border-b border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(40px,calc(84/1920*100vw),84px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="px-[clamp(16px,calc(64/1920*100vw),64px)]">
+            <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <Reveal className="max-w-[780px]">
                 <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   One hiring system
@@ -591,7 +591,7 @@ export default function AboutUsClient() {
           className="w-full bg-[#EEF6FF] py-[clamp(40px,calc(84/1920*100vw),84px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="grid grid-cols-1 items-center gap-lg px-[clamp(16px,calc(64/1920*100vw),64px)] lg:grid-cols-[1.15fr_0.85fr]">
+            <div className="grid grid-cols-1 items-center gap-lg px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[1.15fr_0.85fr]">
               <Reveal>
                 <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-xl font-bold uppercase tracking-widest text-[#0668E1]">
                   The company behind Connect EC®
@@ -627,7 +627,7 @@ export default function AboutUsClient() {
 
               <Reveal delay={0.1}>
                 <div className="flex flex-col justify-between rounded-lg border border-[#0668E1] bg-[#0668E1] p-[clamp(28px,calc(44/1920*100vw),44px)] text-white shadow-web-medium">
-                  <small className="text-sm font-bold uppercase tracking-[0.18em] text-[#E5F1FF]">
+                  <small className="text-lg font-bold uppercase tracking-[0.18em] text-[#E5F1FF]">
                     THE FOUNDATION
                   </small>
                   <strong className="exo-2 mt-6 mb-6 block text-h1 font-extrabold leading-[1.06] text-white">
@@ -647,7 +647,7 @@ export default function AboutUsClient() {
         {/* Section 8: Closing CTA Banner (Home Primary Blue Gradient) */}
         <section className="w-full border-t border-white/20 bg-[#0668E1] py-[clamp(44px,calc(84/1920*100vw),84px)] text-center text-white">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <Reveal className="mx-auto max-w-[920px] px-[clamp(16px,calc(64/1920*100vw),64px)]">
+            <Reveal className="mx-auto max-w-[920px] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <span className="mb-md inline-block rounded-full border border-white/30 bg-white/15 px-md py-1 text-xl font-bold uppercase tracking-widest text-white">
                 Why Connect EC exists
               </span>
