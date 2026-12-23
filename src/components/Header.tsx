@@ -1,17 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { FaChevronDown } from "react-icons/fa6";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import dynamic from "next/dynamic";
-import ProgressiveSvgImage from "@/components/common/ProgressiveSvgImage";
 
 const SolutionsDropdown = dynamic(() => import("./SolutionsDropdown"));
-
-const ResourcesDropdown = dynamic(() => import("./ResourcesDropdown"));
-
 const MobileMenu = dynamic(() => import("./MobileMenu"));
 
 const navItems = [
@@ -20,414 +16,275 @@ const navItems = [
   { name: "Recruiters", link: "/recruiter-alignment-system" },
   { name: "Candidates", link: "/candidate-alignment-system" },
   { name: "Solutions", link: "#solutions" },
-
-  // { name: "Resources", link: "#resources" },
   { name: "Resources", link: "/resources" },
-
-
   { name: "Pricing", link: "/hiring-platform-pricing" },
 ];
 
-const authOptions = [
-
+const accessOptions = [
   {
     label: "Employer",
-    login: "https://employer.connectec.app/login",
-    register: "https://employer.connectec.app/register",
-    icon: "/icons/employer-round-icon.svg",
+    subtitle: "Start your free employer workspace",
+    href: "https://employer.connectec.app/register",
   },
   {
     label: "Recruiter",
-    login: "https://play.google.com/store/apps/details?id=com.primethic.connectec",
-    register: "https://play.google.com/store/apps/details?id=com.primethic.connectec",
-    icon: "/icons/recruiters-round-icon.svg",
+    subtitle: "Get the free Connect EC app",
+    href: "https://play.google.com/store/apps/details?id=com.primethic.connectec",
   },
   {
     label: "Candidate",
-    login:
-      "https://play.google.com/store/apps/details?id=com.primethic.connectec",
-    register: "https://play.google.com/store/apps/details?id=com.primethic.connectec",
-    icon: "/icons/candidate-round-icon.svg",
+    subtitle: "Get the free Connect EC app",
+    href: "https://play.google.com/store/apps/details?id=com.primethic.connectec",
   },
-
 ];
 
 export const Header = () => {
-  const router = useRouter();
   const pathname = usePathname();
-  const [show, setShow] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showSolutions, setShowSolutions] = useState(false);
-  const [showResources, setShowResources] = useState(false);
-  const [authDropdown, setAuthDropdown] = useState<"login" | "register" | null>(
-    null,
-  );
+  const [showAccess, setShowAccess] = useState(false);
 
-  const authTimer = useRef<NodeJS.Timeout | null>(null);
+  const solutionsTimer = useRef<NodeJS.Timeout | null>(null);
+  const accessTimer = useRef<NodeJS.Timeout | null>(null);
 
-  const resourcesTimer = useRef<NodeJS.Timeout | null>(null);
-
-  const handleResourcesEnter = () => {
-    if (resourcesTimer.current) {
-      clearTimeout(resourcesTimer.current);
-    }
-    setShowSolutions(false);
-    setShowResources(true);
-  };
-
-  const handleResourcesLeave = () => {
-    resourcesTimer.current = setTimeout(() => {
-      setShowResources(false);
-    }, 200);
-  };
-  const closeTimer = useRef<NodeJS.Timeout | null>(null);
-
-  const handleMouseEnter = () => {
-    if (closeTimer.current) {
-      clearTimeout(closeTimer.current);
-    }
-    setShowResources(false);
+  const openSolutions = () => {
+    if (solutionsTimer.current) clearTimeout(solutionsTimer.current);
+    setShowAccess(false);
     setShowSolutions(true);
   };
 
-  const handleMouseLeave = () => {
-    closeTimer.current = setTimeout(() => {
+  const scheduleCloseSolutions = () => {
+    solutionsTimer.current = setTimeout(() => {
       setShowSolutions(false);
-    }, 200);
+    }, 180);
+  };
+
+  const openAccess = () => {
+    if (accessTimer.current) clearTimeout(accessTimer.current);
+    setShowSolutions(false);
+    setShowAccess(true);
+  };
+
+  const scheduleCloseAccess = () => {
+    accessTimer.current = setTimeout(() => {
+      setShowAccess(false);
+    }, 180);
+  };
+
+  const closeAll = () => {
+    setShowSolutions(false);
+    setShowAccess(false);
   };
 
   useEffect(() => {
-    const controlNavbar = () => {
-      if (window.scrollY > lastScrollY && window.scrollY > 200) {
-        setShow(false);
-      } else {
-        setShow(true);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setShowSolutions(false);
+        setShowAccess(false);
       }
-      setLastScrollY(window.scrollY);
     };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      if (solutionsTimer.current) clearTimeout(solutionsTimer.current);
+      if (accessTimer.current) clearTimeout(accessTimer.current);
+    };
+  }, []);
 
-    window.addEventListener("scroll", controlNavbar);
-    return () => window.removeEventListener("scroll", controlNavbar);
-  }, [lastScrollY]);
+  useEffect(() => {
+    setShowSolutions(false);
+    setShowAccess(false);
+  }, [pathname]);
+
+  const hideNavLinks =
+    pathname.includes("login") ||
+    pathname.includes("register") ||
+    pathname.includes("reset-password") ||
+    pathname.includes("forgot-password") ||
+    pathname.includes("account-verify");
 
   return (
     <>
-      <div
-        className={`${isMenuOpen ? "hidden" : ""} overflow-x-hidden no-print h-[clamp(60px,calc(92/var(--width)*100vw),100px)] max-h-[100px]`}
-      />
-
-      <div
-        className={`${isMenuOpen ? "h-0" : "h-[clamp(60px,calc(92/var(--width)*100vw),100px)]"} no-print fixed left-0 top-0 z-50 flex w-full max-h-[100px] bg-cover bg-no-repeat transition-transform duration-300 ${show ? "translate-y-0 bg-white" : "-translate-y-full"
-          }`}
+      <header
+        id="ce-site-header"
+        className="no-print sticky top-0 z-[1000] w-full border-b border-[#DEEDFF] bg-white/95 shadow-[0_2px_18px_rgba(6,104,225,0.06)] backdrop-blur-md"
       >
-        <nav className="relative z-[9999] flex w-full items-center justify-center border-b border-[#D1E5FF] bg-[#FFFFFF33] px-[clamp(14px,calc(32/1920*100vw),32px)] py-[clamp(10px,calc(16/1920*100vw),16px)] md:border-[#E5E5E5] md:bg-[#FFFFFF66] lg:text-[clamp(14px,calc(18/var(--width)*100vw),19.5px)]">
-          <div className="mx-auto flex w-full max-w-[1900px] min-[1900px]:px-[60px] items-center justify-between">
-          <div className="flex items-center lg:w-1/5">
-            <Link href="https://connectec.app/" aria-label="Connect EC Home">
-              <Image
-                src="/Connect_EC_Logo.svg"
-                alt="Connect EC Logo"
-                width={280}
-                height={56}
-                priority
-                className="h-auto w-[clamp(130px,36vw,190px)] cursor-pointer object-contain md:w-[clamp(160px,16vw,220px)]"
-                style={{ height: "auto" }}
-              />
-            </Link>
-          </div>
+        <div className="mx-auto flex min-h-[72px] w-full max-w-[1900px] items-center justify-between gap-6 px-[clamp(16px,calc(64/1920*100vw),64px)] lg:min-h-[76px] min-[1900px]:px-[60px]">
+          <Link
+            href="/"
+            aria-label="Connect EC home"
+            className="shrink-0 whitespace-nowrap"
+          >
+            <Image
+              src="/Connect_EC_Logo.svg"
+              alt="Connect EC Logo"
+              width={220}
+              height={44}
+              priority
+              className="h-auto w-[clamp(132px,34vw,180px)] cursor-pointer object-contain lg:w-[clamp(160px,13vw,210px)]"
+              style={{ height: "auto" }}
+            />
+          </Link>
 
-          {!pathname.includes("login") &&
-            !pathname.includes("register") &&
-            !pathname.includes("reset-password") &&
-            !pathname.includes("forgot-password") &&
-            !pathname.includes("account-verify") && (
-              <>
-                <ul className="hidden  w-4/5 items-center justify-center text-[#1B1C17] lg:flex lg:gap-[15px] xl:gap-[2.5%]">
-                  {navItems.map((item) => {
-                    const isActive =
-                      item.name === "Home"
-                        ? pathname === "/" || pathname.startsWith("/home")
+          {!hideNavLinks && (
+            <>
+              <nav
+                aria-label="Main navigation"
+                className="ml-auto hidden items-center justify-center gap-[clamp(12px,1.5vw,26px)] lg:flex"
+              >
+                {navItems.map((item) => {
+                  const isActive =
+                    item.name === "Home"
+                      ? pathname === "/" || pathname.startsWith("/home")
+                      : item.name === "Solutions"
+                        ? pathname.includes("/solutions")
                         : pathname.startsWith(item.link);
 
-                    // Solutions Dropdown
-                    if (item.name === "Solutions") {
-                      return (
-                        <li
-                          key={item.name}
-                          className="flex cursor-pointer flex-col items-center justify-center font-medium text-[#1B1C17]"
-                          onMouseEnter={handleMouseEnter}
-                          onMouseLeave={handleMouseLeave}
+                  if (item.name === "Solutions") {
+                    return (
+                      <div
+                        key={item.name}
+                        className="relative"
+                        onMouseEnter={openSolutions}
+                        onMouseLeave={scheduleCloseSolutions}
+                      >
+                        <button
+                          type="button"
+                          id="ce-solutions-trigger"
+                          aria-controls="ce-solutions-menu"
+                          aria-expanded={showSolutions}
+                          aria-haspopup="true"
+                          onClick={() => {
+                            setShowAccess(false);
+                            setShowSolutions((prev) => !prev);
+                          }}
+                          className={`flex cursor-pointer items-center gap-1 whitespace-nowrap py-3 text-lg font-semibold leading-snug transition-colors ${
+                            showSolutions || isActive
+                              ? "text-[#0668E1]"
+                              : "text-[#303030] hover:text-[#0668E1]"
+                          }`}
                         >
-                          <div className="flex items-center gap-2">
-                            <span
-                              className={
-                                showSolutions || pathname.includes("/solutions")
-                                  ? "font-semibold text-[#0668E1]"
-                                  : ""
-                              }
-                            >
-                              Solutions
-                            </span>
+                          <span>Solutions</span>
+                          <ChevronDown
+                            aria-hidden="true"
+                            className={`size-4 transition-transform duration-200 ${
+                              showSolutions ? "rotate-180 text-[#0668E1]" : ""
+                            }`}
+                          />
+                        </button>
 
-                            <FaChevronDown
-                              className={`transition-transform duration-200 ${showSolutions ? "rotate-180 text-[#0668E1]" : ""
-                                }`}
-                            />
-                          </div>
-
-                          <div className="mt-1 h-[4px] w-[85%]" />
-
-                          {showSolutions && (
+                        {showSolutions && (
+                          <div
+                            onMouseEnter={openSolutions}
+                            onMouseLeave={scheduleCloseSolutions}
+                          >
                             <SolutionsDropdown
                               onClose={() => setShowSolutions(false)}
                             />
-                          )}
-                        </li>
-                      );
-                    }
-
-                    // Resources Dropdown
-                    // if (item.name === "Resources") {
-                    //   return (
-                    //     <li
-                    //       key={item.name}
-                    //       className="flex cursor-pointer flex-col items-center justify-center font-medium text-[#1B1C17]"
-                    //       onMouseEnter={handleResourcesEnter}
-                    //       onMouseLeave={handleResourcesLeave}
-                    //     >
-                    //       <div className="flex items-center gap-2">
-                    //         <span
-                    //           className={
-                    //             showResources || pathname.includes("/resources")
-                    //               ? "font-semibold text-[#0668E1]"
-                    //               : ""
-                    //           }
-                    //         >
-                    //           Resources
-                    //         </span>
-
-                    //         <FaChevronDown
-                    //           className={`transition-transform duration-200 ${
-                    //             showResources ? "rotate-180 text-[#0668E1]" : ""
-                    //           }`}
-                    //         />
-                    //       </div>
-
-                    //       <div className="mt-1 h-[4px] w-[85%]" />
-
-                    //       {showResources && (
-                    //         <ResourcesDropdown
-                    //           onClose={() => setShowResources(false)}
-                    //         />
-                    //       )}
-                    //     </li>
-                    //   );
-                    // }
-
-                    // Normal Nav Items
-                    return (
-                      <li
-                        key={item.name}
-                        className={`cursor-pointer ${isActive
-                          ? "font-semibold text-[#0668E1]"
-                          : "font-medium"
-                          } flex flex-col items-center justify-center`}
-                        onClick={() => router.push(item.link)}
-                      >
-                        {item.name}
-
-                        {isActive ? (
-                          <div className="mt-1 rounded-[clamp(3px,calc(4/1920*100vw),4px)] bg-[#0668E1] lg:h-[4px] lg:w-[40px] 2xl:h-[6px]" />
-                        ) : (
-                          <div className="mt-1 w-[85%] lg:h-[4px] 2xl:h-[6px]" />
+                          </div>
                         )}
-                      </li>
+                      </div>
                     );
-                  })}
-                </ul>
+                  }
 
-                <div className="flex md:w-[30%] gap-lg items-center justify-end lg:justify-center relative">
-                  {/* Login */}
-                  <div
-                    className="relative hidden md:flex"
-                    onMouseEnter={() => {
-                      if (authTimer.current) {
-                        clearTimeout(authTimer.current);
-                      }
-
-                      setTimeout(() => {
-                        setAuthDropdown("login");
-                      }, 300);
-                    }}
-                    onMouseLeave={() => {
-                      authTimer.current = setTimeout(() => {
-                        setAuthDropdown(null);
-                      }, 500);
-                    }}
-                  >
-                    <button
-                      onClick={() =>
-                        setAuthDropdown((prev) =>
-                          prev === "login" ? null : "login",
-                        )
-                      }
-                      className="w-[clamp(80px,calc(120/var(--width)*100vw),140px)] py-xs cursor-pointer border border-[#0668E1] text-[#0668E1] rounded-[clamp(6px,calc(8/1920*100vw),8px)]"
+                  return (
+                    <Link
+                      key={item.name}
+                      href={item.link}
+                      aria-current={isActive ? "page" : undefined}
+                      className={`whitespace-nowrap py-3 text-lg font-semibold leading-snug transition-colors ${
+                        isActive
+                          ? "text-[#0668E1]"
+                          : "text-[#303030] hover:text-[#0668E1]"
+                      }`}
                     >
-                      Login
-                    </button>
+                      {item.name}
+                    </Link>
+                  );
+                })}
+              </nav>
 
-                    {authDropdown === "login" && (
-                      <div className="absolute top-[60px] right-0 w-[200px] rounded-md border border-[#D6E8FF] bg-white p-sm z-[9999]">
-                        <div className="space-y-sm">
-                          {authOptions.map((item) => (
-                            <Link
-                              key={item.label}
-                              href={item.login}
-                              target="_blank"
-                              aria-label={`Login as ${item.label}`}
-                              className={`
-          cursor-pointer
-          group
-          relative
-          flex
-          items-center
-          gap-3
-          rounded-sm
-          p-sm
-          hover:text-[#0668E1]
-        `}
-                            >
-                              <ProgressiveSvgImage
-                                src={item.icon}
-                                alt={item.label}
-                                priority
-                                className="size-iconsize-sm object-contain"
-                              />
-
-                              <span className="text-xl font-semibold">
-                                {item.label}
-                              </span>
-
-                              {/* Bottom Border Animation */}
-                              <span
-                                className="
-            absolute
-            bottom-0
-            left-1/2
-            h-[2px]
-            w-0
-            -translate-x-1/2
-            bg-[#0668E1]
-            transition-all
-            duration-300
-            ease-out
-            group-hover:w-[calc(100%-16px)]
-          "
-                              />
-                            </Link>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Register */}
-                  <div
-                    className="relative hidden md:flex"
-                    onMouseEnter={() => {
-                      if (authTimer.current) {
-                        clearTimeout(authTimer.current);
-                      }
-
-                      setTimeout(() => {
-                        setAuthDropdown("register");
-                      }, 300);
+              <div className="flex items-center gap-3">
+                {/* Get Started Free CTA + Access Dropdown */}
+                <div
+                  className="relative hidden lg:block"
+                  onMouseEnter={openAccess}
+                  onMouseLeave={scheduleCloseAccess}
+                >
+                  <button
+                    type="button"
+                    id="ce-access-trigger"
+                    aria-controls="ce-access-menu"
+                    aria-expanded={showAccess}
+                    onClick={() => {
+                      setShowSolutions(false);
+                      setShowAccess((prev) => !prev);
                     }}
-                    onMouseLeave={() => {
-                      authTimer.current = setTimeout(() => {
-                        setAuthDropdown(null);
-                      }, 500);
-                    }}
+                    className="cursor-pointer whitespace-nowrap rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-4 py-2.5 text-lg font-bold leading-none text-white shadow-[0_6px_16px_rgba(6,104,225,0.16)] transition-colors hover:bg-[#0559bd]"
                   >
-                    <button
-                      onClick={() =>
-                        setAuthDropdown((prev) =>
-                          prev === "register" ? null : "register",
-                        )
-                      }
-                      className="w-[clamp(80px,calc(120/var(--width)*100vw),140px)] py-xs cursor-pointer bg-[#0668E1] rounded-[clamp(6px,calc(8/1920*100vw),8px)] text-white"
+                    Get Started Free
+                  </button>
+
+                  {showAccess && (
+                    <div
+                      id="ce-access-menu"
+                      onMouseEnter={openAccess}
+                      onMouseLeave={scheduleCloseAccess}
+                      className="absolute right-0 top-[calc(100%+10px)] z-[10003] w-[340px] max-w-[calc(100vw-32px)] rounded-md border border-[#B2D0F6] bg-white p-4.5 shadow-web-medium"
                     >
-                      Register
-                    </button>
-
-                    {authDropdown === "register" && (
-                      <div className="absolute top-[60px] right-0 w-[200px] rounded-md border border-[#D6E8FF] bg-white p-sm z-[9999]">
-                        <div className="space-y-sm">
-                          {authOptions.map((item) => (
-                            <Link
-                              key={item.label}
-                              href={item.register}
-                              target="_blank"
-                              aria-label={`Register as ${item.label}`}
-                              className={`
-          cursor-pointer
-          group
-          relative
-          flex
-          items-center
-          gap-3
-          rounded-xl
-          p-sm
-          transition-all
-          duration-300
-          hover:text-[#0668E1]
-        `}
-                            >
-                              <ProgressiveSvgImage
-                                src={item.icon}
-                                alt={item.label}
-                                priority
-                                className="size-iconsize-sm object-contain"
-                              />
-
-                              <span className="text-xl font-semibold">
-                                {item.label}
+                      <h2 className="exo-2 text-h6 font-extrabold text-[#1B1C17]">
+                        Choose your access
+                      </h2>
+                      <p className="mt-1 mb-3 text-sm font-medium text-[#525252]">
+                        Connect to the workspace or app that fits your role.
+                      </p>
+                      <div className="space-y-2">
+                        {accessOptions.map((opt) => (
+                          <Link
+                            key={opt.label}
+                            href={opt.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => setShowAccess(false)}
+                            className="flex items-center justify-between gap-2 rounded-sm border border-[#DEEDFF] bg-white px-3 py-2.5 text-[#1B1C17] transition-colors hover:border-[#B2D0F6] hover:bg-[#EEF6FF] hover:text-[#0668E1]"
+                          >
+                            <span>
+                              <span className="block text-sm font-bold leading-snug">
+                                {opt.label}
                               </span>
-
-                              {/* Animated Bottom Border */}
-                              <span
-                                className="
-            absolute
-            bottom-0
-            left-1/2
-            h-[2px]
-            w-0
-            -translate-x-1/2
-            bg-[#0668E1]
-            transition-all
-            duration-300
-            ease-out
-            group-hover:w-[90%]
-          "
-                              />
-                            </Link>
-                          ))}
-                        </div>
+                              <small className="block text-xs font-medium text-[#525252]">
+                                {opt.subtitle}
+                              </small>
+                            </span>
+                            <ArrowUpRight
+                              aria-hidden="true"
+                              className="size-4 shrink-0 text-[#0668E1]"
+                            />
+                          </Link>
+                        ))}
                       </div>
-                    )}
-                  </div>
-
-                  <MobileMenu
-                    isMenuOpen={isMenuOpen}
-                    setIsMenuOpen={setIsMenuOpen}
-                  />
+                    </div>
+                  )}
                 </div>
-              </>
-            )}
-          </div>
-        </nav>
-      </div>
+
+                <MobileMenu
+                  isMenuOpen={isMenuOpen}
+                  setIsMenuOpen={setIsMenuOpen}
+                />
+              </div>
+            </>
+          )}
+        </div>
+      </header>
+
+      {(showSolutions || showAccess) && (
+        <div
+          id="ce-nav-scrim"
+          aria-hidden="true"
+          onClick={closeAll}
+          className="fixed inset-x-0 bottom-0 top-[76px] z-[999] hidden bg-[#081628]/20 lg:block"
+        />
+      )}
     </>
   );
 };
