@@ -206,7 +206,7 @@ export default function AlignmentInPracticeSection() {
                     tabIndex={isSelected ? 0 : -1}
                     onClick={() => setActiveIndex(index)}
                     onKeyDown={(e) => handleKeyDown(e, index)}
-                    className={`cursor-pointer rounded-md border px-xl py-sm text-xl font-bold transition-all duration-200 ${isSelected
+                    className={`inline-flex min-h-btn-h cursor-pointer items-center justify-center rounded-sm border px-[clamp(14px,calc(28/1920*100vw),28px)] py-2 text-xl font-bold transition-all duration-200 ${isSelected
                       ? roleTheme.tabActive
                       : `border-[#DEEDFF] bg-white text-[#1B1C17] ${roleTheme.tabHover}`
                       }`}
@@ -240,7 +240,7 @@ export default function AlignmentInPracticeSection() {
                     >
                       {activeRole.name} · Illustrative scenario
                     </span>
-                    <h3 className="mt-1 text-h4 font-extrabold leading-snug text-white">
+                    <h3 className="exo-2 mt-1 text-h5 font-extrabold leading-snug text-white">
                       {activeRole.title}
                     </h3>
                     <p className="mt-1.5 text-xl font-medium text-[#EEF6FF]">

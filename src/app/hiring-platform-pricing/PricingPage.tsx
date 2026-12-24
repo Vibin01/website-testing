@@ -280,7 +280,7 @@ export default function PricingPage() {
                   <div className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                     THE CONNECT EC PROGRESSION
                   </div>
-                  <div className="mt-1.5 text-h3 font-extrabold text-[#1B1C17]">
+                  <div className="exo-2 mt-1.5 text-h5 font-extrabold text-[#1B1C17]">
                     See. Understand. Act.
                   </div>
                   <p className="mt-1.5 text-xl font-medium text-[#525252]">
@@ -292,19 +292,17 @@ export default function PricingPage() {
                     {LADDER_ROWS.map((row) => (
                       <div
                         key={row.num}
-                        className={`flex items-center justify-between gap-3 rounded-md border px-4 py-3 text-[#1B1C17] ${
-                          row.highlighted
-                            ? "border-[#0668E1] bg-[#0668E11A]"
-                            : "border-[0.5px] border-[#DEEDFF] bg-white"
-                        }`}
+                        className={`flex items-center justify-between gap-3 rounded-md border px-4 py-3 text-[#1B1C17] ${row.highlighted
+                          ? "border-[#0668E1] bg-[#0668E11A]"
+                          : "border-[0.5px] border-[#DEEDFF] bg-white"
+                          }`}
                       >
                         <div className="flex items-center gap-3">
                           <span
-                            className={`flex size-9 shrink-0 items-center justify-center rounded-sm text-lg font-extrabold ${
-                              row.highlighted
-                                ? "bg-[#0668E1] text-white"
-                                : "bg-[#E5F1FF] text-[#0668E1]"
-                            }`}
+                            className={`flex size-9 shrink-0 items-center justify-center rounded-sm text-lg font-extrabold ${row.highlighted
+                              ? "bg-[#0668E1] text-white"
+                              : "bg-[#E5F1FF] text-[#0668E1]"
+                              }`}
                           >
                             {row.num}
                           </span>
@@ -366,16 +364,14 @@ export default function PricingPage() {
                 {PLANS.map((plan, i) => (
                   <Reveal key={plan.id} delay={i * 0.08} className="h-full">
                     <article
-                      className={`relative flex h-full flex-col overflow-hidden rounded-md border p-[clamp(20px,calc(30/1920*100vw),30px)] ${
-                        plan.pro
-                          ? "border-[#0668E1] bg-[#0668E1] text-white shadow-web-medium"
-                          : "border-[#DEEDFF] bg-white text-[#1B1C17] shadow-web-mini"
-                      }`}
+                      className={`relative flex h-full flex-col overflow-hidden rounded-md border p-[clamp(20px,calc(30/1920*100vw),30px)] ${plan.pro
+                        ? "border-[#0668E1] bg-[#0668E1] text-white shadow-web-medium"
+                        : "border-[#DEEDFF] bg-white text-[#1B1C17] shadow-web-mini"
+                        }`}
                     >
                       <span
-                        className={`text-lg font-bold uppercase tracking-widest ${
-                          plan.pro ? "text-[#E5F1FF]" : "text-[#0668E1]"
-                        }`}
+                        className={`text-lg font-bold uppercase tracking-widest ${plan.pro ? "text-[#E5F1FF]" : "text-[#0668E1]"
+                          }`}
                       >
                         {plan.tier}
                       </span>
@@ -384,36 +380,32 @@ export default function PricingPage() {
                       </h3>
 
                       <div className="mt-3">
-                        <span className="exo-2 block text-h4 font-extrabold">
+                        <span className="exo-2 block text-h5 font-extrabold">
                           {plan.price}
                         </span>
                         <small
-                          className={`block text-lg font-medium ${
-                            plan.pro ? "text-white" : "text-[#727272]"
-                          }`}
+                          className={`block text-lg font-medium ${plan.pro ? "text-white" : "text-[#727272]"
+                            }`}
                         >
                           {plan.priceSub}
                         </small>
                       </div>
 
                       <p
-                        className={`mt-3 text-xl font-medium leading-relaxed ${
-                          plan.pro ? "text-white" : "text-[#525252]"
-                        }`}
+                        className={`mt-3 text-xl font-medium leading-relaxed ${plan.pro ? "text-white" : "text-[#525252]"
+                          }`}
                       >
                         {plan.purpose}
                       </p>
 
                       <hr
-                        className={`my-5 border-t ${
-                          plan.pro ? "border-white/25" : "border-[#DEEDFF]"
-                        }`}
+                        className={`my-5 border-t ${plan.pro ? "border-white/25" : "border-[#DEEDFF]"
+                          }`}
                       />
 
                       <p
-                        className={`text-lg font-bold uppercase tracking-widest ${
-                          plan.pro ? "text-white" : "text-[#0668E1]"
-                        }`}
+                        className={`text-lg font-bold uppercase tracking-widest ${plan.pro ? "text-white" : "text-[#0668E1]"
+                          }`}
                       >
                         {plan.label}
                       </p>
@@ -446,11 +438,10 @@ export default function PricingPage() {
                       </ul>
 
                       <div
-                        className={`mt-5 flex items-center justify-between gap-3 rounded-md border px-4 py-3 ${
-                          plan.pro
-                            ? "border-[#DEEDFF] bg-white text-[#1B1C17] shadow-web-mini"
-                            : "border-[#DEEDFF] bg-[#F2F8FF]"
-                        }`}
+                        className={`mt-5 flex items-center justify-between gap-3 rounded-md border px-4 py-3 ${plan.pro
+                          ? "border-[#DEEDFF] bg-white text-[#1B1C17] shadow-web-mini"
+                          : "border-[#DEEDFF] bg-[#F2F8FF]"
+                          }`}
                       >
                         <span className="text-lg font-semibold leading-tight text-[#303030]">
                           Interview & offer-to-join
@@ -478,11 +469,10 @@ export default function PricingPage() {
                                 `${plan.name} Tier — Custom Pricing`
                               )
                             }
-                            className={`inline-flex min-h-btn-h w-full cursor-pointer items-center justify-center gap-2 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border-[2px] px-5 py-2 text-xl font-bold transition-all ${
-                              plan.pro
-                                ? "border-white bg-white text-[#0668E1] hover:bg-[#F2F8FF]"
-                                : "border-[#0668E1] bg-white text-[#0668E1] hover:bg-[#EEF6FF]"
-                            }`}
+                            className={`inline-flex min-h-btn-h w-full cursor-pointer items-center justify-center gap-2 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border-[2px] px-5 py-2 text-xl font-bold transition-all ${plan.pro
+                              ? "border-white bg-white text-[#0668E1] hover:bg-[#F2F8FF]"
+                              : "border-[#0668E1] bg-white text-[#0668E1] hover:bg-[#EEF6FF]"
+                              }`}
                           >
                             <span>{plan.ctaText}</span>
                             <ArrowRight
@@ -492,9 +482,8 @@ export default function PricingPage() {
                           </button>
                         )}
                         <p
-                          className={`mt-2.5 text-center text-lg font-medium ${
-                            plan.pro ? "text-white" : "text-[#727272]"
-                          }`}
+                          className={`mt-2.5 text-center text-lg font-medium ${plan.pro ? "text-white" : "text-[#727272]"
+                            }`}
                         >
                           {plan.note}
                         </p>
@@ -786,7 +775,7 @@ export default function PricingPage() {
                           />
                         )}
                       </div>
-                      <h3 className="exo-2 mt-4 text-h4 font-extrabold text-[#1B1C17]">
+                      <h3 className="exo-2 mt-4 text-h5 font-extrabold text-[#1B1C17]">
                         {aud.role}
                       </h3>
                       <p className="mt-2.5 mb-5 text-xl font-medium leading-relaxed text-[#525252]">
@@ -872,7 +861,7 @@ export default function PricingPage() {
         {/* Section 7: Closing CTA Banner (Home Primary Blue Gradient) */}
         <section className="footer-bg w-full border-t border-white/20 py-[clamp(44px,calc(84/1920*100vw),84px)] text-center text-white">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <Reveal className="mx-auto max-w-[820px] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
+            <Reveal className="mx-auto max-w-[1160px] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <span className="mb-md inline-block rounded-full border border-white/30 bg-white/15 px-md py-1 text-xl font-bold uppercase tracking-widest text-white">
                 Connect EC® · The Hiring Alignment System™
               </span>
@@ -882,7 +871,7 @@ export default function PricingPage() {
                   Build Toward Alignment.
                 </span>
               </h2>
-              <p className="mx-auto mt-4 max-w-[640px] text-base font-medium leading-relaxed text-white">
+              <p className="mx-auto mt-4 max-w-[780px] text-base font-medium leading-relaxed text-white">
                 Start with a connected hiring foundation. Expand diagnosis and
                 predictive visibility when the next level of hiring complexity
                 calls for it.

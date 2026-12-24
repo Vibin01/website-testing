@@ -66,7 +66,7 @@ export default function AspirationClosingSection() {
                   delay={0.06 + index * 0.08}
                   className="h-full"
                 >
-                  <article className="flex h-full min-h-[clamp(190px,calc(240/1920*100vw),240px)] flex-col justify-between rounded-md border border-[#DEEDFF] bg-white p-[clamp(20px,calc(32/1920*100vw),32px)] text-left shadow-web-medium">
+                  <article className="flex h-full min-h-[clamp(190px,calc(240/1920*100vw),240px)] flex-col justify-between rounded-md border border-[#DEEDFF] bg-white p-[clamp(20px,calc(32/1920*100vw),32px)] text-left shadow-web-mini">
                     <strong className="mb-sm block text-h5 font-bold text-[#0668E1]">
                       {step.label}
                     </strong>
@@ -98,7 +98,7 @@ export default function AspirationClosingSection() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="group flex h-btn-h items-center justify-between gap-2 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#DEEDFF] bg-white px-md text-left text-xl font-bold text-[#1B1C17] transition-colors duration-200 hover:border-[#0668E1] hover:bg-[#0668E1] hover:text-white focus-visible:border-[#0668E1] focus-visible:bg-[#0668E1] focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0668E1]"
+                    className="group flex h-btn-h items-center justify-between gap-2 rounded-sm border border-[#DEEDFF] bg-white px-md text-left text-xl font-bold text-[#1B1C17] transition-colors duration-200 hover:border-[#0668E1] hover:bg-[#0668E1] hover:text-white focus-visible:border-[#0668E1] focus-visible:bg-[#0668E1] focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0668E1]"
                   >
                     <span>{link.label}</span>
                     <ArrowRight

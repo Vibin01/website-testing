@@ -135,7 +135,7 @@ export default function RoleSolutionsSection() {
                       text={item.cta}
                       link={item.href}
                       variant="outline"
-                      className="mt-auto w-full md:px-sm lg:px-md"
+                      className="mt-auto h-btn-h w-full rounded-sm md:px-sm lg:px-md"
                       textClassName="min-[360px]:whitespace-normal xl:whitespace-nowrap"
                     />
                   </article>

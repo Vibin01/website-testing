@@ -185,7 +185,7 @@ export function CandidateEvaluatorWidget() {
       className={PREVIEW_FRAME_CLS}
     >
       <div className={PREVIEW_HEAD_CLS}>
-        <b className="exo-2 text-h6 font-extrabold">
+        <b className="exo-2 text-h5 font-extrabold">
           Stage outcomes and feedback
         </b>
         <span className="rounded-sm border border-[#B2D0F6] bg-white px-2.5 py-0.5 text-lg font-bold uppercase tracking-wider text-[#0668E1]">
@@ -521,7 +521,7 @@ export function CandidateFacilitatorWidget() {
         className={PREVIEW_FRAME_CLS}
       >
         <div className={PREVIEW_HEAD_CLS}>
-          <b className="exo-2 text-h6 font-extrabold">
+          <b className="exo-2 text-h5 font-extrabold">
             Offer response and joining preview
           </b>
           <span className="rounded-sm border border-[#B2D0F6] bg-white px-2.5 py-0.5 text-lg font-bold uppercase tracking-wider text-[#0668E1]">
@@ -1021,7 +1021,7 @@ export function CandidateReviewerWidget() {
       className={PREVIEW_FRAME_CLS}
     >
       <div className={PREVIEW_HEAD_CLS}>
-        <b className="exo-2 text-h6 font-extrabold">
+        <b className="exo-2 text-h5 font-extrabold">
           Explore the difference insight can make
         </b>
         <span className="rounded-sm border border-[#B2D0F6] bg-white px-2.5 py-0.5 text-lg font-bold uppercase tracking-wider text-[#0668E1]">
@@ -1354,7 +1354,7 @@ export function CandidateSchedulerWidget() {
       className={PREVIEW_FRAME_CLS}
     >
       <div className={PREVIEW_HEAD_CLS}>
-        <b className="exo-2 text-h6 font-extrabold">
+        <b className="exo-2 text-h5 font-extrabold">
           Interview coordination preview
         </b>
         <span className="rounded-sm border border-[#B2D0F6] bg-white px-2.5 py-0.5 text-lg font-bold uppercase tracking-wider text-[#0668E1]">

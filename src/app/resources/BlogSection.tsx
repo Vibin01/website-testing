@@ -93,7 +93,7 @@ export const BlogSection = ({ blogs }: { blogs: ResourceBlogCardData[] }) => {
             <span
               id="resultCount"
               aria-live="polite"
-              className="inline-flex shrink-0 items-center rounded-full border border-[#B2D0F6] bg-white px-4 py-1.5 text-lg font-bold text-[#0668E1] shadow-web-mini"
+              className="inline-flex shrink-0 items-center rounded-full border border-[#B2D0F6] bg-white px-4 py-1.5 text-lg font-bold text-[#0668E1]"
             >
               {countText}
             </span>
@@ -117,7 +117,7 @@ export const BlogSection = ({ blogs }: { blogs: ResourceBlogCardData[] }) => {
                       setHasInteracted(true);
                       setActiveFilter(tab.key);
                     }}
-                    className={`card-hover-shadow inline-flex h-10 cursor-pointer items-center justify-center rounded-full border px-5 text-lg font-bold shadow-web-mini transition-colors ${
+                    className={`card-hover-shadow inline-flex h-10 cursor-pointer items-center justify-center rounded-full border px-5 text-lg font-bold transition-colors ${
                       isActive
                         ? "border-[#0668E1] bg-[#0668E1] text-white"
                         : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#B2D0F6] hover:bg-[#F2F8FF] hover:text-[#0668E1]"
@@ -145,7 +145,7 @@ export const BlogSection = ({ blogs }: { blogs: ResourceBlogCardData[] }) => {
                 autoComplete="off"
                 placeholder="Search insights"
                 aria-label="Search article titles and topics"
-                className="w-full rounded-md border border-[#DEEDFF] bg-white py-2.5 pr-4 pl-10 text-lg font-medium text-[#1B1C17] shadow-web-mini outline-none focus:border-[#0668E1]"
+                className="w-full rounded-md border border-[#DEEDFF] bg-white py-2.5 pr-4 pl-10 text-lg font-medium text-[#1B1C17] outline-none focus:border-[#0668E1]"
               />
             </label>
           </div>

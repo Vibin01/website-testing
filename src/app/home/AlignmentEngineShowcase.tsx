@@ -101,7 +101,7 @@ export default function AlignmentEngineShowcase() {
             </span>
             <h2
               id="engine-title"
-              className="text-h1 font-extrabold leading-snug tracking-tight text-[#1B1C17]"
+              className="text-h2 font-extrabold leading-snug tracking-tight text-[#1B1C17]"
             >
               The
               <br />Alignment{" "}
@@ -145,7 +145,7 @@ export default function AlignmentEngineShowcase() {
                     tabIndex={isSelected ? 0 : -1}
                     onClick={() => setActiveIndex(index)}
                     onKeyDown={(e) => handleKeyDown(e, index)}
-                    className={`flex min-w-0 cursor-pointer items-center justify-center rounded-md border p-md text-center text-xl font-bold transition-all duration-200 ${isSelected
+                    className={`flex min-h-btn-h min-w-0 cursor-pointer items-center justify-center rounded-sm border px-[clamp(14px,calc(28/1920*100vw),28px)] py-2 text-center text-xl font-bold transition-all duration-200 ${isSelected
                       ? mechTheme.tabActive
                       : `border-[#DEEDFF] bg-white text-[#1B1C17] ${mechTheme.tabIdleHover}`
                       }`}

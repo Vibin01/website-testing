@@ -639,7 +639,7 @@ export function EmployerClosingSection({
             className="mx-auto my-6 h-px w-[min(420px,80%)] bg-white/25"
           />
 
-          <p className="exo-2 text-h4 font-extrabold text-white">
+          <p className="exo-2 text-h5 font-extrabold text-white">
             {principle}
           </p>
 

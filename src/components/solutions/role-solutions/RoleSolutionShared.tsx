@@ -602,7 +602,7 @@ export default function RoleSolutionPageView({
                 className="mx-auto my-6 h-[2px] w-[min(420px,80%)] bg-white/40"
               />
 
-              <h3 className="exo-2 text-h4 font-extrabold leading-relaxed text-white">
+              <h3 className="exo-2 text-h5 font-extrabold leading-relaxed text-white">
                 {splitDotLines(config.closing.principle)}
               </h3>
 

@@ -487,9 +487,9 @@ export default function ContinuityTriadSection() {
                       className={`triad-pillar-card relative flex w-full cursor-pointer flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(16px,2.2vw,24px)] text-left shadow-web-mini transition-all duration-200 hover:shadow-web-medium ${isActive ? "border-l-[4px] border-l-[#0668E1]" : ""
                         }`}
                     >
-                      <h3 className="mb-1 text-h5 font-bold tracking-tight text-[#0668E1]">
+                      <h2 className="mb-1 text-h5 font-bold tracking-tight text-[#0668E1]">
                         {card.title}
-                      </h3>
+                      </h2>
                       <p className="mb-1.5 text-base font-bold text-[#2C2C2C]">
                         {card.subhead}
                       </p>
@@ -771,7 +771,7 @@ export default function ContinuityTriadSection() {
                       })}
                     </div>
 
-                    <div className="min-h-[4.2em] text-xl leading-relaxed text-[#303030] sm:min-h-[3.2em]">
+                    <div className="min-h-[4.2em] text-xl font-medium leading-relaxed text-[#303030] sm:min-h-[3.2em]">
                       <strong className="text-[#1B1C17]">
                         {activeStep.title}:
                       </strong>{" "}

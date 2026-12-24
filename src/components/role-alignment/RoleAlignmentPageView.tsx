@@ -7,9 +7,11 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  ChevronDown,
+  Check,
+  ChevronsRight,
+  Minus,
+  Plus,
 } from "lucide-react";
-import { IoIosArrowForward } from "react-icons/io";
 import { GradientButton } from "@/components/common/Button/GradientButton";
 import { HomeMotionConfig, Reveal } from "@/app/home/MotionReveal";
 import type {
@@ -62,7 +64,7 @@ const PRESSURE_ICON_MAP: Record<RolePressureIconKey, string> = {
   panels: "/recruiters/icons/multiple-panels-icon.svg",
   market: "/employer/icons/markets-shift-icon.svg",
   direction: "/employer/icons/priorities-evolve-icon.svg",
-  execution: "/employer/icons/pipelines-move-icon.svg",
+  execution: "/solutions/employer/execution-icon.svg",
 };
 
 const SOLUTION_CARD_ICON_MAP: Record<string, string> = {
@@ -257,7 +259,7 @@ export default function RoleAlignmentPageView({
                 >
 
                   <div className="mb-4">
-                    <h3 className="text-h5 font-bold text-[#1B1C17]">
+                    <h3 className="exo-2 text-h5 font-bold text-[#1B1C17]">
                       {data.hero.journeyHeading}
                     </h3>
                   </div>
@@ -291,31 +293,28 @@ export default function RoleAlignmentPageView({
                           className="stage-rail-btn relative z-10 flex min-w-0 cursor-pointer flex-col items-center px-0.5 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0668E1]"
                         >
                           <span
-                            className={`mb-1.5 flex size-9 items-center justify-center rounded-full border-2 p-1.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:size-10 ${
-                              isActive
-                                ? `${shade.activePill} scale-105`
-                                : isCompleted
-                                  ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
-                                  : "border-[#B2D0F6] bg-white text-[#525252] hover:border-[#0668E1] hover:text-[#0668E1]"
-                            }`}
+                            className={`mb-1.5 flex size-9 items-center justify-center rounded-full border-2 p-1.5 transition-colors duration-200 sm:size-10 ${isActive
+                              ? shade.activePill
+                              : isCompleted
+                                ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
+                                : "border-[#B2D0F6] bg-white text-[#525252] hover:border-[#0668E1] hover:text-[#0668E1]"
+                              }`}
                           >
                             {HERO_STAGE_ICON_MAP[stage.label.toLowerCase()] ? (
                               <img
                                 src={HERO_STAGE_ICON_MAP[stage.label.toLowerCase()]}
                                 alt=""
                                 aria-hidden="true"
-                                className={`size-full object-contain ${
-                                  isActive ? "brightness-0 invert" : ""
-                                }`}
+                                className={`size-full object-contain ${isActive ? "brightness-0 invert" : ""
+                                  }`}
                               />
                             ) : (
                               stage.index
                             )}
                           </span>
                           <span
-                            className={`w-full break-words text-[10.5px] font-bold leading-tight transition-colors duration-200 min-[360px]:text-xs sm:text-lg ${
-                              isActive ? "text-[#0668E1]" : "text-[#525252]"
-                            }`}
+                            className={`w-full break-words text-[10.5px] font-bold leading-tight transition-colors duration-200 min-[360px]:text-xs sm:text-lg ${isActive ? "text-[#0668E1]" : "text-[#525252]"
+                              }`}
                           >
                             {stage.label}
                           </span>
@@ -340,7 +339,7 @@ export default function RoleAlignmentPageView({
                         <span className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                           {activeStage.kicker}
                         </span>
-                        <h3 className="mt-1 text-h5 font-bold leading-snug text-[#1B1C17]">
+                        <h3 className="mt-1 text-h6 font-bold leading-snug text-[#1B1C17]">
                           {activeStage.title}
                         </h3>
                         <p className="mt-1.5 text-xl font-medium leading-relaxed text-[#525252]">
@@ -401,14 +400,14 @@ export default function RoleAlignmentPageView({
                     <Reveal key={card.id} delay={index * 0.08} className="h-full">
                       <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini transition-colors duration-200 hover:border-[#B2D0F6] hover:shadow-web-medium">
                         <div className="mb-4 flex flex-col items-start gap-2.5">
-                          <span className="flex size-10 items-center justify-center">
+                          <span className="flex size-14 items-center justify-center">
                             <PressureIcon icon={card.icon} />
                           </span>
                           <span className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                             {card.badge}
                           </span>
                         </div>
-                        <h3 className="text-h5 font-bold text-[#1B1C17]">
+                        <h3 className="exo-2 text-h5 font-bold text-[#1B1C17]">
                           {card.title}
                         </h3>
                         <p className="mt-2 text-xl font-medium leading-relaxed text-[#525252]">
@@ -512,30 +511,26 @@ export default function RoleAlignmentPageView({
                           tabIndex={isSelected ? 0 : -1}
                           onClick={() => setContinuityIndex(index)}
                           onKeyDown={(e) => handleContinuityKeyDown(e, index)}
-                          className={`flex cursor-pointer flex-col items-start rounded-sm border px-4 py-3.5 text-left transition-colors duration-200 ${
-                            isSelected
-                              ? "border-[#0668E1] bg-[#0668E11A]"
-                              : "border-[#DEEDFF] bg-white hover:border-[#B2D0F6]"
-                          }`}
+                          className={`flex cursor-pointer flex-col items-start rounded-sm border px-4 py-3.5 text-left transition-colors duration-200 ${isSelected
+                            ? "border-[#0668E1] bg-[#0668E11A]"
+                            : "border-[#DEEDFF] bg-white hover:border-[#B2D0F6]"
+                            }`}
                         >
                           <span
-                            className={`text-lg font-bold tracking-widest ${
-                              isSelected ? "text-[#0668E1]" : "text-[#727272]"
-                            }`}
+                            className={`text-lg font-bold tracking-widest ${isSelected ? "text-[#0668E1]" : "text-[#727272]"
+                              }`}
                           >
                             {tab.tabNumber}
                           </span>
                           <span
-                            className={`mt-0.5 text-base font-bold ${
-                              isSelected ? "text-[#0668E1]" : "text-[#1B1C17]"
-                            }`}
+                            className={`mt-0.5 text-base font-bold ${isSelected ? "text-[#0668E1]" : "text-[#1B1C17]"
+                              }`}
                           >
                             {tab.tabTitle}
                           </span>
                           <span
-                            className={`text-lg font-medium ${
-                              isSelected ? "text-[#303030]" : "text-[#525252]"
-                            }`}
+                            className={`text-lg font-medium ${isSelected ? "text-[#303030]" : "text-[#525252]"
+                              }`}
                           >
                             {tab.tabSubtitle}
                           </span>
@@ -558,11 +553,10 @@ export default function RoleAlignmentPageView({
                         <div
                           key={state.id}
                           aria-hidden={!isActive}
-                          className={`col-start-1 row-start-1 grid grid-cols-1 items-center gap-[clamp(20px,calc(44/1920*100vw),44px)] transition-opacity duration-300 lg:grid-cols-[0.88fr_1.12fr] ${
-                            isActive
-                              ? "opacity-100"
-                              : "pointer-events-none invisible select-none opacity-0"
-                          }`}
+                          className={`col-start-1 row-start-1 grid grid-cols-1 items-center gap-[clamp(20px,calc(44/1920*100vw),44px)] transition-opacity duration-300 lg:grid-cols-[0.88fr_1.12fr] ${isActive
+                            ? "opacity-100"
+                            : "pointer-events-none invisible select-none opacity-0"
+                            }`}
                         >
                           <div>
                             <span className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
@@ -577,11 +571,10 @@ export default function RoleAlignmentPageView({
                             <div className="mt-5 flex items-center gap-2.5 text-lg font-bold text-[#0668E1]">
                               <span
                                 aria-hidden="true"
-                                className={`size-2.5 shrink-0 rounded-full bg-[#0668E1] ${
-                                  state.id === "connected"
-                                    ? "shadow-[0_0_0_4px_rgba(6,104,225,0.16)]"
-                                    : ""
-                                }`}
+                                className={`size-2.5 shrink-0 rounded-full bg-[#0668E1] ${state.id === "connected"
+                                  ? "shadow-[0_0_0_4px_rgba(6,104,225,0.16)]"
+                                  : ""
+                                  }`}
                               />
                               <span>{state.note}</span>
                             </div>
@@ -589,68 +582,67 @@ export default function RoleAlignmentPageView({
 
                           {/* Diagram Frame */}
                           <div className="min-w-0 rounded-md border border-[#DEEDFF] bg-[radial-gradient(circle_at_85%_15%,rgba(6,104,225,0.06),transparent_60%),#F2F8FF] p-[clamp(16px,calc(24/1920*100vw),24px)]">
-                        <span className="mb-4 block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
-                          {state.diagramLabel}
-                        </span>
+                            <span className="mb-4 block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+                              {state.diagramLabel}
+                            </span>
 
-                        {state.kind === "risk-rows" ? (
-                          <div className="space-y-2.5">
-                            {state.rows.map((row) => (
-                              <div
-                                key={row.step}
-                                className="grid grid-cols-[1fr] items-center gap-x-2.5 gap-y-1.5 rounded-sm border border-[#B2D0F6] bg-white p-3 sm:grid-cols-[1fr_auto] sm:gap-3"
-                              >
-                                <div className="min-w-0">
-                                  <strong className="block text-xl font-bold text-[#1B1C17]">
-                                    {row.transition}
-                                  </strong>
-                                  <span className="block text-lg font-medium text-[#525252]">
-                                    {row.detail}
-                                  </span>
-                                </div>
-                                <span className="justify-self-start rounded-sm border border-[#B2D0F6] bg-[#EEF6FF] px-2.5 py-1 text-lg font-bold text-[#0668E1] sm:justify-self-end">
-                                  {row.tag}
-                                </span>
-                              </div>
-                            ))}
-                          </div>
-                        ) : (
-                          <>
-                            <div className="grid grid-cols-1 gap-2 sm:flex sm:items-stretch sm:gap-1.5">
-                              {state.nodes.map((node, i) => {
-                                const isConnected =
-                                  state.kind === "flow-connected";
-                                return (
+                            {state.kind === "risk-rows" ? (
+                              <div className="space-y-2.5">
+                                {state.rows.map((row) => (
                                   <div
-                                    key={node.step}
-                                    className="flex items-stretch gap-1.5 sm:flex-1"
+                                    key={row.step}
+                                    className="grid grid-cols-[1fr] items-center gap-x-2.5 gap-y-1.5 rounded-sm border border-[#B2D0F6] bg-white p-3 sm:grid-cols-[1fr_auto] sm:gap-3"
                                   >
-                                    <div
-                                      className={`flex flex-1 flex-col justify-center rounded-sm border p-3 ${
-                                        isConnected
-                                          ? "border-[#0668E1] bg-white"
-                                          : "border-[#DEEDFF] bg-white"
-                                      }`}
-                                    >
-                                      <strong className="text-xl font-bold text-[#1B1C17]">
-                                        {node.title}
+                                    <div className="min-w-0">
+                                      <strong className="block text-xl font-bold text-[#1B1C17]">
+                                        {row.transition}
                                       </strong>
-                                      <span className="mt-0.5 text-lg font-medium text-[#525252]">
-                                        {node.meta}
+                                      <span className="block text-lg font-medium text-[#525252]">
+                                        {row.detail}
                                       </span>
                                     </div>
-                                    {i < 3 && (
-                                      <span
-                                        aria-hidden="true"
-                                        className="hidden shrink-0 items-center justify-center text-lg font-bold text-[#0668E1] sm:flex"
-                                      >
-                                        {isConnected ? "→" : "···"}
-                                      </span>
-                                    )}
+                                    <span className="justify-self-start rounded-sm border border-[#B2D0F6] bg-[#EEF6FF] px-2.5 py-1 text-lg font-bold text-[#0668E1] sm:justify-self-end">
+                                      {row.tag}
+                                    </span>
                                   </div>
-                                );
-                              })}
-                            </div>
+                                ))}
+                              </div>
+                            ) : (
+                              <>
+                                <div className="grid grid-cols-1 gap-2 sm:flex sm:items-stretch sm:gap-1.5">
+                                  {state.nodes.map((node, i) => {
+                                    const isConnected =
+                                      state.kind === "flow-connected";
+                                    return (
+                                      <div
+                                        key={node.step}
+                                        className="flex items-stretch gap-1.5 sm:flex-1"
+                                      >
+                                        <div
+                                          className={`flex flex-1 flex-col justify-center rounded-sm border p-3 ${isConnected
+                                            ? "border-[#0668E1] bg-white"
+                                            : "border-[#DEEDFF] bg-white"
+                                            }`}
+                                        >
+                                          <strong className="text-xl font-bold text-[#1B1C17]">
+                                            {node.title}
+                                          </strong>
+                                          <span className="mt-0.5 text-lg font-medium text-[#525252]">
+                                            {node.meta}
+                                          </span>
+                                        </div>
+                                        {i < 3 && (
+                                          <span
+                                            aria-hidden="true"
+                                            className="hidden shrink-0 items-center justify-center text-lg font-bold text-[#0668E1] sm:flex"
+                                          >
+                                            {isConnected ? "→" : "···"}
+                                          </span>
+                                        )}
+                                      </div>
+                                    );
+                                  })}
+                                </div>
 
                                 <div className="mt-4 flex flex-wrap items-center justify-center gap-2 border-t border-[#DEEDFF] pt-3 text-lg font-bold text-[#0668E1]">
                                   {state.kind === "flow-connected" ? (
@@ -695,16 +687,16 @@ export default function RoleAlignmentPageView({
 
               {/* Four Connected Priorities Rail (Outside -> Heading H3 exo-2 + Lead text-base; Cards Inside -> text-h5 + text-xl) */}
               <Reveal delay={0.14}>
-                <div className="mt-[clamp(28px,calc(44/1920*100vw),44px)] flex flex-col items-start justify-between gap-3 md:flex-row md:items-end">
+                <div className="mt-[clamp(28px,calc(44/1920*100vw),44px)] flex flex-col items-start gap-2">
                   <div>
                     <span className="mb-1.5 inline-block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                       {data.continuity.prioritiesEyebrow}
                     </span>
                     <h3 className="exo-2 mt-0 text-h3 font-extrabold leading-tight text-[#1B1C17]">
-                      {splitDotLines(data.continuity.prioritiesTitle)}
+                      {data.continuity.prioritiesTitle}
                     </h3>
                   </div>
-                  <p className="max-w-[380px] text-base font-medium text-[#525252]">
+                  <p className="text-base font-medium text-[#525252]">
                     {data.continuity.prioritiesLead}
                   </p>
                 </div>
@@ -723,33 +715,31 @@ export default function RoleAlignmentPageView({
                         className="group flex h-full flex-col rounded-md border border-[#DEEDFF] bg-white p-[clamp(16px,calc(22/1920*100vw),22px)] shadow-web-mini transition-shadow duration-200 hover:shadow-web-medium"
                       >
                         <div className="mb-4 flex items-center justify-between">
-                          <span className="flex size-12 items-center justify-center">
-                            {SOLUTION_CARD_ICON_MAP[item.href.split("#")[1] || ""] ? (
-                              <img
-                                src={SOLUTION_CARD_ICON_MAP[item.href.split("#")[1] || ""]}
-                                alt=""
-                                aria-hidden="true"
-                                className="size-full object-contain"
-                              />
-                            ) : (
-                              item.index
-                            )}
+                          <span className="flex size-10 items-center justify-center rounded-sm bg-[#EEF6FF] text-lg font-extrabold text-[#0668E1]">
+                            {item.index}
                           </span>
-                          <IoIosArrowForward
-                            className="size-4 text-[#0668E1] transition-transform duration-200 group-hover:translate-x-0.5"
-                            aria-hidden="true"
-                          />
+                          {idx === data.continuity.priorities.length - 1 ? (
+                            <Check
+                              className="size-5 shrink-0 text-[#0668E1]"
+                              aria-hidden="true"
+                            />
+                          ) : (
+                            <ChevronsRight
+                              className="size-5 shrink-0 text-[#0668E1] transition-transform duration-200 group-hover:translate-x-0.5"
+                              aria-hidden="true"
+                            />
+                          )}
                         </div>
                         <span className="text-lg font-bold uppercase tracking-wider text-[#0668E1]">
                           {item.stage}
                         </span>
-                        <h4 className="mt-1 text-h4 font-extrabold text-[#1B1C17]">
+                        <h4 className="exo-2 mt-1 text-h5 font-extrabold text-[#1B1C17]">
                           {item.title}
                         </h4>
                         <p className="mt-1.5 mb-4 text-xl font-medium leading-relaxed text-[#525252]">
                           {item.description}
                         </p>
-                        <span className="mt-auto flex items-center justify-between border-t border-[#DEEDFF] pt-3 text-lg font-bold text-[#0668E1]">
+                        <span className="mt-auto flex items-center justify-between border-t border-[#DEEDFF] pt-3 text-lg font-bold text-[#1B1C17] transition-colors duration-200 group-hover:text-[#0668E1]">
                           <span>{item.result}</span>
                           <ArrowUpRight className="size-4" aria-hidden="true" />
                         </span>
@@ -805,16 +795,15 @@ export default function RoleAlignmentPageView({
                     <Reveal key={card.id} delay={index * 0.08} className="h-full">
                       <article
                         id={card.id}
-                        className={`flex h-full scroll-mt-24 flex-col rounded-md border bg-white p-[clamp(16px,calc(22/1920*100vw),22px)] shadow-web-mini transition-colors duration-200 hover:shadow-web-medium ${
-                          isTarget
-                            ? "border-[#0668E1] ring-2 ring-[#0668E1]/25 shadow-web-medium"
-                            : "border-[#DEEDFF] hover:border-[#B2D0F6]"
-                        }`}
+                        className={`flex h-full scroll-mt-24 flex-col rounded-md border bg-white p-[clamp(16px,calc(22/1920*100vw),22px)] shadow-web-mini transition-colors duration-200 hover:shadow-web-medium ${isTarget
+                          ? "border-[#0668E1] ring-2 ring-[#0668E1]/25 shadow-web-medium"
+                          : "border-[#DEEDFF] hover:border-[#B2D0F6]"
+                          }`}
                       >
-                        <div className="flex items-center justify-start gap-2.5">
+                        <div className="flex items-center justify-start">
                           <span
                             aria-hidden="true"
-                            className={`flex size-10 shrink-0 items-center justify-center rounded-sm border p-1.5 ${shade.badge}`}
+                            className="flex size-12 shrink-0 items-center justify-center"
                           >
                             {SOLUTION_CARD_ICON_MAP[card.id] ? (
                               <img
@@ -826,12 +815,9 @@ export default function RoleAlignmentPageView({
                               card.symbol
                             )}
                           </span>
-                          <span className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
-                            {card.category.replace(/^\d+\s*·\s*/, "")}
-                          </span>
                         </div>
 
-                        <h3 className="mt-3 text-h4 font-extrabold text-[#1B1C17]">
+                        <h3 className="exo-2 mt-3 text-h5 font-extrabold text-[#1B1C17]">
                           {card.title}
                         </h3>
                         <h4 className="mt-1 text-h6 font-bold leading-snug text-[#0668E1]">
@@ -846,20 +832,25 @@ export default function RoleAlignmentPageView({
                         </p>
 
                         {/* Expandable How-It-Works Accordion */}
-                        <div className="border-t border-[#DEEDFF] pt-3">
+                        <div className="mt-auto border-t border-[#DEEDFF] pt-3">
                           <button
                             type="button"
                             aria-expanded={isOpen}
                             onClick={() => toggleCardDetails(card.id)}
-                            className="flex w-full cursor-pointer items-center justify-between text-left text-lg font-bold text-[#0668E1] hover:text-[#0668E1]"
+                            className="flex w-full cursor-pointer items-center justify-between text-left text-lg font-bold text-[#1B1C17]"
                           >
                             <span>See how it works</span>
-                            <ChevronDown
-                              className={`size-4 transition-transform duration-200 ${
-                                isOpen ? "rotate-180" : ""
-                              }`}
-                              aria-hidden="true"
-                            />
+                            {isOpen ? (
+                              <Minus
+                                className="size-4 shrink-0 text-[#0668E1]"
+                                aria-hidden="true"
+                              />
+                            ) : (
+                              <Plus
+                                className="size-4 shrink-0 text-[#0668E1]"
+                                aria-hidden="true"
+                              />
+                            )}
                           </button>
 
                           <AnimatePresence initial={false}>
@@ -906,7 +897,7 @@ export default function RoleAlignmentPageView({
 
                         {/* Card Footer Action(s) */}
                         {(card.ctaLink || (card.connectedLinks && card.connectedLinks.length > 0)) && (
-                          <div className="mt-auto space-y-3 pt-4">
+                          <div className="space-y-3 pt-4">
                             {card.connectedLinks && card.connectedLinks.length > 0 && (
                               <div className="border-t border-[#DEEDFF] pt-3.5">
                                 <span className="mb-2 block text-lg font-bold uppercase tracking-widest text-[#727272]">
@@ -931,7 +922,13 @@ export default function RoleAlignmentPageView({
                             )}
 
                             {card.ctaLink && (
-                              <div className={card.connectedLinks && card.connectedLinks.length > 0 ? "pt-1" : undefined}>
+                              <div
+                                className={
+                                  card.connectedLinks && card.connectedLinks.length > 0
+                                    ? "pt-1"
+                                    : "border-t border-[#DEEDFF] pt-3.5"
+                                }
+                              >
                                 <ActionAnchor
                                   label={card.ctaLink.label}
                                   href={card.ctaLink.href}
@@ -955,10 +952,10 @@ export default function RoleAlignmentPageView({
         <section
           id="start"
           aria-labelledby="questions-section-title"
-          className="w-full border-t border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(36px,calc(76/1920*100vw),76px)]"
+          className="w-full border-t border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(48px,calc(96/1920*100vw),96px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="grid grid-cols-1 items-start gap-[clamp(32px,calc(84/1920*100vw),84px)] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[0.88fr_1.12fr]">
+            <div className="grid grid-cols-1 items-start gap-[clamp(72px,calc(240/1920*100vw),240px)] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[0.9fr_1.1fr]">
               <Reveal>
                 <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   {data.questions.eyebrow}
@@ -975,7 +972,7 @@ export default function RoleAlignmentPageView({
               </Reveal>
 
               <Reveal delay={0.1}>
-                <div className="grid gap-3">
+                <div className="grid gap-4">
                   {data.questions.items.map((item) => (
                     <a
                       key={item.num}
@@ -992,7 +989,7 @@ export default function RoleAlignmentPageView({
                         </span>
                       </div>
                       <ArrowUpRight
-                        className="size-4 text-[#0668E1] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        className="size-5 text-[#0668E1] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         aria-hidden="true"
                       />
                     </a>
@@ -1033,10 +1030,10 @@ export default function RoleAlignmentPageView({
                 />
 
                 <div aria-label={data.closing.highlightAriaLabel}>
-                  <h3 className="text-h4 font-extrabold text-white">
+                  <h3 className="exo-2 text-h5 font-extrabold text-white">
                     {data.closing.highlightTop}
                   </h3>
-                  <strong className="mt-1 block text-h4 font-extrabold text-white">
+                  <strong className="exo-2 mt-1 block text-h5 font-extrabold text-white">
                     {data.closing.highlightBottom}
                   </strong>
                 </div>

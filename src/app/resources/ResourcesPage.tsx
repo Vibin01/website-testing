@@ -61,7 +61,7 @@ export const ResourcesPage = () => {
                   <GradientButton
                     text="Explore Insights"
                     link="#articles"
-                    className="w-full sm:w-fit"
+                    className="w-full sm:w-[320px]"
                   />
                 </div>
 
@@ -79,7 +79,7 @@ export const ResourcesPage = () => {
                   <span className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                     The idea behind the insights
                   </span>
-                  <h3 className="exo-2 mt-2 text-h3 font-extrabold leading-tight text-[#1B1C17]">
+                  <h3 className="mt-2 text-h5 font-extrabold leading-tight text-[#1B1C17]">
                     Progress Depends on How
                     <br />
                     We Adapt to Change.
