@@ -286,13 +286,13 @@ function RoleTrackerWidget() {
         role="region"
         tabIndex={0}
         aria-label="Scrollable sample roles table"
-        className="mt-3 min-h-[224px] overflow-x-auto rounded-sm border border-[#DEEDFF]"
+        className="mt-2.5 overflow-x-auto rounded-sm border border-[#DEEDFF]"
       >
-        <table className="w-full min-w-[460px] border-collapse text-left text-lg">
-          <thead className="bg-[#EEF6FF] text-[#0668E1]">
+        <table className="w-full min-w-[460px] border-collapse text-left text-sm leading-tight">
+          <thead className="bg-[#0668E1] text-white">
             <tr>
               {config.fields.map((f) => (
-                <th key={f.label} scope="col" className="px-3 py-2 font-bold">
+                <th key={f.label} scope="col" className="px-2.5 py-1.5 font-bold">
                   {f.label}
                 </th>
               ))}
@@ -313,13 +313,13 @@ function RoleTrackerWidget() {
                     const val = r[f.key];
                     const formatted = f.unit ? `${val} ${f.unit}` : val;
                     return (
-                      <td key={f.label} className="px-3 py-2 font-medium text-[#303030]">
+                      <td key={f.label} className="px-2.5 py-1.5 font-medium text-[#303030]">
                         {colIdx === 0 ? (
                           <button
                             type="button"
                             aria-pressed={isSelected}
                             onClick={() => handleSelectRole(globalIdx)}
-                            className="cursor-pointer text-left font-bold text-[#0668E1] hover:underline"
+                            className="min-h-0 cursor-pointer text-left font-bold leading-tight text-[#0668E1] hover:underline"
                           >
                             {formatted}
                           </button>
@@ -386,16 +386,9 @@ function RoleTrackerWidget() {
         </div>
       </div>
 
-      {/* Follow-up Composer slot (grid-stacked so switching views never jumps) */}
-      <div className="mt-3 grid">
-        <div
-          aria-hidden={view !== "stalled"}
-          className={`col-start-1 row-start-1 rounded-md border border-[#B2D0F6] bg-[#EEF6FF] p-3.5 ${
-            view === "stalled"
-              ? ""
-              : "pointer-events-none invisible select-none"
-          }`}
-        >
+      {/* Follow-up Composer (shown only for stalled roles) */}
+      {view === "stalled" && (
+        <div className="mt-3 rounded-md border border-[#B2D0F6] bg-[#EEF6FF] p-3.5">
           <div className="flex items-center gap-2.5">
             <span className="flex size-8 items-center justify-center rounded-full bg-[#0668E1] text-lg font-extrabold text-white">
               {activeRole.initials}
@@ -470,20 +463,7 @@ function RoleTrackerWidget() {
             draft is sent.
           </p>
         </div>
-
-        {view !== "stalled" && (
-          <div className="col-start-1 row-start-1 flex flex-col items-center justify-center rounded-md border border-dashed border-[#B2D0F6] bg-[#F8FBFF] p-6 text-center">
-            <strong className="text-lg font-extrabold text-[#1B1C17]">
-              Follow-up composer available for stalled roles
-            </strong>
-            <p className="mt-1.5 max-w-[340px] text-lg font-medium text-[#525252]">
-              Select <span className="font-bold text-[#0668E1]">Stalled Roles</span>{" "}
-              above to review stalled context and draft a follow-up note for the
-              assigned recruiter.
-            </p>
-          </div>
-        )}
-      </div>
+      )}
 
       <p className="mt-3 text-lg font-medium leading-relaxed text-[#727272]">
         Illustrative sample data. Active/Stalled labels are provided as example

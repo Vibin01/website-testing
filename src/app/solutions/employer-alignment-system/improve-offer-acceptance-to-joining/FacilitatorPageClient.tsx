@@ -214,7 +214,7 @@ function VaultArtwork({ type, title }: { type: VaultKey; title: string }) {
         <div className="flex size-12 items-center justify-center rounded-full bg-white text-[#0668E1] shadow-web-mini">
           <ImageIcon className="size-6" aria-hidden="true" />
         </div>
-        <span className="mt-3 text-lg font-extrabold uppercase tracking-[0.16em] text-[#0668E1]">
+        <span className="mt-3 text-lg font-extrabold uppercase tracking-widest text-[#0668E1]">
           TEAM · WORKPLACE · CULTURE
         </span>
       </div>
@@ -237,13 +237,13 @@ function VaultArtwork({ type, title }: { type: VaultKey; title: string }) {
   return (
     <div className="flex h-36 w-full flex-col justify-between rounded-md border border-[#B2D0F6] bg-white p-3.5 shadow-web-mini">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-lg font-extrabold tracking-widest text-[#0668E1]">
+        <span className="text-sm font-extrabold tracking-widest text-[#0668E1]">
           CONNECT EC®
         </span>
         <FileText className="size-4 text-[#0668E1]" aria-hidden="true" />
       </div>
       <div>
-        <small className="block text-lg font-bold uppercase tracking-wider text-[#727272]">
+        <small className="block text-sm font-bold uppercase tracking-wider text-[#727272]">
           OFFER-TO-JOINING RESOURCE
         </small>
         <h5 className="exo-2 mt-0.5 text-lg font-extrabold text-[#1B1C17]">
@@ -281,8 +281,8 @@ function FacilitatorVaultWidget() {
         aria-labelledby="vault-widget-title"
         className="relative overflow-hidden rounded-md border border-[#B2D0F6] bg-white shadow-web-medium"
       >
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#DEEDFF] bg-[#F2F8FF] px-5 pt-5 pb-4 text-[#1B1C17]">
-          <div>
+        <div className="flex items-start justify-between gap-3 border-b border-[#DEEDFF] bg-[#F2F8FF] px-5 pt-5 pb-4 text-[#1B1C17]">
+          <div className="min-w-0 flex-1">
             <p className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
               Easy Facilitator · Interactive preview
             </p>
@@ -297,7 +297,7 @@ function FacilitatorVaultWidget() {
               recruiter-led communication during the joining window.
             </p>
           </div>
-          <span className="shrink-0 rounded-sm border border-[#B2D0F6] bg-white px-2.5 py-1 text-lg font-bold text-[#0668E1]">
+          <span className="shrink-0 whitespace-nowrap rounded-sm border border-[#B2D0F6] bg-white px-2.5 py-1 text-sm font-bold text-[#0668E1]">
             Employer-approved content
           </span>
         </div>
@@ -319,7 +319,7 @@ function FacilitatorVaultWidget() {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => handleSelectVault(k)}
-                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] px-3 py-1.5 text-lg font-bold transition-colors ${
+                    className={`card-hover-shadow inline-flex h-8 min-h-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[clamp(6px,calc(8/1920*100vw),8px)] px-2.5 text-sm font-bold leading-none transition-colors ${
                       isSelected
                         ? "bg-[#0668E1] text-white"
                         : "text-[#525252] hover:text-[#0668E1]"
@@ -337,10 +337,10 @@ function FacilitatorVaultWidget() {
           </div>
 
           {/* 2-Column Vault Workspace */}
-          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-[0.88fr_1.12fr]">
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)]">
             <aside
               aria-label="Sample vault files"
-              className="min-w-0 rounded-md border border-[#DEEDFF] bg-[#F8FBFF] p-3"
+              className="min-w-0 overflow-hidden rounded-md border border-[#DEEDFF] bg-[#F8FBFF] p-3"
             >
               <div className="flex items-center justify-between gap-2 border-b border-[#DEEDFF] pb-2">
                 <h4 className="text-lg font-extrabold uppercase tracking-wider text-[#1B1C17]">
@@ -363,20 +363,20 @@ function FacilitatorVaultWidget() {
                         setActiveFileIndex(idx);
                         setDetailsOpen(false);
                       }}
-                      className={`flex w-full cursor-pointer items-center gap-2.5 rounded-sm border p-2.5 text-left transition-colors ${
+                      className={`flex w-full min-w-0 cursor-pointer items-center gap-2.5 overflow-hidden rounded-sm border p-2.5 text-left transition-colors ${
                         selected
                           ? "border-[#0668E1] bg-white shadow-web-mini"
                           : "border-[#DEEDFF] bg-white/60 hover:border-[#B2D0F6]"
                       }`}
                     >
-                      <span className="flex size-8 shrink-0 items-center justify-center rounded-sm bg-[#EEF6FF] text-lg font-extrabold text-[#0668E1]">
+                      <span className="flex size-8 shrink-0 items-center justify-center rounded-sm bg-[#EEF6FF] text-sm font-extrabold text-[#0668E1]">
                         {item.type}
                       </span>
-                      <span className="min-w-0">
-                        <span className="block truncate text-lg font-bold text-[#1B1C17]">
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm font-bold text-[#1B1C17]">
                           {item.name}
                         </span>
-                        <span className="block text-lg font-medium text-[#727272]">
+                        <span className="block truncate text-sm font-medium text-[#727272]">
                           {item.added}
                         </span>
                       </span>
@@ -444,16 +444,18 @@ function FacilitatorVaultWidget() {
                           {v.heading}
                         </h5>
                       )}
-                      <p>{v.description}</p>
+                      <p className="text-sm leading-relaxed">{v.description}</p>
                       {v.emphasis && (
-                        <p className="font-bold text-[#0668E1]">{v.emphasis}</p>
+                        <p className="text-sm font-bold leading-relaxed text-[#0668E1]">
+                          {v.emphasis}
+                        </p>
                       )}
                     </div>
                   );
                 })}
               </div>
 
-              <div className="mt-2.5 flex min-h-[58px] flex-wrap content-start gap-1.5 text-lg font-bold text-[#525252]">
+              <div className="mt-2.5 flex min-h-[68px] flex-wrap content-start gap-1.5 text-lg font-bold text-[#525252]">
                 <span className="inline-flex items-center gap-1 rounded-sm bg-white px-2 py-0.5">
                   <span className="size-1.5 rounded-full bg-[#19734A]" />
                   Approved sample
@@ -473,7 +475,7 @@ function FacilitatorVaultWidget() {
                 <button
                   type="button"
                   onClick={() => setModalFile(file)}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-3 py-1.5 text-lg font-bold text-white hover:bg-[#0668E1]"
+                  className="card-hover-shadow inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-3.5 text-lg font-bold text-white"
                 >
                   <Eye className="size-3.5" aria-hidden="true" />
                   <span>Preview file</span>
@@ -482,7 +484,7 @@ function FacilitatorVaultWidget() {
                   type="button"
                   aria-expanded={detailsOpen}
                   onClick={() => setDetailsOpen((p) => !p)}
-                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 py-1.5 text-lg font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
+                  className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3.5 text-lg font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
                 >
                   <Info className="size-3.5" aria-hidden="true" />
                   <span>{detailsOpen ? "Hide details" : "File details"}</span>
@@ -574,7 +576,11 @@ export default function FacilitatorPageClient() {
           <p>
             When the offer status stays accepted but candidate questions,
             recruiter follow-up and joining conditions change, the transition
-            needs active coordination. Easy Facilitator supports recruiter-led
+            needs active coordination.{" "}
+            <strong className="font-bold text-[#1B1C17]">
+              Easy Facilitator
+            </strong>{" "}
+            supports recruiter-led
             engagement with approved employer content and clear ownership.
           </p>
         }
@@ -594,44 +600,56 @@ export default function FacilitatorPageClient() {
         <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
           <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
             <Reveal className="w-full">
-              <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
-                What the Dashboard Reveals
-              </p>
-              <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-                Four Views. One Connected Post-Offer Picture.
-              </h2>
-              <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
-                Each view connects a practical follow-up need to the information
-                and resources available to the employer and recruiter.
-              </p>
-            </Reveal>
+                <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+                  What the Dashboard Reveals
+                </p>
+                <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
+                  Four Views. One Connected Post-Offer Picture.
+                </h2>
+                <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
+                  Each view connects a practical follow-up need to the information
+                  and resources available to the employer and recruiter.
+                </p>
+              </Reveal>
 
-            <div className="mt-7 grid grid-cols-1 gap-md md:grid-cols-2">
-              {DASHBOARD_VIEWS.map((view, i) => (
-                <Reveal key={view.tag} delay={i * 0.06} className="h-full">
-                  <article className="flex h-full flex-col rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini">
-                    <p className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
-                      {view.tag}
-                    </p>
-                    <h3 className="exo-2 mt-1.5 text-h5 font-extrabold text-[#1B1C17]">
-                      {view.title}
-                    </h3>
-                    <p className="mt-3 text-lg font-extrabold uppercase tracking-wider text-[#0668E1]">
-                      Makes visible
-                    </p>
-                    <p className="mt-1 text-xl font-medium leading-relaxed text-[#525252]">
-                      {view.visible}
-                    </p>
-                    <p className="mt-3 text-lg font-extrabold uppercase tracking-wider text-[#0668E1]">
-                      Enables
-                    </p>
-                    <p className="mt-1 text-xl font-medium leading-relaxed text-[#303030]">
-                      {view.enables}
-                    </p>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
+              <div className="mt-5 grid grid-cols-1 gap-3.5 md:grid-cols-2">
+                {DASHBOARD_VIEWS.map((view, i) => (
+                  <Reveal key={view.tag} delay={i * 0.06} className="h-full">
+                    <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(14px,calc(20/1920*100vw),20px)] text-[#1B1C17] shadow-web-medium">
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-y-0 left-0 w-[4px] bg-[#0668E1]"
+                      />
+                      <span className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+                        {view.tag}
+                      </span>
+                      <h3 className="exo-2 mt-1 text-h5 font-extrabold text-[#1B1C17]">
+                        {view.title}
+                      </h3>
+
+                      <div className="mt-auto grid grid-cols-1 gap-2.5 pt-3.5 sm:grid-cols-2">
+                        <div className="rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] p-2.5">
+                          <b className="block text-lg font-extrabold uppercase tracking-widest text-[#0668E1]">
+                            Makes visible
+                          </b>
+                          <p className="mt-1 text-lg font-medium leading-snug text-[#303030]">
+                            {view.visible}
+                          </p>
+                        </div>
+
+                        <div className="rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] p-2.5">
+                          <b className="block text-lg font-extrabold uppercase tracking-widest text-[#0668E1]">
+                            Enables
+                          </b>
+                          <p className="mt-1 text-lg font-medium leading-snug text-[#303030]">
+                            {view.enables}
+                          </p>
+                        </div>
+                      </div>
+                    </article>
+                  </Reveal>
+                ))}
+              </div>
           </div>
         </div>
       </section>
@@ -654,7 +672,7 @@ export default function FacilitatorPageClient() {
             <div className="mt-7 grid grid-cols-1 gap-md md:grid-cols-3">
               {VAULT_CARDS.map((card, i) => (
                 <Reveal key={card.tag} delay={i * 0.08} className="h-full">
-                  <article className="flex h-full flex-col rounded-md border border-[#DEEDFF] bg-[#F2F8FF] p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini">
+                  <article className="flex h-full flex-col rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini">
                     <p className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                       {card.tag}
                     </p>

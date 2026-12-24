@@ -63,6 +63,10 @@
   --font-heading: var(--font-exo2);
   --font-body: var(--font-ibm-plex-sans);
 
+  --tracking-widest: 0.04em;
+  --tracking-wider: 0.025em;
+  --tracking-wide: 0.015em;
+
   --text-h1: clamp(26px, calc(56.5 / 1920 * 100vw), 56.5px);
   /* 54 */
   --text-h2: clamp(22px, calc(44.5 / 1920 * 100vw), 44.5px);

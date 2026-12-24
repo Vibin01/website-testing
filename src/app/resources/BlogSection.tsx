@@ -184,7 +184,7 @@ export const BlogSection = ({ blogs }: { blogs: ResourceBlogCardData[] }) => {
                         />
                       ) : (
                         <>
-                          <span className="text-lg font-bold uppercase tracking-[0.18em] text-[#DEEDFF]">
+                          <span className="text-lg font-bold uppercase tracking-widest text-[#DEEDFF]">
                             CONNECT EC / {blog.insightNumber || `INSIGHTS 0${idx + 1}`}
                           </span>
 
@@ -192,12 +192,12 @@ export const BlogSection = ({ blogs }: { blogs: ResourceBlogCardData[] }) => {
                             <div className="mb-2 flex size-16 items-center justify-center rounded-full border border-white/30 bg-white/15">
                               <CoverArt word={blog.coverWord} />
                             </div>
-                            <span className="exo-2 text-h5 font-extrabold tracking-[0.14em] text-white">
+                            <span className="exo-2 text-h5 font-extrabold tracking-widest text-white">
                               {blog.coverWord || "INSIGHTS"}
                             </span>
                           </div>
 
-                          <span className="text-center text-lg font-bold uppercase tracking-[0.2em] text-[#DEEDFF]">
+                          <span className="text-center text-lg font-bold uppercase tracking-widest text-[#DEEDFF]">
                             ALIGNMENT · CONTINUITY
                           </span>
                         </>

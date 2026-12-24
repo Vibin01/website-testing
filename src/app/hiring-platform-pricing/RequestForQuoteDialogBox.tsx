@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
-import { CheckCircle2, Loader2, Mail } from "lucide-react";
+import { CheckCircle2, ChevronDown, Loader2, Mail } from "lucide-react";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogTitle,
 } from "@/components/ui/dialog";
 
@@ -110,6 +111,10 @@ export default function QuoteDialogModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-h-[92vh] w-full max-w-[92vw] overflow-y-auto rounded-lg border border-[#B2D0F6] bg-white p-5 text-[#1B1C17] scrollbar-hidden sm:max-w-[580px] sm:p-6">
         <DialogTitle className="sr-only">{heading}</DialogTitle>
+        <DialogDescription className="sr-only">
+          Share your organization details for custom pricing and rollout
+          guidance on Connect EC Diagnosis or Alignment plans.
+        </DialogDescription>
 
         {submitted ? (
           <div className="py-6 text-center">
@@ -213,18 +218,22 @@ export default function QuoteDialogModal({
                 </div>
               </div>
 
-              <div>
+              <div className="relative">
                 <select
                   name="tier"
                   value={formData.tier}
                   onChange={handleChange}
                   aria-label="Select Employer Tier"
-                  className="w-full rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] px-4 py-2.5 text-lg font-medium text-[#1B1C17] outline-none focus:border-[#0668E1]"
+                  className="w-full appearance-none rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] py-2.5 pl-4 pr-10 text-lg font-medium text-[#1B1C17] outline-none focus:border-[#0668E1]"
                 >
                   <option value="">Select Employer Tier</option>
                   <option value="2">Tier 02 · Diagnosis (Custom Pricing)</option>
                   <option value="3">Tier 03 · Alignment (Custom Pricing)</option>
                 </select>
+                <ChevronDown
+                  aria-hidden="true"
+                  className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-[#0668E1]"
+                />
                 {errors.tier && (
                   <p className="mt-1 text-sm font-medium text-red-600">
                     {errors.tier}
@@ -243,7 +252,9 @@ export default function QuoteDialogModal({
                   href={`mailto:hello@connectec.app?subject=${encodeURIComponent(
                     mailSubject
                   )}`}
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0668E1] hover:underline"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-lg font-bold text-[#0668E1] hover:underline"
                 >
                   <Mail className="size-4" aria-hidden="true" />
                   <span>Or email hello@connectec.app</span>

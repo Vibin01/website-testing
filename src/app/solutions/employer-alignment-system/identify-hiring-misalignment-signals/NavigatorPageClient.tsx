@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { useState } from "react";
 import {
   EmployerChallengeSplit,
   EmployerClosingSection,
@@ -243,75 +242,6 @@ function NavigatorWidget() {
 }
 
 export default function NavigatorPageClient() {
-  const carouselRef = useRef<HTMLDivElement | null>(null);
-  const [paused, setPaused] = useState(true);
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(true);
-  const [isVisible, setIsVisible] = useState(true);
-  const [focused, setFocused] = useState(false);
-
-  const updateControls = () => {
-    const rail = carouselRef.current;
-    if (!rail) return;
-    const maxScroll = rail.scrollWidth - rail.clientWidth;
-    setCanPrev(rail.scrollLeft > 2);
-    setCanNext(rail.scrollLeft < maxScroll - 2);
-  };
-
-  useEffect(() => {
-    updateControls();
-    window.addEventListener("resize", updateControls);
-    return () => window.removeEventListener("resize", updateControls);
-  }, []);
-
-  useEffect(() => {
-    const rail = carouselRef.current;
-    if (!rail || typeof IntersectionObserver === "undefined") return;
-    const obs = new IntersectionObserver(
-      (entries) => setIsVisible(entries[0]?.isIntersecting ?? true),
-      { threshold: 0.15 }
-    );
-    obs.observe(rail);
-    return () => obs.disconnect();
-  }, []);
-
-  useEffect(() => {
-    if (paused || focused || !isVisible) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => {
-      const rail = carouselRef.current;
-      if (!rail || document.hidden) return;
-      const cards = Array.from(rail.querySelectorAll("article"));
-      if (!cards.length) return;
-      const firstOffset = cards[0].offsetLeft;
-      let nearest = 0;
-      let smallest = Infinity;
-      cards.forEach((c, idx) => {
-        const dist = Math.abs(c.offsetLeft - firstOffset - rail.scrollLeft);
-        if (dist < smallest) {
-          smallest = dist;
-          nearest = idx;
-        }
-      });
-      const nextIdx = nearest >= cards.length - 1 ? 0 : nearest + 1;
-      rail.scrollTo({
-        left: Math.max(0, cards[nextIdx].offsetLeft - firstOffset),
-        behavior: "smooth",
-      });
-    }, 5000);
-    return () => window.clearInterval(timer);
-  }, [paused, focused, isVisible]);
-
-  const scrollByCard = (dir: -1 | 1) => {
-    const rail = carouselRef.current;
-    if (!rail) return;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    rail.scrollBy({
-      left: dir * Math.round(rail.clientWidth * 0.75),
-      behavior: reduce ? "auto" : "smooth",
-    });
-  };
-
   return (
     <EmployerPageShell>
       <EmployerHeroSection
@@ -347,7 +277,8 @@ export default function NavigatorPageClient() {
         lead="Interview and offer declines are recorded outcomes. Their reasons can differ across roles, teams, locations and time periods."
         body={
           <p>
-            Easy Navigator organizes recorded decline reasons into misalignment
+            <strong className="font-bold text-[#1B1C17]">Easy Navigator</strong>{" "}
+            organizes recorded decline reasons into misalignment
             drivers and shows where they concentrate, enabling employers to
             investigate patterns rather than react to isolated outcomes.
           </p>
@@ -366,81 +297,26 @@ export default function NavigatorPageClient() {
       >
         <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
           <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
-            <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
-              <Reveal className="w-full">
-                <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
-                  What Navigator helps you examine
-                </p>
-                <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-                  Four recorded misalignment drivers. A clearer direction for
-                  review.
-                </h2>
-                <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
-                  Explore the categories assigned to recorded interview and offer
-                  declines. Compare where each driver appears, then examine the
-                  underlying records and context.
-                </p>
-              </Reveal>
-
-              <div
-                role="group"
-                aria-label="Driver navigation"
-                className="flex shrink-0 items-center gap-2"
-              >
-                <button
-                  type="button"
-                  disabled={!canPrev}
-                  aria-controls="driver-carousel"
-                  aria-label="Scroll to previous drivers"
-                  onClick={() => scrollByCard(-1)}
-                  className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-[#B2D0F6] bg-white text-[#0668E1] shadow-web-mini transition-colors hover:bg-[#EEF6FF] disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  <ChevronLeft className="size-5" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={paused}
-                  aria-label={
-                    paused
-                      ? "Resume automatic driver scroll"
-                      : "Pause automatic driver scroll"
-                  }
-                  onClick={() => setPaused((p) => !p)}
-                  className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-4 text-lg font-bold text-[#0668E1] shadow-web-mini hover:bg-[#EEF6FF]"
-                >
-                  {paused ? (
-                    <Play className="size-3.5" aria-hidden="true" />
-                  ) : (
-                    <Pause className="size-3.5" aria-hidden="true" />
-                  )}
-                  <span>{paused ? "Play" : "Pause"}</span>
-                </button>
-                <button
-                  type="button"
-                  disabled={!canNext}
-                  aria-controls="driver-carousel"
-                  aria-label="Scroll to next drivers"
-                  onClick={() => scrollByCard(1)}
-                  className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-[#B2D0F6] bg-white text-[#0668E1] shadow-web-mini transition-colors hover:bg-[#EEF6FF] disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  <ChevronRight className="size-5" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
+            <Reveal className="w-full">
+              <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+                What Navigator helps you examine
+              </p>
+              <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
+                Four recorded misalignment drivers. A clearer direction for
+                review.
+              </h2>
+              <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
+                Explore the categories assigned to recorded interview and offer
+                declines. Compare where each driver appears, then examine the
+                underlying records and context.
+              </p>
+            </Reveal>
 
             <div
-              ref={carouselRef}
               id="driver-carousel"
               role="region"
               aria-label="Four misalignment drivers"
               tabIndex={0}
-              onScroll={updateControls}
-              onFocus={() => setFocused(true)}
-              onBlur={(e) => {
-                if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
-                  setFocused(false);
-                }
-              }}
               className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 scrollbar-hidden lg:grid lg:grid-cols-4 lg:overflow-visible"
             >
               {DRIVERS.map((drv) => (

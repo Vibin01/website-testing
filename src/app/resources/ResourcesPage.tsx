@@ -207,7 +207,7 @@ export const ResourcesPage = () => {
         </section>
 
         {/* Section 5: Home Primary Blue Closing CTA Banner */}
-        <section className="w-full border-t border-white/20 bg-[#0668E1] py-[clamp(44px,calc(84/1920*100vw),84px)] text-center text-white">
+        <section className="footer-bg w-full border-t border-white/20 py-[clamp(44px,calc(84/1920*100vw),84px)] text-center text-white">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <Reveal className="mx-auto max-w-[840px] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <p className="mb-md inline-block rounded-full border border-white/30 bg-white/15 px-md py-1 text-xl font-bold uppercase tracking-widest text-white">

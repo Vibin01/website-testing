@@ -96,7 +96,7 @@ export default function AlignmentTest() {
       className="
         w-full
         overflow-hidden
-        bg-[#0668E1]
+        footer-bg
         py-[8%]
         text-white
       "

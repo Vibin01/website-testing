@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { useState } from "react";
 import {
   EmployerChallengeSplit,
   EmployerClosingSection,
@@ -396,36 +395,6 @@ function ExplorerWidget() {
 }
 
 export default function ExplorerPageClient() {
-  const railRef = useRef<HTMLDivElement | null>(null);
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(true);
-
-  const updateControls = () => {
-    const rail = railRef.current;
-    if (!rail) return;
-    const maxScroll = rail.scrollWidth - rail.clientWidth;
-    setCanPrev(rail.scrollLeft > 2);
-    setCanNext(rail.scrollLeft < maxScroll - 2);
-  };
-
-  useEffect(() => {
-    updateControls();
-    window.addEventListener("resize", updateControls);
-    return () => window.removeEventListener("resize", updateControls);
-  }, []);
-
-  const scrollRail = (dir: -1 | 1) => {
-    const rail = railRef.current;
-    if (!rail) return;
-    const firstCard = rail.querySelector("article");
-    const dist = firstCard ? firstCard.getBoundingClientRect().width + 16 : 320;
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    rail.scrollBy({
-      left: dir * dist,
-      behavior: reduce ? "auto" : "smooth",
-    });
-  };
-
   return (
     <EmployerPageShell>
       <EmployerHeroSection
@@ -455,7 +424,8 @@ export default function ExplorerPageClient() {
         lead="Hiring demand, participation and outcomes rarely move uniformly across departments, locations, primary skills or recruiters."
         body={
           <p>
-            Easy Explorer combines organization-wide indicators with
+            <strong className="font-bold text-[#1B1C17]">Easy Explorer</strong>{" "}
+            combines organization-wide indicators with
             factor-based comparisons, so leaders can distinguish overall hiring
             conditions from where workload and progress differ.
           </p>
@@ -474,63 +444,28 @@ export default function ExplorerPageClient() {
       >
         <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
           <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
-            <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
-              <Reveal className="w-full">
-                <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
-                  What Explorer Helps You Examine
-                </p>
-                <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-                  Five indicators. One organization-wide view.
-                </h2>
-                <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
-                  These five indicators describe the whole organization. The
-                  interactive charts compare dimensions within it; selecting a
-                  dimension does not recalculate organization-wide totals.
-                </p>
-              </Reveal>
-
-              <div
-                role="group"
-                aria-label="Indicator navigation"
-                className="flex shrink-0 items-center gap-2"
-              >
-                <button
-                  type="button"
-                  disabled={!canPrev}
-                  aria-controls="explorer-questions"
-                  aria-label="Scroll to previous indicators"
-                  onClick={() => scrollRail(-1)}
-                  className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-[#B2D0F6] bg-white text-[#0668E1] shadow-web-mini transition-colors hover:bg-[#EEF6FF] disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  <ChevronLeft className="size-5" aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  disabled={!canNext}
-                  aria-controls="explorer-questions"
-                  aria-label="Scroll to next indicators"
-                  onClick={() => scrollRail(1)}
-                  className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-[#B2D0F6] bg-white text-[#0668E1] shadow-web-mini transition-colors hover:bg-[#EEF6FF] disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  <ChevronRight className="size-5" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
+            <Reveal className="w-full">
+              <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+                What Explorer Helps You Examine
+              </p>
+              <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
+                Five indicators. One organization-wide view.
+              </h2>
+              <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
+                These five indicators describe the whole organization. The
+                interactive charts compare dimensions within it; selecting a
+                dimension does not recalculate organization-wide totals.
+              </p>
+            </Reveal>
 
             <div
-              ref={railRef}
               id="explorer-questions"
-              role="region"
-              aria-roledescription="carousel"
-              aria-label="Five organization-wide Explorer indicators"
-              tabIndex={0}
-              onScroll={updateControls}
-              className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 scrollbar-hidden"
+              className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3"
             >
               {INDICATORS.map((ind) => (
                 <article
                   key={ind.tag}
-                  className="flex w-[86%] shrink-0 snap-start flex-col rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini sm:w-[48%] lg:w-[32%] min-[1440px]:w-[28%]"
+                  className="flex h-full flex-col rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini"
                 >
                   <p className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                     {ind.tag}
@@ -544,16 +479,16 @@ export default function ExplorerPageClient() {
 
                   <div className="mt-auto space-y-2 border-t border-[#DEEDFF] pt-4 text-lg">
                     <div>
-                      <span className="block font-bold text-[#0668E1]">
+                      <span className="block text-lg font-bold text-[#0668E1]">
                         What it means
                       </span>
-                      <p className="text-[#303030]">{ind.means}</p>
+                      <p className="text-lg text-[#303030]">{ind.means}</p>
                     </div>
                     <div>
-                      <span className="block font-bold text-[#0668E1]">
+                      <span className="block text-lg font-bold text-[#0668E1]">
                         What you can examine
                       </span>
-                      <p className="text-[#303030]">{ind.examine}</p>
+                      <p className="text-lg text-[#303030]">{ind.examine}</p>
                     </div>
                   </div>
                 </article>

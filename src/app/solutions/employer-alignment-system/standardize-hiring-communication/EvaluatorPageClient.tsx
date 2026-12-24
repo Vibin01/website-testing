@@ -189,7 +189,7 @@ function EvaluatorWidget() {
   const currentAnalysis = ANALYSIS_DATA[stage];
   const rows = currentAnalysis[pattern];
   const maxCount = Math.max(...rows.map((r) => r.count));
-  const distColors = ["bg-[#0668E1]", "bg-[#0668E1]", "bg-[#3D94FF]"];
+  const distColors = ["bg-[#0668E1]", "bg-[#3D94FF]", "bg-[#93C5FD]"];
 
   const tmpl = TEMPLATE_DATA[templateStage];
 
@@ -284,15 +284,17 @@ function EvaluatorWidget() {
           <div
             role="img"
             aria-label="Illustrative outcome distribution"
-            className="flex h-3 overflow-hidden rounded-full bg-[#EEF6FF]"
+            className="h-3 overflow-hidden rounded-full bg-[#EEF6FF]"
           >
-            {currentAnalysis.outcomes.map((o, idx) => (
-              <span
-                key={o.label}
-                className={`${distColors[idx]} transition-all duration-300`}
-                style={{ width: o.pct }}
-              />
-            ))}
+            <div className="flex h-full w-[90%] overflow-hidden rounded-full">
+              {currentAnalysis.outcomes.map((o, idx) => (
+                <span
+                  key={o.label}
+                  className={`${distColors[idx]} transition-all duration-300`}
+                  style={{ width: o.pct }}
+                />
+              ))}
+            </div>
           </div>
 
           <div className="rounded-md border border-[#DEEDFF] bg-[#F8FBFF] p-3.5">
@@ -392,31 +394,33 @@ function EvaluatorWidget() {
             aria-live="polite"
             className="rounded-md border border-[#DEEDFF] bg-[#F8FBFF] p-4"
           >
-            <div className="flex items-start justify-between gap-2 border-b border-[#DEEDFF] pb-2.5">
+            <div className="flex items-start justify-between gap-2 border-b border-[#DEEDFF] pb-2">
               <div>
-                <p className="text-lg font-bold uppercase tracking-wider text-[#0668E1]">
+                <p className="text-sm font-bold uppercase tracking-wider text-[#0668E1]">
                   Connect EC Template
                 </p>
-                <h4 className="exo-2 text-h6 font-extrabold text-[#1B1C17]">
+                <h4 className="exo-2 text-xl font-extrabold text-[#1B1C17]">
                   {tmpl.title}
                 </h4>
               </div>
-              <span className="rounded-full border border-[#DEEDFF] bg-white px-2.5 py-0.5 text-lg font-bold text-[#727272]">
+              <span className="rounded-full border border-[#DEEDFF] bg-white px-2.5 py-0.5 text-sm font-bold text-[#727272]">
                 Preview
               </span>
             </div>
 
-            <div className="mt-3 space-y-2 text-lg font-medium leading-relaxed text-[#303030]">
-              <p>
+            <div className="mt-2.5 space-y-1.5 text-sm font-medium leading-relaxed text-[#303030]">
+              <p className="text-sm leading-relaxed">
                 <strong className="text-[#1B1C17]">Subject:</strong>{" "}
                 {tmpl.subject}
               </p>
               {tmpl.lines.map((line, i) => (
-                <p key={i}>{renderHighlightedLine(line)}</p>
+                <p key={i} className="text-sm leading-relaxed">
+                  {renderHighlightedLine(line)}
+                </p>
               ))}
             </div>
 
-            <p className="mt-3.5 text-lg font-bold uppercase tracking-wider text-[#727272]">
+            <p className="mt-3 text-sm font-bold uppercase tracking-wider text-[#727272]">
               Context carried into the template
             </p>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -424,7 +428,7 @@ function EvaluatorWidget() {
                 (chip) => (
                   <span
                     key={chip}
-                    className="rounded-full border border-[#B2D0F6] bg-white px-2.5 py-0.5 text-lg font-bold text-[#0668E1]"
+                    className="rounded-full border border-[#B2D0F6] bg-white px-2.5 py-0.5 text-sm font-bold text-[#1B1C17]"
                   >
                     {chip}
                   </span>

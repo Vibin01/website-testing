@@ -3,7 +3,7 @@
 import { KeyboardEvent, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { HomeMotionConfig, Reveal } from "@/app/home/MotionReveal";
 import { GradientButton } from "@/components/common/Button/GradientButton";
 import {
@@ -198,27 +198,27 @@ export default function AboutUsClient() {
                     className="inline-flex min-h-btn-h items-center justify-center gap-2 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border-[2px] border-[#0668E1] bg-[#0668E1] px-[clamp(16px,calc(28/1920*100vw),28px)] py-2 text-xl font-bold text-white transition-all hover:brightness-105 hover:shadow-[0_8px_25px_rgba(0,117,255,0.28)]"
                   >
                     <span>Discover why we built Connect EC</span>
-                    <ArrowDown className="size-iconsize-sm shrink-0" aria-hidden="true" />
+                    <ArrowRight className="size-iconsize-sm shrink-0" aria-hidden="true" />
                   </a>
                 </div>
               </Reveal>
 
-              {/* Right Visual Card: Home Clean White Container */}
+              {/* Right Visual Card: Clean White Outer Container */}
               <Reveal immediate delay={0.12} y={14} className="min-w-0">
                 <div
                   aria-label="Illustration comparing recorded hiring status and changing conditions"
-                  className="rounded-lg border border-[#B2D0F6] bg-white p-[clamp(20px,calc(30/1920*100vw),30px)] text-[#1B1C17] shadow-web-medium"
+                  className="rounded-lg border border-[#B2D0F6] bg-white p-[clamp(22px,calc(32/1920*100vw),32px)] text-[#1B1C17] shadow-web-medium"
                 >
-                  <div className="flex items-center gap-3.5 rounded-md border-[0.5px] border-[#DEEDFF] bg-[#F2F8FF] px-4 py-3.5 text-[#1B1C17]">
+                  <div className="flex items-center gap-4 rounded-md border border-[#0668E1] bg-[#0668E1] px-5 py-4 text-white">
                     <span
                       aria-hidden="true"
-                      className="size-3 shrink-0 rounded-full bg-[#16A34A] shadow-[0_0_0_5px_rgba(22,163,74,0.16)]"
+                      className="size-3.5 shrink-0 rounded-full bg-[#4ADE80] shadow-[0_0_0_6px_rgba(74,222,128,0.24)]"
                     />
                     <div>
-                      <strong className="block text-h5 font-bold text-[#1B1C17]">
+                      <strong className="block text-h5 font-bold text-white">
                         Interview Confirmed
                       </strong>
-                      <small className="block text-lg font-medium text-[#525252]">
+                      <small className="block text-lg font-medium text-white/90">
                         Recorded status · unchanged
                       </small>
                     </div>
@@ -226,19 +226,19 @@ export default function AboutUsClient() {
 
                   <div
                     aria-hidden="true"
-                    className="mx-auto my-2 h-8 w-[2px] bg-[#0668E1]"
+                    className="mx-auto h-9 w-[2px] bg-gradient-to-b from-[#0668E1]/40 to-[#F59E0B]"
                   />
 
-                  <div className="rounded-md border border-[#0668E1] bg-[#0668E11A] px-4 py-3.5 text-[#1B1C17]">
-                    <b className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+                  <div className="rounded-md border border-[#F59E0B]/60 bg-[#FFFBEB] px-5 py-4 text-[#1B1C17]">
+                    <b className="block text-lg font-bold uppercase tracking-widest text-[#B45309]">
                       Conditions changed
                     </b>
-                    <p className="mt-1 text-h6 font-bold text-[#1B1C17]">
+                    <p className="mt-1.5 text-h6 font-semibold text-[#1B1C17]">
                       Candidate availability has shifted.
                     </p>
                   </div>
 
-                  <div className="mt-4 border-t border-[#DEEDFF] pt-3.5 text-lg font-medium leading-relaxed text-[#727272]">
+                  <div className="mt-5 border-t border-[#DEEDFF] pt-4 text-center text-lg font-medium leading-relaxed text-[#525252]">
                     The record can stay the same while the circumstances behind
                     it move.
                   </div>
@@ -268,11 +268,11 @@ export default function AboutUsClient() {
                 </p>
               </Reveal>
 
-              {/* Interactive Tabs: Home segmented bar */}
+              {/* Interactive Tabs: Separate rounded-full pills */}
               <div
                 role="tablist"
                 aria-label="Hiring scenario"
-                className="mt-[clamp(20px,calc(32/1920*100vw),32px)] inline-flex flex-wrap gap-1.5 rounded-md border border-[#DEEDFF] bg-white p-xs shadow-web-mini"
+                className="mt-[clamp(20px,calc(32/1920*100vw),32px)] flex flex-wrap gap-2.5"
               >
                 {SCENARIO_ORDER.map((key, idx) => {
                   const isActive = scenario === key;
@@ -288,10 +288,10 @@ export default function AboutUsClient() {
                       aria-selected={isActive}
                       onClick={() => setScenario(key)}
                       onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                      className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] px-sm py-xs text-lg font-bold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0668E1] ${
+                      className={`card-hover-shadow inline-flex h-10 cursor-pointer items-center justify-center rounded-full border px-5 text-lg font-bold shadow-web-mini transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0668E1] ${
                         isActive
-                          ? "bg-[#0668E1] text-white shadow-web-mini"
-                          : "bg-transparent text-[#1B1C17] hover:bg-[#F2F8FF] hover:text-[#0668E1]"
+                          ? "border-[#0668E1] bg-[#0668E1] text-white"
+                          : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#B2D0F6] hover:bg-[#F2F8FF] hover:text-[#0668E1]"
                       }`}
                     >
                       {SCENARIOS[key].label}
@@ -408,10 +408,6 @@ export default function AboutUsClient() {
                           {step.copy}
                         </p>
                       </div>
-                      <span
-                        aria-hidden="true"
-                        className="mt-5 block size-2.5 rounded-full bg-[#0668E1]"
-                      />
                     </article>
                   </Reveal>
                 ))}
@@ -627,7 +623,7 @@ export default function AboutUsClient() {
 
               <Reveal delay={0.1}>
                 <div className="flex flex-col justify-between rounded-lg border border-[#0668E1] bg-[#0668E1] p-[clamp(28px,calc(44/1920*100vw),44px)] text-white shadow-web-medium">
-                  <small className="text-lg font-bold uppercase tracking-[0.18em] text-[#E5F1FF]">
+                  <small className="text-lg font-bold uppercase tracking-widest text-[#E5F1FF]">
                     THE FOUNDATION
                   </small>
                   <strong className="exo-2 mt-6 mb-6 block text-h1 font-extrabold leading-[1.06] text-white">
@@ -645,7 +641,7 @@ export default function AboutUsClient() {
         </section>
 
         {/* Section 8: Closing CTA Banner (Home Primary Blue Gradient) */}
-        <section className="w-full border-t border-white/20 bg-[#0668E1] py-[clamp(44px,calc(84/1920*100vw),84px)] text-center text-white">
+        <section className="footer-bg w-full border-t border-white/20 py-[clamp(44px,calc(84/1920*100vw),84px)] text-center text-white">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <Reveal className="mx-auto max-w-[920px] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <span className="mb-md inline-block rounded-full border border-white/30 bg-white/15 px-md py-1 text-xl font-bold uppercase tracking-widest text-white">
