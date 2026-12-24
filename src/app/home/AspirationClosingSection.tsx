@@ -98,12 +98,12 @@ export default function AspirationClosingSection() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="group flex items-center justify-between gap-2 rounded-sm border border-[#DEEDFF] bg-white px-md py-sm text-left text-xl font-bold text-[#1B1C17] transition-colors duration-200 hover:border-[#0668E1] hover:bg-[#0668E1] hover:text-white focus-visible:border-[#0668E1] focus-visible:bg-[#0668E1] focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0668E1] min-[1281px]:px-[clamp(20px,calc(30/1920*100vw),30px)] min-[1281px]:py-[clamp(14px,calc(22/1920*100vw),22px)] min-[1281px]:text-[clamp(16px,1.25vw,22px)]"
+                    className="group flex h-btn-h items-center justify-between gap-2 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#DEEDFF] bg-white px-md text-left text-xl font-bold text-[#1B1C17] transition-colors duration-200 hover:border-[#0668E1] hover:bg-[#0668E1] hover:text-white focus-visible:border-[#0668E1] focus-visible:bg-[#0668E1] focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0668E1]"
                   >
                     <span>{link.label}</span>
                     <ArrowRight
                       aria-hidden="true"
-                      className="size-iconsize-sm shrink-0 -translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100"
+                      className="size-iconsize-sm shrink-0 text-[#1B1C17] transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-white group-focus-visible:text-white"
                     />
                   </Link>
                 ))}

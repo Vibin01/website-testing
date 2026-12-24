@@ -755,13 +755,13 @@ export default function ContinuityTriadSection() {
                             type="button"
                             aria-pressed={isActiveStep}
                             onClick={() => setCurrentStep(index)}
-                            className={`flex cursor-pointer items-center justify-center rounded-sm px-3.5 py-2.5 text-center transition-colors duration-200 ${isActiveStep
+                            className={`triad-step-btn box-border flex h-10 cursor-pointer items-center justify-center rounded-sm px-3.5 py-2 text-center transition-colors duration-200 ${isActiveStep
                               ? "border border-[#0668E1] bg-[#0668E11A] text-[#0668E1]"
-                              : "border-[0.5px] border-[#DEEDFF] bg-[#FFFFFF] text-[#1B1C17] hover:border-[#B2D0F6]"
+                              : "border border-[#DEEDFF] bg-[#FFFFFF] text-[#1B1C17] hover:border-[#B2D0F6]"
                               }`}
                           >
                             <strong
-                              className={`text-xl font-bold leading-snug ${isActiveStep ? "text-[#0668E1]" : "text-[#1B1C17]"
+                              className={`whitespace-nowrap text-lg font-bold leading-none ${isActiveStep ? "text-[#0668E1]" : "text-[#1B1C17]"
                                 }`}
                             >
                               {step.title}

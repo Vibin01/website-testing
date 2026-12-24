@@ -367,7 +367,7 @@ export default function NavigatorPageClient() {
         <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
           <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
             <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
-              <Reveal className="max-w-[780px]">
+              <Reveal className="w-full">
                 <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   What Navigator helps you examine
                 </p>

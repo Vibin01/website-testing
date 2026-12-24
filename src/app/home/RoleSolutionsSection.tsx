@@ -112,7 +112,7 @@ export default function RoleSolutionsSection() {
                     className={`flex h-full min-h-[clamp(300px,calc(380/1920*100vw),380px)] flex-col items-center rounded-md border bg-white p-[clamp(24px,calc(38/1920*100vw),38px)] text-center shadow-web-mini ${roleTheme.cardHover}`}
                   >
                     <span
-                      className={`mb-4 flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-full border p-0.5 ${roleTheme.iconRing}`}
+                      className={`mb-4 flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-full border p-0.5 ${roleTheme.iconRing}`}
                     >
                       <ProgressiveSvgImage
                         src={item.icon}

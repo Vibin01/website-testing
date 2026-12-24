@@ -121,10 +121,10 @@ export default function SolutionsDropdown({ onClose }: SolutionsDropdownProps) {
       <div className="rounded-lg border border-[#B2D0F6] bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-medium">
       <div className="mb-4 flex items-center justify-between gap-4 border-b border-[#DEEDFF] pb-3.5">
         <div>
-          <strong className="exo-2 block text-h5 font-extrabold leading-tight text-[#1B1C17]">
+          <strong className="exo-2 block text-h4 font-extrabold leading-tight text-[#1B1C17]">
             Explore Connect EC Solutions
           </strong>
-          <p className="mt-1 text-lg font-medium text-[#525252]">
+          <p className="mt-1 text-xl font-medium text-[#525252]">
             Purpose-built capabilities for every hiring participant.
           </p>
         </div>
@@ -140,15 +140,15 @@ export default function SolutionsDropdown({ onClose }: SolutionsDropdownProps) {
             <Link
               href={col.overviewHref}
               onClick={onClose}
-              className="flex items-center gap-2.5 text-h6 font-extrabold text-[#1B1C17] transition-colors hover:text-[#0668E1]"
+              className="flex items-center gap-2.5 text-h5 font-extrabold text-[#1B1C17] transition-colors hover:text-[#0668E1]"
             >
-              <span className="exo-2 grid size-8 shrink-0 place-items-center rounded-xs bg-[#EEF6FF] text-sm font-extrabold text-[#0668E1]">
+              <span className="exo-2 grid size-9 shrink-0 place-items-center rounded-xs bg-[#EEF6FF] text-lg font-extrabold text-[#0668E1]">
                 {col.number}
               </span>
               <span className="exo-2">{col.label}</span>
             </Link>
 
-            <p className="mt-1.5 mb-2.5 text-lg font-medium text-[#727272]">
+            <p className="mt-1.5 mb-2.5 text-xl font-medium text-[#727272]">
               {col.subtitle}
             </p>
 
@@ -164,7 +164,7 @@ export default function SolutionsDropdown({ onClose }: SolutionsDropdownProps) {
                   key={item.href}
                   href={item.href}
                   onClick={onClose}
-                  className="block rounded-xs px-2 py-1.5 text-lg font-semibold leading-snug text-[#303030] transition-colors hover:bg-[#EEF6FF] hover:text-[#0668E1] focus-visible:bg-[#EEF6FF] focus-visible:text-[#0668E1]"
+                  className="block rounded-xs px-2 py-1.5 text-xl font-semibold leading-snug text-[#303030] transition-colors hover:bg-[#EEF6FF] hover:text-[#0668E1] focus-visible:bg-[#EEF6FF] focus-visible:text-[#0668E1]"
                 >
                   {item.title}
                 </Link>
@@ -174,7 +174,7 @@ export default function SolutionsDropdown({ onClose }: SolutionsDropdownProps) {
             <Link
               href={col.overviewHref}
               onClick={onClose}
-              className="mt-3 inline-block text-lg font-bold text-[#0668E1] hover:underline"
+              className="mt-3 inline-block text-xl font-bold text-[#0668E1] hover:underline"
             >
               {col.ctaLabel}
             </Link>
@@ -182,7 +182,7 @@ export default function SolutionsDropdown({ onClose }: SolutionsDropdownProps) {
         ))}
       </div>
 
-      <p className="mt-4 border-t border-[#DEEDFF] pt-3 text-xs font-normal text-[#727272]">
+      <p className="mt-4 border-t border-[#DEEDFF] pt-3 text-lg font-normal text-[#727272]">
         Select a capability to explore it under the relevant audience.
       </p>
       </div>

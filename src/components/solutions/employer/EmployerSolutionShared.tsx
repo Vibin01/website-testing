@@ -216,9 +216,9 @@ export function EmployerChallengeSplit({
   body: ReactNode;
 }) {
   return (
-    <section className="w-full bg-[#F2F8FF] py-[clamp(36px,calc(76/1920*100vw),76px)]">
+    <section className="w-full bg-[#F2F8FF] py-[clamp(56px,calc(112/1920*100vw),112px)]">
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-        <div className="grid grid-cols-1 items-start gap-lg px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[0.95fr_1.05fr]">
+        <div className="grid grid-cols-1 items-center gap-lg px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[0.95fr_1.05fr]">
           <Reveal>
             <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
               {eyebrow}
@@ -229,7 +229,7 @@ export function EmployerChallengeSplit({
           </Reveal>
           <Reveal
             delay={0.1}
-            className="space-y-3 rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] text-xl font-medium leading-relaxed text-[#525252] shadow-web-mini"
+            className="space-y-3 text-xl font-medium leading-relaxed text-[#525252]"
           >
             <p className="font-bold text-[#1B1C17]">{lead}</p>
             <div>{body}</div>
@@ -254,10 +254,10 @@ export function EmployerChallengeCards({
   bridge: string;
 }) {
   return (
-    <section className="w-full bg-[#F2F8FF] py-[clamp(36px,calc(76/1920*100vw),76px)]">
+    <section className="w-full bg-[#F2F8FF] py-[clamp(56px,calc(112/1920*100vw),112px)]">
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
         <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
-          <Reveal className="max-w-[780px]">
+          <Reveal className="w-full">
             <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
               {eyebrow}
             </p>
@@ -331,12 +331,12 @@ export function EmployerStepsSection({
     >
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
         <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
-          <Reveal className="max-w-[780px]">
+          <Reveal className="w-full">
             <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
               {eyebrow}
             </p>
             <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-              {splitDotLines(title)}
+              {title}
             </h2>
             {lead && (
               <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
@@ -350,7 +350,7 @@ export function EmployerStepsSection({
           >
             {steps.map((step, i) => (
               <Reveal key={step.tag} delay={i * 0.08} className="h-full">
-                <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-[#F2F8FF] p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini">
+                <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini">
                   <p className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                     {step.tag.replace(/^\d+\s*·\s*/, "")}
                   </p>
@@ -412,13 +412,13 @@ export function EmployerAccordionList({
         return (
           <div
             key={item.question}
-            className="overflow-hidden rounded-md border border-[#DEEDFF] bg-white shadow-web-mini"
+            className="overflow-hidden rounded-md border border-[#DEEDFF] bg-white shadow-web-mini transition-shadow hover:shadow-web-medium"
           >
             <button
               type="button"
               aria-expanded={isOpen}
               onClick={() => setOpenIndex(isOpen ? null : idx)}
-              className="flex w-full cursor-pointer flex-wrap items-center justify-between gap-3 px-5 py-4 text-left transition-colors hover:bg-[#F2F8FF]"
+              className="flex w-full cursor-pointer flex-wrap items-center justify-between gap-3 px-5 py-4 text-left"
             >
               <div className="min-w-0 flex-1">
                 <span className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
@@ -558,28 +558,45 @@ export function EmployerSuiteBar({
             </Link>
           </div>
 
-          <div className="mt-6 flex flex-wrap gap-2.5">
+          <div className="mt-7 grid grid-cols-1 gap-md sm:grid-cols-2 xl:grid-cols-4">
             {EMPLOYER_SUITE_ITEMS.map((item) => {
-              const isActive = item.key === activeKey;
+              const isCurrent = item.key === activeKey;
               return (
                 <Link
                   key={item.key}
                   href={item.href}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-lg font-bold transition-colors ${
-                    isActive
-                      ? "border-[#0668E1] bg-[#0668E1] text-white shadow-web-mini"
-                      : "border-[#B2D0F6] bg-[#F2F8FF] text-[#1B1C17] hover:border-[#0668E1] hover:bg-[#EEF6FF] hover:text-[#0668E1]"
+                  aria-current={isCurrent ? "page" : undefined}
+                  className={`flex flex-col rounded-md border p-[clamp(16px,calc(24/1920*100vw),24px)] shadow-web-mini transition-shadow ${
+                    isCurrent
+                      ? "border-[#0668E1] bg-[#0668E1] text-white shadow-web-medium"
+                      : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:shadow-web-medium"
                   }`}
                 >
-                  <span>{item.title}</span>
                   <small
-                    className={`font-medium ${
-                      isActive ? "text-[#DEEDFF]" : "text-[#727272]"
+                    className={`text-lg font-bold uppercase tracking-widest ${
+                      isCurrent ? "text-[#DEEDFF]" : "text-[#0668E1]"
                     }`}
                   >
-                    {item.tag}
+                    {item.tag.replace(/^·\s*/, "")}
                   </small>
+                  <strong className="exo-2 mt-2 text-h5 font-extrabold">
+                    {item.title}
+                  </strong>
+                  <span
+                    className={`mt-auto inline-flex items-center gap-1.5 pt-4 text-lg font-bold ${
+                      isCurrent ? "text-white" : "text-[#0668E1]"
+                    }`}
+                  >
+                    <span>
+                      {isCurrent ? "Current Solution" : "Explore solution"}
+                    </span>
+                    <ArrowRight
+                      className={`size-4 shrink-0 ${
+                        isCurrent ? "text-white" : "text-[#0668E1]"
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </span>
                 </Link>
               );
             })}

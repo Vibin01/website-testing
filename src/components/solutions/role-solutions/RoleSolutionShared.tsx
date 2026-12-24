@@ -177,7 +177,7 @@ export default function RoleSolutionPageView({
         {/* Section 1: Home-Style Light Gradient Hero + Interactive Widget */}
         <section className="w-full border-b border-[#DEEDFF] bg-[radial-gradient(circle_at_86%_16%,rgba(6,104,225,0.08)_0%,transparent_44%),linear-gradient(180deg,#FFFFFF_0%,#F2F8FF_100%)] py-[clamp(44px,calc(84/1920*100vw),84px)]">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="grid grid-cols-1 items-start gap-[clamp(24px,calc(52/1920*100vw),52px)] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[1.16fr_0.84fr]">
+            <div className="grid grid-cols-1 items-start gap-[clamp(32px,calc(92/1920*100vw),92px)] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[0.96fr_1.04fr]">
               <Reveal immediate y={14}>
                 <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   {config.hero.eyebrow}
@@ -188,7 +188,7 @@ export default function RoleSolutionPageView({
                     {config.hero.titleAccent}
                   </span>
                 </h1>
-                <p className="mt-4 max-w-[700px] text-base font-medium leading-relaxed text-[#525252]">
+                <p className="mt-4 max-w-[540px] text-base font-medium leading-relaxed text-[#525252]">
                   {config.hero.lead}
                 </p>
 
@@ -222,7 +222,7 @@ export default function RoleSolutionPageView({
         <section className="w-full bg-white py-[clamp(36px,calc(76/1920*100vw),76px)]">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
-              <Reveal className="max-w-[820px]">
+              <Reveal className="w-full">
                 <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   {config.challenge.eyebrow}
                 </p>
@@ -290,7 +290,7 @@ export default function RoleSolutionPageView({
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <div className="rounded-lg border border-[#B2D0F6] bg-white p-[clamp(20px,calc(44/1920*100vw),44px)] text-[#1B1C17] shadow-web-medium">
-                <Reveal className="max-w-[820px]">
+                <Reveal className="w-full">
                   <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                     {config.workflow.eyebrow}
                   </p>
@@ -378,7 +378,7 @@ export default function RoleSolutionPageView({
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
-              <Reveal className="max-w-[820px]">
+              <Reveal className="w-full">
                 <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   {config.sequence.eyebrow}
                 </p>

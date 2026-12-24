@@ -431,9 +431,9 @@ input::-webkit-input-placeholder {
   }
 }
 
-button[class*="bg-[#0668E1]"]:not([role="tab"]):not(.card-hover-shadow),
-button[class*="bg-primary"]:not([role="tab"]):not(.card-hover-shadow),
-button[class*="border-[#0668E1]"]:not([role="tab"]):not(.card-hover-shadow),
+button[class*="bg-[#0668E1]"]:not([role="tab"]):not(.card-hover-shadow):not(.triad-step-btn),
+button[class*="bg-primary"]:not([role="tab"]):not(.card-hover-shadow):not(.triad-step-btn),
+button[class*="border-[#0668E1]"]:not([role="tab"]):not(.card-hover-shadow):not(.triad-step-btn),
 a[class*="bg-[#0668E1]"],
 a[class*="bg-primary"],
 a[class*="border-[#0668E1]"] {
