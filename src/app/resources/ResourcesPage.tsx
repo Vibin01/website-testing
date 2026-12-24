@@ -79,11 +79,11 @@ export const ResourcesPage = () => {
                   <span className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                     The idea behind the insights
                   </span>
-                  <h2 className="exo-2 mt-2 text-h3 font-extrabold leading-tight text-[#1B1C17]">
+                  <h3 className="exo-2 mt-2 text-h3 font-extrabold leading-tight text-[#1B1C17]">
                     Progress Depends on How
                     <br />
                     We Adapt to Change.
-                  </h2>
+                  </h3>
 
                   <div className="mt-6 grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-2 sm:gap-3">
                     {[
@@ -93,17 +93,17 @@ export const ResourcesPage = () => {
                     ].map((node, i) => (
                       <div key={node.num} className="contents">
                         <div className="rounded-md border-[0.5px] border-[#DEEDFF] bg-[#F2F8FF] px-2.5 py-3 text-center text-[#1B1C17]">
-                          <strong className="block text-lg font-extrabold text-[#0668E1]">
+                          <strong className="block text-h5 font-extrabold text-[#0668E1]">
                             {node.num}
                           </strong>
-                          <span className="mt-0.5 block text-lg font-bold text-[#1B1C17]">
+                          <span className="mt-0.5 block text-base font-bold text-[#1B1C17]">
                             {node.label}
                           </span>
                         </div>
                         {i < 2 && (
                           <span
                             aria-hidden="true"
-                            className="text-xl font-bold text-[#0668E1]"
+                            className="text-h5 font-bold text-[#0668E1]"
                           >
                             ›
                           </span>
@@ -123,9 +123,9 @@ export const ResourcesPage = () => {
         </section>
 
         {/* Section 2: Beyond Best Practices Intro */}
-        <section className="w-full bg-white py-[clamp(40px,calc(76/1920*100vw),76px)]">
+        <section className="w-full bg-white py-[clamp(64px,calc(120/1920*100vw),120px)]">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="grid grid-cols-1 items-center gap-lg px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[0.95fr_1.05fr]">
+            <div className="grid grid-cols-1 items-center gap-[clamp(32px,calc(120/1920*100vw),120px)] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[0.95fr_1.05fr]">
               <Reveal>
                 <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   Beyond best practices
@@ -181,7 +181,7 @@ export const ResourcesPage = () => {
               <div className="mt-[clamp(22px,calc(32/1920*100vw),32px)] grid grid-cols-1 gap-md lg:grid-cols-3">
                 {ACTOR_CARDS.map((card, i) => (
                   <Reveal key={card.eyebrow} delay={i * 0.08} className="h-full">
-                    <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-[#F2F8FF] p-[clamp(20px,calc(28/1920*100vw),28px)] shadow-web-mini">
+                    <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(20px,calc(28/1920*100vw),28px)] shadow-web-mini">
                       <span className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                         {card.eyebrow}
                       </span>
@@ -215,11 +215,11 @@ export const ResourcesPage = () => {
               </p>
               <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-white">
                 Insight Makes the Gap Visible.
-                <span className="block text-[#DEEDFF]">
+                <span className="block text-white">
                   Alignment Connects What Follows.
                 </span>
               </h2>
-              <p className="mx-auto mt-4 max-w-[640px] text-base font-medium leading-relaxed text-[#EEF6FF]">
+              <p className="mx-auto mt-4 max-w-[640px] text-base font-medium leading-relaxed text-white">
                 See how Connect EC helps candidates, recruiters and employers
                 recognise changing conditions and respond with greater clarity.
               </p>

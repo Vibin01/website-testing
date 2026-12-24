@@ -86,7 +86,7 @@ export default function AspirationClosingSection() {
           {/* Bottom White Card Bar: Hiring Alignment Made EASY + 3 Role Buttons */}
           <Reveal delay={0.18}>
             <div className="mt-[clamp(24px,calc(48/1920*100vw),48px)] rounded-md border border-[#DEEDFF] bg-white p-md shadow-web-medium min-[1281px]:p-[clamp(22px,calc(34/1920*100vw),34px)]">
-              <p className="mb-sm text-left text-h5 font-extrabold text-[#1B1C17] min-[1281px]:mb-[clamp(14px,calc(22/1920*100vw),22px)] min-[1281px]:text-[clamp(22px,1.72vw,30px)]">
+              <p className="mb-sm text-left text-h6 font-extrabold text-[#1B1C17] min-[1281px]:mb-[clamp(14px,calc(22/1920*100vw),22px)]">
                 Hiring Alignment Made EASY
               </p>
 

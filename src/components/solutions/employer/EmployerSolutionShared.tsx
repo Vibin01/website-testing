@@ -574,7 +574,7 @@ export function EmployerSuiteBar({
                 >
                   <small
                     className={`text-lg font-bold uppercase tracking-widest ${
-                      isCurrent ? "text-[#DEEDFF]" : "text-[#0668E1]"
+                      isCurrent ? "text-white" : "text-[#0668E1]"
                     }`}
                   >
                     {item.tag.replace(/^·\s*/, "")}
@@ -630,7 +630,7 @@ export function EmployerClosingSection({
           <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-white">
             {splitDotLines(title)}
           </h2>
-          <p className="mx-auto mt-3 max-w-[680px] text-base font-medium leading-relaxed text-[#EEF6FF]">
+          <p className="mx-auto mt-3 max-w-[680px] text-base font-medium leading-relaxed text-white">
             {copy}
           </p>
 
@@ -639,7 +639,7 @@ export function EmployerClosingSection({
             className="mx-auto my-6 h-px w-[min(420px,80%)] bg-white/25"
           />
 
-          <p className="exo-2 text-h4 font-extrabold text-[#DEEDFF]">
+          <p className="exo-2 text-h4 font-extrabold text-white">
             {principle}
           </p>
 
@@ -658,7 +658,7 @@ export function EmployerClosingSection({
             />
           </div>
 
-          <small className="mt-4 block text-xl font-medium text-[#DEEDFF]">
+          <small className="mt-4 block text-xl font-medium text-white">
             Free account registration · Feature access depends on your plan.
           </small>
         </Reveal>

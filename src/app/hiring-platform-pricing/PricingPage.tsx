@@ -392,7 +392,7 @@ export default function PricingPage() {
                         </span>
                         <small
                           className={`block text-lg font-medium ${
-                            plan.pro ? "text-[#DEEDFF]" : "text-[#727272]"
+                            plan.pro ? "text-white" : "text-[#727272]"
                           }`}
                         >
                           {plan.priceSub}
@@ -401,7 +401,7 @@ export default function PricingPage() {
 
                       <p
                         className={`mt-3 text-xl font-medium leading-relaxed ${
-                          plan.pro ? "text-[#EEF6FF]" : "text-[#525252]"
+                          plan.pro ? "text-white" : "text-[#525252]"
                         }`}
                       >
                         {plan.purpose}
@@ -415,7 +415,7 @@ export default function PricingPage() {
 
                       <p
                         className={`text-lg font-bold uppercase tracking-widest ${
-                          plan.pro ? "text-[#DEEDFF]" : "text-[#0668E1]"
+                          plan.pro ? "text-white" : "text-[#0668E1]"
                         }`}
                       >
                         {plan.label}
@@ -495,7 +495,7 @@ export default function PricingPage() {
                         )}
                         <p
                           className={`mt-2.5 text-center text-lg font-medium ${
-                            plan.pro ? "text-[#DEEDFF]" : "text-[#727272]"
+                            plan.pro ? "text-white" : "text-[#727272]"
                           }`}
                         >
                           {plan.note}
@@ -586,7 +586,7 @@ export default function PricingPage() {
                         className="bg-[#0668E1] px-5 py-4 text-center text-xl font-extrabold text-white"
                       >
                         Alignment
-                        <small className="block text-lg font-bold text-[#DEEDFF]">
+                        <small className="block text-lg font-bold text-white">
                           Custom
                         </small>
                       </th>
@@ -872,11 +872,11 @@ export default function PricingPage() {
               </span>
               <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-white">
                 Begin with Visibility.
-                <span className="block text-[#DEEDFF]">
+                <span className="block text-white">
                   Build Toward Alignment.
                 </span>
               </h2>
-              <p className="mx-auto mt-4 max-w-[640px] text-base font-medium leading-relaxed text-[#EEF6FF]">
+              <p className="mx-auto mt-4 max-w-[640px] text-base font-medium leading-relaxed text-white">
                 Start with a connected hiring foundation. Expand diagnosis and
                 predictive visibility when the next level of hiring complexity
                 calls for it.
@@ -907,7 +907,7 @@ export default function PricingPage() {
                 </button>
               </div>
 
-              <p className="mt-4 text-xl font-medium text-[#DEEDFF]">
+              <p className="mt-4 text-xl font-medium text-white">
                 Recruiter and candidate access remains free.
               </p>
             </Reveal>

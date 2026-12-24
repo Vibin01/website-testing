@@ -349,11 +349,11 @@ export default function AboutUsClient() {
                       </h3>
                       <p
                         id="scenario-change-copy"
-                        className="mt-3 text-xl font-medium leading-relaxed text-[#EEF6FF]"
+                        className="mt-3 text-xl font-medium leading-relaxed text-white"
                       >
                         {activeScenario.changeCopy}
                       </p>
-                      <p className="mt-auto border-t border-white/25 pt-4 text-lg font-semibold text-[#DEEDFF]">
+                      <p className="mt-auto border-t border-white/25 pt-4 text-lg font-semibold text-white">
                         What may influence the next action
                       </p>
                     </article>
@@ -635,7 +635,7 @@ export default function AboutUsClient() {
                     <br />
                     Continuity.
                   </strong>
-                  <span className="border-t border-white/25 pt-4 text-xl font-bold tracking-wide text-[#DEEDFF]">
+                  <span className="border-t border-white/25 pt-4 text-xl font-bold tracking-wide text-white">
                     Within. Across. Actively Sustained.
                   </span>
                 </div>
@@ -653,11 +653,11 @@ export default function AboutUsClient() {
               </span>
               <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-white">
                 We Don&rsquo;t Make People Behave Like Systems.{" "}
-                <span className="text-[#DEEDFF]">
+                <span className="text-white">
                   We Build Systems That Respond When People Change.
                 </span>
               </h2>
-              <p className="mx-auto mt-4 max-w-[660px] text-base font-medium leading-relaxed text-[#EEF6FF]">
+              <p className="mx-auto mt-4 max-w-[660px] text-base font-medium leading-relaxed text-white">
                 See change earlier. Adapt the next action. Protect what follows.
               </p>
 

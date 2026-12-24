@@ -438,7 +438,7 @@ export default function RoleSolutionPageView({
                           </h3>
                           {step.sub && (
                             <p
-                              className={`mt-1 text-lg font-medium leading-snug ${isFinal ? "text-[#DEEDFF]" : "text-[#525252]"
+                              className={`mt-1 text-lg font-medium leading-snug ${isFinal ? "text-white" : "text-[#525252]"
                                 }`}
                             >
                               {step.sub}
@@ -542,7 +542,7 @@ export default function RoleSolutionPageView({
                         }`}
                     >
                       <small
-                        className={`text-lg font-bold uppercase tracking-widest ${isCurrent ? "text-[#DEEDFF]" : "text-[#0668E1]"
+                        className={`text-lg font-bold uppercase tracking-widest ${isCurrent ? "text-white" : "text-[#0668E1]"
                           }`}
                       >
                         {tile.num.replace(/^\d+\s*·\s*/, "")}
@@ -551,7 +551,7 @@ export default function RoleSolutionPageView({
                         {tile.title}
                       </strong>
                       <span
-                        className={`mt-1 text-lg font-medium ${isCurrent ? "text-[#EEF6FF]" : "text-[#525252]"
+                        className={`mt-1 text-lg font-medium ${isCurrent ? "text-white" : "text-[#525252]"
                           }`}
                       >
                         {tile.desc}
@@ -599,14 +599,14 @@ export default function RoleSolutionPageView({
 
               <div
                 aria-hidden="true"
-                className="mx-auto my-5 h-px w-[min(420px,80%)] bg-white/25"
+                className="mx-auto my-6 h-[2px] w-[min(420px,80%)] bg-white/40"
               />
 
-              <h3 className="exo-2 text-h4 font-extrabold text-[#DEEDFF]">
+              <h3 className="exo-2 text-h4 font-extrabold leading-relaxed text-white">
                 {splitDotLines(config.closing.principle)}
               </h3>
 
-              <p className="mx-auto mt-3 max-w-[660px] text-base font-medium leading-relaxed text-[#EEF6FF]">
+              <p className="mx-auto mt-3 max-w-[660px] text-base font-medium leading-relaxed text-white">
                 {config.closing.copy}
               </p>
 
@@ -625,7 +625,7 @@ export default function RoleSolutionPageView({
                 />
               </div>
 
-              <small className="mt-4 block text-xl font-medium text-[#DEEDFF]">
+              <small className="mt-4 block text-xl font-medium text-white">
                 {config.closing.trust}
               </small>
             </Reveal>

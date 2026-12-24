@@ -104,7 +104,7 @@ export const BlogSection = ({ blogs }: { blogs: ResourceBlogCardData[] }) => {
             <div
               role="group"
               aria-label="Filter articles by audience"
-              className="inline-flex flex-wrap gap-1.5 rounded-md border border-[#DEEDFF] bg-white p-xs shadow-web-mini"
+              className="flex flex-wrap gap-2.5"
             >
               {FILTER_TABS.map((tab) => {
                 const isActive = activeFilter === tab.key;
@@ -117,10 +117,10 @@ export const BlogSection = ({ blogs }: { blogs: ResourceBlogCardData[] }) => {
                       setHasInteracted(true);
                       setActiveFilter(tab.key);
                     }}
-                    className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] px-sm py-xs text-lg font-bold transition-colors ${
+                    className={`card-hover-shadow inline-flex h-10 cursor-pointer items-center justify-center rounded-full border px-5 text-lg font-bold shadow-web-mini transition-colors ${
                       isActive
-                        ? "bg-[#0668E1] text-white"
-                        : "text-[#1B1C17] hover:bg-[#F2F8FF] hover:text-[#0668E1]"
+                        ? "border-[#0668E1] bg-[#0668E1] text-white"
+                        : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#B2D0F6] hover:bg-[#F2F8FF] hover:text-[#0668E1]"
                     }`}
                   >
                     {tab.label}

@@ -1023,7 +1023,7 @@ export default function RoleAlignmentPageView({
                   {data.closing.title}
                 </h2>
 
-                <p className="mx-auto mt-3 max-w-[680px] text-base font-medium text-[#EEF6FF]">
+                <p className="mx-auto mt-3 max-w-[680px] text-base font-medium text-white">
                   {data.closing.lead}
                 </p>
 
@@ -1036,7 +1036,7 @@ export default function RoleAlignmentPageView({
                   <h3 className="text-h4 font-extrabold text-white">
                     {data.closing.highlightTop}
                   </h3>
-                  <strong className="mt-1 block text-h4 font-extrabold text-[#DEEDFF]">
+                  <strong className="mt-1 block text-h4 font-extrabold text-white">
                     {data.closing.highlightBottom}
                   </strong>
                 </div>
@@ -1057,12 +1057,12 @@ export default function RoleAlignmentPageView({
                   />
                 </div>
 
-                <p className="mt-4 text-xl font-medium text-[#DEEDFF]">
+                <p className="mt-4 text-xl font-medium text-white">
                   {data.closing.trustText}{" "}
                   {data.closing.trustLink && (
                     <Link
                       href={data.closing.trustLink.href}
-                      className="font-bold text-white underline underline-offset-4 hover:text-[#DEEDFF]"
+                      className="font-bold text-white underline underline-offset-4 hover:text-white"
                     >
                       {data.closing.trustLink.label}
                     </Link>
