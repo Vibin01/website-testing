@@ -52,7 +52,7 @@ export default function AspirationClosingSection() {
                 <span className="text-[#0668E1]">Alignment.</span>
               </h2>
 
-              <p className="mt-md max-w-[460px] text-base font-medium leading-relaxed text-[#303030]">
+              <p className="mt-2.5 max-w-[460px] text-xl font-medium leading-relaxed text-[#303030]">
                 When decisions, follow-through and hiring priorities stay
                 connected, each actor can move toward Seamless Yield.
               </p>

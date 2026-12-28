@@ -169,11 +169,11 @@ const ACTORS: Record<ActorId, ActorConfig> = {
     name: "Employer",
     subtitle: "Hiring Strategy",
     summary: "Anchors business need, role scope & hiring outcome.",
-    vertexPosition: "left-[50%] top-[14.8%]",
+    vertexPosition: "left-[50%] top-[12.9%]",
     ringCx: 300,
-    ringCy: 62,
+    ringCy: 54,
     spokeX1: 300,
-    spokeY1: 62,
+    spokeY1: 54,
     withinSteps: [
       {
         title: "Context",
@@ -197,11 +197,11 @@ const ACTORS: Record<ActorId, ActorConfig> = {
     name: "Recruiter",
     subtitle: "Talent Acquisition",
     summary: "Translates requirements into a coherent search strategy.",
-    vertexPosition: "left-[17%] top-[83.8%]",
-    ringCx: 102,
-    ringCy: 352,
-    spokeX1: 102,
-    spokeY1: 352,
+    vertexPosition: "left-[22%] top-[85.2%]",
+    ringCx: 132,
+    ringCy: 358,
+    spokeX1: 132,
+    spokeY1: 358,
     withinSteps: [
       {
         title: "Context",
@@ -225,11 +225,11 @@ const ACTORS: Record<ActorId, ActorConfig> = {
     name: "Candidate",
     subtitle: "Career Progress",
     summary: "Weighs the opportunity against career goals & expectations.",
-    vertexPosition: "left-[83%] top-[83.8%]",
-    ringCx: 498,
-    ringCy: 352,
-    spokeX1: 498,
-    spokeY1: 352,
+    vertexPosition: "left-[78%] top-[85.2%]",
+    ringCx: 468,
+    ringCy: 358,
+    spokeX1: 468,
+    spokeY1: 358,
     withinSteps: [
       {
         title: "Context",
@@ -487,7 +487,7 @@ export default function ContinuityTriadSection() {
                       className={`triad-pillar-card relative flex w-full cursor-pointer flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(16px,2.2vw,24px)] text-left shadow-web-mini transition-all duration-200 hover:shadow-web-medium ${isActive ? "border-l-[4px] border-l-[#0668E1]" : ""
                         }`}
                     >
-                      <h2 className="mb-1 text-h5 font-bold tracking-tight text-[#0668E1]">
+                      <h2 className="mb-1 text-h5 font-extrabold tracking-tight text-[#0668E1]">
                         {card.title}
                       </h2>
                       <p className="mb-1.5 text-base font-bold text-[#2C2C2C]">
@@ -552,7 +552,7 @@ export default function ContinuityTriadSection() {
                   </div>
 
                   {/* SVG + Actor Vertices Triangle Canvas */}
-                  <div className="relative mx-auto my-[clamp(4px,calc(10/1920*100vw),10px)] aspect-[600/470] w-full max-w-[560px] sm:aspect-[600/420]">
+                  <div className="relative mx-auto my-[clamp(4px,calc(10/1920*100vw),10px)] aspect-[600/420] w-full max-w-[600px]">
                     <svg
                       viewBox="0 0 600 420"
                       aria-hidden="true"
@@ -573,7 +573,7 @@ export default function ContinuityTriadSection() {
 
                       {/* Outer Triad Connecting Employer, Recruiter, Candidate */}
                       <path
-                        d="M300 62 L102 352 L498 352 Z"
+                        d="M300 54 L132 358 L468 358 Z"
                         fill="none"
                         stroke={
                           currentMode === "within"
@@ -603,7 +603,7 @@ export default function ContinuityTriadSection() {
                             x1={actor.spokeX1}
                             y1={actor.spokeY1}
                             x2={300}
-                            y2={240}
+                            y2={224}
                             stroke={isSpokeActive ? "#0668E1" : "#B2D0F6"}
                             strokeWidth={2}
                             strokeDasharray="4 5"
@@ -632,7 +632,7 @@ export default function ContinuityTriadSection() {
                       return (
                         <div
                           key={actor.id}
-                          className={`absolute z-20 -translate-x-1/2 -translate-y-1/2 p-[8px] ${actor.vertexPosition}`}
+                          className={`absolute z-20 -translate-x-1/2 -translate-y-1/2 p-[4px] sm:p-[8px] ${actor.vertexPosition}`}
                         >
                           {(showOuterActive || currentMode === "intelligence") && (
                             <svg
@@ -661,28 +661,28 @@ export default function ContinuityTriadSection() {
                             type="button"
                             aria-pressed={isSelected}
                             onClick={() => handleSelectActor(actor.id)}
-                            className={`relative z-10 flex w-[clamp(80px,24.5vw,106px)] cursor-pointer items-center gap-1 rounded-sm border px-1.5 py-1 text-left transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-[clamp(172px,14.8vw,206px)] sm:gap-2 sm:px-3 sm:py-2 ${isBrandActive
+                            className={`relative z-10 flex w-[clamp(116px,31vw,134px)] cursor-pointer items-center gap-1 rounded-sm border px-1.5 py-1 text-left transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-[clamp(150px,13.8vw,192px)] sm:gap-2 sm:px-2.5 sm:py-2 xl:px-3 ${isBrandActive
                               ? palette.activeSurface
                               : "border-[#DEEDFF] bg-white text-[#1B1C17] shadow-web-mini"
                               }`}
                           >
                             <span
-                              className={`flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-sm border transition-colors sm:size-9 ${isBrandActive
+                              className={`flex size-5 shrink-0 items-center justify-center overflow-hidden rounded-sm border transition-colors sm:size-8 xl:size-9 ${isBrandActive
                                 ? "border-white/80 bg-white"
                                 : "border-[#DEEDFF] bg-[#F2F8FF]"
                                 }`}
                             >
                               <ActorChipIcon actor={actor.id} />
                             </span>
-                            <span className="min-w-0">
+                            <span className="min-w-0 flex-1">
                               <strong
-                                className={`block truncate text-xs font-bold leading-tight sm:text-base ${isBrandActive ? "text-white" : "text-[#1B1C17]"
+                                className={`block truncate text-[10.5px] font-bold leading-tight sm:text-[13px] xl:text-[15px] ${isBrandActive ? "text-white" : "text-[#1B1C17]"
                                   }`}
                               >
                                 {actor.name}
                               </strong>
                               <small
-                                className={`hidden whitespace-nowrap text-lg font-medium sm:block ${isBrandActive
+                                className={`block whitespace-nowrap text-[8.5px] font-medium leading-tight sm:text-[10.5px] xl:text-[12px] ${isBrandActive
                                   ? palette.activeSubtext
                                   : "text-[#525252]"
                                   }`}
@@ -697,7 +697,7 @@ export default function ContinuityTriadSection() {
 
                     {/* Center Hub */}
                     <div
-                      className={`absolute left-1/2 top-[57%] z-10 size-[clamp(86px,22vw,106px)] -translate-x-1/2 -translate-y-1/2 rounded-full p-[1px] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:size-[clamp(96px,13.5vw,144px)] ${currentMode === "across"
+                      className={`absolute left-1/2 top-[53.3%] z-10 size-[clamp(86px,23vw,108px)] -translate-x-1/2 -translate-y-1/2 rounded-full p-[1.5px] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:size-[clamp(118px,11.5vw,152px)] ${currentMode === "across"
                         ? "bg-[#B2D0F6] shadow-none"
                         : currentActor === "employer"
                           ? "bg-[linear-gradient(180deg,#006AE9_0%,#AAD1FA_100%)] shadow-[0px_0px_30px_5px_#0668E11A]"
@@ -706,7 +706,7 @@ export default function ContinuityTriadSection() {
                             : "bg-[linear-gradient(297.31deg,#006AE9_12.52%,#A5CDF9_86.66%)] shadow-[0px_0px_30px_5px_#0668E11A]"
                         }`}
                     >
-                      <div className="flex size-full flex-col items-center justify-center rounded-full bg-[#FFFFFF] p-1 text-center sm:p-3">
+                      <div className="flex size-full flex-col items-center justify-center overflow-hidden rounded-full bg-[#FFFFFF] p-1.5 text-center sm:p-2">
                         <AnimatePresence mode="wait">
                           <motion.div
                             key={currentMode}
@@ -714,15 +714,15 @@ export default function ContinuityTriadSection() {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -4 }}
                             transition={{ duration: 0.22, ease: SMOOTH_EASE }}
-                            className="flex flex-col items-center"
+                            className="flex w-full flex-col items-center px-1"
                           >
-                            <span className="text-[8px] font-bold uppercase tracking-wider text-[#1B1C17] sm:text-sm">
+                            <span className="text-[7px] font-bold uppercase leading-none tracking-[0.04em] text-[#1B1C17] sm:text-[9px] sm:tracking-[0.06em] xl:text-[10px]">
                               {hubMeta.top}
                             </span>
-                            <strong className="mt-0.5 text-[10px] font-extrabold leading-tight text-[#0668E1] sm:text-xl">
+                            <strong className="mt-0.5 text-[10.5px] font-extrabold leading-tight text-[#0668E1] sm:mt-1 sm:text-[13.5px] xl:text-[16px]">
                               {hubMeta.main}
                             </strong>
-                            <em className="mt-0.5 text-[8px] font-medium not-italic leading-tight text-[#525252] sm:text-xs">
+                            <em className="mt-0.5 max-w-[92%] text-balance text-[7.5px] font-medium not-italic leading-[1.2] text-[#525252] sm:mt-1 sm:text-[10px] xl:text-[11px]">
                               {hubMeta.sub}
                             </em>
                           </motion.div>
@@ -733,8 +733,8 @@ export default function ContinuityTriadSection() {
 
                   {/* Inspector Card Directly Below Triangle */}
                   <div className="rounded-md border border-[#DEEDFF] bg-[#FFFFFF] p-[clamp(14px,1.8vw,20px)] shadow-web-mini transition-all duration-300">
-                    <div className="mb-3 flex flex-col items-start justify-between gap-1 sm:flex-row sm:items-center">
-                      <div className="text-base font-extrabold uppercase tracking-wide text-[#0668E1]">
+                    <div className="mb-3 flex flex-col items-start justify-between gap-1 sm:flex-row sm:items-center sm:gap-4">
+                      <div className="shrink-0 whitespace-nowrap text-base font-extrabold uppercase tracking-wide text-[#0668E1]">
                         {inspector.title}
                       </div>
                       <span className="text-lg font-medium text-[#727272] sm:min-h-[1.4em] sm:text-right">

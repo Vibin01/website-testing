@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, ChevronsRight } from "lucide-react";
 import { HomeMotionConfig, Reveal } from "@/app/home/MotionReveal";
 import { GradientButton } from "@/components/common/Button/GradientButton";
 
@@ -309,7 +309,7 @@ export default function RoleSolutionPageView({
                       delay={i * 0.06}
                       className="h-full"
                     >
-                      <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(14px,calc(20/1920*100vw),20px)] text-[#1B1C17] shadow-web-medium">
+                      <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(14px,calc(20/1920*100vw),20px)] text-[#1B1C17]">
                         <span
                           aria-hidden="true"
                           className={`absolute inset-y-0 left-0 w-[4px] ${STEP_ACCENTS[i] || STEP_ACCENTS[1]
@@ -402,45 +402,34 @@ export default function RoleSolutionPageView({
                   return (
                     <div key={step.label} className="relative flex">
                       <article
-                        className={`flex w-full flex-col justify-between rounded-md border p-[clamp(16px,calc(22/1920*100vw),22px)] shadow-web-mini ${isFinal
-                          ? "border-[#0668E1] bg-[#0668E1] text-white shadow-web-medium"
-                          : "border-[#DEEDFF] bg-[#F2F8FF] text-[#1B1C17]"
+                        className={`flex w-full flex-col justify-between rounded-md border bg-white p-[clamp(16px,calc(22/1920*100vw),22px)] text-[#1B1C17] shadow-web-mini ${isFinal
+                          ? "border-[#0668E1]"
+                          : "border-[#DEEDFF]"
                           }`}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span
-                            className={`flex size-9 items-center justify-center rounded-sm text-lg font-extrabold ${isFinal
-                              ? "bg-white/20 text-white"
-                              : "border border-[#B2D0F6] bg-white text-[#0668E1]"
-                              }`}
-                          >
+                          <span className="flex size-9 items-center justify-center rounded-sm bg-[#EEF6FF] text-lg font-extrabold text-[#0668E1]">
                             {step.num}
                           </span>
                           {!isFinal ? (
-                            <ArrowRight
+                            <ChevronsRight
                               aria-hidden="true"
                               className="size-5 text-[#0668E1]"
                             />
                           ) : (
-                            <CheckCircle2
+                            <Check
                               aria-hidden="true"
-                              className="size-5 text-white"
+                              className="size-5 text-[#0668E1]"
                             />
                           )}
                         </div>
 
                         <div className="mt-4">
-                          <h3
-                            className={`exo-2 text-h5 font-extrabold ${isFinal ? "text-white" : "text-[#1B1C17]"
-                              }`}
-                          >
+                          <h3 className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
                             {step.label}
                           </h3>
                           {step.sub && (
-                            <p
-                              className={`mt-1 text-lg font-medium leading-snug ${isFinal ? "text-white" : "text-[#525252]"
-                                }`}
-                            >
+                            <p className="mt-1 text-lg font-medium leading-snug text-[#525252]">
                               {step.sub}
                             </p>
                           )}

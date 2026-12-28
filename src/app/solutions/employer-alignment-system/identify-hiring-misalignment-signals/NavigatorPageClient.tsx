@@ -316,13 +316,12 @@ export default function NavigatorPageClient() {
               id="driver-carousel"
               role="region"
               aria-label="Four misalignment drivers"
-              tabIndex={0}
-              className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 scrollbar-hidden lg:grid lg:grid-cols-4 lg:overflow-visible"
+              className="mt-6 grid grid-cols-1 gap-4"
             >
               {DRIVERS.map((drv) => (
                 <article
                   key={drv.tag}
-                  className="flex w-[86%] shrink-0 snap-start flex-col rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini sm:w-[48%] lg:w-auto"
+                  className="flex w-full flex-col rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini"
                 >
                   <p className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                     {drv.tag}

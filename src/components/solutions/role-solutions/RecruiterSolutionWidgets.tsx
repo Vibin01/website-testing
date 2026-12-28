@@ -61,8 +61,8 @@ export function RecruiterEvaluatorWidget() {
     outcome === "Shortlist" || outcome === "Offer"
       ? "border-[#19734A]/30 bg-[#E8F7EF] text-[#19734A]"
       : outcome === "Reject"
-        ? "border-[#A83D35]/30 bg-[#FFF0EE] text-[#A83D35]"
-        : "border-[#F59E0B]/40 bg-[#FFF4DF] text-[#895400]";
+        ? "border-[#FCA5A5] bg-[#FEF2F2] text-[#B91C1C]"
+        : "border-[#F59E0B]/50 bg-[#FFFBEB] text-[#92400E]";
 
   const baseMessages: Record<typeof outcome, string> = {
     Shortlist:
@@ -218,7 +218,7 @@ export function RecruiterEvaluatorWidget() {
                 <div
                   role="group"
                   aria-label="Panel evaluation completion"
-                  className="grid grid-cols-2 gap-2"
+                  className="grid grid-cols-2 gap-2 sm:grid-cols-4"
                 >
                   {submitted.map((yes, i) => (
                     <button
@@ -230,12 +230,15 @@ export function RecruiterEvaluatorWidget() {
                           prev.map((v, idx) => (idx === i ? !v : v))
                         )
                       }
-                      className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 py-2 text-left text-lg font-bold transition-colors ${yes
+                      className={`card-hover-shadow cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2 py-2 text-center text-lg font-bold transition-colors ${yes
                         ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
                         : "border-[#DEEDFF] bg-white text-[#525252]"
                         }`}
                     >
-                      Panel 0{i + 1} · {yes ? "Submitted" : "Pending"}
+                      <span className="block whitespace-nowrap">Panel 0{i + 1}</span>
+                      <span className="mt-0.5 block text-sm font-medium">
+                        {yes ? "Submitted" : "Pending"}
+                      </span>
                     </button>
                   ))}
                 </div>
@@ -243,7 +246,7 @@ export function RecruiterEvaluatorWidget() {
                 <div
                   role="status"
                   className={`rounded-sm border px-3 py-2 text-lg font-semibold ${pending
-                    ? "border-[#F59E0B]/40 bg-[#FFF4DF] text-[#895400]"
+                    ? "border-[#F59E0B]/50 bg-[#FFFBEB] text-[#92400E]"
                     : "border-[#19734A]/30 bg-[#E8F7EF] text-[#19734A]"
                     }`}
                 >
@@ -290,7 +293,7 @@ export function RecruiterEvaluatorWidget() {
 
                 <div
                   className={`rounded-sm border px-3 py-2.5 text-lg font-semibold ${pending
-                    ? "border-[#F59E0B]/40 bg-[#FFF4DF] text-[#895400]"
+                    ? "border-[#F59E0B]/50 bg-[#FFFBEB] text-[#92400E]"
                     : "border-[#19734A]/30 bg-[#E8F7EF] text-[#19734A]"
                     }`}
                 >
@@ -695,12 +698,12 @@ export function RecruiterFacilitatorWidget() {
             <button
               type="button"
               onClick={() => setSelected((s) => !s)}
-              className={`shrink-0 cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] px-3 py-1.5 text-lg font-bold ${selected
+              className={`card-hover-shadow inline-flex h-9 min-h-0 shrink-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] px-4 text-lg font-bold leading-none ${selected
                 ? "bg-[#19734A] text-white"
                 : "bg-[#0668E1] text-white hover:bg-[#0668E1]"
                 }`}
             >
-              {selected ? "Selected" : "Select"}
+              {selected ? "Sent" : "Send"}
             </button>
           </div>
 
@@ -709,8 +712,8 @@ export function RecruiterFacilitatorWidget() {
             className="mt-2 rounded-sm bg-[#F8FBFF] px-3 py-2 text-lg font-medium text-[#525252]"
           >
             {selected
-              ? "Marked for recruiter follow-up in this preview. No message was sent."
-              : "Illustrative resource · Select to mark for follow-up."}
+              ? "Welcome content ready to send in this preview. No live message was sent."
+              : "Illustrative resource · Click Send to preview sharing."}
           </div>
         </div>
       </div>

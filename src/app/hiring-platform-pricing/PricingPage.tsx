@@ -546,34 +546,34 @@ export default function PricingPage() {
                     <tr className="border-b border-[#DEEDFF] bg-white">
                       <th
                         scope="col"
-                        className="px-5 py-4 text-xl font-extrabold text-[#1B1C17]"
+                        className="px-5 py-4 text-h5 font-extrabold text-[#1B1C17]"
                       >
                         Capability
                       </th>
                       <th
                         scope="col"
-                        className="px-5 py-4 text-center text-xl font-extrabold text-[#1B1C17]"
+                        className="px-5 py-4 text-center text-h5 font-extrabold text-[#1B1C17]"
                       >
                         Visibility
-                        <small className="block text-lg font-bold text-[#0668E1]">
+                        <small className="block text-xl font-bold text-[#0668E1]">
                           Free
                         </small>
                       </th>
                       <th
                         scope="col"
-                        className="px-5 py-4 text-center text-xl font-extrabold text-[#1B1C17]"
+                        className="px-5 py-4 text-center text-h5 font-extrabold text-[#1B1C17]"
                       >
                         Diagnosis
-                        <small className="block text-lg font-bold text-[#0668E1]">
+                        <small className="block text-xl font-bold text-[#0668E1]">
                           Custom
                         </small>
                       </th>
                       <th
                         scope="col"
-                        className="bg-[#0668E1] px-5 py-4 text-center text-xl font-extrabold text-white"
+                        className="bg-[#0668E1] px-5 py-4 text-center text-h5 font-extrabold text-white"
                       >
                         Alignment
-                        <small className="block text-lg font-bold text-white">
+                        <small className="block text-xl font-bold text-white">
                           Custom
                         </small>
                       </th>
@@ -587,17 +587,15 @@ export default function PricingPage() {
                 </table>
               </div>
 
-              <p className="mt-3 flex flex-wrap items-center gap-1.5 text-lg font-medium text-[#727272]">
+              <p className="mt-3 text-lg font-medium text-[#727272]">
                 <img
                   src="/icons/tick-gradient-icon.svg"
                   alt=""
                   aria-hidden="true"
-                  className="inline-block size-4 shrink-0 object-contain"
+                  className="mr-1.5 inline-block size-4 align-[-2px] object-contain"
                 />
-                <span>
-                  Included · — Not included in that tier. Pricing and commercial
-                  terms for paid plans are provided on request.
-                </span>
+                Included · — Not included in that tier. Pricing and commercial
+                terms for paid plans are provided on request.
               </p>
             </div>
           </div>
@@ -749,13 +747,13 @@ export default function PricingPage() {
                 {AUDIENCES.map((aud, i) => (
                   <Reveal key={aud.role} delay={i * 0.08} className="h-full">
                     <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(20px,calc(28/1920*100vw),28px)] shadow-web-mini">
-                      <div className="flex size-11 items-center justify-center rounded-sm border border-[#B2D0F6] bg-[#EEF6FF] p-1.5">
+                      <div className="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#B2D0F6] bg-[#EEF6FF] p-0.5">
                         {aud.icon === "employer" && (
                           <img
                             src="/icons/employer-round-icon.svg"
                             alt=""
                             aria-hidden="true"
-                            className="size-full object-contain"
+                            className="size-full rounded-full object-contain"
                           />
                         )}
                         {aud.icon === "recruiter" && (
@@ -763,7 +761,7 @@ export default function PricingPage() {
                             src="/icons/recruiters-round-icon.svg"
                             alt=""
                             aria-hidden="true"
-                            className="size-full object-contain"
+                            className="size-full rounded-full object-contain"
                           />
                         )}
                         {aud.icon === "candidate" && (
@@ -771,7 +769,7 @@ export default function PricingPage() {
                             src="/icons/candidate-round-icon.svg"
                             alt=""
                             aria-hidden="true"
-                            className="size-full object-contain"
+                            className="size-full rounded-full object-contain"
                           />
                         )}
                       </div>
@@ -824,7 +822,7 @@ export default function PricingPage() {
                         type="button"
                         aria-expanded={isOpen}
                         onClick={() => setOpenFaq(isOpen ? null : idx)}
-                        className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left text-xl font-bold text-[#1B1C17] hover:bg-[#F2F8FF]"
+                        className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left text-xl font-bold text-[#1B1C17] transition-colors hover:bg-[#0668E11A] hover:text-[#0668E1]"
                       >
                         <span>{item.q}</span>
                         <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[#EEF6FF] text-[#0668E1]">
@@ -844,7 +842,7 @@ export default function PricingPage() {
                             transition={{ duration: 0.22, ease: SMOOTH_EASE }}
                             className="overflow-hidden"
                           >
-                            <p className="border-t border-[#DEEDFF] bg-[#F8FBFF] px-5 py-4 text-xl font-medium leading-relaxed text-[#525252]">
+                            <p className="border-t border-[#DEEDFF] bg-white px-5 py-4 text-xl font-medium leading-relaxed text-[#525252]">
                               {item.a}
                             </p>
                           </motion.div>
@@ -929,27 +927,28 @@ function FragmentGroup({
     <>
       <tr className="border-t border-[#DEEDFF] bg-white">
         <th
-          colSpan={4}
+          colSpan={3}
           scope="rowgroup"
-          className="px-5 py-3 text-lg font-bold uppercase tracking-widest text-[#0668E1]"
+          className="px-5 py-3.5 text-xl font-bold uppercase tracking-widest text-[#0668E1]"
         >
           {group.category}
         </th>
+        <td aria-hidden="true" className="bg-[#0668E1]" />
       </tr>
       {group.rows.map(([cap, v, d, a]) => (
         <tr key={cap} className="border-t border-[#DEEDFF]">
           <th
             scope="row"
-            className="px-5 py-3.5 text-lg font-semibold text-[#1B1C17]"
+            className="px-5 py-4 text-xl font-semibold text-[#1B1C17]"
           >
             {cap}
           </th>
-          <td className="px-5 py-3.5 text-center text-lg font-bold text-[#0668E1]">
+          <td className="px-5 py-4 text-center text-xl font-bold text-[#0668E1]">
             {v === "✓" ? (
               <img
                 src="/icons/tick-gradient-icon.svg"
                 alt="Included"
-                className="mx-auto size-5 object-contain"
+                className="mx-auto size-5.5 object-contain"
               />
             ) : (
               <span className={v === "—" ? "text-[#94A3B8]" : undefined}>
@@ -957,12 +956,12 @@ function FragmentGroup({
               </span>
             )}
           </td>
-          <td className="px-5 py-3.5 text-center text-lg font-bold text-[#0668E1]">
+          <td className="px-5 py-4 text-center text-xl font-bold text-[#0668E1]">
             {d === "✓" ? (
               <img
                 src="/icons/tick-gradient-icon.svg"
                 alt="Included"
-                className="mx-auto size-5 object-contain"
+                className="mx-auto size-5.5 object-contain"
               />
             ) : (
               <span className={d === "—" ? "text-[#94A3B8]" : undefined}>
@@ -970,12 +969,12 @@ function FragmentGroup({
               </span>
             )}
           </td>
-          <td className="bg-[#0668E1] px-5 py-3.5 text-center text-lg font-extrabold text-white">
+          <td className="bg-[#0668E1] px-5 py-4 text-center text-xl font-extrabold text-white">
             {a === "✓" ? (
               <img
                 src="/icons/tick-white-icon.svg"
                 alt="Included"
-                className="mx-auto size-5 object-contain"
+                className="mx-auto size-5.5 object-contain"
               />
             ) : (
               <span className={a === "—" ? "text-white/70" : undefined}>

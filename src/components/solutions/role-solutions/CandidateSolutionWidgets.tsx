@@ -273,7 +273,7 @@ export function CandidateEvaluatorWidget() {
           <div
             role="group"
             aria-label={`${cfg.label} outcomes`}
-            className="mt-1.5 flex min-h-[68px] flex-wrap content-start gap-1.5"
+            className="mt-1.5 flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-1"
           >
             {cfg.statuses.map((st) => (
               <button
@@ -284,7 +284,7 @@ export function CandidateEvaluatorWidget() {
                   setSelectedStatuses((prev) => ({ ...prev, [stage]: st }));
                   setSelectedReason("");
                 }}
-                className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 py-1 text-lg font-bold ${
+                className={`card-hover-shadow inline-flex h-9 min-h-0 shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold ${
                   currentStatus === st
                     ? "border-[#0668E1] bg-[#0668E1] text-white"
                     : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6]"
@@ -308,7 +308,7 @@ export function CandidateEvaluatorWidget() {
             <div
               role="group"
               aria-label={cfg.reasonLabel}
-              className="flex max-h-36 flex-wrap gap-1.5 overflow-y-auto pr-1"
+              className="flex max-h-36 flex-wrap gap-1 overflow-y-auto pr-1"
             >
               {reasons.map((r) => (
                 <button
@@ -316,7 +316,7 @@ export function CandidateEvaluatorWidget() {
                   type="button"
                   aria-pressed={selectedReason === r}
                   onClick={() => setSelectedReason(r)}
-                  className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2.5 py-1 text-lg font-semibold ${
+                  className={`card-hover-shadow inline-flex h-8 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2.5 text-lg font-semibold leading-none ${
                     selectedReason === r
                       ? "border-[#0668E1] bg-[#0668E1] text-white"
                       : "border-[#DEEDFF] bg-white text-[#303030] hover:border-[#B2D0F6]"
@@ -685,21 +685,21 @@ export function CandidateFacilitatorWidget() {
                 <button
                   type="button"
                   onClick={() => handleOfferDecision("Accept")}
-                  className="inline-flex h-8 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-transparent bg-[#0668E1] text-sm font-bold leading-none text-white hover:bg-[#0668E1]"
+                  className="card-hover-shadow inline-flex h-9 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-transparent bg-[#0668E1] text-lg font-bold leading-none text-white hover:bg-[#0668E1]"
                 >
                   Accept
                 </button>
                 <button
                   type="button"
                   onClick={() => handleOfferDecision("Evaluate")}
-                  className="inline-flex h-8 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white text-sm font-bold leading-none text-[#0668E1] hover:bg-[#EEF6FF]"
+                  className="card-hover-shadow inline-flex h-9 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white text-lg font-bold leading-none text-[#0668E1] hover:bg-[#EEF6FF]"
                 >
                   Evaluate
                 </button>
                 <button
                   type="button"
                   onClick={() => handleOfferDecision("Decline")}
-                  className="inline-flex h-8 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#DEEDFF] bg-white text-sm font-bold leading-none text-[#525252] hover:border-[#A83D35] hover:text-[#A83D35]"
+                  className="card-hover-shadow inline-flex h-9 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#DEEDFF] bg-white text-lg font-bold leading-none text-[#525252] hover:border-[#A83D35] hover:text-[#A83D35]"
                 >
                   Decline
                 </button>
@@ -849,14 +849,14 @@ export function CandidateFacilitatorWidget() {
                   <button
                     type="button"
                     onClick={() => handleOfferDecision("Accept")}
-                    className="inline-flex h-8 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-transparent bg-[#0668E1] text-sm font-bold leading-none text-white hover:bg-[#0668E1]"
+                    className="card-hover-shadow inline-flex h-9 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-transparent bg-[#0668E1] text-lg font-bold leading-none text-white hover:bg-[#0668E1]"
                   >
                     Accept
                   </button>
                   <button
                     type="button"
                     onClick={() => handleOfferDecision("Decline")}
-                    className="inline-flex h-8 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#DEEDFF] bg-white text-sm font-bold leading-none text-[#525252] hover:border-[#A83D35] hover:text-[#A83D35]"
+                    className="card-hover-shadow inline-flex h-9 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#DEEDFF] bg-white text-lg font-bold leading-none text-[#525252] hover:border-[#A83D35] hover:text-[#A83D35]"
                   >
                     Decline
                   </button>

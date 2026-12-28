@@ -278,7 +278,7 @@ function RoleTrackerWidget() {
         ))}
       </div>
 
-      <p className="mt-2.5 min-h-[2.8em] text-lg font-medium text-[#525252]">
+      <p className="mt-2.5 text-lg font-medium text-[#525252]">
         {config.caption}
       </p>
 
@@ -286,7 +286,7 @@ function RoleTrackerWidget() {
         role="region"
         tabIndex={0}
         aria-label="Scrollable sample roles table"
-        className="mt-2.5 overflow-x-auto rounded-sm border border-[#DEEDFF]"
+        className="mt-2 overflow-x-auto rounded-sm border border-[#DEEDFF]"
       >
         <table className="w-full min-w-[460px] border-collapse text-left text-sm leading-tight">
           <thead className="bg-[#0668E1] text-white">
@@ -319,7 +319,7 @@ function RoleTrackerWidget() {
                             type="button"
                             aria-pressed={isSelected}
                             onClick={() => handleSelectRole(globalIdx)}
-                            className="min-h-0 cursor-pointer text-left font-bold leading-tight text-[#0668E1] hover:underline"
+                            className="min-h-0 cursor-pointer text-left text-lg font-bold leading-tight text-[#0668E1] hover:underline"
                           >
                             {formatted}
                           </button>
@@ -339,10 +339,10 @@ function RoleTrackerWidget() {
       {/* Selected Role Card */}
       <div
         aria-live="polite"
-        className="mt-3 rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] p-3"
+        className="mt-3 border-t border-[#DEEDFF] pt-3"
       >
         <div className="flex items-center justify-between gap-2">
-          <strong className="text-lg font-extrabold text-[#1B1C17]">
+          <strong className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
             {activeRole.title}
           </strong>
           <span className="rounded-full border border-[#B2D0F6] bg-white px-2.5 py-0.5 text-lg font-bold text-[#0668E1]">

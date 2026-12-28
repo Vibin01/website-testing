@@ -158,6 +158,7 @@ export const Header = () => {
               alt="Connect EC Logo"
               width={220}
               height={44}
+              loading="eager"
               priority
               className="h-auto w-[clamp(132px,34vw,180px)] cursor-pointer object-contain lg:w-[clamp(160px,13vw,210px)]"
               style={{ height: "auto" }}

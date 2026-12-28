@@ -85,7 +85,7 @@ export default function RoleSolutionsSection() {
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
         <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
           {/* Header */}
-          <Reveal className="mb-[clamp(24px,calc(40/1920*100vw),40px)] max-w-[790px] text-left">
+          <Reveal className="mb-[clamp(24px,calc(40/1920*100vw),40px)] text-left">
             <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
               CONNECT EC® · THE HIRING ALIGNMENT SYSTEM™
             </span>
@@ -94,9 +94,9 @@ export default function RoleSolutionsSection() {
               className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]"
             >
               Three Actors. Three Journeys.{" "}
-              <span className="text-[#0668E1]">All Aligned.</span>
+              <span className="whitespace-nowrap text-[#0668E1]">All Aligned.</span>
             </h2>
-            <p className="mt-2.5 text-base font-medium text-[#525252]">
+            <p className="mt-2.5 max-w-[790px] text-base font-medium text-[#525252]">
               Choose your role to explore how Connect EC supports your hiring
               journey.
             </p>
@@ -135,7 +135,7 @@ export default function RoleSolutionsSection() {
                       text={item.cta}
                       link={item.href}
                       variant="outline"
-                      className="mt-auto h-btn-h w-full rounded-sm md:px-sm lg:px-md"
+                      className="mt-auto h-btn-h w-full rounded-sm shadow-none! hover:shadow-none! md:px-sm lg:px-md"
                       textClassName="min-[360px]:whitespace-normal xl:whitespace-nowrap"
                     />
                   </article>

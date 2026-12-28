@@ -52,15 +52,15 @@ const ROLE_THEME: Record<
 
 const STEP_THEME = [
   {
-    card: "bg-[#FCFDFF] border-[#DEEDFF]",
+    card: "bg-white border-[#DEEDFF]",
     num: "text-[#0668E1]",
   },
   {
-    card: "bg-[#FCFDFF] border-[#DEEDFF] shadow-web-mini",
+    card: "bg-white border-[#DEEDFF] shadow-web-mini",
     num: "text-[#0668E1]",
   },
   {
-    card: "bg-[#FCFDFF] border-[#DEEDFF]",
+    card: "bg-white border-[#DEEDFF]",
     num: "text-[#0668E1]",
   },
 ];
@@ -187,7 +187,7 @@ export default function AlignmentInPracticeSection() {
             <div
               role="tablist"
               aria-label="Select an actor"
-              className="mb-[clamp(16px,calc(24/1920*100vw),24px)] flex flex-wrap justify-center gap-2 md:gap-md"
+              className="mx-auto mb-[clamp(16px,calc(24/1920*100vw),24px)] flex flex-wrap justify-center gap-2 md:gap-md"
             >
               {PRACTICE_ROLES.map((role, index) => {
                 const isSelected = activeIndex === index;
@@ -206,7 +206,7 @@ export default function AlignmentInPracticeSection() {
                     tabIndex={isSelected ? 0 : -1}
                     onClick={() => setActiveIndex(index)}
                     onKeyDown={(e) => handleKeyDown(e, index)}
-                    className={`inline-flex min-h-btn-h cursor-pointer items-center justify-center rounded-sm border px-[clamp(14px,calc(28/1920*100vw),28px)] py-2 text-xl font-bold transition-all duration-200 ${isSelected
+                    className={`inline-flex min-h-btn-h flex-1 cursor-pointer items-center justify-center rounded-sm border px-3 py-2 text-xl font-bold transition-all duration-200 sm:w-[160px] sm:flex-none ${isSelected
                       ? roleTheme.tabActive
                       : `border-[#DEEDFF] bg-white text-[#1B1C17] ${roleTheme.tabHover}`
                       }`}

@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import { HomeMotionConfig, Reveal } from "@/app/home/MotionReveal";
 import { GradientButton } from "@/components/common/Button/GradientButton";
 
@@ -299,8 +299,16 @@ export function EmployerChallengeCards({
             ))}
           </div>
 
-          <div className="mt-5 rounded-r-md border-l-[2px] border-[#0668E1] bg-white px-5 py-4 text-xl font-bold text-[#1B1C17] shadow-web-mini">
-            {bridge}
+          <div className="mt-6 flex items-start gap-3 rounded-md border border-[#B2D0F6] border-l-[4px] border-l-[#0668E1] bg-[#EEF6FF] p-[clamp(14px,calc(20/1920*100vw),20px)] sm:items-center">
+            <span
+              aria-hidden="true"
+              className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#0668E1] text-white"
+            >
+              <ArrowUpRight className="size-4" />
+            </span>
+            <p className="text-xl font-semibold leading-relaxed text-[#1B1C17]">
+              {bridge}
+            </p>
           </div>
         </div>
       </div>
@@ -453,7 +461,7 @@ export function EmployerAccordionList({
                   className="overflow-hidden"
                 >
                   <div className="border-t border-[#DEEDFF] px-5 py-5">
-                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                    <div className="grid grid-cols-1 gap-3.5">
                       <div className="rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] p-4">
                         <span className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                           {item.leftLabel}
@@ -473,11 +481,11 @@ export function EmployerAccordionList({
                     </div>
 
                     {item.recommendationCopy && (
-                      <div className="mt-4 rounded-r-sm border-l-[2px] border-[#0668E1] bg-[#EEF6FF] px-4 py-3">
-                        <strong className="block text-lg font-extrabold text-[#0668E1]">
+                      <div className="mt-3.5 rounded-r-sm border-l-[2px] border-[#0668E1] bg-[#EEF6FF] px-4 py-3">
+                        <strong className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                           {item.recommendationTitle || "What you can do"}
                         </strong>
-                        <p className="mt-1 text-xl font-medium leading-relaxed text-[#1B1C17]">
+                        <p className="mt-1.5 text-xl font-medium leading-relaxed text-[#303030]">
                           {item.recommendationCopy}
                         </p>
                       </div>

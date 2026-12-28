@@ -326,7 +326,7 @@ export default function PredictorPageClient() {
               </p>
             </Reveal>
 
-            <div className="mt-7 grid grid-cols-1 gap-lg rounded-lg border border-[#B2D0F6] bg-[#F2F8FF] p-[clamp(20px,calc(32/1920*100vw),32px)] shadow-web-medium lg:grid-cols-[0.95fr_1.05fr]">
+            <div className="mt-7 grid grid-cols-1 gap-lg rounded-lg border border-[#B2D0F6] bg-white p-[clamp(20px,calc(32/1920*100vw),32px)] shadow-web-medium lg:grid-cols-[0.95fr_1.05fr]">
               {/* Controls Column */}
               <div className="space-y-5">
                 <fieldset>
@@ -340,7 +340,7 @@ export default function PredictorPageClient() {
                         type="button"
                         aria-pressed={stage === s}
                         onClick={() => setStage(s)}
-                        className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border py-2 text-lg font-bold transition-colors ${
+                        className={`card-hover-shadow inline-flex h-11 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold transition-colors ${
                           stage === s
                             ? "border-[#0668E1] bg-[#0668E1] text-white"
                             : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#B2D0F6]"
@@ -363,7 +363,7 @@ export default function PredictorPageClient() {
                         type="button"
                         aria-pressed={tier === i}
                         onClick={() => setTier(i)}
-                        className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 py-2 text-lg font-bold transition-colors ${
+                        className={`card-hover-shadow inline-flex h-11 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold transition-colors ${
                           tier === i
                             ? "border-[#0668E1] bg-[#0668E1] text-white"
                             : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#B2D0F6]"
@@ -413,7 +413,7 @@ export default function PredictorPageClient() {
                         key={v}
                         type="button"
                         onClick={() => handleDaysChange(v)}
-                        className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3.5 py-1 text-lg font-bold transition-colors ${
+                        className={`card-hover-shadow inline-flex h-9 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3.5 text-lg font-bold transition-colors ${
                           d === v
                             ? "border-[#0668E1] bg-[#0668E1] text-white"
                             : "border-[#B2D0F6] bg-white text-[#0668E1] hover:bg-[#EEF6FF]"
@@ -491,7 +491,7 @@ export default function PredictorPageClient() {
                       className={`flex items-center justify-between rounded-sm border px-3.5 py-2 text-lg font-bold ${
                         tier === i
                           ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
-                          : "border-[#DEEDFF] bg-[#F8FBFF] text-[#303030]"
+                          : "border-[#DEEDFF] bg-white text-[#303030]"
                       }`}
                     >
                       <span>

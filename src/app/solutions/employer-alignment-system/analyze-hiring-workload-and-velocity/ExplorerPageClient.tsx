@@ -477,18 +477,22 @@ export default function ExplorerPageClient() {
                     {ind.desc}
                   </p>
 
-                  <div className="mt-auto space-y-2 border-t border-[#DEEDFF] pt-4 text-lg">
+                  <div className="mt-auto space-y-4 border-t border-[#DEEDFF] pt-5">
                     <div>
-                      <span className="block text-lg font-bold text-[#0668E1]">
+                      <span className="block text-xl font-bold text-[#0668E1]">
                         What it means
                       </span>
-                      <p className="text-lg text-[#303030]">{ind.means}</p>
+                      <p className="mt-1 text-xl font-medium leading-relaxed text-[#303030]">
+                        {ind.means}
+                      </p>
                     </div>
                     <div>
-                      <span className="block text-lg font-bold text-[#0668E1]">
+                      <span className="block text-xl font-bold text-[#0668E1]">
                         What you can examine
                       </span>
-                      <p className="text-lg text-[#303030]">{ind.examine}</p>
+                      <p className="mt-1 text-xl font-medium leading-relaxed text-[#303030]">
+                        {ind.examine}
+                      </p>
                     </div>
                   </div>
                 </article>

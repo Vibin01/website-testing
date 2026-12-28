@@ -9,7 +9,8 @@ const nextConfig = {
     return [
       {
         source: "/features",
-        destination: "/solutions/employer/easy-calibrator",
+        destination:
+          "/solutions/employer-alignment-system/improve-hiring-target-achievement",
         permanent: true,
       },
 
@@ -62,6 +63,24 @@ const nextConfig = {
       },
       {
         source: "/icons/(.*)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/pressure-icons/(.*)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
+        source: "/solutions/(.*)",
         headers: [
           {
             key: "Cache-Control",
