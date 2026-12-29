@@ -62,7 +62,7 @@ export function RecruiterEvaluatorWidget() {
       ? "border-[#19734A]/30 bg-[#E8F7EF] text-[#19734A]"
       : outcome === "Reject"
         ? "border-[#FCA5A5] bg-[#FEF2F2] text-[#B91C1C]"
-        : "border-[#F59E0B]/50 bg-[#FFFBEB] text-[#92400E]";
+        : "border-[#F59E0B]/50 bg-[#E17F06]/10 text-[#E17F06]";
 
   const baseMessages: Record<typeof outcome, string> = {
     Shortlist:
@@ -164,335 +164,335 @@ export function RecruiterEvaluatorWidget() {
         <div className="mt-3">
           {/* Steps 0–2 share the panel counter bar above */}
           {step < 3 && (
-          <div>
-            <div className="grid grid-cols-3 gap-2">
-              <div className="rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] p-2.5 text-center">
-                <b className="exo-2 block text-h5 font-extrabold text-[#0668E1]">
-                  {complete}
-                </b>
-                <span className="text-lg font-medium text-[#525252]">
-                  Completed
-                </span>
-              </div>
-              <div className="rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] p-2.5 text-center">
-                <b className="exo-2 block text-h5 font-extrabold text-[#1B1C17]">
-                  {pending}
-                </b>
-                <span className="text-lg font-medium text-[#525252]">
-                  Pending
-                </span>
-              </div>
-              <div className="rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] p-2.5 text-center">
-                <b className="exo-2 block text-h5 font-extrabold text-[#1B1C17]">
-                  {total}
-                </b>
-                <span className="text-lg font-medium text-[#525252]">
-                  Panel inputs
-                </span>
-              </div>
-            </div>
-
-            <div className="mt-3">
-              {step === 0 && (
-              <div className="space-y-3">
-                <h3 className="exo-2 mt-0.5 text-h5 font-extrabold leading-tight text-[#1B1C17]">
-                  Bring panel feedback together.
-                </h3>
-                <p className="mt-1 text-lg font-medium leading-snug text-[#525252]">
-                  Select a panel slot to toggle its illustrative evaluation status.
-                </p>
-
-                <div>
-                  <div className="h-2.5 overflow-hidden rounded-full bg-[#EEF6FF]">
-                    <div
-                      className="h-full rounded-full bg-[#0668E1] transition-all duration-200"
-                      style={{ width: `${pct}%` }}
-                    />
-                  </div>
-                  <div className="mt-1 flex justify-between text-lg font-semibold text-[#525252]">
-                    <span>{pct}% submitted</span>
-                    <span>{pending} waiting</span>
-                  </div>
+            <div>
+              <div className="grid grid-cols-3 gap-2">
+                <div className="rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] p-2.5 text-center">
+                  <b className="exo-2 block text-h5 font-extrabold text-[#0668E1]">
+                    {complete}
+                  </b>
+                  <span className="text-lg font-medium text-[#525252]">
+                    Completed
+                  </span>
                 </div>
+                <div className="rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] p-2.5 text-center">
+                  <b className="exo-2 block text-h5 font-extrabold text-[#1B1C17]">
+                    {pending}
+                  </b>
+                  <span className="text-lg font-medium text-[#525252]">
+                    Pending
+                  </span>
+                </div>
+                <div className="rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] p-2.5 text-center">
+                  <b className="exo-2 block text-h5 font-extrabold text-[#1B1C17]">
+                    {total}
+                  </b>
+                  <span className="text-lg font-medium text-[#525252]">
+                    Panel inputs
+                  </span>
+                </div>
+              </div>
 
-                <div
-                  role="group"
-                  aria-label="Panel evaluation completion"
-                  className="grid grid-cols-2 gap-2 sm:grid-cols-4"
-                >
-                  {submitted.map((yes, i) => (
-                    <button
-                      key={i}
-                      type="button"
-                      aria-pressed={yes}
-                      onClick={() =>
-                        setSubmitted((prev) =>
-                          prev.map((v, idx) => (idx === i ? !v : v))
-                        )
-                      }
-                      className={`card-hover-shadow cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2 py-2 text-center text-lg font-bold transition-colors ${yes
-                        ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
-                        : "border-[#DEEDFF] bg-white text-[#525252]"
+              <div className="mt-3">
+                {step === 0 && (
+                  <div className="space-y-3">
+                    <h3 className="exo-2 mt-0.5 text-h5 font-extrabold leading-tight text-[#1B1C17]">
+                      Bring panel feedback together.
+                    </h3>
+                    <p className="mt-1 text-lg font-medium leading-snug text-[#525252]">
+                      Select a panel slot to toggle its illustrative evaluation status.
+                    </p>
+
+                    <div>
+                      <div className="h-2.5 overflow-hidden rounded-full bg-[#EEF6FF]">
+                        <div
+                          className="h-full rounded-full bg-[#0668E1] transition-all duration-200"
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                      <div className="mt-1 flex justify-between text-lg font-semibold text-[#525252]">
+                        <span>{pct}% submitted</span>
+                        <span>{pending} waiting</span>
+                      </div>
+                    </div>
+
+                    <div
+                      role="group"
+                      aria-label="Panel evaluation completion"
+                      className="grid grid-cols-2 gap-2 sm:grid-cols-4"
+                    >
+                      {submitted.map((yes, i) => (
+                        <button
+                          key={i}
+                          type="button"
+                          aria-pressed={yes}
+                          onClick={() =>
+                            setSubmitted((prev) =>
+                              prev.map((v, idx) => (idx === i ? !v : v))
+                            )
+                          }
+                          className={`card-hover-shadow cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2 py-2 text-center text-lg font-bold transition-colors ${yes
+                            ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
+                            : "border-[#DEEDFF] bg-white text-[#525252]"
+                            }`}
+                        >
+                          <span className="block whitespace-nowrap">Panel 0{i + 1}</span>
+                          <span className="mt-0.5 block text-sm font-medium">
+                            {yes ? "Submitted" : "Pending"}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+
+                    <div
+                      role="status"
+                      className={`rounded-sm border px-3 py-2 text-lg font-semibold ${pending
+                        ? "border-[#F59E0B]/50 bg-[#E17F06]/1 text-[#E17F06]"
+                        : "border-[#19734A]/30 bg-[#E8F7EF] text-[#19734A]"
                         }`}
                     >
-                      <span className="block whitespace-nowrap">Panel 0{i + 1}</span>
-                      <span className="mt-0.5 block text-sm font-medium">
-                        {yes ? "Submitted" : "Pending"}
-                      </span>
+                      {pending
+                        ? `${pending} panel ${pending === 1 ? "input is" : "inputs are"} still pending. Review the feedback that has arrived and follow up where needed.`
+                        : "All illustrative panel inputs are in. Feedback is ready for review."}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setStep(1)}
+                      className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-4 py-2 text-lg font-bold text-white hover:bg-[#0668E1]"
+                    >
+                      <span>Check evaluation progress</span>
+                      <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
                     </button>
-                  ))}
-                </div>
+                  </div>
+                )}
 
-                <div
-                  role="status"
-                  className={`rounded-sm border px-3 py-2 text-lg font-semibold ${pending
-                    ? "border-[#F59E0B]/50 bg-[#FFFBEB] text-[#92400E]"
-                    : "border-[#19734A]/30 bg-[#E8F7EF] text-[#19734A]"
-                    }`}
-                >
-                  {pending
-                    ? `${pending} panel ${pending === 1 ? "input is" : "inputs are"} still pending. Review the feedback that has arrived and follow up where needed.`
-                    : "All illustrative panel inputs are in. Feedback is ready for review."}
-                </div>
+                {step === 1 && (
+                  <div className="space-y-3">
+                    <h3 className="exo-2 mt-0.5 text-h5 font-extrabold leading-tight text-[#1B1C17]">
+                      Make pending feedback visible.
+                    </h3>
+                    <p className="mt-1 text-lg font-medium leading-snug text-[#525252]">
+                      See which evaluations are complete and where the recruiter may
+                      need to follow up.
+                    </p>
 
-                <button
-                  type="button"
-                  onClick={() => setStep(1)}
-                  className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-4 py-2 text-lg font-bold text-white hover:bg-[#0668E1]"
-                >
-                  <span>Check evaluation progress</span>
-                  <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
-                </button>
-              </div>
-              )}
+                    <div>
+                      <div className="h-2.5 overflow-hidden rounded-full bg-[#EEF6FF]">
+                        <div
+                          className="h-full rounded-full bg-[#0668E1] transition-all duration-200"
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                      <div className="mt-1 flex justify-between text-lg font-semibold text-[#525252]">
+                        <span>Evaluation progress</span>
+                        <span>
+                          {complete} of {total} complete
+                        </span>
+                      </div>
+                    </div>
 
-              {step === 1 && (
-              <div className="space-y-3">
-                <h3 className="exo-2 mt-0.5 text-h5 font-extrabold leading-tight text-[#1B1C17]">
-                  Make pending feedback visible.
-                </h3>
-                <p className="mt-1 text-lg font-medium leading-snug text-[#525252]">
-                  See which evaluations are complete and where the recruiter may
-                  need to follow up.
-                </p>
-
-                <div>
-                  <div className="h-2.5 overflow-hidden rounded-full bg-[#EEF6FF]">
                     <div
-                      className="h-full rounded-full bg-[#0668E1] transition-all duration-200"
-                      style={{ width: `${pct}%` }}
-                    />
-                  </div>
-                  <div className="mt-1 flex justify-between text-lg font-semibold text-[#525252]">
-                    <span>Evaluation progress</span>
-                    <span>
-                      {complete} of {total} complete
-                    </span>
-                  </div>
-                </div>
+                      className={`rounded-sm border px-3 py-2.5 text-lg font-semibold ${pending
+                        ? "border-[#F59E0B]/50 bg-[#E17F06]/10 text-[#E17F06]"
+                        : "border-[#19734A]/30 bg-[#E8F7EF] text-[#19734A]"
+                        }`}
+                    >
+                      <strong>
+                        {pending ? `${pending} pending` : "All feedback received"}
+                      </strong>{" "}
+                      ·{" "}
+                      {pending
+                        ? "Identify missing inputs and focus follow-up before the outcome stalls."
+                        : "The panel feedback is ready to support a decision."}
+                    </div>
 
-                <div
-                  className={`rounded-sm border px-3 py-2.5 text-lg font-semibold ${pending
-                    ? "border-[#F59E0B]/50 bg-[#FFFBEB] text-[#92400E]"
-                    : "border-[#19734A]/30 bg-[#E8F7EF] text-[#19734A]"
-                    }`}
-                >
-                  <strong>
-                    {pending ? `${pending} pending` : "All feedback received"}
-                  </strong>{" "}
-                  ·{" "}
-                  {pending
-                    ? "Identify missing inputs and focus follow-up before the outcome stalls."
-                    : "The panel feedback is ready to support a decision."}
-                </div>
+                    <div className="flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setStep(0)}
+                        className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 py-2 text-lg font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
+                      >
+                        <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
+                        <span>Review panel inputs</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setStep(2)}
+                        className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-3 py-2 text-lg font-bold text-white hover:bg-[#0668E1]"
+                      >
+                        <span>Review outcome options</span>
+                        <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+                      </button>
+                    </div>
+                  </div>
+                )}
 
-                <div className="flex flex-wrap gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setStep(0)}
-                    className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 py-2 text-lg font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
-                  >
-                    <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
-                    <span>Review panel inputs</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setStep(2)}
-                    className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-3 py-2 text-lg font-bold text-white hover:bg-[#0668E1]"
-                  >
-                    <span>Review outcome options</span>
-                    <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
-                  </button>
-                </div>
+                {step === 2 && (
+                  <div className="space-y-3">
+                    <h3 className="exo-2 mt-0.5 text-h5 font-extrabold leading-tight text-[#1B1C17]">
+                      Move the interview toward an outcome.
+                    </h3>
+                    <p className="mt-1 text-lg font-medium leading-snug text-[#525252]">
+                      Review the feedback summary, then record the recruiter’s decision.
+                      The preview does not infer an outcome from feedback.
+                    </p>
+
+                    <div>
+                      <span
+                        id="outcomeLabel"
+                        className="block text-lg font-bold uppercase tracking-wider text-[#525252]"
+                      >
+                        Select an outcome
+                      </span>
+                      <div
+                        role="group"
+                        aria-labelledby="outcomeLabel"
+                        className="mt-1.5 grid grid-cols-2 gap-2 sm:grid-cols-4"
+                      >
+                        {(["Shortlist", "On Hold", "Reject", "Offer"] as const).map(
+                          (o) => (
+                            <button
+                              key={o}
+                              type="button"
+                              aria-pressed={outcome === o}
+                              onClick={() => setOutcome(o)}
+                              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2 py-2 text-lg font-bold ${outcome === o
+                                ? "border-[#0668E1] bg-[#0668E1] text-white"
+                                : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#B2D0F6]"
+                                }`}
+                            >
+                              {o}
+                            </button>
+                          )
+                        )}
+                      </div>
+                    </div>
+
+                    {needsReason && (
+                      <div>
+                        <label
+                          htmlFor="reasonSelect"
+                          className="block text-lg font-bold uppercase tracking-wider text-[#525252]"
+                        >
+                          {outcome === "On Hold"
+                            ? "Follow-up context"
+                            : "Relevant feedback area or reason"}
+                        </label>
+                        <div className="relative mt-1.5">
+                          <select
+                            id="reasonSelect"
+                            value={reason}
+                            onChange={(e) => setReason(e.target.value)}
+                            className="w-full appearance-none rounded-sm border border-[#B2D0F6] bg-[#F2F8FF] py-2 pl-3 pr-10 text-lg font-bold text-[#1B1C17] outline-none focus:border-[#0668E1]"
+                          >
+                            {REASONS.map((r) => (
+                              <option key={r} value={r}>
+                                {r}
+                              </option>
+                            ))}
+                          </select>
+                          <ChevronDown
+                            aria-hidden="true"
+                            className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-[#0668E1]"
+                          />
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-3 text-lg font-medium text-[#303030]">
+                      <strong className="block font-bold text-[#1B1C17]">
+                        Decision readiness
+                      </strong>
+                      {pending
+                        ? `${pending} panel inputs remain pending. Review the available feedback before confirming the outcome.`
+                        : "All illustrative panel inputs are complete. Review the feedback before confirming the outcome."}
+                    </div>
+
+                    <div
+                      role="status"
+                      className={`rounded-sm border px-3 py-2 text-lg font-semibold ${toneCls}`}
+                    >
+                      Selected outcome: <strong>{outcomeLabel}</strong>
+                      {needsReason ? ` · ${reason}` : ""}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setStep(3)}
+                      className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-4 py-2 text-lg font-bold text-white hover:bg-[#0668E1]"
+                    >
+                      <span>Preview candidate communication</span>
+                      <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+                    </button>
+                  </div>
+                )}
               </div>
-            )}
+            </div>
+          )}
 
-            {step === 2 && (
-            <div className="space-y-3">
+          {step === 3 && (
+            <div className="space-y-2">
               <h3 className="exo-2 mt-0.5 text-h5 font-extrabold leading-tight text-[#1B1C17]">
-                Move the interview toward an outcome.
+                Communicate the outcome clearly.
               </h3>
               <p className="mt-1 text-lg font-medium leading-snug text-[#525252]">
-                Review the feedback summary, then record the recruiter’s decision.
-                The preview does not infer an outcome from feedback.
+                Preview the built-in message with its outcome and selected context
+                before sending.
               </p>
 
-              <div>
-                <span
-                  id="outcomeLabel"
-                  className="block text-lg font-bold uppercase tracking-wider text-[#525252]"
-                >
-                  Select an outcome
-                </span>
-                <div
-                  role="group"
-                  aria-labelledby="outcomeLabel"
-                  className="mt-1.5 grid grid-cols-2 gap-2 sm:grid-cols-4"
-                >
-                  {(["Shortlist", "On Hold", "Reject", "Offer"] as const).map(
-                    (o) => (
-                      <button
-                        key={o}
-                        type="button"
-                        aria-pressed={outcome === o}
-                        onClick={() => setOutcome(o)}
-                        className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2 py-2 text-lg font-bold ${outcome === o
-                          ? "border-[#0668E1] bg-[#0668E1] text-white"
-                          : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#B2D0F6]"
-                          }`}
-                      >
-                        {o}
-                      </button>
-                    )
-                  )}
-                </div>
-              </div>
-
-              {needsReason && (
-                <div>
-                  <label
-                    htmlFor="reasonSelect"
-                    className="block text-lg font-bold uppercase tracking-wider text-[#525252]"
-                  >
-                    {outcome === "On Hold"
-                      ? "Follow-up context"
-                      : "Relevant feedback area or reason"}
-                  </label>
-                  <div className="relative mt-1.5">
-                    <select
-                      id="reasonSelect"
-                      value={reason}
-                      onChange={(e) => setReason(e.target.value)}
-                      className="w-full appearance-none rounded-sm border border-[#B2D0F6] bg-[#F2F8FF] py-2 pl-3 pr-10 text-lg font-bold text-[#1B1C17] outline-none focus:border-[#0668E1]"
-                    >
-                      {REASONS.map((r) => (
-                        <option key={r} value={r}>
-                          {r}
-                        </option>
-                      ))}
-                    </select>
-                    <ChevronDown
-                      aria-hidden="true"
-                      className="pointer-events-none absolute right-3.5 top-1/2 size-4 -translate-y-1/2 text-[#0668E1]"
-                    />
-                  </div>
-                </div>
-              )}
-
-              <div className="rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-3 text-lg font-medium text-[#303030]">
-                <strong className="block font-bold text-[#1B1C17]">
-                  Decision readiness
-                </strong>
-                {pending
-                  ? `${pending} panel inputs remain pending. Review the available feedback before confirming the outcome.`
-                  : "All illustrative panel inputs are complete. Review the feedback before confirming the outcome."}
-              </div>
-
-              <div
-                role="status"
-                className={`rounded-sm border px-3 py-2 text-lg font-semibold ${toneCls}`}
-              >
-                Selected outcome: <strong>{outcomeLabel}</strong>
+              <div className={`rounded-sm border px-3 py-2 text-lg font-bold ${toneCls}`}>
+                <strong>{outcomeLabel}</strong>
                 {needsReason ? ` · ${reason}` : ""}
+              </div>
+
+              <div className="rounded-md border border-[#DEEDFF] bg-[#F8FBFF] p-2.5">
+                <div className="flex items-center justify-between gap-2 border-b border-[#DEEDFF] pb-1.5">
+                  <b className="text-lg font-extrabold text-[#1B1C17]">
+                    {outcomeLabel} · message preview
+                  </b>
+                  <span className="rounded-sm bg-[#EEF6FF] px-2 py-0.5 text-lg font-bold text-[#0668E1]">
+                    Connect EC template
+                  </span>
+                </div>
+                <pre className="mt-1.5 whitespace-pre-wrap font-[family-name:var(--font-ibm)] text-lg font-medium leading-snug text-[#303030]">
+                  {messageText.replace(/\n{2,}/g, "\n")}
+                </pre>
+                <button
+                  type="button"
+                  onClick={copyPreview}
+                  className="mt-2 inline-flex cursor-pointer items-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 py-1.5 text-lg font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
+                >
+                  {copied === "copied" ? (
+                    <>
+                      <Check className="size-3.5" aria-hidden="true" />
+                      <span>Copied</span>
+                    </>
+                  ) : copied === "fallback" ? (
+                    <span>Select and copy the preview</span>
+                  ) : (
+                    <>
+                      <Copy className="size-3.5" aria-hidden="true" />
+                      <span>Copy sample text</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              <div className="rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] p-2.5 text-lg font-medium text-[#525252]">
+                This illustrative template uses the selected outcome and context.
+                Review and personalize it before communicating with a candidate.
               </div>
 
               <button
                 type="button"
-                onClick={() => setStep(3)}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-4 py-2 text-lg font-bold text-white hover:bg-[#0668E1]"
+                onClick={() => setStep(2)}
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 py-2 text-lg font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
               >
-                <span>Preview candidate communication</span>
-                <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+                <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
+                <span>Adjust outcome</span>
               </button>
             </div>
-            )}
-          </div>
-        </div>
-        )}
-
-        {step === 3 && (
-        <div className="space-y-2">
-          <h3 className="exo-2 mt-0.5 text-h5 font-extrabold leading-tight text-[#1B1C17]">
-            Communicate the outcome clearly.
-          </h3>
-          <p className="mt-1 text-lg font-medium leading-snug text-[#525252]">
-            Preview the built-in message with its outcome and selected context
-            before sending.
-          </p>
-
-          <div className={`rounded-sm border px-3 py-2 text-lg font-bold ${toneCls}`}>
-            <strong>{outcomeLabel}</strong>
-            {needsReason ? ` · ${reason}` : ""}
-          </div>
-
-          <div className="rounded-md border border-[#DEEDFF] bg-[#F8FBFF] p-2.5">
-            <div className="flex items-center justify-between gap-2 border-b border-[#DEEDFF] pb-1.5">
-              <b className="text-lg font-extrabold text-[#1B1C17]">
-                {outcomeLabel} · message preview
-              </b>
-              <span className="rounded-sm bg-[#EEF6FF] px-2 py-0.5 text-lg font-bold text-[#0668E1]">
-                Connect EC template
-              </span>
-            </div>
-            <pre className="mt-1.5 whitespace-pre-wrap font-[family-name:var(--font-ibm)] text-lg font-medium leading-snug text-[#303030]">
-              {messageText.replace(/\n{2,}/g, "\n")}
-            </pre>
-            <button
-              type="button"
-              onClick={copyPreview}
-              className="mt-2 inline-flex cursor-pointer items-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 py-1.5 text-lg font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
-            >
-              {copied === "copied" ? (
-                <>
-                  <Check className="size-3.5" aria-hidden="true" />
-                  <span>Copied</span>
-                </>
-              ) : copied === "fallback" ? (
-                <span>Select and copy the preview</span>
-              ) : (
-                <>
-                  <Copy className="size-3.5" aria-hidden="true" />
-                  <span>Copy sample text</span>
-                </>
-              )}
-            </button>
-          </div>
-
-          <div className="rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] p-2.5 text-lg font-medium text-[#525252]">
-            This illustrative template uses the selected outcome and context.
-            Review and personalize it before communicating with a candidate.
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setStep(2)}
-            className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 py-2 text-lg font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
-          >
-            <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
-            <span>Adjust outcome</span>
-          </button>
-        </div>
-        )}
+          )}
         </div>
       </div>
 
@@ -612,7 +612,7 @@ export function RecruiterFacilitatorWidget() {
         <div
           role="group"
           aria-label="Candidate offer response"
-          className="grid grid-cols-3 gap-1.5 rounded-sm border border-[#DEEDFF] bg-[#F9F9F9] p-1"
+          className="grid grid-cols-3 gap-1.5"
         >
           {(["accepted", "pending", "noresponse"] as const).map((k) => (
             <button
@@ -620,9 +620,9 @@ export function RecruiterFacilitatorWidget() {
               type="button"
               aria-pressed={activeState === k}
               onClick={() => setActiveState(k)}
-              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-1.5 text-lg font-bold transition-colors ${activeState === k
-                ? "bg-[#0668E1] text-white"
-                : "text-[#525252] hover:text-[#0668E1]"
+              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border py-1.5 text-lg font-bold transition-colors ${activeState === k
+                ? "border-[#0668E1] bg-[#0668E1] text-white"
+                : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6] hover:text-[#0668E1]"
                 }`}
             >
               {states[k].label}
@@ -832,7 +832,7 @@ export function RecruiterPredictorWidget() {
         <div
           role="tablist"
           aria-label="Compare interview participation views"
-          className="grid grid-cols-2 gap-1.5 rounded-sm border border-[#DEEDFF] bg-[#F9F9F9] p-1"
+          className="grid grid-cols-2 gap-1.5"
         >
           <button
             type="button"
@@ -842,9 +842,9 @@ export function RecruiterPredictorWidget() {
               setView("without");
               setRunKey((k) => k + 1);
             }}
-            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-1.5 text-lg font-bold transition-colors sm:text-lg ${view === "without"
-              ? "bg-[#0668E1] text-white"
-              : "text-[#525252] hover:text-[#0668E1]"
+            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border py-1.5 text-lg font-bold transition-colors sm:text-lg ${view === "without"
+              ? "border-[#0668E1] bg-[#0668E1] text-white"
+              : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6] hover:text-[#0668E1]"
               }`}
           >
             Without Predictor
@@ -854,9 +854,9 @@ export function RecruiterPredictorWidget() {
             role="tab"
             aria-selected={view === "with"}
             onClick={() => setView("with")}
-            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-1.5 text-lg font-bold transition-colors sm:text-lg ${view === "with"
-              ? "bg-[#0668E1] text-white"
-              : "text-[#525252] hover:text-[#0668E1]"
+            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border py-1.5 text-lg font-bold transition-colors sm:text-lg ${view === "with"
+              ? "border-[#0668E1] bg-[#0668E1] text-white"
+              : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6] hover:text-[#0668E1]"
               }`}
           >
             With Predictor
@@ -893,174 +893,174 @@ export function RecruiterPredictorWidget() {
 
         <div aria-live="polite" className="min-h-[330px]">
           {view === "without" ? (
-          <div>
-            {phase === "no-show" ? (
-              <div className="rounded-md border border-[#A83D35]/30 bg-[#FFF0EE] p-4">
-                <span className="block text-lg font-bold uppercase tracking-wider text-[#A83D35]">
-                  WITHOUT PREDICTOR · KNOWN AT INTERVIEW TIME
-                </span>
-                <h4 className="exo-2 mt-1 text-h6 font-extrabold text-[#1B1C17]">
-                  The candidate does not attend.
-                </h4>
-                <p className="mt-1 text-lg font-medium text-[#525252]">
-                  The recruiter discovers the no-show when the panel is ready,
-                  after the scheduled time arrives.
-                </p>
-                <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3 text-lg">
-                  <div className="rounded-sm bg-white/80 p-2">
-                    <b className="block text-[#A83D35]">INTERVIEW PANELS</b>
-                    Time lost · Schedule disrupted
+            <div>
+              {phase === "no-show" ? (
+                <div className="rounded-md border border-[#A83D35]/30 bg-[#FFF0EE] p-4">
+                  <span className="block text-lg font-bold uppercase tracking-wider text-[#A83D35]">
+                    WITHOUT PREDICTOR · KNOWN AT INTERVIEW TIME
+                  </span>
+                  <h4 className="exo-2 mt-1 text-h6 font-extrabold text-[#1B1C17]">
+                    The candidate does not attend.
+                  </h4>
+                  <p className="mt-1 text-lg font-medium text-[#525252]">
+                    The recruiter discovers the no-show when the panel is ready,
+                    after the scheduled time arrives.
+                  </p>
+                  <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3 text-lg">
+                    <div className="rounded-sm bg-white/80 p-2">
+                      <b className="block text-[#A83D35]">INTERVIEW PANELS</b>
+                      Time lost · Schedule disrupted
+                    </div>
+                    <div className="rounded-sm bg-white/80 p-2">
+                      <b className="block text-[#A83D35]">RECRUITMENT TEAMS</b>
+                      More follow-up · Possible repeat sourcing
+                    </div>
+                    <div className="rounded-sm bg-white/80 p-2">
+                      <b className="block text-[#A83D35]">BUSINESS LEADERS</b>
+                      Vacancy and delivery priorities delayed
+                    </div>
                   </div>
-                  <div className="rounded-sm bg-white/80 p-2">
-                    <b className="block text-[#A83D35]">RECRUITMENT TEAMS</b>
-                    More follow-up · Possible repeat sourcing
-                  </div>
-                  <div className="rounded-sm bg-white/80 p-2">
-                    <b className="block text-[#A83D35]">BUSINESS LEADERS</b>
-                    Vacancy and delivery priorities delayed
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setRunKey((k) => k + 1)}
+                    className="mt-3 w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#A83D35] bg-white px-3 py-2 text-lg font-bold text-[#A83D35] hover:bg-[#FFF8F7]"
+                  >
+                    Replay 10-second preview
+                  </button>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => setRunKey((k) => k + 1)}
-                  className="mt-3 w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#A83D35] bg-white px-3 py-2 text-lg font-bold text-[#A83D35] hover:bg-[#FFF8F7]"
-                >
-                  Replay 10-second preview
-                </button>
-              </div>
-            ) : (
-              <div className="space-y-2.5">
-                <div
-                  className={`rounded-md border p-4 text-center ${phase === "not-present"
-                    ? "border-[#F59E0B]/45 bg-[#FFF4DF] text-[#895400]"
-                    : "border-[#DEEDFF] bg-[#F2F8FF] text-[#1B1C17]"
-                    }`}
-                >
-                  <div className="exo-2 text-h3 font-extrabold">
-                    {phase === "waiting"
-                      ? `00:${String(timer).padStart(2, "0")}`
-                      : "00:00"}
+              ) : (
+                <div className="space-y-2.5">
+                  <div
+                    className={`rounded-md border p-4 text-center ${phase === "not-present"
+                      ? "border-[#F59E0B]/45 bg-[#FFF4DF] text-[#895400]"
+                      : "border-[#DEEDFF] bg-[#F2F8FF] text-[#1B1C17]"
+                      }`}
+                  >
+                    <div className="exo-2 text-h3 font-extrabold">
+                      {phase === "waiting"
+                        ? `00:${String(timer).padStart(2, "0")}`
+                        : "00:00"}
+                    </div>
+                    <div className="mt-0.5 text-lg font-bold uppercase tracking-wider opacity-75">
+                      Accelerated preview · time until interview
+                    </div>
+                    <div className="mt-2 text-lg font-bold">{withoutStatus}</div>
                   </div>
-                  <div className="mt-0.5 text-lg font-bold uppercase tracking-wider opacity-75">
-                    Accelerated preview · time until interview
-                  </div>
-                  <div className="mt-2 text-lg font-bold">{withoutStatus}</div>
+                  <p className="text-lg font-medium text-[#727272]">
+                    In this illustrative scenario, the candidate has not joined
+                    when the scheduled interview time arrives.
+                  </p>
                 </div>
-                <p className="text-lg font-medium text-[#727272]">
-                  In this illustrative scenario, the candidate has not joined
-                  when the scheduled interview time arrives.
-                </p>
-              </div>
-            )}
-          </div>
+              )}
+            </div>
           ) : (
-          <div className="rounded-md border border-[#B2D0F6] bg-[#F2F8FF] p-4 space-y-3">
-            <span className="block text-lg font-bold uppercase tracking-wider text-[#0668E1]">
-              WITH PREDICTOR · {activeTier.name.toUpperCase()} ·{" "}
-              {activeTier.rate}%
-            </span>
-            <h4 className="exo-2 text-h6 font-extrabold text-[#1B1C17]">
-              Potential attendance concern surfaces before interview time.
-            </h4>
+            <div className="rounded-md border border-[#B2D0F6] bg-[#F2F8FF] p-4 space-y-3">
+              <span className="block text-lg font-bold uppercase tracking-wider text-[#0668E1]">
+                WITH PREDICTOR · {activeTier.name.toUpperCase()} ·{" "}
+                {activeTier.rate}%
+              </span>
+              <h4 className="exo-2 text-h6 font-extrabold text-[#1B1C17]">
+                Potential attendance concern surfaces before interview time.
+              </h4>
 
-            {/* Highlighted Intervention Window Readout ("1 day" highlighted prominently per Changes document) */}
-            <div className="rounded-md border-2 border-[#0668E1] bg-[linear-gradient(135deg,#FFFFFF_0%,#E6F1FF_100%)] p-3.5 shadow-web-mini">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 rounded-full bg-[#0668E1] px-3.5 py-1 text-h5 font-extrabold text-white shadow-xs">
-                  {windowText}
-                </span>
-                <span className="text-lg font-bold uppercase tracking-wider text-[#0668E1]">
-                  Intervention Window ({activeTier.rate}%)
-                </span>
+              {/* Highlighted Intervention Window Readout ("1 day" highlighted prominently per Changes document) */}
+              <div className="rounded-md border-2 border-[#0668E1] bg-[linear-gradient(135deg,#FFFFFF_0%,#E6F1FF_100%)] p-3.5 shadow-web-mini">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-[#0668E1] px-3.5 py-1 text-h5 font-extrabold text-white shadow-xs">
+                    {windowText}
+                  </span>
+                  <span className="text-lg font-bold uppercase tracking-wider text-[#0668E1]">
+                    Intervention Window ({activeTier.rate}%)
+                  </span>
+                </div>
+
+                {/* Visual right-aligned intervention window track */}
+                <div
+                  aria-hidden="true"
+                  className="relative mt-2.5 h-2.5 overflow-hidden rounded-full bg-[#DEEDFF]"
+                >
+                  <span
+                    className="absolute inset-y-0 right-0 rounded-full bg-[#0668E1] transition-all duration-200"
+                    style={{ width: `${activeTier.rate}%` }}
+                  />
+                </div>
+
+                <p className="mt-2.5 text-lg font-medium leading-relaxed text-[#303030]">
+                  <strong className="font-bold text-[#1B1C17]">
+                    Potential intervention time
+                  </strong>{" "}
+                  on this illustrative {totalDays}-day interview timeline.
+                  <br />
+                  Window opens {opensText} after the schedule is accepted,
+                  leaving{" "}
+                  <span className="inline-block rounded-sm bg-[#0668E1]/15 px-1.5 py-0.5 font-extrabold text-[#0668E1] ring-1 ring-[#0668E1]/35">
+                    {windowText}
+                  </span>{" "}
+                  before interview time.
+                </p>
               </div>
 
-              {/* Visual right-aligned intervention window track */}
               <div
-                aria-hidden="true"
-                className="relative mt-2.5 h-2.5 overflow-hidden rounded-full bg-[#DEEDFF]"
+                role="group"
+                aria-label="Select illustrative Predictor tier"
+                className="grid grid-cols-3 gap-1.5"
               >
-                <span
-                  className="absolute inset-y-0 right-0 rounded-full bg-[#0668E1] transition-all duration-200"
-                  style={{ width: `${activeTier.rate}%` }}
-                />
+                {PREDICTOR_TIERS.map((tier, index) => (
+                  <button
+                    key={tier.name}
+                    type="button"
+                    aria-pressed={tierIdx === index}
+                    onClick={() => setTierIdx(index)}
+                    className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2 py-2 text-center text-lg font-bold transition-colors ${tierIdx === index
+                      ? "border-[#0668E1] bg-[#0668E1] text-white"
+                      : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#B2D0F6]"
+                      }`}
+                  >
+                    <span className="block">{tier.name}</span>
+                    <span className="block text-lg opacity-85">
+                      {tier.rate}% window
+                    </span>
+                  </button>
+                ))}
               </div>
 
-              <p className="mt-2.5 text-lg font-medium leading-relaxed text-[#303030]">
-                <strong className="font-bold text-[#1B1C17]">
-                  Potential intervention time
-                </strong>{" "}
-                on this illustrative {totalDays}-day interview timeline.
-                <br />
-                Window opens {opensText} after the schedule is accepted,
-                leaving{" "}
-                <span className="inline-block rounded-sm bg-[#0668E1]/15 px-1.5 py-0.5 font-extrabold text-[#0668E1] ring-1 ring-[#0668E1]/35">
-                  {windowText}
-                </span>{" "}
-                before interview time.
+              <div className="space-y-2 text-lg">
+                {[
+                  [
+                    "1",
+                    "Contact the candidate",
+                    "to clarify whether their situation has changed and confirm attendance.",
+                  ],
+                  [
+                    "2",
+                    "If participation remains unclear,",
+                    "coordinate the candidate’s one-time reschedule or review an alternative.",
+                  ],
+                  [
+                    "3",
+                    "Keep the panel informed",
+                    "early enough to use the time well.",
+                  ],
+                ].map(([num, bold, rest]) => (
+                  <div
+                    key={num}
+                    className="flex items-start gap-2.5 rounded-sm border border-[#DEEDFF] bg-white p-2.5"
+                  >
+                    <b className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[#EEF6FF] text-lg font-extrabold text-[#0668E1]">
+                      {num}
+                    </b>
+                    <span className="text-[#303030]">
+                      <strong className="text-[#1B1C17]">{bold}</strong> {rest}
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <p className="text-lg font-medium text-[#727272]">
+                A potential participation signal prompts timely follow-up; it
+                does not guarantee a no-show. No model criteria are shown.
               </p>
             </div>
-
-            <div
-              role="group"
-              aria-label="Select illustrative Predictor tier"
-              className="grid grid-cols-3 gap-1.5"
-            >
-              {PREDICTOR_TIERS.map((tier, index) => (
-                <button
-                  key={tier.name}
-                  type="button"
-                  aria-pressed={tierIdx === index}
-                  onClick={() => setTierIdx(index)}
-                  className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2 py-2 text-center text-lg font-bold transition-colors ${tierIdx === index
-                    ? "border-[#0668E1] bg-[#0668E1] text-white"
-                    : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#B2D0F6]"
-                    }`}
-                >
-                  <span className="block">{tier.name}</span>
-                  <span className="block text-lg opacity-85">
-                    {tier.rate}% window
-                  </span>
-                </button>
-              ))}
-            </div>
-
-            <div className="space-y-2 text-lg">
-              {[
-                [
-                  "1",
-                  "Contact the candidate",
-                  "to clarify whether their situation has changed and confirm attendance.",
-                ],
-                [
-                  "2",
-                  "If participation remains unclear,",
-                  "coordinate the candidate’s one-time reschedule or review an alternative.",
-                ],
-                [
-                  "3",
-                  "Keep the panel informed",
-                  "early enough to use the time well.",
-                ],
-              ].map(([num, bold, rest]) => (
-                <div
-                  key={num}
-                  className="flex items-start gap-2.5 rounded-sm border border-[#DEEDFF] bg-white p-2.5"
-                >
-                  <b className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[#EEF6FF] text-lg font-extrabold text-[#0668E1]">
-                    {num}
-                  </b>
-                  <span className="text-[#303030]">
-                    <strong className="text-[#1B1C17]">{bold}</strong> {rest}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            <p className="text-lg font-medium text-[#727272]">
-              A potential participation signal prompts timely follow-up; it
-              does not guarantee a no-show. No model criteria are shown.
-            </p>
-          </div>
           )}
         </div>
       </div>
@@ -1230,340 +1230,340 @@ export function RecruiterSchedulerWidget() {
 
         <div className="mt-2">
           {step === 0 && (
-          <div className="space-y-3">
-            <h3 className="exo-2 mt-0.5 text-h5 font-extrabold leading-tight text-[#1B1C17]">
-              Start with the interview schedule.
-            </h3>
-            <p className="mt-1 text-lg font-medium leading-snug text-[#525252]">
-              Set the level, date and time. Keep panel and meeting details with
-              the interview.
-            </p>
+            <div className="space-y-3">
+              <h3 className="exo-2 mt-0.5 text-h5 font-extrabold leading-tight text-[#1B1C17]">
+                Start with the interview schedule.
+              </h3>
+              <p className="mt-1 text-lg font-medium leading-snug text-[#525252]">
+                Set the level, date and time. Keep panel and meeting details with
+                the interview.
+              </p>
 
-            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 text-lg">
-              <div>
-                <label
-                  htmlFor="demoLevel"
-                  className="block font-bold text-[#1B1C17]"
-                >
-                  Interview level
-                </label>
-                <input
-                  id="demoLevel"
-                  type="number"
-                  min={1}
-                  value={level}
-                  onChange={(e) =>
-                    setLevel(Math.max(1, Number(e.target.value) || 1))
-                  }
-                  className="mt-1 w-full rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] px-2.5 py-2 font-bold text-[#1B1C17]"
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="demoDate"
-                  className="block font-bold text-[#1B1C17]"
-                >
-                  Date · today or later
-                </label>
-                <input
-                  id="demoDate"
-                  type="date"
-                  min={todayMin}
-                  value={date}
-                  onChange={(e) => {
-                    const val = e.target.value;
-                    if (val && todayMin && val < todayMin) {
-                      setDate("");
-                      setDateWarning("Choose today or a future date.");
-                    } else {
-                      setDate(val);
-                      setDateWarning("");
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 text-lg">
+                <div>
+                  <label
+                    htmlFor="demoLevel"
+                    className="block font-bold text-[#1B1C17]"
+                  >
+                    Interview level
+                  </label>
+                  <input
+                    id="demoLevel"
+                    type="number"
+                    min={1}
+                    value={level}
+                    onChange={(e) =>
+                      setLevel(Math.max(1, Number(e.target.value) || 1))
                     }
-                  }}
-                  className="mt-1 w-full rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] px-2.5 py-2 font-bold text-[#1B1C17]"
-                />
+                    className="mt-1 w-full rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] px-2.5 py-2 font-bold text-[#1B1C17]"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="demoDate"
+                    className="block font-bold text-[#1B1C17]"
+                  >
+                    Date · today or later
+                  </label>
+                  <input
+                    id="demoDate"
+                    type="date"
+                    min={todayMin}
+                    value={date}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      if (val && todayMin && val < todayMin) {
+                        setDate("");
+                        setDateWarning("Choose today or a future date.");
+                      } else {
+                        setDate(val);
+                        setDateWarning("");
+                      }
+                    }}
+                    className="mt-1 w-full rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] px-2.5 py-2 font-bold text-[#1B1C17]"
+                  />
+                </div>
+                <div>
+                  <label
+                    htmlFor="demoTime"
+                    className="block font-bold text-[#1B1C17]"
+                  >
+                    Time
+                  </label>
+                  <input
+                    id="demoTime"
+                    type="time"
+                    value={time}
+                    onChange={(e) => setTime(e.target.value)}
+                    className="mt-1 w-full rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] px-2.5 py-2 font-bold text-[#1B1C17]"
+                  />
+                </div>
               </div>
-              <div>
-                <label
-                  htmlFor="demoTime"
-                  className="block font-bold text-[#1B1C17]"
-                >
-                  Time
-                </label>
-                <input
-                  id="demoTime"
-                  type="time"
-                  value={time}
-                  onChange={(e) => setTime(e.target.value)}
-                  className="mt-1 w-full rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] px-2.5 py-2 font-bold text-[#1B1C17]"
-                />
+
+              <div className="rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] px-3 py-2 text-lg font-semibold text-[#303030]">
+                {planSummary} · Panel &amp; meeting link stay attached in Scheduler.
               </div>
+
+              {dateWarning && (
+                <div className="rounded-sm border border-[#A83D35]/40 bg-[#FFF0EE] px-3 py-2 text-lg font-bold text-[#A83D35]">
+                  {dateWarning}
+                </div>
+              )}
+
+              <button
+                type="button"
+                onClick={() => {
+                  if (!date || (todayMin && date < todayMin)) {
+                    setDateWarning(
+                      "Choose today or a future date before continuing."
+                    );
+                    return;
+                  }
+                  setStep(1);
+                }}
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-4 py-2 text-lg font-bold text-white hover:bg-[#0668E1]"
+              >
+                <span>Review candidate responses</span>
+                <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+              </button>
             </div>
-
-            <div className="rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] px-3 py-2 text-lg font-semibold text-[#303030]">
-              {planSummary} · Panel &amp; meeting link stay attached in Scheduler.
-            </div>
-
-            {dateWarning && (
-              <div className="rounded-sm border border-[#A83D35]/40 bg-[#FFF0EE] px-3 py-2 text-lg font-bold text-[#A83D35]">
-                {dateWarning}
-              </div>
-            )}
-
-            <button
-              type="button"
-              onClick={() => {
-                if (!date || (todayMin && date < todayMin)) {
-                  setDateWarning(
-                    "Choose today or a future date before continuing."
-                  );
-                  return;
-                }
-                setStep(1);
-              }}
-              className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-4 py-2 text-lg font-bold text-white hover:bg-[#0668E1]"
-            >
-              <span>Review candidate responses</span>
-              <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
-            </button>
-          </div>
           )}
 
           {step === 1 && (
-          <div className="space-y-3">
-            <h3 className="exo-2 mt-0.5 text-h5 font-extrabold leading-tight text-[#1B1C17]">
-              Know who has responded.
-            </h3>
-            <p className="mt-1 text-lg font-medium leading-snug text-[#525252]">
-              See candidate responses and pending confirmations across upcoming
-              interviews.
-            </p>
+            <div className="space-y-3">
+              <h3 className="exo-2 mt-0.5 text-h5 font-extrabold leading-tight text-[#1B1C17]">
+                Know who has responded.
+              </h3>
+              <p className="mt-1 text-lg font-medium leading-snug text-[#525252]">
+                See candidate responses and pending confirmations across upcoming
+                interviews.
+              </p>
 
-            <div className="rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-3 text-lg">
-              <strong className="text-[#1B1C17]">{planSummary}</strong>
-              <span className="block text-[#525252]">
-                Interview invitation and candidate details stay together.
-              </span>
+              <div className="rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-3 text-lg">
+                <strong className="text-[#1B1C17]">{planSummary}</strong>
+                <span className="block text-[#525252]">
+                  Interview invitation and candidate details stay together.
+                </span>
+              </div>
+
+              <div
+                role="group"
+                aria-label="Select response status"
+                className="grid grid-cols-3 gap-2"
+              >
+                {(["Accepted", "Pending", "No Action"] as const).map((r) => (
+                  <button
+                    key={r}
+                    type="button"
+                    aria-pressed={response === r}
+                    onClick={() => setResponse(r)}
+                    className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border py-2 text-lg font-bold ${response === r
+                      ? "border-[#0668E1] bg-[#0668E1] text-white"
+                      : "border-[#DEEDFF] bg-white text-[#1B1C17]"
+                      }`}
+                  >
+                    {r}
+                  </button>
+                ))}
+              </div>
+
+              <div
+                role="status"
+                className={`rounded-sm border px-3 py-2 text-lg font-semibold ${response === "Accepted"
+                  ? "border-[#19734A]/30 bg-[#E8F7EF] text-[#19734A]"
+                  : response === "Pending"
+                    ? "border-[#F59E0B]/40 bg-[#FFF4DF] text-[#895400]"
+                    : "border-[#DEEDFF] bg-[#F2F8FF] text-[#303030]"
+                  }`}
+              >
+                <strong>{response}</strong> ·{" "}
+                {response === "Accepted"
+                  ? "Keep the interview time, panel and coordinates together for the next step."
+                  : response === "Pending"
+                    ? "Follow up on the response while the scheduled time is still ahead."
+                    : "Review the invitation and decide whether a follow-up is needed."}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setStep(2)}
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-4 py-2 text-lg font-bold text-white hover:bg-[#0668E1]"
+              >
+                <span>Review candidate decision</span>
+                <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+              </button>
             </div>
-
-            <div
-              role="group"
-              aria-label="Select response status"
-              className="grid grid-cols-3 gap-2"
-            >
-              {(["Accepted", "Pending", "No Action"] as const).map((r) => (
-                <button
-                  key={r}
-                  type="button"
-                  aria-pressed={response === r}
-                  onClick={() => setResponse(r)}
-                  className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border py-2 text-lg font-bold ${response === r
-                    ? "border-[#0668E1] bg-[#0668E1] text-white"
-                    : "border-[#DEEDFF] bg-white text-[#1B1C17]"
-                    }`}
-                >
-                  {r}
-                </button>
-              ))}
-            </div>
-
-            <div
-              role="status"
-              className={`rounded-sm border px-3 py-2 text-lg font-semibold ${response === "Accepted"
-                ? "border-[#19734A]/30 bg-[#E8F7EF] text-[#19734A]"
-                : response === "Pending"
-                  ? "border-[#F59E0B]/40 bg-[#FFF4DF] text-[#895400]"
-                  : "border-[#DEEDFF] bg-[#F2F8FF] text-[#303030]"
-                }`}
-            >
-              <strong>{response}</strong> ·{" "}
-              {response === "Accepted"
-                ? "Keep the interview time, panel and coordinates together for the next step."
-                : response === "Pending"
-                  ? "Follow up on the response while the scheduled time is still ahead."
-                  : "Review the invitation and decide whether a follow-up is needed."}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setStep(2)}
-              className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-4 py-2 text-lg font-bold text-white hover:bg-[#0668E1]"
-            >
-              <span>Review candidate decision</span>
-              <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
-            </button>
-          </div>
           )}
 
           {step === 2 && (
-          <div className="space-y-3">
-            <h3 className="exo-2 mt-0.5 text-h5 font-extrabold leading-tight text-[#1B1C17]">
-              Make every candidate decision visible.
-            </h3>
-            <p className="mt-1 text-lg font-medium leading-snug text-[#525252]">
-              Connect Accept, Reschedule or Decline to the relevant interview.
-            </p>
+            <div className="space-y-3">
+              <h3 className="exo-2 mt-0.5 text-h5 font-extrabold leading-tight text-[#1B1C17]">
+                Make every candidate decision visible.
+              </h3>
+              <p className="mt-1 text-lg font-medium leading-snug text-[#525252]">
+                Connect Accept, Reschedule or Decline to the relevant interview.
+              </p>
 
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 text-left">
-              {(
-                [
-                  ["Accept", "Confirm participation."],
-                  ["Reschedule", "Request a new interview time."],
-                  ["Decline", "Decline this interview invitation."],
-                ] as const
-              ).map(([dKey, sub]) => (
-                <button
-                  key={dKey}
-                  type="button"
-                  aria-pressed={decision === dKey}
-                  onClick={() => setDecision(dKey)}
-                  className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border p-2.5 text-lg ${decision === dKey
-                    ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
-                    : "border-[#DEEDFF] bg-white text-[#1B1C17]"
-                    }`}
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 text-left">
+                {(
+                  [
+                    ["Accept", "Confirm participation."],
+                    ["Reschedule", "Request a new interview time."],
+                    ["Decline", "Decline this interview invitation."],
+                  ] as const
+                ).map(([dKey, sub]) => (
+                  <button
+                    key={dKey}
+                    type="button"
+                    aria-pressed={decision === dKey}
+                    onClick={() => setDecision(dKey)}
+                    className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border p-2.5 text-lg ${decision === dKey
+                      ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
+                      : "border-[#DEEDFF] bg-white text-[#1B1C17]"
+                      }`}
+                  >
+                    <strong className="block font-extrabold">{dKey}</strong>
+                    <small className="text-lg font-medium opacity-80">
+                      {sub}
+                    </small>
+                  </button>
+                ))}
+              </div>
+
+              {decision && (
+                <div
+                  role="status"
+                  className="rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] px-3 py-2 text-lg font-semibold text-[#303030]"
                 >
-                  <strong className="block font-extrabold">{dKey}</strong>
-                  <small className="text-lg font-medium opacity-80">
-                    {sub}
-                  </small>
-                </button>
-              ))}
-            </div>
+                  <strong>
+                    {decision === "Reschedule"
+                      ? "Reschedule requested"
+                      : decision === "Accept"
+                        ? "Accepted"
+                        : "Declined"}
+                  </strong>{" "}
+                  ·{" "}
+                  {decision === "Accept"
+                    ? "Record the candidate’s acceptance against this interview invitation."
+                    : decision === "Reschedule"
+                      ? "Record the request, then coordinate a new interview time with the panel."
+                      : "Record the candidate’s decline against this interview invitation."}
+                </div>
+              )}
 
-            {decision && (
-              <div
-                role="status"
-                className="rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] px-3 py-2 text-lg font-semibold text-[#303030]"
+              <button
+                type="button"
+                onClick={() => setStep(3)}
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-4 py-2 text-lg font-bold text-white hover:bg-[#0668E1]"
               >
-                <strong>
+                <span>Carry decision into schedule coordination</span>
+                <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
+              </button>
+            </div>
+          )}
+
+          {step === 3 && (
+            <div className="space-y-3">
+              <h3 className="exo-2 mt-0.5 text-h5 font-extrabold leading-tight text-[#1B1C17]">
+                Move everyone with the change.
+              </h3>
+              <p className="mt-1 text-lg font-medium leading-snug text-[#525252]">
+                Use the captured response to coordinate the next schedule step with
+                candidates and panels.
+              </p>
+
+              <div className="rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-3 text-lg">
+                <strong className="text-[#1B1C17]">{planSummary}</strong>
+                <span className="block text-[#0668E1]">
+                  Candidate response:{" "}
                   {decision === "Reschedule"
                     ? "Reschedule requested"
                     : decision === "Accept"
                       ? "Accepted"
-                      : "Declined"}
-                </strong>{" "}
-                ·{" "}
-                {decision === "Accept"
-                  ? "Record the candidate’s acceptance against this interview invitation."
-                  : decision === "Reschedule"
-                    ? "Record the request, then coordinate a new interview time with the panel."
-                    : "Record the candidate’s decline against this interview invitation."}
-              </div>
-            )}
-
-            <button
-              type="button"
-              onClick={() => setStep(3)}
-              className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-4 py-2 text-lg font-bold text-white hover:bg-[#0668E1]"
-            >
-              <span>Carry decision into schedule coordination</span>
-              <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
-            </button>
-          </div>
-          )}
-
-          {step === 3 && (
-          <div className="space-y-3">
-            <h3 className="exo-2 mt-0.5 text-h5 font-extrabold leading-tight text-[#1B1C17]">
-              Move everyone with the change.
-            </h3>
-            <p className="mt-1 text-lg font-medium leading-snug text-[#525252]">
-              Use the captured response to coordinate the next schedule step with
-              candidates and panels.
-            </p>
-
-            <div className="rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-3 text-lg">
-              <strong className="text-[#1B1C17]">{planSummary}</strong>
-              <span className="block text-[#0668E1]">
-                Candidate response:{" "}
-                {decision === "Reschedule"
-                  ? "Reschedule requested"
-                  : decision === "Accept"
-                    ? "Accepted"
-                    : decision === "Decline"
-                      ? "Declined"
-                      : response}
-              </span>
-            </div>
-
-            <div className="rounded-md border border-[#DEEDFF] bg-[#F2F8FF] p-3 text-center">
-              <small className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
-                TIME UNTIL INTERVIEW
-              </small>
-              {countdown.valid ? (
-                <div className="mt-2 grid grid-cols-4 gap-1.5">
-                  {(["Days", "Hours", "Mins", "Secs"] as const).map((lbl, idx) => (
-                    <div
-                      key={lbl}
-                      className="rounded-sm border border-[#DEEDFF] bg-white py-1.5"
-                    >
-                      <b className="exo-2 block text-base font-extrabold text-[#1B1C17]">
-                        {String(countdown.parts[idx]).padStart(idx ? 2 : 1, "0")}
-                      </b>
-                      <span className="text-lg font-semibold text-[#525252]">
-                        {lbl}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <span className="mt-1 block text-lg font-medium text-[#525252]">
-                  Choose a future date and time to view countdown.
+                      : decision === "Decline"
+                        ? "Declined"
+                        : response}
                 </span>
-              )}
-            </div>
-
-            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-              {(
-                [
-                  [
-                    "Update interview",
-                    "Apply the agreed schedule change to the interview details.",
-                  ],
-                  [
-                    "Notify stakeholders",
-                    "Notify the candidate and panel after the interview details are updated.",
-                  ],
-                ] as const
-              ).map(([aKey, sub]) => (
-                <button
-                  key={aKey}
-                  type="button"
-                  aria-pressed={action === aKey}
-                  onClick={() => setAction(aKey)}
-                  className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border p-2.5 text-left text-lg ${action === aKey
-                    ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
-                    : "border-[#DEEDFF] bg-white text-[#1B1C17]"
-                    }`}
-                >
-                  <strong className="block font-extrabold">{aKey}</strong>
-                  <small className="text-lg font-medium opacity-80">
-                    {sub}
-                  </small>
-                </button>
-              ))}
-            </div>
-
-            {action && (
-              <div
-                role="status"
-                className="rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] px-3 py-2 text-lg font-semibold text-[#303030]"
-              >
-                {action === "Update interview"
-                  ? "Interview details updated in this preview. No live schedule was changed."
-                  : "Stakeholder notification selected in this preview. No message was sent."}
               </div>
-            )}
 
-            <button
-              type="button"
-              onClick={() => setStep(2)}
-              className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 py-2 text-lg font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
-            >
-              <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
-              <span>Review candidate decision</span>
-            </button>
-          </div>
+              <div className="rounded-md border border-[#DEEDFF] bg-[#F2F8FF] p-3 text-center">
+                <small className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+                  TIME UNTIL INTERVIEW
+                </small>
+                {countdown.valid ? (
+                  <div className="mt-2 grid grid-cols-4 gap-1.5">
+                    {(["Days", "Hours", "Mins", "Secs"] as const).map((lbl, idx) => (
+                      <div
+                        key={lbl}
+                        className="rounded-sm border border-[#DEEDFF] bg-white py-1.5"
+                      >
+                        <b className="exo-2 block text-base font-extrabold text-[#1B1C17]">
+                          {String(countdown.parts[idx]).padStart(idx ? 2 : 1, "0")}
+                        </b>
+                        <span className="text-lg font-semibold text-[#525252]">
+                          {lbl}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <span className="mt-1 block text-lg font-medium text-[#525252]">
+                    Choose a future date and time to view countdown.
+                  </span>
+                )}
+              </div>
+
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {(
+                  [
+                    [
+                      "Update interview",
+                      "Apply the agreed schedule change to the interview details.",
+                    ],
+                    [
+                      "Notify stakeholders",
+                      "Notify the candidate and panel after the interview details are updated.",
+                    ],
+                  ] as const
+                ).map(([aKey, sub]) => (
+                  <button
+                    key={aKey}
+                    type="button"
+                    aria-pressed={action === aKey}
+                    onClick={() => setAction(aKey)}
+                    className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border p-2.5 text-left text-lg ${action === aKey
+                      ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
+                      : "border-[#DEEDFF] bg-white text-[#1B1C17]"
+                      }`}
+                  >
+                    <strong className="block font-extrabold">{aKey}</strong>
+                    <small className="text-lg font-medium opacity-80">
+                      {sub}
+                    </small>
+                  </button>
+                ))}
+              </div>
+
+              {action && (
+                <div
+                  role="status"
+                  className="rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] px-3 py-2 text-lg font-semibold text-[#303030]"
+                >
+                  {action === "Update interview"
+                    ? "Interview details updated in this preview. No live schedule was changed."
+                    : "Stakeholder notification selected in this preview. No message was sent."}
+                </div>
+              )}
+
+              <button
+                type="button"
+                onClick={() => setStep(2)}
+                className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 py-2 text-lg font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
+              >
+                <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
+                <span>Review candidate decision</span>
+              </button>
+            </div>
           )}
         </div>
       </div>

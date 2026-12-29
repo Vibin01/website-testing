@@ -118,7 +118,7 @@ export default function PredictorPageClient() {
       <div
         role="group"
         aria-label="Choose a hiring stage"
-        className="mt-3 grid grid-cols-2 gap-1.5 rounded-sm border border-[#DEEDFF] bg-[#F9F9F9] p-1"
+        className="mt-3 grid grid-cols-2 gap-1.5"
       >
         {(["Interview", "Offer"] as const).map((s) => (
           <button
@@ -126,10 +126,10 @@ export default function PredictorPageClient() {
             type="button"
             aria-pressed={stage === s}
             onClick={() => setStage(s)}
-            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-1.5 text-lg font-bold transition-colors sm:text-lg ${
+            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border py-1.5 text-lg font-bold transition-colors sm:text-lg ${
               stage === s
-                ? "bg-[#0668E1] text-white"
-                : "text-[#525252] hover:text-[#0668E1]"
+                ? "border-[#0668E1] bg-[#0668E1] text-white"
+                : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6] hover:text-[#0668E1]"
             }`}
           >
             {s}
@@ -340,10 +340,10 @@ export default function PredictorPageClient() {
                         type="button"
                         aria-pressed={stage === s}
                         onClick={() => setStage(s)}
-                        className={`card-hover-shadow inline-flex h-11 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold transition-colors ${
+                        className={`card-hover-shadow inline-flex h-11 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold shadow-none! transition-colors hover:shadow-none! ${
                           stage === s
                             ? "border-[#0668E1] bg-[#0668E1] text-white"
-                            : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#B2D0F6]"
+                            : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#0668E1] hover:bg-[#0668E11A] hover:text-[#0668E1]"
                         }`}
                       >
                         {s}
@@ -363,10 +363,10 @@ export default function PredictorPageClient() {
                         type="button"
                         aria-pressed={tier === i}
                         onClick={() => setTier(i)}
-                        className={`card-hover-shadow inline-flex h-11 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold transition-colors ${
+                        className={`card-hover-shadow inline-flex h-11 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold shadow-none! transition-colors hover:shadow-none! ${
                           tier === i
                             ? "border-[#0668E1] bg-[#0668E1] text-white"
-                            : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#B2D0F6]"
+                            : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#0668E1] hover:bg-[#0668E11A] hover:text-[#0668E1]"
                         }`}
                       >
                         {name}
@@ -457,15 +457,15 @@ export default function PredictorPageClient() {
                   />
                 </div>
 
-                <div className="mt-4 min-h-[112px] space-y-1.5 text-lg font-medium text-[#303030]">
-                  <p>
+                <div className="mt-4 min-h-[112px] space-y-1.5 font-medium text-[#303030]">
+                  <p className="text-xl">
                     You have{" "}
                     <strong className="font-bold text-[#0668E1]">
                       {formatDuration(windowDays)}
                     </strong>{" "}
                     to intervene before the scheduled {eventName}.
                   </p>
-                  <p>
+                  <p className="text-xl">
                     Your window opens{" "}
                     <strong className="font-bold text-[#1B1C17]">
                       {formatDuration(opensAfterDays)}

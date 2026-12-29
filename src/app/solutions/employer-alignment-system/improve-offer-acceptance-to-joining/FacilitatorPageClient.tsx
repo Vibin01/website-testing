@@ -308,7 +308,7 @@ function FacilitatorVaultWidget() {
             <div
               role="group"
               aria-label="Choose an employer content vault"
-              className="inline-flex gap-1.5 rounded-sm border border-[#DEEDFF] bg-[#F9F9F9] p-1"
+              className="inline-flex gap-1.5"
             >
               {(["doc", "pix", "vid"] as const).map((k) => {
                 const v = VAULT_DATA[k];
@@ -319,10 +319,10 @@ function FacilitatorVaultWidget() {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => handleSelectVault(k)}
-                    className={`card-hover-shadow inline-flex h-8 min-h-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[clamp(6px,calc(8/1920*100vw),8px)] px-2.5 text-sm font-bold leading-none transition-colors ${
+                    className={`card-hover-shadow inline-flex h-8 min-h-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2.5 text-sm font-bold leading-none transition-colors ${
                       isSelected
-                        ? "bg-[#0668E1] text-white"
-                        : "text-[#525252] hover:text-[#0668E1]"
+                        ? "border-[#0668E1] bg-[#0668E1] text-white"
+                        : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6] hover:text-[#0668E1]"
                     }`}
                   >
                     <span className="opacity-80">{v.tabCode}</span>

@@ -268,7 +268,7 @@ export default function AlignmentInPracticeSection() {
                         className={`rounded-md border p-[clamp(14px,calc(20/1920*100vw),20px)] transition-all duration-300 md:min-h-[160px] ${stepStyle.card}`}
                       >
                         <span
-                          className={`block text-md font-bold uppercase tracking-wider ${stepStyle.num}`}
+                          className={`block text-lg font-bold uppercase tracking-wider ${stepStyle.num}`}
                         >
                           0{stepIndex + 1}
                         </span>

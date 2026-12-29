@@ -52,7 +52,7 @@ export default function AspirationClosingSection() {
                 <span className="text-[#0668E1]">Alignment.</span>
               </h2>
 
-              <p className="mt-2.5 max-w-[460px] text-xl font-medium leading-relaxed text-[#303030]">
+              <p className="mt-2.5 max-w-[460px] text-base font-medium leading-relaxed text-[#303030]">
                 When decisions, follow-through and hiring priorities stay
                 connected, each actor can move toward Seamless Yield.
               </p>
@@ -66,11 +66,11 @@ export default function AspirationClosingSection() {
                   delay={0.06 + index * 0.08}
                   className="h-full"
                 >
-                  <article className="flex h-full min-h-[clamp(190px,calc(240/1920*100vw),240px)] flex-col justify-between rounded-md border border-[#DEEDFF] bg-white p-[clamp(20px,calc(32/1920*100vw),32px)] text-left shadow-web-mini">
+                  <article className="flex h-full min-h-[clamp(190px,calc(240/1920*100vw),240px)]- flex-col justify-between rounded-md border border-[#DEEDFF] bg-white p-[clamp(20px,calc(32/1920*100vw),32px)] text-left shadow-web-mini">
                     <strong className="mb-sm block text-h5 font-bold text-[#0668E1]">
                       {step.label}
                     </strong>
-                    <span className="block text-h5 font-bold leading-snug text-[#1B1C17]">
+                    <span className="block text-h6 font-bold leading-snug text-[#1B1C17]">
                       {step.lines.map((line) => (
                         <span key={line} className="block whitespace-nowrap">
                           {line}

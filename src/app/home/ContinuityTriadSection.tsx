@@ -18,7 +18,6 @@ type ActorPalette = {
   activeSurface: string;
   activeShadow: string;
   activeSubtext: string;
-  hoverBorder: string;
 };
 
 const ACTOR_PALETTE: Record<ActorId, ActorPalette> = {
@@ -33,7 +32,6 @@ const ACTOR_PALETTE: Record<ActorId, ActorPalette> = {
     activeShadow:
       "shadow-[0_0_16px_rgba(0,75,166,0.34),0_10px_28px_rgba(0,58,133,0.3)]",
     activeSubtext: "text-[#DEEDFF]",
-    hoverBorder: "hover:border-[#0668E1]",
   },
   recruiter: {
     primary: "#0668E1",
@@ -46,7 +44,6 @@ const ACTOR_PALETTE: Record<ActorId, ActorPalette> = {
     activeShadow:
       "shadow-[0_0_16px_rgba(0,117,255,0.32),0_10px_28px_rgba(6,104,225,0.28)]",
     activeSubtext: "text-[#DEEDFF]",
-    hoverBorder: "hover:border-[#0668E1]",
   },
   candidate: {
     primary: "#3D94FF",
@@ -59,7 +56,6 @@ const ACTOR_PALETTE: Record<ActorId, ActorPalette> = {
     activeShadow:
       "shadow-[0_0_16px_rgba(61,148,255,0.32),0_10px_28px_rgba(6,104,225,0.26)]",
     activeSubtext: "text-[#EEF6FF]",
-    hoverBorder: "hover:border-[#3D94FF]",
   },
 };
 
@@ -169,11 +165,11 @@ const ACTORS: Record<ActorId, ActorConfig> = {
     name: "Employer",
     subtitle: "Hiring Strategy",
     summary: "Anchors business need, role scope & hiring outcome.",
-    vertexPosition: "left-[50%] top-[12.9%]",
-    ringCx: 300,
-    ringCy: 54,
-    spokeX1: 300,
-    spokeY1: 54,
+    vertexPosition: "left-[50%] top-[13%]",
+    ringCx: 330,
+    ringCy: 52,
+    spokeX1: 330,
+    spokeY1: 52,
     withinSteps: [
       {
         title: "Context",
@@ -197,11 +193,11 @@ const ACTORS: Record<ActorId, ActorConfig> = {
     name: "Recruiter",
     subtitle: "Talent Acquisition",
     summary: "Translates requirements into a coherent search strategy.",
-    vertexPosition: "left-[22%] top-[85.2%]",
-    ringCx: 132,
-    ringCy: 358,
-    spokeX1: 132,
-    spokeY1: 358,
+    vertexPosition: "left-[18.9%] top-[85.5%]",
+    ringCx: 125,
+    ringCy: 342,
+    spokeX1: 125,
+    spokeY1: 342,
     withinSteps: [
       {
         title: "Context",
@@ -225,11 +221,11 @@ const ACTORS: Record<ActorId, ActorConfig> = {
     name: "Candidate",
     subtitle: "Career Progress",
     summary: "Weighs the opportunity against career goals & expectations.",
-    vertexPosition: "left-[78%] top-[85.2%]",
-    ringCx: 468,
-    ringCy: 358,
-    spokeX1: 468,
-    spokeY1: 358,
+    vertexPosition: "left-[81.1%] top-[85.5%]",
+    ringCx: 535,
+    ringCy: 342,
+    spokeX1: 535,
+    spokeY1: 342,
     withinSteps: [
       {
         title: "Context",
@@ -552,9 +548,9 @@ export default function ContinuityTriadSection() {
                   </div>
 
                   {/* SVG + Actor Vertices Triangle Canvas */}
-                  <div className="relative mx-auto my-[clamp(4px,calc(10/1920*100vw),10px)] aspect-[600/420] w-full max-w-[600px]">
+                  <div className="relative mx-auto my-[clamp(4px,calc(10/1920*100vw),10px)] aspect-[660/400] w-full max-w-[700px]">
                     <svg
-                      viewBox="0 0 600 420"
+                      viewBox="0 0 660 400"
                       aria-hidden="true"
                       className="absolute inset-0 size-full overflow-visible"
                     >
@@ -573,7 +569,7 @@ export default function ContinuityTriadSection() {
 
                       {/* Outer Triad Connecting Employer, Recruiter, Candidate */}
                       <path
-                        d="M300 54 L132 358 L468 358 Z"
+                        d="M330 52 L125 342 L535 342 Z"
                         fill="none"
                         stroke={
                           currentMode === "within"
@@ -602,8 +598,8 @@ export default function ContinuityTriadSection() {
                             key={actor.id}
                             x1={actor.spokeX1}
                             y1={actor.spokeY1}
-                            x2={300}
-                            y2={224}
+                            x2={330}
+                            y2={214}
                             stroke={isSpokeActive ? "#0668E1" : "#B2D0F6"}
                             strokeWidth={2}
                             strokeDasharray="4 5"
@@ -632,7 +628,7 @@ export default function ContinuityTriadSection() {
                       return (
                         <div
                           key={actor.id}
-                          className={`absolute z-20 -translate-x-1/2 -translate-y-1/2 p-[4px] sm:p-[8px] ${actor.vertexPosition}`}
+                          className={`absolute z-20 -translate-x-1/2 -translate-y-1/2 p-[6px] sm:p-[9px] ${actor.vertexPosition}`}
                         >
                           {(showOuterActive || currentMode === "intelligence") && (
                             <svg
@@ -661,7 +657,7 @@ export default function ContinuityTriadSection() {
                             type="button"
                             aria-pressed={isSelected}
                             onClick={() => handleSelectActor(actor.id)}
-                            className={`relative z-10 flex w-[clamp(116px,31vw,134px)] cursor-pointer items-center gap-1 rounded-sm border px-1.5 py-1 text-left transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-[clamp(150px,13.8vw,192px)] sm:gap-2 sm:px-2.5 sm:py-2 xl:px-3 ${isBrandActive
+                            className={`triad-actor-btn relative z-10 flex h-[38px] min-h-0 w-[clamp(112px,31vw,134px)] cursor-pointer items-center gap-1 rounded-sm border px-1.5 py-1 text-left transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:h-[52px] sm:w-[clamp(146px,13.8vw,192px)] sm:gap-2 sm:px-2.5 sm:py-2 xl:h-[58px] xl:px-3 ${isBrandActive
                               ? palette.activeSurface
                               : "border-[#DEEDFF] bg-white text-[#1B1C17] shadow-web-mini"
                               }`}
@@ -697,7 +693,7 @@ export default function ContinuityTriadSection() {
 
                     {/* Center Hub */}
                     <div
-                      className={`absolute left-1/2 top-[53.3%] z-10 size-[clamp(86px,23vw,108px)] -translate-x-1/2 -translate-y-1/2 rounded-full p-[1.5px] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:size-[clamp(118px,11.5vw,152px)] ${currentMode === "across"
+                      className={`absolute left-1/2 top-[53.5%] z-10 size-[clamp(74px,19vw,92px)] -translate-x-1/2 -translate-y-1/2 rounded-full p-[1.5px] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:size-[clamp(102px,9.8vw,132px)] ${currentMode === "across"
                         ? "bg-[#B2D0F6] shadow-none"
                         : currentActor === "employer"
                           ? "bg-[linear-gradient(180deg,#006AE9_0%,#AAD1FA_100%)] shadow-[0px_0px_30px_5px_#0668E11A]"
@@ -716,13 +712,13 @@ export default function ContinuityTriadSection() {
                             transition={{ duration: 0.22, ease: SMOOTH_EASE }}
                             className="flex w-full flex-col items-center px-1"
                           >
-                            <span className="text-[7px] font-bold uppercase leading-none tracking-[0.04em] text-[#1B1C17] sm:text-[9px] sm:tracking-[0.06em] xl:text-[10px]">
+                            <span className="text-[6.5px] font-bold uppercase leading-none tracking-[0.04em] text-[#1B1C17] sm:text-[8.5px] sm:tracking-[0.06em] xl:text-[9.5px]">
                               {hubMeta.top}
                             </span>
-                            <strong className="mt-0.5 text-[10.5px] font-extrabold leading-tight text-[#0668E1] sm:mt-1 sm:text-[13.5px] xl:text-[16px]">
+                            <strong className="mt-0.5 text-[9.5px] font-extrabold leading-tight text-[#0668E1] sm:mt-1 sm:text-[13px] xl:text-[15px]">
                               {hubMeta.main}
                             </strong>
-                            <em className="mt-0.5 max-w-[92%] text-balance text-[7.5px] font-medium not-italic leading-[1.2] text-[#525252] sm:mt-1 sm:text-[10px] xl:text-[11px]">
+                            <em className="mt-0.5 max-w-[92%] text-balance text-[6.5px] font-medium not-italic leading-[1.2] text-[#525252] sm:mt-1 sm:text-[9.5px] xl:text-[10.5px]">
                               {hubMeta.sub}
                             </em>
                           </motion.div>

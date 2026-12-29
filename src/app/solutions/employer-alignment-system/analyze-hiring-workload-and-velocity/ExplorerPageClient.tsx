@@ -166,7 +166,7 @@ function ExplorerWidget() {
         <div
           role="group"
           aria-label="Explorer view"
-          className="mt-1.5 grid grid-cols-2 gap-1.5 rounded-sm border border-[#DEEDFF] bg-[#F9F9F9] p-1"
+          className="mt-1.5 grid grid-cols-2 gap-1.5"
         >
           {(
             [
@@ -179,10 +179,10 @@ function ExplorerWidget() {
               type="button"
               aria-pressed={view === k}
               onClick={() => setView(k)}
-              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-1.5 text-lg font-bold transition-colors sm:text-lg ${
+              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border py-1.5 text-lg font-bold transition-colors sm:text-lg ${
                 view === k
-                  ? "bg-[#0668E1] text-white"
-                  : "text-[#525252] hover:text-[#0668E1]"
+                  ? "border-[#0668E1] bg-[#0668E1] text-white"
+                  : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6] hover:text-[#0668E1]"
               }`}
             >
               {label}
@@ -473,7 +473,7 @@ export default function ExplorerPageClient() {
                   <h3 className="exo-2 mt-2 text-h5 font-extrabold text-[#1B1C17]">
                     {ind.question}
                   </h3>
-                  <p className="mt-2 text-xl font-medium leading-relaxed text-[#525252]">
+                  <p className="mt-2 mb-5 text-xl font-medium leading-relaxed text-[#525252]">
                     {ind.desc}
                   </p>
 

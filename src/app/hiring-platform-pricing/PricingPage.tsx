@@ -541,39 +541,39 @@ export default function PricingPage() {
                 tabIndex={0}
                 className="mt-6 overflow-x-auto rounded-md border border-[#B2D0F6] bg-white shadow-web-mini"
               >
-                <table className="w-full min-w-[660px] border-collapse text-left">
+                <table className="w-full table-fixed border-collapse text-left md:min-w-[660px] md:table-auto">
                   <thead>
-                    <tr className="border-b border-[#DEEDFF] bg-white">
+                    <tr className="bg-white">
                       <th
                         scope="col"
-                        className="px-5 py-4 text-h5 font-extrabold text-[#1B1C17]"
+                        className="w-[37%] border-b border-[#DEEDFF] px-2 py-3 text-base font-extrabold text-[#1B1C17] md:w-auto md:px-5 md:py-4 md:text-h5"
                       >
                         Capability
                       </th>
                       <th
                         scope="col"
-                        className="px-5 py-4 text-center text-h5 font-extrabold text-[#1B1C17]"
+                        className="w-[21%] border-b border-[#DEEDFF] px-1 py-3 text-center text-sm font-extrabold text-[#1B1C17] md:w-auto md:px-5 md:py-4 md:text-h5"
                       >
                         Visibility
-                        <small className="block text-xl font-bold text-[#0668E1]">
+                        <small className="block text-xs font-bold text-[#0668E1] md:text-xl">
                           Free
                         </small>
                       </th>
                       <th
                         scope="col"
-                        className="px-5 py-4 text-center text-h5 font-extrabold text-[#1B1C17]"
+                        className="w-[21%] border-b border-[#DEEDFF] px-1 py-3 text-center text-sm font-extrabold text-[#1B1C17] md:w-auto md:px-5 md:py-4 md:text-h5"
                       >
                         Diagnosis
-                        <small className="block text-xl font-bold text-[#0668E1]">
+                        <small className="block text-xs font-bold text-[#0668E1] md:text-xl">
                           Custom
                         </small>
                       </th>
                       <th
                         scope="col"
-                        className="bg-[#0668E1] px-5 py-4 text-center text-h5 font-extrabold text-white"
+                        className="w-[21%] border-b border-[#0668E1] bg-[#0668E1] px-1 py-3 text-center text-sm font-extrabold text-white md:w-auto md:px-5 md:py-4 md:text-h5"
                       >
                         Alignment
-                        <small className="block text-xl font-bold text-white">
+                        <small className="block text-xs font-bold text-white md:text-xl">
                           Custom
                         </small>
                       </th>
@@ -822,7 +822,7 @@ export default function PricingPage() {
                         type="button"
                         aria-expanded={isOpen}
                         onClick={() => setOpenFaq(isOpen ? null : idx)}
-                        className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left text-xl font-bold text-[#1B1C17] transition-colors hover:bg-[#0668E11A] hover:text-[#0668E1]"
+                        className="flex w-full cursor-pointer items-center justify-between gap-4 px-5 py-4 text-left text-xl font-bold text-[#1B1C17]"
                       >
                         <span>{item.q}</span>
                         <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[#EEF6FF] text-[#0668E1]">
@@ -925,30 +925,30 @@ function FragmentGroup({
 }) {
   return (
     <>
-      <tr className="border-t border-[#DEEDFF] bg-white">
+      <tr className="bg-white">
         <th
           colSpan={3}
           scope="rowgroup"
-          className="px-5 py-3.5 text-xl font-bold uppercase tracking-widest text-[#0668E1]"
+          className="border-t border-[#DEEDFF] px-2 py-2.5 text-sm font-bold uppercase tracking-widest text-[#0668E1] md:px-5 md:py-3.5 md:text-xl"
         >
           {group.category}
         </th>
-        <td aria-hidden="true" className="bg-[#0668E1]" />
+        <td aria-hidden="true" className="border-t border-[#0668E1] bg-[#0668E1]" />
       </tr>
       {group.rows.map(([cap, v, d, a]) => (
-        <tr key={cap} className="border-t border-[#DEEDFF]">
+        <tr key={cap}>
           <th
             scope="row"
-            className="px-5 py-4 text-xl font-semibold text-[#1B1C17]"
+            className="break-words border-t border-[#DEEDFF] px-2 py-3 text-sm font-semibold text-[#1B1C17] md:px-5 md:py-4 md:text-xl"
           >
             {cap}
           </th>
-          <td className="px-5 py-4 text-center text-xl font-bold text-[#0668E1]">
+          <td className="border-t border-[#DEEDFF] px-1 py-3 text-center text-sm font-bold text-[#0668E1] md:px-5 md:py-4 md:text-xl">
             {v === "✓" ? (
               <img
                 src="/icons/tick-gradient-icon.svg"
                 alt="Included"
-                className="mx-auto size-5.5 object-contain"
+                className="mx-auto size-4 object-contain md:size-5.5"
               />
             ) : (
               <span className={v === "—" ? "text-[#94A3B8]" : undefined}>
@@ -956,12 +956,12 @@ function FragmentGroup({
               </span>
             )}
           </td>
-          <td className="px-5 py-4 text-center text-xl font-bold text-[#0668E1]">
+          <td className="border-t border-[#DEEDFF] px-1 py-3 text-center text-sm font-bold text-[#0668E1] md:px-5 md:py-4 md:text-xl">
             {d === "✓" ? (
               <img
                 src="/icons/tick-gradient-icon.svg"
                 alt="Included"
-                className="mx-auto size-5.5 object-contain"
+                className="mx-auto size-4 object-contain md:size-5.5"
               />
             ) : (
               <span className={d === "—" ? "text-[#94A3B8]" : undefined}>
@@ -969,12 +969,12 @@ function FragmentGroup({
               </span>
             )}
           </td>
-          <td className="bg-[#0668E1] px-5 py-4 text-center text-xl font-extrabold text-white">
+          <td className="border-t border-[#0668E1] bg-[#0668E1] px-1 py-3 text-center text-sm font-extrabold text-white md:px-5 md:py-4 md:text-xl">
             {a === "✓" ? (
               <img
                 src="/icons/tick-white-icon.svg"
                 alt="Included"
-                className="mx-auto size-5.5 object-contain"
+                className="mx-auto size-4 object-contain md:size-5.5"
               />
             ) : (
               <span className={a === "—" ? "text-white/70" : undefined}>

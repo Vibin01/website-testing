@@ -198,7 +198,7 @@ function EvaluatorWidget() {
       <div
         role="group"
         aria-label="Choose Evaluator preview"
-        className="grid grid-cols-2 gap-1.5 rounded-sm border border-[#DEEDFF] bg-[#F9F9F9] p-1"
+        className="grid grid-cols-2 gap-1.5"
       >
         {(
           [
@@ -211,10 +211,10 @@ function EvaluatorWidget() {
             type="button"
             aria-pressed={mode === k}
             onClick={() => setMode(k)}
-            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-1.5 text-lg font-bold transition-colors ${
+            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border py-1.5 text-lg font-bold transition-colors ${
               mode === k
-                ? "bg-[#0668E1] text-white"
-                : "text-[#525252] hover:text-[#0668E1]"
+                ? "border-[#0668E1] bg-[#0668E1] text-white"
+                : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6] hover:text-[#0668E1]"
             }`}
           >
             {label}

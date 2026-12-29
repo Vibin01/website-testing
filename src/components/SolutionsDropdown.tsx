@@ -8,7 +8,7 @@ type SolutionLink = {
 };
 
 type SolutionColumn = {
-  number: string;
+  icon: string;
   label: string;
   subtitle: string;
   overviewHref: string;
@@ -19,7 +19,7 @@ type SolutionColumn = {
 
 const SOLUTION_COLUMNS: SolutionColumn[] = [
   {
-    number: "01",
+    icon: "/icons/employer-round-icon.svg",
     label: "Employers",
     subtitle: "Hiring Strategy, Aligned.",
     overviewHref: "/employer-alignment-system",
@@ -57,7 +57,7 @@ const SOLUTION_COLUMNS: SolutionColumn[] = [
     ],
   },
   {
-    number: "02",
+    icon: "/icons/recruiters-round-icon.svg",
     label: "Recruiters",
     subtitle: "Talent Acquisition, Aligned.",
     overviewHref: "/recruiter-alignment-system",
@@ -82,7 +82,7 @@ const SOLUTION_COLUMNS: SolutionColumn[] = [
     ],
   },
   {
-    number: "03",
+    icon: "/icons/candidate-round-icon.svg",
     label: "Candidates",
     subtitle: "Career Progress, Aligned.",
     overviewHref: "/candidate-alignment-system",
@@ -133,24 +133,32 @@ export default function SolutionsDropdown({ onClose }: SolutionsDropdownProps) {
       <div className="grid grid-cols-[1.4fr_1fr_1fr] gap-6">
         {SOLUTION_COLUMNS.map((col, idx) => (
           <section
-            key={col.number}
+            key={col.label}
             aria-label={`${col.label} solutions`}
             className={idx > 0 ? "border-l border-[#DEEDFF] pl-6" : ""}
           >
             <Link
               href={col.overviewHref}
               onClick={onClose}
-              className="flex items-center gap-2.5 text-h5 font-extrabold text-[#1B1C17] transition-colors hover:text-[#0668E1]"
+              className="group mb-3 flex items-center gap-3 text-left transition-colors"
             >
-              <span className="exo-2 grid size-9 shrink-0 place-items-center rounded-xs bg-[#EEF6FF] text-lg font-extrabold text-[#0668E1]">
-                {col.number}
+              <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#B2D0F6] bg-[#EEF6FF] p-0.5">
+                <img
+                  src={col.icon}
+                  alt=""
+                  aria-hidden="true"
+                  className="size-full rounded-full object-contain"
+                />
               </span>
-              <span className="exo-2">{col.label}</span>
+              <span className="min-w-0">
+                <span className="exo-2 block text-h5 font-extrabold leading-tight text-[#1B1C17] transition-colors group-hover:text-[#0668E1]">
+                  {col.label}
+                </span>
+                <span className="mt-0.5 block text-lg font-medium leading-snug text-[#727272]">
+                  {col.subtitle}
+                </span>
+              </span>
             </Link>
-
-            <p className="mt-1.5 mb-2.5 text-xl font-medium text-[#727272]">
-              {col.subtitle}
-            </p>
 
             <div
               className={

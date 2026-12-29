@@ -501,7 +501,7 @@ const isLocked =
             </div>
 
             {error && (
-              <div className="mb-sm text-md font-medium text-red-500">
+              <div className="mb-sm text-lg font-medium text-red-500">
                 {error}
               </div>
             )}

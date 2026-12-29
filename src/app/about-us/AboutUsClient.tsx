@@ -229,7 +229,7 @@ export default function AboutUsClient() {
                     className="mx-auto h-9 w-[2px] bg-gradient-to-b from-[#0668E1]/40 to-[#F59E0B]"
                   />
 
-                  <div className="rounded-md border border-[#F59E0B]/60 bg-[#FFFBEB] px-5 py-4 text-[#1B1C17]">
+                  <div className="rounded-md border border-[#F59E0B]/60 bg-[#E17F06]/10 px-5 py-4 text-[#1B1C17]">
                     <b className="block text-lg font-bold uppercase tracking-widest text-[#B45309]">
                       Conditions changed
                     </b>
@@ -288,11 +288,10 @@ export default function AboutUsClient() {
                       aria-selected={isActive}
                       onClick={() => setScenario(key)}
                       onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                      className={`card-hover-shadow inline-flex h-10 cursor-pointer items-center justify-center rounded-full border px-5 text-lg font-bold shadow-web-mini transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0668E1] ${
-                        isActive
+                      className={`card-hover-shadow inline-flex h-10 cursor-pointer items-center justify-center rounded-full border px-5 text-lg font-bold shadow-web-mini transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0668E1] ${isActive
                           ? "border-[#0668E1] bg-[#0668E1] text-white"
                           : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#B2D0F6] hover:bg-[#F2F8FF] hover:text-[#0668E1]"
-                      }`}
+                        }`}
                     >
                       {SCENARIOS[key].label}
                     </button>
@@ -391,11 +390,10 @@ export default function AboutUsClient() {
                 {JOURNEY_STEPS.map((step, i) => (
                   <Reveal key={step.title} delay={i * 0.08} className="h-full">
                     <article
-                      className={`relative flex h-full flex-col justify-between overflow-hidden rounded-md border p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini ${
-                        step.isHighlight
+                      className={`relative flex h-full flex-col justify-between overflow-hidden rounded-md border p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini ${step.isHighlight
                           ? "border-[#B2D0F6] bg-[#EEF6FF]"
                           : "border-[#DEEDFF] bg-white"
-                      }`}
+                        }`}
                     >
                       <div>
                         <span className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">

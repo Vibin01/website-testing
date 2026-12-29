@@ -104,8 +104,8 @@ export default function AlignmentEngineShowcase() {
               className="text-h2 font-extrabold leading-snug tracking-tight text-[#1B1C17]"
             >
               The
-              <br />Alignment{" "}
-              <span className="text-[#0668E1] block">Engine.</span>
+              <br className="hidden lg:block" /> Alignment{" "}
+              <span className="text-[#0668E1] lg:block">Engine.</span>
             </h2>
             <p className="mt-md text-base font-medium leading-relaxed text-[#1B1C17]">
               Connect EC’s proprietary Alignment Architecture makes Alignment

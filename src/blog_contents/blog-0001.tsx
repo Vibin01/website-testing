@@ -242,7 +242,7 @@ export default function Blog0001() {
       {/* Image 4 Dual Cards */}
       <div className="space-y-md my-xl">
         <div className=" bg-[#F2F8FF] border-l-2 rounded-r-md border-l-[#0668E1] p-md">
-          <span className="inline-block px-sm py-xs rounded-full border border-[#0668E1] text-[#2C2C2C] text-md font-medium uppercase tracking-wider bg-white">
+          <span className="inline-block px-sm py-xs rounded-full border border-[#0668E1] text-[#2C2C2C] text-lg font-medium uppercase tracking-wider bg-white">
             THE REMINDER
           </span>
           <h4 className="mt-sm text-base font-bold ">
@@ -254,7 +254,7 @@ export default function Blog0001() {
         </div>
 
         <div className=" bg-[#F2F8FF] border-l-2 rounded-r-md border-l-[#0668E1] p-md">
-          <span className="inline-block px-sm py-xs rounded-full border border-[#0668E1] text-[#2C2C2C] text-md font-medium uppercase tracking-wider bg-white">
+          <span className="inline-block px-sm py-xs rounded-full border border-[#0668E1] text-[#2C2C2C] text-lg font-medium uppercase tracking-wider bg-white">
             THE NEXT ACTION
           </span>
           <h4 className="mt-sm text-base font-bold ">

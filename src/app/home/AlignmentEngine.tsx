@@ -118,7 +118,7 @@ export default function AlignmentEngine() {
                     rounded-[clamp(4px,calc(5/1920*100vw),5px)]
                     md:rounded-[clamp(6px,calc(8/1920*100vw),8px)]
                     text-xl
-                    md:text-md
+                    md:text-lg
                     font-bold
                     p-3 md:p-sm                  
                     ${isActive

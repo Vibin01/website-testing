@@ -406,7 +406,7 @@ export default function Blog0003() {
       {/* Intuitive Reaction / What May Be Needed Cards */}
       <div className="space-y-md my-xl">
         <div className="bg-[#F2F8FF] border-l-2 rounded-r-md border-l-[#0668E1] p-md">
-          <span className="inline-block px-sm py-xs rounded-full border border-[#0668E1]  text-md font-medium uppercase tracking-wider bg-white">
+          <span className="inline-block px-sm py-xs rounded-full border border-[#0668E1]  text-lg font-medium uppercase tracking-wider bg-white">
             Intuitive reaction
           </span>
           <h4 className="mt-sm text-base font-bold">
@@ -418,7 +418,7 @@ export default function Blog0003() {
         </div>
 
         <div className="bg-[#F2F8FF] border-l-2 rounded-r-md border-l-[#0668E1] p-md">
-          <span className="inline-block px-sm py-xs rounded-full border border-[#0668E1]  text-md font-medium uppercase tracking-wider bg-white">
+          <span className="inline-block px-sm py-xs rounded-full border border-[#0668E1]  text-lg font-medium uppercase tracking-wider bg-white">
             What may be needed
           </span>
           <h4 className="mt-sm text-base font-bold">

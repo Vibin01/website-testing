@@ -25,49 +25,49 @@ const EMPLOYER_SUITE_ITEMS: {
   tag: string;
   href: string;
 }[] = [
-  {
-    key: "calibrator",
-    title: "Easy Calibrator",
-    tag: "· Targets",
-    href: "/solutions/employer-alignment-system/improve-hiring-target-achievement",
-  },
-  {
-    key: "explorer",
-    title: "Easy Explorer",
-    tag: "· Conditions",
-    href: "/solutions/employer-alignment-system/analyze-hiring-workload-and-velocity",
-  },
-  {
-    key: "role-tracker",
-    title: "Easy Role Tracker",
-    tag: "· Momentum",
-    href: "/solutions/employer-alignment-system/track-hiring-progress-and-bottlenecks",
-  },
-  {
-    key: "evaluator",
-    title: "Easy Evaluator",
-    tag: "· Feedback",
-    href: "/solutions/employer-alignment-system/standardize-hiring-communication",
-  },
-  {
-    key: "navigator",
-    title: "Easy Navigator",
-    tag: "· Declines",
-    href: "/solutions/employer-alignment-system/identify-hiring-misalignment-signals",
-  },
-  {
-    key: "predictor",
-    title: "Easy Predictor",
-    tag: "· Risk Window",
-    href: "/solutions/employer-alignment-system/predict-hiring-drop-offs-early",
-  },
-  {
-    key: "facilitator",
-    title: "Easy Facilitator",
-    tag: "· Offer-to-Join",
-    href: "/solutions/employer-alignment-system/improve-offer-acceptance-to-joining",
-  },
-];
+    {
+      key: "calibrator",
+      title: "Easy Calibrator",
+      tag: "· Targets",
+      href: "/solutions/employer-alignment-system/improve-hiring-target-achievement",
+    },
+    {
+      key: "explorer",
+      title: "Easy Explorer",
+      tag: "· Conditions",
+      href: "/solutions/employer-alignment-system/analyze-hiring-workload-and-velocity",
+    },
+    {
+      key: "role-tracker",
+      title: "Easy Role Tracker",
+      tag: "· Momentum",
+      href: "/solutions/employer-alignment-system/track-hiring-progress-and-bottlenecks",
+    },
+    {
+      key: "evaluator",
+      title: "Easy Evaluator",
+      tag: "· Feedback",
+      href: "/solutions/employer-alignment-system/standardize-hiring-communication",
+    },
+    {
+      key: "navigator",
+      title: "Easy Navigator",
+      tag: "· Declines",
+      href: "/solutions/employer-alignment-system/identify-hiring-misalignment-signals",
+    },
+    {
+      key: "predictor",
+      title: "Easy Predictor",
+      tag: "· Risk Window",
+      href: "/solutions/employer-alignment-system/predict-hiring-drop-offs-early",
+    },
+    {
+      key: "facilitator",
+      title: "Easy Facilitator",
+      tag: "· Offer-to-Join",
+      href: "/solutions/employer-alignment-system/improve-offer-acceptance-to-joining",
+    },
+  ];
 
 const STEP_ACCENTS = [
   "bg-[#0668E1]",
@@ -426,7 +426,7 @@ export function EmployerAccordionList({
               type="button"
               aria-expanded={isOpen}
               onClick={() => setOpenIndex(isOpen ? null : idx)}
-              className="flex w-full cursor-pointer flex-wrap items-center justify-between gap-3 px-5 py-4 text-left"
+              className="flex w-full cursor-pointer flex-col items-stretch gap-3 px-5 py-4 text-left sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="min-w-0 flex-1">
                 <span className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
@@ -436,16 +436,15 @@ export function EmployerAccordionList({
                   {item.question}
                 </strong>
               </div>
-              <div className="flex shrink-0 items-center gap-2.5">
+              <div className="flex w-full shrink-0 items-center justify-between gap-2.5 sm:w-auto sm:justify-start">
                 {item.pill && (
                   <span className="rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-3 py-1 text-lg font-bold text-[#0668E1]">
                     {item.pill}
                   </span>
                 )}
                 <ChevronDown
-                  className={`size-5 text-[#0668E1] transition-transform duration-200 ${
-                    isOpen ? "rotate-180" : ""
-                  }`}
+                  className={`ml-auto size-5 shrink-0 text-[#0668E1] transition-transform duration-200 sm:ml-0 ${isOpen ? "rotate-180" : ""
+                    }`}
                   aria-hidden="true"
                 />
               </div>
@@ -559,10 +558,10 @@ export function EmployerSuiteBar({
             </div>
             <Link
               href="/employer-alignment-system"
-              className="inline-flex shrink-0 items-center gap-1.5 text-lg font-bold text-[#0668E1] hover:underline"
+              className="inline-flex shrink-0 items-center gap-1.5 text-base font-bold text-[#0668E1] hover:underline"
             >
               <span>Explore full system overview</span>
-              <ArrowRight className="size-4" aria-hidden="true" />
+              <ArrowRight className="size-4.5 shrink-0" aria-hidden="true" />
             </Link>
           </div>
 
@@ -574,16 +573,14 @@ export function EmployerSuiteBar({
                   key={item.key}
                   href={item.href}
                   aria-current={isCurrent ? "page" : undefined}
-                  className={`flex flex-col rounded-md border p-[clamp(16px,calc(24/1920*100vw),24px)] shadow-web-mini transition-shadow ${
-                    isCurrent
-                      ? "border-[#0668E1] bg-[#0668E1] text-white shadow-web-medium"
-                      : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:shadow-web-medium"
-                  }`}
+                  className={`group flex flex-col rounded-md border p-[clamp(16px,calc(24/1920*100vw),24px)] shadow-web-mini transition-shadow ${isCurrent
+                    ? "border-[#0668E1] bg-[#0668E1] text-white shadow-web-medium"
+                    : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:shadow-web-medium"
+                    }`}
                 >
                   <small
-                    className={`text-lg font-bold uppercase tracking-widest ${
-                      isCurrent ? "text-white" : "text-[#0668E1]"
-                    }`}
+                    className={`text-lg font-bold uppercase tracking-widest ${isCurrent ? "text-white" : "text-[#0668E1]"
+                      }`}
                   >
                     {item.tag.replace(/^·\s*/, "")}
                   </small>
@@ -591,17 +588,19 @@ export function EmployerSuiteBar({
                     {item.title}
                   </strong>
                   <span
-                    className={`mt-auto inline-flex items-center gap-1.5 pt-4 text-lg font-bold ${
-                      isCurrent ? "text-white" : "text-[#0668E1]"
-                    }`}
+                    className={`mt-auto inline-flex items-center gap-1.5 pt-4 text-lg font-bold transition-colors ${isCurrent
+                      ? "text-white"
+                      : "text-[#1B1C17] group-hover:text-[#0668E1]"
+                      }`}
                   >
                     <span>
                       {isCurrent ? "Current Solution" : "Explore solution"}
                     </span>
                     <ArrowRight
-                      className={`size-4 shrink-0 ${
-                        isCurrent ? "text-white" : "text-[#0668E1]"
-                      }`}
+                      className={`size-4 shrink-0 transition-colors ${isCurrent
+                        ? "text-white"
+                        : "text-[#1B1C17] group-hover:text-[#0668E1]"
+                        }`}
                       aria-hidden="true"
                     />
                   </span>

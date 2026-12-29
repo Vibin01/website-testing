@@ -259,7 +259,7 @@ function RoleTrackerWidget() {
       <div
         role="group"
         aria-label="Select Role Tracker view"
-        className="grid grid-cols-3 gap-1.5 rounded-sm border border-[#DEEDFF] bg-[#F9F9F9] p-1"
+        className="grid grid-cols-3 gap-1.5"
       >
         {(["overview", "active", "stalled"] as const).map((v) => (
           <button
@@ -267,10 +267,10 @@ function RoleTrackerWidget() {
             type="button"
             aria-pressed={view === v}
             onClick={() => handleSelectView(v)}
-            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-1.5 text-lg font-bold transition-colors sm:text-lg ${
+            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border py-1.5 text-lg font-bold transition-colors sm:text-lg ${
               view === v
-                ? "bg-[#0668E1] text-white"
-                : "text-[#525252] hover:text-[#0668E1]"
+                ? "border-[#0668E1] bg-[#0668E1] text-white"
+                : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6] hover:text-[#0668E1]"
             }`}
           >
             {VIEW_CONFIG[v].label}
@@ -339,13 +339,13 @@ function RoleTrackerWidget() {
       {/* Selected Role Card */}
       <div
         aria-live="polite"
-        className="mt-3 border-t border-[#DEEDFF] pt-3"
+        className="mt-3 rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] p-3"
       >
         <div className="flex items-center justify-between gap-2">
           <strong className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
             {activeRole.title}
           </strong>
-          <span className="rounded-full border border-[#B2D0F6] bg-white px-2.5 py-0.5 text-lg font-bold text-[#0668E1]">
+          <span className="text-lg font-bold text-[#0668E1]">
             {config.label}
           </span>
         </div>

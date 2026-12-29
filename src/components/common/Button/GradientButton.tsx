@@ -29,11 +29,11 @@ const VARIANT_STYLES: Record<GradientButtonVariant, string> = {
   primary:
     "border-[2px] border-[#0668E1] bg-[linear-gradient(203.87deg,#0075FF_15.37%,#0668E1_84.69%)] text-white hover:shadow-[0_8px_25px_rgba(0,117,255,0.35)] hover:brightness-105",
   outline:
-    "border-[2px] border-[#0668E1] bg-white text-[#0668E1] shadow-web-mini hover:bg-[#EEF6FF] hover:shadow-[0_8px_25px_rgba(6,104,225,0.16)]",
+    "border-[2px] border-[#0668E1] bg-white text-[#0668E1] hover:bg-[#EEF6FF] hover:shadow-[0_8px_25px_rgba(6,104,225,0.16)]",
   white:
-    "border-[2px] border-white bg-white text-[#0668E1] shadow-web-medium hover:bg-[#EEF6FF] hover:shadow-[0_8px_25px_rgba(255,255,255,0.28)]",
+    "border-[2px] border-white bg-white text-[#0668E1] hover:bg-[#EEF6FF] hover:shadow-[0_8px_25px_rgba(255,255,255,0.28)]",
   ghostDark:
-    "border-[2px] border-white/55 bg-white/10 text-white hover:bg-white/20 hover:border-white",
+    "border-[2px] border-white/55 bg-white/10 text-white hover:bg-white/20 hover:border-white hover:shadow-[0_8px_25px_rgba(255,255,255,0.2)]",
 };
 
 export const GradientButton = ({
@@ -74,7 +74,7 @@ export const GradientButton = ({
         : EMPLOYER_URL;
 
   const buttonBaseStyle = cn(
-    "group flex justify-center cursor-pointer items-center gap-2 font-bold text-xl w-fit max-w-full min-h-btn-h py-2 rounded-sm px-[clamp(14px,calc(28/1920*100vw),28px)] text-center transition-colors duration-200",
+    "group flex justify-center cursor-pointer items-center gap-2 font-bold text-xl w-fit max-w-full min-h-btn-h py-2 rounded-sm px-[clamp(14px,calc(28/1920*100vw),28px)] text-center transition-[color,background-color,border-color,box-shadow] duration-200",
     VARIANT_STYLES[variant]
   );
 

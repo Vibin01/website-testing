@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { GradientButton } from "@/components/common/Button/GradientButton";
 import { HomeMotionConfig, Reveal } from "@/app/home/MotionReveal";
+import ClosingRolePreview from "./ClosingRolePreview";
 import type {
   RoleAlignmentPageData,
   RolePressureIconKey,
@@ -252,10 +253,10 @@ export default function RoleAlignmentPageView({
               </Reveal>
 
               {/* Right Interactive Continuity Box (Inside Box -> text-xl body / text-lg meta) */}
-              <Reveal immediate delay={0.12} y={14} className="min-w-0">
+              <Reveal immediate delay={0.12} y={14} className="min-w-0 mt-4 md:mt-0">
                 <aside
                   aria-label={data.hero.journeyAriaLabel}
-                  className="relative overflow-hidden rounded-lg border border-[#B2D0F6] bg-white p-[clamp(16px,calc(26/1920*100vw),26px)] shadow-web-medium"
+                  className=" relative overflow-hidden rounded-lg border border-[#B2D0F6] bg-white p-[clamp(16px,calc(26/1920*100vw),26px)] shadow-web-medium"
                 >
 
                   <div className="mb-7">
@@ -272,11 +273,11 @@ export default function RoleAlignmentPageView({
                   >
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute top-[21px] right-[12.5%] left-[12.5%] h-[2px] bg-[#DEEDFF] sm:top-[23px]"
+                      className="pointer-events-none absolute top-[23px] right-[12.5%] left-[12.5%] h-[2px] bg-[#DEEDFF] sm:top-[27px]"
                     />
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute top-[21px] left-[12.5%] h-[2px] bg-[#0668E1] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:top-[23px]"
+                      className="pointer-events-none absolute top-[23px] left-[12.5%] h-[2px] bg-[#0668E1] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:top-[27px]"
                       style={{ width: `${progressWidthPercent}%` }}
                     />
 
@@ -293,7 +294,7 @@ export default function RoleAlignmentPageView({
                           className="stage-rail-btn relative z-10 flex min-w-0 cursor-pointer flex-col items-center px-0.5 text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0668E1]"
                         >
                           <span
-                            className={`mb-1.5 flex size-11 items-center justify-center rounded-full border-2 p-2 transition-colors duration-200 sm:size-12 ${isActive
+                            className={`mb-2 flex size-12 items-center justify-center rounded-full border-2 p-2 transition-colors duration-200 sm:size-14 ${isActive
                               ? shade.activePill
                               : isCompleted
                                 ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
@@ -313,7 +314,7 @@ export default function RoleAlignmentPageView({
                             )}
                           </span>
                           <span
-                            className={`w-full break-words text-[10.5px] font-bold leading-tight transition-colors duration-200 min-[360px]:text-xs sm:text-lg ${isActive ? "text-[#0668E1]" : "text-[#525252]"
+                            className={`w-full break-words text-lg font-bold leading-tight transition-colors duration-200 sm:text-xl ${isActive ? "text-[#0668E1]" : "text-[#525252]"
                               }`}
                           >
                             {stage.label}
@@ -380,8 +381,8 @@ export default function RoleAlignmentPageView({
                     );
                     return parts.length === 2 ? (
                       <>
-                        <span className="block md:whitespace-nowrap">{parts[0]}</span>
-                        <span className="block">{parts[1]}</span>
+                        <span className="md:block md:whitespace-nowrap">{parts[0]}</span>{" "}
+                        <span className="md:block">{parts[1]}</span>
                       </>
                     ) : (
                       data.reality.title
@@ -591,7 +592,7 @@ export default function RoleAlignmentPageView({
                                 {state.rows.map((row) => (
                                   <div
                                     key={row.step}
-                                    className="grid grid-cols-[1fr] items-center gap-x-2.5 gap-y-1.5 rounded-sm border border-[#B2D0F6] bg-white p-3 sm:grid-cols-[1fr_auto] sm:gap-3"
+                                    className="grid grid-cols-[1fr] items-center gap-x-2.5 gap-y-1.5 rounded-sm border border-[#DEEDFF] bg-white p-3 sm:grid-cols-[1fr_auto] sm:gap-3"
                                   >
                                     <div className="min-w-0">
                                       <strong className="block text-xl font-bold text-[#1B1C17]">
@@ -616,10 +617,7 @@ export default function RoleAlignmentPageView({
                                     return (
                                       <Fragment key={node.step}>
                                         <div
-                                          className={`flex min-w-0 flex-1 flex-col items-center justify-center rounded-sm border px-2.5 py-3 text-center ${isConnected
-                                            ? "border-[#0668E1] bg-white"
-                                            : "border-[#DEEDFF] bg-white"
-                                            }`}
+                                          className="flex min-w-0 flex-1 flex-col items-center justify-center rounded-sm border border-[#DEEDFF] bg-white px-2.5 py-3 text-center"
                                         >
                                           <strong className="text-xl font-bold leading-snug text-[#1B1C17] sm:text-lg xl:text-xl">
                                             {node.title}
@@ -746,9 +744,9 @@ export default function RoleAlignmentPageView({
                         <p className="mt-1.5 mb-4 text-xl font-medium leading-relaxed text-[#525252]">
                           {item.description}
                         </p>
-                        <span className="mt-auto flex items-center justify-between border-t border-[#DEEDFF] pt-3 text-lg font-bold text-[#1B1C17] transition-colors duration-200 group-hover:text-[#0668E1]">
+                        <span className="mt-auto flex items-center justify-between border-t border-[#DEEDFF] pt-3 text-xl font-medium text-[#1B1C17] transition-colors duration-200 group-hover:text-[#0668E1]">
                           <span>{item.result}</span>
-                          <ArrowUpRight className="size-4" aria-hidden="true" />
+                          <ArrowUpRight className="size-4.5 shrink-0" aria-hidden="true" />
                         </span>
                       </a>
                     );
@@ -879,22 +877,22 @@ export default function RoleAlignmentPageView({
                                     </div>
                                   )}
                                   <div className="grid grid-cols-[68px_1fr] gap-2">
-                                    <strong className="font-medium text-[#1B1C17]">
+                                    <strong className="font-semibold text-[#1B1C17]">
                                       See
                                     </strong>
                                     <span className="font-medium">{card.seeRow}</span>
                                   </div>
                                   <div className="grid grid-cols-[68px_1fr] gap-2">
-                                    <strong className="font-medium text-[#1B1C17]">
+                                    <strong className="font-semibold text-[#1B1C17]">
                                       Act
                                     </strong>
                                     <span className="font-medium">{card.actRow}</span>
                                   </div>
                                   <div className="grid grid-cols-[68px_1fr] gap-2 border-t border-dashed border-[#DEEDFF] pt-2">
-                                    <strong className="text-[#0668E1]">
+                                    <strong className="font-semibold text-[#0668E1]">
                                       Outcome
                                     </strong>
-                                    <span>{card.outcomeRow}</span>
+                                    <span className="font-medium">{card.outcomeRow}</span>
                                   </div>
                                 </div>
                               </motion.div>
@@ -1011,67 +1009,102 @@ export default function RoleAlignmentPageView({
         <section
           id="get-started"
           aria-labelledby="role-closing-title"
-          className="footer-bg w-full border-t border-white/20 py-[clamp(44px,calc(84/1920*100vw),84px)] text-center text-white"
+          className="closing-cta-bg w-full overflow-hidden border-t border-[#DEEDFF] border-b-[6px] border-b-[#0668E1] text-[#1B1C17]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
-              <Reveal>
-                <span className="mb-md inline-block rounded-full border border-white/30 bg-white/15 px-md py-1 text-xl font-bold uppercase tracking-widest text-white">
+            <div className="grid grid-cols-1 items-end gap-[clamp(24px,calc(48/1920*100vw),48px)] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[1.05fr_0.95fr]">
+              <Reveal className="py-[clamp(44px,calc(76/1920*100vw),76px)] text-left">
+                <span className="block text-xl font-bold text-[#0668E1]">
                   {data.closing.eyebrow}
                 </span>
 
                 <h2
                   id="role-closing-title"
-                  className="mx-auto max-w-[820px] text-h2 font-extrabold leading-tight tracking-tight text-white"
+                  className="exo-2 mt-3 text-h1 font-extrabold leading-[1.08] tracking-tight text-[#1B1C17]"
                 >
-                  {data.closing.title}
+                  {(() => {
+                    const words = data.closing.title.split(" ");
+                    const last = words.pop();
+                    return (
+                      <>
+                        {words.join(" ")}
+                        {last && (
+                          <span className="block text-[#0668E1]">{last}</span>
+                        )}
+                      </>
+                    );
+                  })()}
                 </h2>
 
-                <p className="mx-auto mt-3 max-w-[680px] text-base font-medium text-white">
+                <p className="mt-4 max-w-[540px] text-base font-medium leading-relaxed text-[#303030]">
                   {data.closing.lead}
                 </p>
 
-                <div
-                  aria-hidden="true"
-                  className="mx-auto my-6 h-px w-[min(420px,80%)] bg-white/25"
-                />
+                <ul
+                  aria-label={data.closing.highlightAriaLabel}
+                  className="mt-6 space-y-3"
+                >
+                  {[
+                    ...data.closing.highlightTop
+                      .split(/(?<=\.)\s+/)
+                      .map((s) => s.trim())
+                      .filter(Boolean),
+                    data.closing.highlightBottom,
+                  ].map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-center gap-3 text-xl font-bold text-[#1B1C17]"
+                    >
+                      <img
+                        src="/icons/tick-gradient-icon.svg"
+                        alt=""
+                        aria-hidden="true"
+                        className="size-6 shrink-0 object-contain"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
 
-                <div aria-label={data.closing.highlightAriaLabel}>
-                  <h3 className="exo-2 text-h5 font-extrabold text-white">
-                    {data.closing.highlightTop}
-                  </h3>
-                  <strong className="exo-2 mt-1 block text-h5 font-extrabold text-white">
-                    {data.closing.highlightBottom}
-                  </strong>
+                <div className="mt-7">
+                  {data.roleId === "employer" ? (
+                    <GradientButton
+                      text={data.closing.primaryCta.label}
+                      link={data.closing.primaryCta.href}
+                      className="w-full sm:w-fit"
+                    />
+                  ) : (
+                    <a
+                      href={data.closing.primaryCta.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Get Connect EC on Google Play (opens in a new tab)"
+                      className="inline-block rounded-sm transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0668E1]"
+                    >
+                      <img
+                        src="/googleplay-badge.svg"
+                        alt="Get it on Google Play"
+                        className="h-[52px] w-auto object-contain sm:h-[58px]"
+                      />
+                    </a>
+                  )}
                 </div>
 
-                <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-                  <GradientButton
-                    text={data.closing.primaryCta.label}
-                    link={data.closing.primaryCta.href}
-                    variant="white"
-                    className="w-full sm:w-fit"
-                  />
-
-                  <GradientButton
-                    text={data.closing.secondaryCtaLabel}
-                    link="#solutions"
-                    variant="ghostDark"
-                    className="w-full sm:w-fit"
-                  />
-                </div>
-
-                <p className="mt-4 text-xl font-medium text-white">
+                <p className="mt-4 text-lg font-medium text-[#303030]">
                   {data.closing.trustText}{" "}
                   {data.closing.trustLink && (
                     <Link
                       href={data.closing.trustLink.href}
-                      className="font-bold text-white underline underline-offset-4 hover:text-white"
+                      className="font-bold text-[#0668E1] underline underline-offset-4 hover:text-[#0052BA]"
                     >
                       {data.closing.trustLink.label}
                     </Link>
                   )}
                 </p>
+              </Reveal>
+
+              <Reveal delay={0.1} className="min-w-0 self-end">
+                <ClosingRolePreview roleId={data.roleId} />
               </Reveal>
             </div>
           </div>

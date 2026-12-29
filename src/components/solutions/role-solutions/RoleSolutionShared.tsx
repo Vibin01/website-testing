@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, ChevronsRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { HomeMotionConfig, Reveal } from "@/app/home/MotionReveal";
 import { GradientButton } from "@/components/common/Button/GradientButton";
 
@@ -184,9 +184,16 @@ export default function RoleSolutionPageView({
                 </p>
                 <h1 className="text-h1 font-extrabold leading-[1.06] tracking-tight text-[#1B1C17]">
                   {config.hero.titleLine1}
-                  <span className="block text-[#0668E1]">
-                    {config.hero.titleAccent}
-                  </span>
+                  {config.hero.titleAccent === "Coordination, Aligned." ? (
+                    <span className="block">
+                      <span className="text-[#1B1C17]">Coordination,</span>{" "}
+                      <span className="text-[#0668E1]">Aligned.</span>
+                    </span>
+                  ) : (
+                    <span className="block text-[#0668E1]">
+                      {config.hero.titleAccent}
+                    </span>
+                  )}
                 </h1>
                 <p className="mt-4 max-w-[540px] text-base font-medium leading-relaxed text-[#525252]">
                   {config.hero.lead}
@@ -374,57 +381,42 @@ export default function RoleSolutionPageView({
         {/* Section 4: Continuity Sequence */}
         <section
           id={config.sequence.id || "alignment"}
-          className="scroll-mt-24 w-full bg-white py-[clamp(36px,calc(76/1920*100vw),76px)]"
+          className="scroll-mt-24 w-full bg-[#F7FAFF] py-[clamp(44px,calc(84/1920*100vw),84px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
-              <Reveal className="w-full">
-                <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
-                  {config.sequence.eyebrow}
-                </p>
-                <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-                  {splitDotLines(config.sequence.title)}
-                </h2>
-                <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
-                  {config.sequence.lead}
-                </p>
-              </Reveal>
+              <div className="grid grid-cols-1 items-center gap-[clamp(28px,calc(64/1920*100vw),64px)] lg:grid-cols-[1.05fr_0.95fr]">
+                {/* Left Column: Eyebrow, Heading & Lead */}
+                <Reveal className="min-w-0">
+                  <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+                    {config.sequence.eyebrow}
+                  </p>
+                  <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
+                    {splitDotLines(config.sequence.title)}
+                  </h2>
+                  <p className="mt-4 max-w-[560px] text-base font-medium leading-relaxed text-[#525252]">
+                    {config.sequence.lead}
+                  </p>
+                </Reveal>
 
-              {/* Designed Connected 4-Stage Continuity Progression */}
-              <div
-                aria-label={config.sequence.steps
-                  .map((s) => s.label)
-                  .join(" → ")}
-                className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4"
-              >
-                {config.sequence.steps.map((step, i) => {
-                  const isFinal = i === config.sequence.steps.length - 1;
-                  return (
-                    <div key={step.label} className="relative flex">
+                {/* Right Column: 2x2 Step Cards */}
+                <Reveal delay={0.08} className="min-w-0">
+                  <div
+                    aria-label={config.sequence.steps
+                      .map((s) => s.label)
+                      .join(" → ")}
+                    className="grid grid-cols-2 gap-4"
+                  >
+                    {config.sequence.steps.map((step) => (
                       <article
-                        className={`flex w-full flex-col justify-between rounded-md border bg-white p-[clamp(16px,calc(22/1920*100vw),22px)] text-[#1B1C17] shadow-web-mini ${isFinal
-                          ? "border-[#0668E1]"
-                          : "border-[#DEEDFF]"
-                          }`}
+                        key={step.label}
+                        className="flex flex-col justify-between rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] text-[#1B1C17] shadow-web-mini"
                       >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="flex size-9 items-center justify-center rounded-sm bg-[#EEF6FF] text-lg font-extrabold text-[#0668E1]">
-                            {step.num}
-                          </span>
-                          {!isFinal ? (
-                            <ChevronsRight
-                              aria-hidden="true"
-                              className="size-5 text-[#0668E1]"
-                            />
-                          ) : (
-                            <Check
-                              aria-hidden="true"
-                              className="size-5 text-[#0668E1]"
-                            />
-                          )}
-                        </div>
+                        <span className="flex size-10 items-center justify-center rounded-sm bg-[#E5F1FF] text-lg font-extrabold text-[#0668E1]">
+                          {step.num}
+                        </span>
 
-                        <div className="mt-4">
+                        <div className="mt-6">
                           <h3 className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
                             {step.label}
                           </h3>
@@ -435,9 +427,9 @@ export default function RoleSolutionPageView({
                           )}
                         </div>
                       </article>
-                    </div>
-                  );
-                })}
+                    ))}
+                  </div>
+                </Reveal>
               </div>
 
               {config.sequence.bridge && (
@@ -506,14 +498,14 @@ export default function RoleSolutionPageView({
 
                 <Link
                   href={roleMainHref}
-                  className="inline-flex shrink-0 items-center gap-1.5 text-lg font-bold text-[#0668E1] hover:underline"
+                  className="inline-flex shrink-0 items-center gap-1.5 text-base font-bold text-[#0668E1] hover:underline"
                 >
                   <span>
                     {isRecruiter
                       ? "Explore Recruiter Alignment"
                       : "Explore Candidate Alignment"}
                   </span>
-                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                  <ArrowUpRight className="size-4.5 shrink-0" aria-hidden="true" />
                 </Link>
               </div>
 
@@ -525,7 +517,7 @@ export default function RoleSolutionPageView({
                       key={tile.slug}
                       href={tile.href}
                       aria-current={isCurrent ? "page" : undefined}
-                      className={`flex flex-col rounded-md border p-[clamp(16px,calc(24/1920*100vw),24px)] shadow-web-mini transition-shadow ${isCurrent
+                      className={`group flex flex-col rounded-md border p-[clamp(16px,calc(24/1920*100vw),24px)] shadow-web-mini transition-shadow ${isCurrent
                         ? "border-[#0668E1] bg-[#0668E1] text-white shadow-web-medium"
                         : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:shadow-web-medium"
                         }`}
@@ -546,7 +538,9 @@ export default function RoleSolutionPageView({
                         {tile.desc}
                       </span>
                       <span
-                        className={`mt-auto inline-flex items-center gap-1.5 pt-4 text-lg font-bold ${isCurrent ? "text-white" : "text-[#0668E1]"
+                        className={`mt-auto inline-flex items-center gap-1.5 pt-4 text-lg font-bold transition-colors ${isCurrent
+                          ? "text-white"
+                          : "text-[#1B1C17] group-hover:text-[#0668E1]"
                           }`}
                       >
                         {isCurrent ? (

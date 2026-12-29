@@ -28,7 +28,7 @@ export const showErrorToast = (messages: string[]) => {
             </div>
           <div className="mt-xs">
 {messages.map((message, index) => (
-            <p  key={index} className=" text-md text-red-600">
+            <p  key={index} className=" text-lg text-red-600">
              {message}
               </p>
             ))}
