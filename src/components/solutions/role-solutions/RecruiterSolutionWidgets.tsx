@@ -1,10 +1,10 @@
 "use client";
 
 import { KeyboardEvent, useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, ChevronDown, Copy } from "lucide-react";
+import { ArrowLeft, ArrowRight, Calendar, Check, ChevronDown, Clock, Copy } from "lucide-react";
 
 const PREVIEW_FRAME_CLS =
-  "relative overflow-hidden rounded-lg border border-[#B2D0F6] bg-white";
+  "relative mt-10 overflow-hidden rounded-lg border border-[#B2D0F6] bg-white shadow-web-medium lg:mt-0";
 const PREVIEW_HEAD_CLS =
   "relative flex flex-wrap items-center justify-between gap-2 bg-white px-4 pt-3.5 pb-1 text-[#1B1C17] ";
 
@@ -141,7 +141,7 @@ export function RecruiterEvaluatorWidget() {
                 setCopied("idle");
               }}
               onKeyDown={(e) => handleTabKey(e, i)}
-              className={`flex h-[43px] min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-1.5 text-center text-lg font-bold leading-none transition-colors sm:gap-1.5 ${isSel
+              className={`flex h-8 sm:h-9 lg:h-10 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-1.5 text-center text-lg font-bold leading-none transition-colors sm:gap-1.5 ${isSel
                 ? "border-[#0668E1] bg-[#0668E1] text-white"
                 : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#0668E1] hover:text-[#0668E1]"
                 }`}
@@ -230,9 +230,9 @@ export function RecruiterEvaluatorWidget() {
                               prev.map((v, idx) => (idx === i ? !v : v))
                             )
                           }
-                          className={`card-hover-shadow cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2 py-2 text-center text-lg font-bold transition-colors ${yes
-                            ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
-                            : "border-[#DEEDFF] bg-white text-[#525252]"
+                          className={`panel-status-btn card-hover-shadow cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2 py-2 text-center text-lg font-bold transition-colors ${yes
+                            ? "border-[#2B9B43] bg-[#2B9B43]/10 text-[#2B9B43]"
+                            : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#2B9B43] hover:bg-[#2B9B43]/10 hover:text-[#2B9B43]"
                             }`}
                         >
                           <span className="block whitespace-nowrap">Panel 0{i + 1}</span>
@@ -258,7 +258,7 @@ export function RecruiterEvaluatorWidget() {
                     <button
                       type="button"
                       onClick={() => setStep(1)}
-                      className="card-hover-shadow inline-flex h-[43px] min-h-0 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
+                      className="card-hover-shadow inline-flex h-8 sm:h-9 lg:h-10 min-h-0 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
                     >
                       <span>Check evaluation progress</span>
                       <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
@@ -310,7 +310,7 @@ export function RecruiterEvaluatorWidget() {
                       <button
                         type="button"
                         onClick={() => setStep(0)}
-                        className="inline-flex h-[43px] min-h-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 text-lg font-bold leading-none text-[#0668E1] hover:bg-[#EEF6FF]"
+                        className="inline-flex h-8 sm:h-9 lg:h-10 min-h-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 text-lg font-bold leading-none text-[#0668E1] hover:bg-[#EEF6FF]"
                       >
                         <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
                         <span>Review panel inputs</span>
@@ -318,7 +318,7 @@ export function RecruiterEvaluatorWidget() {
                       <button
                         type="button"
                         onClick={() => setStep(2)}
-                        className="card-hover-shadow inline-flex h-[43px] min-h-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
+                        className="card-hover-shadow inline-flex h-8 sm:h-9 lg:h-10 min-h-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
                       >
                         <span>Review outcome options</span>
                         <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
@@ -419,7 +419,7 @@ export function RecruiterEvaluatorWidget() {
                     <button
                       type="button"
                       onClick={() => setStep(3)}
-                      className="card-hover-shadow inline-flex h-[43px] min-h-0 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
+                      className="card-hover-shadow inline-flex h-8 sm:h-9 lg:h-10 min-h-0 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
                     >
                       <span>Preview candidate communication</span>
                       <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
@@ -486,7 +486,7 @@ export function RecruiterEvaluatorWidget() {
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="card-hover-shadow inline-flex h-[43px] min-h-0 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 text-lg font-bold leading-none text-[#0668E1] shadow-none! transition-colors hover:border-[#0668E1] hover:bg-[#EEF6FF] hover:shadow-none!"
+                className="card-hover-shadow inline-flex h-8 sm:h-9 lg:h-10 min-h-0 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 text-lg font-bold leading-none text-[#0668E1] shadow-none! transition-colors hover:border-[#0668E1] hover:bg-[#EEF6FF] hover:shadow-none!"
               >
                 <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
                 <span>Adjust outcome</span>
@@ -620,7 +620,7 @@ export function RecruiterFacilitatorWidget() {
               type="button"
               aria-pressed={activeState === k}
               onClick={() => setActiveState(k)}
-              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 h-[43px] min-h-0 text-lg font-bold leading-none transition-colors ${activeState === k
+              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 h-8 sm:h-9 lg:h-10 min-h-0 text-lg font-bold leading-none transition-colors ${activeState === k
                 ? "border-[#0668E1] bg-[#0668E1] text-white"
                 : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6] hover:text-[#0668E1]"
                 }`}
@@ -676,7 +676,7 @@ export function RecruiterFacilitatorWidget() {
                   setActiveVault(v);
                   setSelected(false);
                 }}
-                className={`h-[43px] min-h-0 cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold leading-none ${activeVault === v
+                className={`h-8 sm:h-9 lg:h-10 min-h-0 cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold leading-none ${activeVault === v
                   ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
                   : "border-[#DEEDFF] bg-white text-[#525252]"
                   }`}
@@ -698,7 +698,7 @@ export function RecruiterFacilitatorWidget() {
             <button
               type="button"
               onClick={() => setSelected((s) => !s)}
-              className={`card-hover-shadow inline-flex h-[43px] min-h-0 shrink-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-4 text-lg font-bold leading-none shadow-none! transition-colors hover:shadow-none! ${selected
+              className={`card-hover-shadow inline-flex h-8 sm:h-9 lg:h-10 min-h-0 shrink-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-4 text-lg font-bold leading-none shadow-none! transition-colors hover:shadow-none! ${selected
                 ? "border-[#19734A] bg-[#19734A] text-white"
                 : "border-[#0668E1] bg-[#0668E1] text-white hover:bg-[#0558BF]"
                 }`}
@@ -842,7 +842,7 @@ export function RecruiterPredictorWidget() {
               setView("without");
               setRunKey((k) => k + 1);
             }}
-            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 h-[43px] min-h-0 text-lg font-bold leading-none transition-colors sm:text-lg ${view === "without"
+            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 h-8 sm:h-9 lg:h-10 min-h-0 text-lg font-bold leading-none transition-colors sm:text-lg ${view === "without"
               ? "border-[#0668E1] bg-[#0668E1] text-white"
               : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6] hover:text-[#0668E1]"
               }`}
@@ -854,7 +854,7 @@ export function RecruiterPredictorWidget() {
             role="tab"
             aria-selected={view === "with"}
             onClick={() => setView("with")}
-            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 h-[43px] min-h-0 text-lg font-bold leading-none transition-colors sm:text-lg ${view === "with"
+            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 h-8 sm:h-9 lg:h-10 min-h-0 text-lg font-bold leading-none transition-colors sm:text-lg ${view === "with"
               ? "border-[#0668E1] bg-[#0668E1] text-white"
               : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6] hover:text-[#0668E1]"
               }`}
@@ -923,7 +923,7 @@ export function RecruiterPredictorWidget() {
                   <button
                     type="button"
                     onClick={() => setRunKey((k) => k + 1)}
-                    className="card-hover-shadow mt-3 h-[43px] min-h-0 w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#E17F06] bg-white px-3 text-lg font-bold leading-none text-[#E17F06] shadow-none! transition-colors hover:bg-[#E17F06]/10 hover:shadow-none!"
+                    className="card-hover-shadow mt-3 h-8 sm:h-9 lg:h-10 min-h-0 w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#E17F06] bg-white px-3 text-lg font-bold leading-none text-[#E17F06] shadow-none! transition-colors hover:bg-[#E17F06]/10 hover:shadow-none!"
                   >
                     Replay 10-second preview
                   </button>
@@ -1208,7 +1208,7 @@ export function RecruiterSchedulerWidget() {
               tabIndex={isSel ? 0 : -1}
               onClick={() => setStep(i)}
               onKeyDown={(e) => handleTabKey(e, i)}
-              className={`flex h-[43px] min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-1.5 text-center text-lg font-bold leading-none transition-colors sm:gap-1.5 ${isSel
+              className={`flex h-8 sm:h-9 lg:h-10 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-1.5 text-center text-lg font-bold leading-none transition-colors sm:gap-1.5 ${isSel
                 ? "border-[#0668E1] bg-[#0668E1] text-white"
                 : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#0668E1] hover:text-[#0668E1]"
                 }`}
@@ -1255,7 +1255,7 @@ export function RecruiterSchedulerWidget() {
                     onChange={(e) =>
                       setLevel(Math.max(1, Number(e.target.value) || 1))
                     }
-                    className="mt-1 w-full rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] px-2.5 py-2 font-medium text-[#0668E1]"
+                    className="mt-1 w-full rounded-sm border border-[#DEEDFF] bg-white px-2.5 py-2 font-medium text-[#0668E1]"
                   />
                 </div>
                 <div>
@@ -1265,23 +1265,29 @@ export function RecruiterSchedulerWidget() {
                   >
                     Date · today or later
                   </label>
-                  <input
-                    id="demoDate"
-                    type="date"
-                    min={todayMin}
-                    value={date}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      if (val && todayMin && val < todayMin) {
-                        setDate("");
-                        setDateWarning("Choose today or a future date.");
-                      } else {
-                        setDate(val);
-                        setDateWarning("");
-                      }
-                    }}
-                    className="mt-1 w-full rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] px-2.5 py-2 font-medium text-[#0668E1]"
-                  />
+                  <div className="relative mt-1">
+                    <input
+                      id="demoDate"
+                      type="date"
+                      min={todayMin}
+                      value={date}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        if (val && todayMin && val < todayMin) {
+                          setDate("");
+                          setDateWarning("Choose today or a future date.");
+                        } else {
+                          setDate(val);
+                          setDateWarning("");
+                        }
+                      }}
+                      className="w-full appearance-none rounded-sm border border-[#DEEDFF] bg-white py-2 pl-2.5 pr-9 font-medium text-[#0668E1] outline-none focus:border-[#0668E1] [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-0 [&::-webkit-calendar-picker-indicator]:h-full [&::-webkit-calendar-picker-indicator]:w-full [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-0"
+                    />
+                    <Calendar
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#0668E1]"
+                    />
+                  </div>
                 </div>
                 <div>
                   <label
@@ -1290,13 +1296,19 @@ export function RecruiterSchedulerWidget() {
                   >
                     Time
                   </label>
-                  <input
-                    id="demoTime"
-                    type="time"
-                    value={time}
-                    onChange={(e) => setTime(e.target.value)}
-                    className="mt-1 w-full rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] px-2.5 py-2 font-medium text-[#0668E1]"
-                  />
+                  <div className="relative mt-1">
+                    <input
+                      id="demoTime"
+                      type="time"
+                      value={time}
+                      onChange={(e) => setTime(e.target.value)}
+                      className="w-full appearance-none rounded-sm border border-[#DEEDFF] bg-white py-2 pl-2.5 pr-9 font-medium text-[#0668E1] outline-none focus:border-[#0668E1] [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-0 [&::-webkit-calendar-picker-indicator]:h-full [&::-webkit-calendar-picker-indicator]:w-full [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-0"
+                    />
+                    <Clock
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#0668E1]"
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -1321,7 +1333,7 @@ export function RecruiterSchedulerWidget() {
                   }
                   setStep(1);
                 }}
-                className="card-hover-shadow inline-flex h-[43px] min-h-0 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
+                className="card-hover-shadow inline-flex h-8 sm:h-9 lg:h-10 min-h-0 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
               >
                 <span>Review candidate responses</span>
                 <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
@@ -1387,7 +1399,7 @@ export function RecruiterSchedulerWidget() {
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="card-hover-shadow inline-flex h-[43px] min-h-0 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
+                className="card-hover-shadow inline-flex h-8 sm:h-9 lg:h-10 min-h-0 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
               >
                 <span>Review candidate decision</span>
                 <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
@@ -1454,7 +1466,7 @@ export function RecruiterSchedulerWidget() {
               <button
                 type="button"
                 onClick={() => setStep(3)}
-                className="card-hover-shadow inline-flex h-[43px] min-h-0 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
+                className="card-hover-shadow inline-flex h-8 sm:h-9 lg:h-10 min-h-0 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
               >
                 <span>Carry decision into schedule coordination</span>
                 <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
@@ -1558,7 +1570,7 @@ export function RecruiterSchedulerWidget() {
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="card-hover-shadow inline-flex h-[43px] min-h-0 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 text-lg font-bold leading-none text-[#0668E1] shadow-none! transition-colors hover:border-[#0668E1] hover:bg-[#EEF6FF] hover:shadow-none!"
+                className="card-hover-shadow inline-flex h-8 sm:h-9 lg:h-10 min-h-0 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 text-lg font-bold leading-none text-[#0668E1] shadow-none! transition-colors hover:border-[#0668E1] hover:bg-[#EEF6FF] hover:shadow-none!"
               >
                 <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
                 <span>Review candidate decision</span>

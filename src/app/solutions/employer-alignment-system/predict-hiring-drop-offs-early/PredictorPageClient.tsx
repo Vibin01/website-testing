@@ -127,7 +127,7 @@ export default function PredictorPageClient() {
             type="button"
             aria-pressed={stage === s}
             onClick={() => setStage(s)}
-            className={`h-[43px] min-h-0 cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border text-lg font-bold leading-none transition-colors sm:text-lg ${
+            className={`h-8 sm:h-9 lg:h-10 min-h-0 cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border text-lg font-bold leading-none transition-colors sm:text-lg ${
               stage === s
                 ? "border-[#0668E1] bg-[#0668E1] text-white"
                 : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6] hover:text-[#0668E1]"
@@ -342,7 +342,7 @@ export default function PredictorPageClient() {
                         type="button"
                         aria-pressed={stage === s}
                         onClick={() => setStage(s)}
-                        className={`card-hover-shadow inline-flex h-[43px] min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold leading-none shadow-none! transition-colors hover:shadow-none! ${
+                        className={`card-hover-shadow inline-flex h-8 sm:h-9 lg:h-10 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold leading-none shadow-none! transition-colors hover:shadow-none! ${
                           stage === s
                             ? "border-[#0668E1] bg-[#0668E1] text-white"
                             : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#0668E1] hover:bg-[#0668E11A] hover:text-[#0668E1]"
@@ -365,7 +365,7 @@ export default function PredictorPageClient() {
                         type="button"
                         aria-pressed={tier === i}
                         onClick={() => setTier(i)}
-                        className={`card-hover-shadow inline-flex h-[43px] min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold leading-none shadow-none! transition-colors hover:shadow-none! ${
+                        className={`card-hover-shadow inline-flex h-8 sm:h-9 lg:h-10 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold leading-none shadow-none! transition-colors hover:shadow-none! ${
                           tier === i
                             ? "border-[#0668E1] bg-[#0668E1] text-white"
                             : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#0668E1] hover:bg-[#0668E11A] hover:text-[#0668E1]"

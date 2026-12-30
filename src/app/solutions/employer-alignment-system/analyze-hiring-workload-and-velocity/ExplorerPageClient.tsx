@@ -179,7 +179,7 @@ function ExplorerWidget() {
               type="button"
               aria-pressed={view === k}
               onClick={() => setView(k)}
-              className={`h-[43px] min-h-0 cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border text-lg font-bold leading-none transition-colors sm:text-lg ${
+              className={`h-8 sm:h-9 lg:h-10 min-h-0 cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border text-lg font-bold leading-none transition-colors sm:text-lg ${
                 view === k
                   ? "border-[#0668E1] bg-[#0668E1] text-white"
                   : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6] hover:text-[#0668E1]"
@@ -420,7 +420,7 @@ export default function ExplorerPageClient() {
 
       <EmployerChallengeSplit
         eyebrow="The structural challenge"
-        title="Hiring pressure is rarely everywhere. It builds somewhere first."
+        title={<>Hiring pressure is rarely everywhere. It builds somewhere first.</>}
         lead="Hiring demand, participation and outcomes rarely move uniformly across departments, locations, primary skills or recruiters."
         body={
           <p>

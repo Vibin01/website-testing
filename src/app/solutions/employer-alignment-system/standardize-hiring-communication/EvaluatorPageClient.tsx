@@ -211,7 +211,7 @@ function EvaluatorWidget() {
             type="button"
             aria-pressed={mode === k}
             onClick={() => setMode(k)}
-            className={`h-[43px] min-h-0 cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border text-lg font-bold leading-none transition-colors ${
+            className={`h-8 sm:h-9 lg:h-10 min-h-0 cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border text-lg font-bold leading-none transition-colors ${
               mode === k
                 ? "border-[#0668E1] bg-[#0668E1] text-white"
                 : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6] hover:text-[#0668E1]"
@@ -248,7 +248,7 @@ function EvaluatorWidget() {
                 type="button"
                 aria-pressed={stage === k}
                 onClick={() => setStage(k)}
-                className={`h-[43px] min-h-0 cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold leading-none transition-colors ${
+                className={`h-8 sm:h-9 lg:h-10 min-h-0 cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold leading-none transition-colors ${
                   stage === k
                     ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
                     : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6]"
@@ -379,7 +379,7 @@ function EvaluatorWidget() {
                 type="button"
                 aria-pressed={templateStage === k}
                 onClick={() => setTemplateStage(k)}
-                className={`h-[43px] min-h-0 cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold leading-none transition-colors ${
+                className={`h-8 sm:h-9 lg:h-10 min-h-0 cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold leading-none transition-colors ${
                   templateStage === k
                     ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
                     : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6]"
@@ -475,7 +475,14 @@ export default function EvaluatorPageClient() {
 
       <EmployerChallengeCards
         eyebrow="The Evaluation Challenge"
-        title="Evaluation outcomes are recorded. Are the patterns and messages consistent?"
+        title={
+          <>
+            Evaluation outcomes are recorded.
+            <span className="block text-[#0668E1]">
+              Are the patterns and messages consistent?
+            </span>
+          </>
+        }
         lead="A decision explains an individual application. Leadership also needs to understand how decisions accumulate, while recruiters need communication that reflects the actual stage, outcome and context."
         cards={CHALLENGE_CARDS}
         bridge="Easy Evaluator connects post-evaluation analysis with recruiter-ready communication."

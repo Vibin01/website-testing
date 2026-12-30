@@ -65,9 +65,9 @@ export const ResourcesPage = () => {
                   />
                 </div>
 
-                <p className="mt-3 text-xl font-medium text-[#727272]">
+                <small className="mt-3 block text-lg font-medium text-[#727272]">
                   Perspectives for candidates, recruiters and employers.
-                </p>
+                </small>
               </Reveal>
 
               {/* Right Showcase Card: Home Clean White Container */}

@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/dialog";
 
 const PREVIEW_FRAME_CLS =
-  "relative overflow-hidden rounded-lg border border-[#B2D0F6] bg-white";
+  "relative mt-10 overflow-hidden rounded-lg border border-[#B2D0F6] bg-white shadow-web-medium lg:mt-0";
 const PREVIEW_HEAD_CLS =
   "relative flex flex-wrap items-center justify-between gap-2 bg-white px-4 pt-3.5 pb-1 text-[#1B1C17] ";
 
@@ -215,7 +215,7 @@ export function CandidateEvaluatorWidget() {
                 setSelectedReason("");
               }}
               onKeyDown={(e) => handleKey(e, idx)}
-              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border h-[43px] min-h-0 text-lg font-bold leading-none transition-colors sm:text-lg ${isSel
+              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border h-8 sm:h-9 lg:h-10 min-h-0 text-lg font-bold leading-none transition-colors sm:text-lg ${isSel
                 ? "border-[#0668E1] bg-[#0668E1] text-white"
                 : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#0668E1] hover:text-[#0668E1]"
                 }`}
@@ -547,7 +547,7 @@ export function CandidateFacilitatorWidget() {
                 tabIndex={sel ? 0 : -1}
                 onClick={() => enabled && setStep(i)}
                 onKeyDown={(e) => handleTabKey(e, i)}
-                className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border h-[43px] min-h-0 text-lg font-bold leading-none transition-colors disabled:cursor-not-allowed disabled:opacity-45 sm:text-lg ${sel
+                className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border h-8 sm:h-9 lg:h-10 min-h-0 text-lg font-bold leading-none transition-colors disabled:cursor-not-allowed disabled:opacity-45 sm:text-lg ${sel
                   ? "border-[#0668E1] bg-[#0668E1] text-white"
                   : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#0668E1] hover:text-[#0668E1]"
                   }`}
@@ -631,7 +631,7 @@ export function CandidateFacilitatorWidget() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="card-hover-shadow h-[43px] min-h-0 w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 text-lg font-bold leading-none text-[#0668E1] shadow-none! transition-colors hover:border-[#0668E1] hover:bg-[#EEF6FF] hover:shadow-none!"
+                  className="card-hover-shadow h-8 sm:h-9 lg:h-10 min-h-0 w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 text-lg font-bold leading-none text-[#0668E1] shadow-none! transition-colors hover:border-[#0668E1] hover:bg-[#EEF6FF] hover:shadow-none!"
                 >
                   Reset preview
                 </button>
@@ -680,21 +680,21 @@ export function CandidateFacilitatorWidget() {
                 <button
                   type="button"
                   onClick={() => handleOfferDecision("Accept")}
-                  className="card-hover-shadow inline-flex h-[43px] min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
+                  className="card-hover-shadow inline-flex h-8 sm:h-9 lg:h-10 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
                 >
                   Accept
                 </button>
                 <button
                   type="button"
                   onClick={() => handleOfferDecision("Evaluate")}
-                  className="card-hover-shadow inline-flex h-[43px] min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 text-lg font-bold leading-none text-[#0668E1] shadow-none! transition-colors hover:border-[#0668E1] hover:bg-[#EEF6FF] hover:shadow-none!"
+                  className="card-hover-shadow inline-flex h-8 sm:h-9 lg:h-10 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 text-lg font-bold leading-none text-[#0668E1] shadow-none! transition-colors hover:border-[#0668E1] hover:bg-[#EEF6FF] hover:shadow-none!"
                 >
                   Evaluate
                 </button>
                 <button
                   type="button"
                   onClick={() => handleOfferDecision("Decline")}
-                  className="card-hover-shadow inline-flex h-[43px] min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#DEEDFF] bg-white px-3 text-lg font-bold leading-none text-[#525252] shadow-none! transition-colors hover:border-[#A83D35] hover:text-[#A83D35] hover:shadow-none!"
+                  className="card-hover-shadow inline-flex h-8 sm:h-9 lg:h-10 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#DEEDFF] bg-white px-3 text-lg font-bold leading-none text-[#525252] shadow-none! transition-colors hover:border-[#A83D35] hover:text-[#A83D35] hover:shadow-none!"
                 >
                   Decline
                 </button>
@@ -844,14 +844,14 @@ export function CandidateFacilitatorWidget() {
                   <button
                     type="button"
                     onClick={() => handleOfferDecision("Accept")}
-                    className="card-hover-shadow inline-flex h-[43px] min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
+                    className="card-hover-shadow inline-flex h-8 sm:h-9 lg:h-10 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
                   >
                     Accept
                   </button>
                   <button
                     type="button"
                     onClick={() => handleOfferDecision("Decline")}
-                    className="card-hover-shadow inline-flex h-[43px] min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#DEEDFF] bg-white px-3 text-lg font-bold leading-none text-[#525252] shadow-none! transition-colors hover:border-[#A83D35] hover:text-[#A83D35] hover:shadow-none!"
+                    className="card-hover-shadow inline-flex h-8 sm:h-9 lg:h-10 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#DEEDFF] bg-white px-3 text-lg font-bold leading-none text-[#525252] shadow-none! transition-colors hover:border-[#A83D35] hover:text-[#A83D35] hover:shadow-none!"
                   >
                     Decline
                   </button>
@@ -948,7 +948,7 @@ export function CandidateFacilitatorWidget() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="card-hover-shadow h-[43px] min-h-0 w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 text-lg font-bold leading-none text-[#0668E1] shadow-none! transition-colors hover:border-[#0668E1] hover:bg-[#EEF6FF] hover:shadow-none!"
+                className="card-hover-shadow h-8 sm:h-9 lg:h-10 min-h-0 w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 text-lg font-bold leading-none text-[#0668E1] shadow-none! transition-colors hover:border-[#0668E1] hover:bg-[#EEF6FF] hover:shadow-none!"
               >
                 Reset preview
               </button>
@@ -1043,7 +1043,7 @@ export function CandidateReviewerWidget() {
                 setMode(m);
                 setChatOpen(false);
               }}
-              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border h-[43px] min-h-0 px-3 text-lg font-bold leading-none transition-colors sm:text-lg ${mode === m
+              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border h-8 sm:h-9 lg:h-10 min-h-0 px-3 text-lg font-bold leading-none transition-colors sm:text-lg ${mode === m
                 ? "border-[#0668E1] bg-[#0668E1] text-white"
                 : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6] hover:text-[#0668E1]"
                 }`}
@@ -1175,7 +1175,7 @@ export function CandidateReviewerWidget() {
                     type="button"
                     aria-expanded={chatOpen}
                     onClick={() => setChatOpen((p) => !p)}
-                    className="card-hover-shadow h-[43px] min-h-0 cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
+                    className="card-hover-shadow h-8 sm:h-9 lg:h-10 min-h-0 cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
                   >
                     {chatOpen ? "Close preview" : "Preview real-time chat"}
                   </button>
@@ -1376,7 +1376,7 @@ export function CandidateSchedulerWidget() {
               tabIndex={sel ? 0 : -1}
               onClick={() => goTo(i)}
               onKeyDown={handleKey}
-              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border h-[43px] min-h-0 px-1 text-lg font-bold leading-none transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${sel
+              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border h-8 sm:h-9 lg:h-10 min-h-0 px-1 text-lg font-bold leading-none transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${sel
                 ? "border-[#0668E1] bg-[#0668E1] text-white"
                 : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#0668E1] hover:text-[#0668E1]"
                 }`}
@@ -1496,7 +1496,7 @@ export function CandidateSchedulerWidget() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="card-hover-shadow h-[43px] min-h-0 w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
+                className="card-hover-shadow h-8 sm:h-9 lg:h-10 min-h-0 w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
               >
                 Reset invitations and start again
               </button>
@@ -1576,7 +1576,7 @@ export function CandidateSchedulerWidget() {
                       setStep(2);
                     }
                   }}
-                  className={`card-hover-shadow inline-flex h-[43px] min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold leading-none shadow-none! transition-colors hover:shadow-none! ${dec === "Accept"
+                  className={`card-hover-shadow inline-flex h-8 sm:h-9 lg:h-10 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold leading-none shadow-none! transition-colors hover:shadow-none! ${dec === "Accept"
                     ? "border-[#0668E1] bg-[#0668E1] text-white hover:bg-[#0558BF]"
                     : "border-[#B2D0F6] bg-white text-[#1B1C17] hover:border-[#0668E1] hover:bg-[#EEF6FF]"
                     }`}
@@ -1668,7 +1668,7 @@ export function CandidateSchedulerWidget() {
                 <button
                   type="button"
                   onClick={() => goTo(3)}
-                  className="card-hover-shadow inline-flex h-[43px] min-h-0 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
+                  className="card-hover-shadow inline-flex h-8 sm:h-9 lg:h-10 min-h-0 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
                 >
                   <span>Show recruiter’s schedule change</span>
                   <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
@@ -1731,7 +1731,7 @@ export function CandidateSchedulerWidget() {
                   )
                 )
               }
-              className={`card-hover-shadow h-[43px] min-h-0 w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold leading-none shadow-none! transition-colors hover:shadow-none! ${current.updateReviewed
+              className={`card-hover-shadow h-8 sm:h-9 lg:h-10 min-h-0 w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold leading-none shadow-none! transition-colors hover:shadow-none! ${current.updateReviewed
                 ? "border-[#19734A] bg-[#19734A] text-white"
                 : "border-[#0668E1] bg-[#0668E1] text-white hover:bg-[#0558BF]"
                 }`}
@@ -1754,7 +1754,7 @@ export function CandidateSchedulerWidget() {
             <button
               type="button"
               onClick={() => goTo(0)}
-              className="card-hover-shadow h-[43px] min-h-0 w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 text-lg font-bold leading-none text-[#0668E1] shadow-none! transition-colors hover:border-[#0668E1] hover:bg-[#EEF6FF] hover:shadow-none!"
+              className="card-hover-shadow h-8 sm:h-9 lg:h-10 min-h-0 w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 text-lg font-bold leading-none text-[#0668E1] shadow-none! transition-colors hover:border-[#0668E1] hover:bg-[#EEF6FF] hover:shadow-none!"
             >
               Return to upcoming interviews
             </button>

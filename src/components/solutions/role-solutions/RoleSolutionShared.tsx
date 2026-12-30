@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { HomeMotionConfig, Reveal } from "@/app/home/MotionReveal";
 import { GradientButton } from "@/components/common/Button/GradientButton";
-import { accentLastSentence } from "@/components/common/accentLastSentence";
+import { accentClosingTitle, accentLastSentence } from "@/components/common/accentLastSentence";
 
 export const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.primethic.connectec";
@@ -217,7 +217,7 @@ export default function RoleSolutionPageView({
                   />
                 </div>
 
-                <small className="mt-3 block text-xl font-medium text-[#727272]">
+                <small className="mt-3 block text-lg font-medium text-[#727272]">
                   {config.hero.trust}
                 </small>
               </Reveal>
@@ -312,7 +312,7 @@ export default function RoleSolutionPageView({
                     {config.workflow.eyebrow}
                   </span>
                   <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17] text-balance">
-                    {accentLastSentence(config.workflow.title)}
+                    {accentClosingTitle(config.workflow.title)}
                   </h2>
                   <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
                     {config.workflow.lead}
@@ -417,27 +417,48 @@ export default function RoleSolutionPageView({
                       .join(" → ")}
                     className="grid grid-cols-2 gap-4"
                   >
-                    {config.sequence.steps.map((step) => (
-                      <article
-                        key={step.label}
-                        className="flex flex-col justify-between rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] text-[#1B1C17] shadow-web-mini"
-                      >
-                        <span className="flex size-10 items-center justify-center rounded-sm bg-[#E5F1FF] text-lg font-extrabold text-[#0668E1]">
-                          {step.num}
-                        </span>
+                    {config.sequence.steps.map((step, i) => {
+                      const isLast = i === config.sequence.steps.length - 1;
+                      return (
+                        <article
+                          key={step.label}
+                          className={`flex flex-col justify-between rounded-md border p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini ${
+                            isLast
+                              ? "border-[#0668E1] bg-[#0668E1] text-white"
+                              : "border-[#DEEDFF] bg-white text-[#1B1C17]"
+                          }`}
+                        >
+                          <span
+                            className={`flex size-10 items-center justify-center rounded-sm text-lg font-extrabold ${
+                              isLast
+                                ? "bg-white/20 text-white"
+                                : "bg-[#E5F1FF] text-[#0668E1]"
+                            }`}
+                          >
+                            {step.num}
+                          </span>
 
-                        <div className="mt-6">
-                          <h3 className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
-                            {step.label}
-                          </h3>
-                          {step.sub && (
-                            <p className="mt-1 text-lg font-medium leading-snug text-[#525252]">
-                              {step.sub}
-                            </p>
-                          )}
-                        </div>
-                      </article>
-                    ))}
+                          <div className="mt-6">
+                            <h3
+                              className={`exo-2 text-h5 font-extrabold ${
+                                isLast ? "text-white" : "text-[#0668E1]"
+                              }`}
+                            >
+                              {step.label}
+                            </h3>
+                            {step.sub && (
+                              <p
+                                className={`mt-1 text-lg font-medium leading-snug ${
+                                  isLast ? "text-white/90" : "text-[#525252]"
+                                }`}
+                              >
+                                {step.sub}
+                              </p>
+                            )}
+                          </div>
+                        </article>
+                      );
+                    })}
                   </div>
                 </Reveal>
               </div>
@@ -587,7 +608,7 @@ export default function RoleSolutionPageView({
                 {config.closing.eyebrow}
               </span>
               <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17] text-balance">
-                {config.closing.title}
+                {accentClosingTitle(config.closing.title)}
               </h2>
               <p className="mx-auto mt-3 max-w-[720px] text-base font-medium leading-relaxed text-[#303030]">
                 {config.closing.copy}

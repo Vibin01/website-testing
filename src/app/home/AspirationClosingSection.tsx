@@ -74,6 +74,15 @@ export default function AspirationClosingSection() {
                       {step.lines.map((line) => (
                         <span key={line} className="block whitespace-nowrap">
                           {line}
+                          {line === "Yield" &&
+                            (index === 0 ||
+                              index === ASPIRATION_FLOW.length - 1) && (
+                              <img
+                                src="/icons/tm-badge-black.svg"
+                                alt="TM"
+                                className="ml-0.5 inline size-[0.85em] align-super"
+                              />
+                            )}
                         </span>
                       ))}
                     </span>

@@ -265,10 +265,10 @@ export default function PricingPage() {
                   />
                 </div>
 
-                <p className="mt-3 text-xl font-medium text-[#727272]">
+                <small className="mt-3 block text-lg font-medium text-[#727272]">
                   Free employer workspace · Free access for recruiters and
                   candidates
-                </p>
+                </small>
               </Reveal>
 
               {/* Right Progression Card: Home Clean White Container */}

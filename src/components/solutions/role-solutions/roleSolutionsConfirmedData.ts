@@ -752,7 +752,8 @@ export const ROLE_SOLUTIONS_CONFIRMED: Record<
             copy: "Keep offer details, status, evaluation time, and related recruiter conversations connected across opportunities.",
             see: [
               "Offer details · Offer status",
-              "Evaluation time · Recruiter conversations",
+              "Evaluation time",
+              "Recruiter conversations",
             ],
             act: [
               "Review each offer",
@@ -764,7 +765,11 @@ export const ROLE_SOLUTIONS_CONFIRMED: Record<
             step: "02 · RESPOND",
             title: "Make Your Current Intent Visible.",
             copy: "Choose Accept, Evaluate, or Decline to show whether you are ready to proceed, need more time, or will not continue with this offer.",
-            see: ["Offer status · Decision deadline", "Current response · Next step"],
+            see: [
+              "Offer status · Decision deadline",
+              "Current response",
+              "Next step",
+            ],
             act: [
               "Accept · Evaluate · Decline",
               "Make intent visible",
@@ -776,7 +781,8 @@ export const ROLE_SOLUTIONS_CONFIRMED: Record<
             title: "Compare Offers. Ask Before You Decide.",
             copy: "Compare offer and joining details, clarify questions through recruiter chat, then decide how to proceed.",
             see: [
-              "Selected offer · Competing offer",
+              "Selected offer",
+              "Competing offer",
               "Recruiter chat · Joining details",
             ],
             act: [

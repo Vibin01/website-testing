@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import { HomeMotionConfig, Reveal } from "@/app/home/MotionReveal";
 import { GradientButton } from "@/components/common/Button/GradientButton";
-import { accentLastSentence } from "@/components/common/accentLastSentence";
+import { accentClosingTitle, accentLastSentence } from "@/components/common/accentLastSentence";
 
 export const EMPLOYER_REGISTER_URL = "https://employer.connectec.app/register";
 const SMOOTH_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -149,7 +149,7 @@ export function EmployerHeroSection({
           className="w-full"
         />
       </div>
-      <small className="mt-3 block text-xl font-medium text-[#727272]">
+      <small className="mt-3 block text-lg font-medium text-[#727272]">
         {trustNote}
       </small>
     </Reveal>
@@ -194,7 +194,7 @@ export function EmployerWidgetFrame({
   children: ReactNode;
 }) {
   return (
-    <aside className="relative overflow-hidden rounded-lg border border-[#B2D0F6] bg-white">
+    <aside className="relative mt-10 overflow-hidden rounded-lg border border-[#B2D0F6] bg-white shadow-web-medium lg:mt-0">
       <div className="flex flex-wrap items-center justify-between gap-2 bg-white px-4 pt-3.5 pb-1">
         <strong className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
           {title}
@@ -252,7 +252,7 @@ export function EmployerChallengeCards({
   bridge,
 }: {
   eyebrow: string;
-  title: string;
+  title: ReactNode;
   lead: string;
   cards: { tag: string; title: string; copy: string }[];
   bridge: string;
@@ -556,7 +556,7 @@ export function EmployerSuiteBar({
               <span className="mb-sm inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                 Connect EC® · Employer Alignment System
               </span>
-              <h3 className="exo-2 mt-1 text-h3 font-extrabold text-[#1B1C17]">
+              <h3 className="exo-2 mt-1 text-h2 font-extrabold text-[#1B1C17]">
                 Seven connected solutions across your hiring lifecycle
               </h3>
             </div>
@@ -639,7 +639,7 @@ export function EmployerClosingSection({
             {eyebrow}
           </span>
           <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17] text-balance">
-            {title}
+            {accentClosingTitle(title)}
           </h2>
           <p className="mx-auto mt-3 max-w-[720px] text-base font-medium leading-relaxed text-[#303030]">
             {copy}

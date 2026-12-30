@@ -279,7 +279,7 @@ function FacilitatorVaultWidget() {
       <section
         id="facilitator-preview"
         aria-labelledby="vault-widget-title"
-        className="relative overflow-hidden rounded-md border border-[#B2D0F6] bg-white shadow-web-medium"
+        className="relative mt-10 overflow-hidden rounded-md border border-[#B2D0F6] bg-white shadow-web-medium lg:mt-0"
       >
         <div className="flex items-start justify-between gap-3 border-b border-[#DEEDFF] bg-[#F2F8FF] px-5 pt-5 pb-4 text-[#1B1C17]">
           <div className="min-w-0 flex-1">
@@ -319,7 +319,7 @@ function FacilitatorVaultWidget() {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => handleSelectVault(k)}
-                    className={`card-hover-shadow inline-flex h-[43px] min-h-0 w-full cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-sm font-bold leading-none transition-colors ${
+                    className={`card-hover-shadow inline-flex h-8 sm:h-9 lg:h-10 min-h-0 w-full cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-sm font-bold leading-none transition-colors ${
                       isSelected
                         ? "border-[#0668E1] bg-[#0668E1] text-white"
                         : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6] hover:text-[#0668E1]"

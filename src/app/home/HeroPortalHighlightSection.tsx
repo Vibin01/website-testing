@@ -129,7 +129,7 @@ export default function HeroPortalHighlightSection() {
             <p className="mt-1 text-xl font-semibold text-[#727272]">Powered by</p>
             <h2 className="mb-[clamp(18px,calc(26/1920*100vw),26px)] mt-0.5 inline-flex items-start justify-center gap-0.5 text-h2 font-extrabold leading-tight tracking-tight text-[#0668E1]">
               <span>Connect EC</span>
-              <sup className="mt-1.5 text-h3 font-bold leading-none ">®</sup>
+              <sup className="mt-2.5 text-h3 font-bold leading-none">®</sup>
             </h2>
 
             {/* Anchor CTA */}

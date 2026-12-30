@@ -242,13 +242,13 @@ export default function RoleAlignmentPageView({
                   />
                 </div>
 
-                <p className="mt-3 text-xl font-medium text-[#727272]">
+                <small className="mt-3 block text-lg font-medium text-[#727272]">
                   {data.hero.trust}
-                </p>
+                </small>
               </Reveal>
 
               {/* Right Interactive Continuity Box (Inside Box -> text-xl body / text-lg meta) */}
-              <Reveal immediate delay={0.12} y={14} className="min-w-0 mt-4 md:mt-0">
+              <Reveal immediate delay={0.12} y={14} className="min-w-0 mt-10 lg:mt-0">
                 <aside
                   aria-label={data.hero.journeyAriaLabel}
                   className=" relative overflow-hidden rounded-lg border border-[#B2D0F6] bg-white p-[clamp(16px,calc(26/1920*100vw),26px)] shadow-web-medium"
@@ -552,7 +552,7 @@ export default function RoleAlignmentPageView({
                         >
                           <div>
                             <h3 className="exo-2 text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-                              {splitDotLines(state.title)}
+                              {state.title}
                             </h3>
                             <p className="mt-3 text-xl font-medium leading-relaxed text-[#525252]">
                               {state.description}
@@ -570,7 +570,7 @@ export default function RoleAlignmentPageView({
                           </div>
 
                           {/* Diagram Frame */}
-                          <div className="min-w-0 rounded-md border border-[#DEEDFF] bg-[#F2F8FF] p-[clamp(16px,calc(24/1920*100vw),24px)]">
+                          <div className="min-w-0 rounded-md border border-[#DEEDFF] bg-white p-[clamp(16px,calc(24/1920*100vw),24px)]">
                             <span className="mb-4 block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                               {state.diagramLabel}
                             </span>
@@ -686,7 +686,7 @@ export default function RoleAlignmentPageView({
                       {data.continuity.prioritiesEyebrow}
                     </span>
                     <h3 className="exo-2 mt-0 text-h2 font-extrabold leading-tight text-[#1B1C17]">
-                      {data.continuity.prioritiesTitle}
+                      {accentLastSentence(data.continuity.prioritiesTitle)}
                     </h3>
                   </div>
                   <p className="text-base font-medium text-[#525252]">
@@ -1078,7 +1078,7 @@ export default function RoleAlignmentPageView({
                   )}
                 </div>
 
-                <p className="mt-4 text-lg font-medium text-[#303030]">
+                <small className="mt-2 block text-lg font-medium text-[#303030]">
                   {data.closing.trustText}{" "}
                   {data.closing.trustLink && (
                     <Link
@@ -1088,7 +1088,7 @@ export default function RoleAlignmentPageView({
                       {data.closing.trustLink.label}
                     </Link>
                   )}
-                </p>
+                </small>
               </Reveal>
 
               <Reveal delay={0.1} className="min-w-0 self-end">

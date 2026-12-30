@@ -470,7 +470,7 @@ button.card-hover-shadow:hover {
 }
 
 [role="tab"][aria-selected="true"]:not(.triad-pillar-card):not(.stage-rail-btn),
-[role="group"] button[aria-pressed="true"]:not(.triad-pillar-card):not(.stage-rail-btn),
+[role="group"] button[aria-pressed="true"]:not(.triad-pillar-card):not(.stage-rail-btn):not(.panel-status-btn),
 button[class*="bg-[#0668E1]"]:not([role="tab"]):not(:disabled):not(.card-hover-shadow):not(.triad-actor-btn):hover,
 button[class*="bg-primary"]:not([role="tab"]):not(:disabled):not(.card-hover-shadow):not(.triad-actor-btn):hover,
 button[class*="border-[#0668E1]"]:not([role="tab"]):not(:disabled):not(.card-hover-shadow):not(.triad-actor-btn):hover,
@@ -486,9 +486,9 @@ a[class*="border-[#0668E1]"]:hover {
 [role="tab"][aria-selected="true"]:not(.triad-pillar-card) span,
 [role="tab"][aria-selected="true"]:not(.triad-pillar-card) strong,
 [role="tab"][aria-selected="true"]:not(.triad-pillar-card) small,
-[role="group"] button[aria-pressed="true"]:not(.triad-pillar-card):not(.stage-rail-btn) span,
-[role="group"] button[aria-pressed="true"]:not(.triad-pillar-card):not(.stage-rail-btn) strong,
-[role="group"] button[aria-pressed="true"]:not(.triad-pillar-card):not(.stage-rail-btn) small,
+[role="group"] button[aria-pressed="true"]:not(.triad-pillar-card):not(.stage-rail-btn):not(.panel-status-btn) span,
+[role="group"] button[aria-pressed="true"]:not(.triad-pillar-card):not(.stage-rail-btn):not(.panel-status-btn) strong,
+[role="group"] button[aria-pressed="true"]:not(.triad-pillar-card):not(.stage-rail-btn):not(.panel-status-btn) small,
 button[class*="bg-[#0668E1]"]:not([role="tab"]):not(:disabled):not(.card-hover-shadow):not(.triad-actor-btn):hover span,
 button[class*="bg-primary"]:not([role="tab"]):not(:disabled):not(.card-hover-shadow):not(.triad-actor-btn):hover span,
 button[class*="border-[#0668E1]"]:not([role="tab"]):not(:disabled):not(.card-hover-shadow):not(.triad-actor-btn):hover span,
@@ -499,7 +499,7 @@ a[class*="border-[#0668E1]"]:hover span {
 }
 
 [role="tab"]:not([aria-selected="true"]):not(:disabled):not(.triad-pillar-card):not(.stage-rail-btn):hover,
-[role="group"] button:not([aria-pressed="true"]):not(:disabled):not(.triad-pillar-card):not(.stage-rail-btn):hover {
+[role="group"] button:not([aria-pressed="true"]):not(:disabled):not(.triad-pillar-card):not(.stage-rail-btn):not(.panel-status-btn):hover {
   background-color: #0668E11A !important;
   background-image: none !important;
   border-color: #0668E1 !important;
@@ -509,16 +509,16 @@ a[class*="border-[#0668E1]"]:hover span {
 [role="tab"]:not([aria-selected="true"]):not(:disabled):not(.triad-pillar-card):not(.stage-rail-btn):hover span,
 [role="tab"]:not([aria-selected="true"]):not(:disabled):not(.triad-pillar-card):not(.stage-rail-btn):hover strong,
 [role="tab"]:not([aria-selected="true"]):not(:disabled):not(.triad-pillar-card):not(.stage-rail-btn):hover small,
-[role="group"] button:not([aria-pressed="true"]):not(:disabled):not(.triad-pillar-card):not(.stage-rail-btn):hover span,
-[role="group"] button:not([aria-pressed="true"]):not(:disabled):not(.triad-pillar-card):not(.stage-rail-btn):hover strong,
-[role="group"] button:not([aria-pressed="true"]):not(:disabled):not(.triad-pillar-card):not(.stage-rail-btn):hover small {
+[role="group"] button:not([aria-pressed="true"]):not(:disabled):not(.triad-pillar-card):not(.stage-rail-btn):not(.panel-status-btn):hover span,
+[role="group"] button:not([aria-pressed="true"]):not(:disabled):not(.triad-pillar-card):not(.stage-rail-btn):not(.panel-status-btn):hover strong,
+[role="group"] button:not([aria-pressed="true"]):not(:disabled):not(.triad-pillar-card):not(.stage-rail-btn):not(.panel-status-btn):hover small {
   color: #0668E1 !important;
 }
 
 @supports (color: color(display-p3 0 0 0)) {
 
   [role="tab"][aria-selected="true"]:not(.triad-pillar-card):not(.stage-rail-btn),
-  [role="group"] button[aria-pressed="true"]:not(.triad-pillar-card):not(.stage-rail-btn),
+  [role="group"] button[aria-pressed="true"]:not(.triad-pillar-card):not(.stage-rail-btn):not(.panel-status-btn),
   button[class*="bg-[#0668E1]"]:not([role="tab"]):not(:disabled):not(.card-hover-shadow):not(.triad-actor-btn):hover,
   button[class*="bg-primary"]:not([role="tab"]):not(:disabled):not(.card-hover-shadow):not(.triad-actor-btn):hover,
   button[class*="border-[#0668E1]"]:not([role="tab"]):not(:disabled):not(.card-hover-shadow):not(.triad-actor-btn):hover,

@@ -161,83 +161,82 @@ export const BlogSection = ({ blogs }: { blogs: ResourceBlogCardData[] }) => {
                 const coverTheme = "bg-[#0668E1]";
 
                 return (
-                  <article
+                  <Link
                     key={blog.pathName}
-                    className="flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white shadow-web-mini transition-colors duration-200 hover:border-[#B2D0F6] hover:shadow-web-medium"
+                    href={href}
+                    className="group block h-full rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0668E1]"
                   >
-                    <Link
-                      href={href}
-                      aria-label={`Read ${blog.title}`}
-                      className={
-                        blog.img_url
-                          ? "relative block aspect-[16/9] w-full overflow-hidden border-b border-[#DEEDFF] bg-[#F2F8FF]"
-                          : `flex aspect-[16/9] flex-col justify-between p-5 text-white ${coverTheme}`
-                      }
-                    >
-                      {blog.img_url ? (
-                        <ProgressiveSvgImage
-                          src={blog.img_url}
-                          alt={blog.title}
-                          fill
-                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                          className="object-cover"
-                        />
-                      ) : (
-                        <>
-                          <span className="text-lg font-bold uppercase tracking-widest text-[#DEEDFF]">
-                            CONNECT EC / {blog.insightNumber || `INSIGHTS 0${idx + 1}`}
-                          </span>
-
-                          <div className="my-auto flex flex-col items-center justify-center py-2 text-center">
-                            <div className="mb-2 flex size-16 items-center justify-center rounded-full border border-white/30 bg-white/15">
-                              <CoverArt word={blog.coverWord} />
-                            </div>
-                            <span className="exo-2 text-h5 font-extrabold tracking-widest text-white">
-                              {blog.coverWord || "INSIGHTS"}
-                            </span>
-                          </div>
-
-                          <span className="text-center text-lg font-bold uppercase tracking-widest text-[#DEEDFF]">
-                            ALIGNMENT · CONTINUITY
-                          </span>
-                        </>
-                      )}
-                    </Link>
-
-                    <div className="flex flex-1 flex-col p-[clamp(18px,calc(26/1920*100vw),26px)]">
-                      {blog.topic && (
-                        <span className="w-fit rounded-full bg-[#EEF6FF] px-3 py-1 text-lg font-bold text-[#0668E1]">
-                          {blog.topic}
-                        </span>
-                      )}
-
-                      <h3 className="exo-2 mt-3 text-h5 font-extrabold leading-snug text-[#1B1C17]">
-                        <Link href={href} className="hover:text-[#0668E1]">
-                          {blog.title}
-                        </Link>
-                      </h3>
-
-                      {blog.subtitle && (
-                        <p className="mt-1.5 text-xl font-bold leading-snug text-[#0668E1]">
-                          {blog.subtitle}
-                        </p>
-                      )}
-
-                      {blog.description && (
-                        <p className="mt-2.5 mb-5 text-xl font-medium leading-relaxed text-[#525252]">
-                          {blog.description}
-                        </p>
-                      )}
-
-                      <Link
-                        href={href}
-                        className="mt-auto inline-flex items-center gap-1.5 text-lg font-bold text-[#1B1C17] transition-colors hover:text-[#0668E1]"
+                    <article className="flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white shadow-web-mini transition-all duration-200 group-hover:border-[#B2D0F6] group-hover:shadow-web-medium">
+                      <div
+                        className={
+                          blog.img_url
+                            ? "relative block aspect-[16/9] w-full overflow-hidden border-b border-[#DEEDFF] bg-[#F2F8FF]"
+                            : `flex aspect-[16/9] flex-col justify-between p-5 text-white ${coverTheme}`
+                        }
                       >
-                        <span>Read article</span>
-                        <ArrowRight className="size-4" aria-hidden="true" />
-                      </Link>
-                    </div>
-                  </article>
+                        {blog.img_url ? (
+                          <ProgressiveSvgImage
+                            src={blog.img_url}
+                            alt={blog.title}
+                            fill
+                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                            className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                          />
+                        ) : (
+                          <>
+                            <span className="text-lg font-bold uppercase tracking-widest text-[#DEEDFF]">
+                              CONNECT EC / {blog.insightNumber || `INSIGHTS 0${idx + 1}`}
+                            </span>
+
+                            <div className="my-auto flex flex-col items-center justify-center py-2 text-center">
+                              <div className="mb-2 flex size-16 items-center justify-center rounded-full border border-white/30 bg-white/15">
+                                <CoverArt word={blog.coverWord} />
+                              </div>
+                              <span className="exo-2 text-h5 font-extrabold tracking-widest text-white">
+                                {blog.coverWord || "INSIGHTS"}
+                              </span>
+                            </div>
+
+                            <span className="text-center text-lg font-bold uppercase tracking-widest text-[#DEEDFF]">
+                              ALIGNMENT · CONTINUITY
+                            </span>
+                          </>
+                        )}
+                      </div>
+
+                      <div className="flex flex-1 flex-col p-[clamp(18px,calc(26/1920*100vw),26px)]">
+                        {blog.topic && (
+                          <span className="w-fit rounded-full bg-[#EEF6FF] px-3 py-1 text-lg font-bold text-[#0668E1]">
+                            {blog.topic}
+                          </span>
+                        )}
+
+                        <h3 className="exo-2 mt-3 text-h5 font-extrabold leading-snug text-[#1B1C17] transition-colors duration-200 group-hover:text-[#0668E1]">
+                          {blog.title}
+                        </h3>
+
+                        {blog.subtitle && (
+                          <p className="mt-1.5 text-xl font-bold leading-snug text-[#0668E1]">
+                            {blog.subtitle}
+                          </p>
+                        )}
+
+                        {blog.description && (
+                          <p className="mt-2.5 mb-5 text-xl font-medium leading-relaxed text-[#525252]">
+                            {blog.description}
+                          </p>
+                        )}
+
+                        <span className="mt-auto inline-flex items-center gap-1.5 text-lg font-bold text-[#1B1C17] transition-colors duration-200 group-hover:text-[#0668E1]">
+                          <span>Read article</span>
+                          <ArrowRight
+                            className="size-4 transition-transform duration-200 group-hover:translate-x-1"
+                            aria-hidden="true"
+                          />
+                        </span>
+                      </div>
+                    </article>
+                  </Link>
                 );
               })}
             </div>
