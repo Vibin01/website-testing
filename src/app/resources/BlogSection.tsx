@@ -78,9 +78,9 @@ export const BlogSection = ({ blogs }: { blogs: ResourceBlogCardData[] }) => {
         <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
           <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <Reveal className="max-w-[700px]">
-              <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+              <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                 The Resource Library
-              </p>
+              </span>
               <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
                 Explore the Articles
               </h2>
@@ -93,7 +93,7 @@ export const BlogSection = ({ blogs }: { blogs: ResourceBlogCardData[] }) => {
             <span
               id="resultCount"
               aria-live="polite"
-              className="inline-flex shrink-0 items-center rounded-full border border-[#B2D0F6] bg-white px-4 py-1.5 text-lg font-bold text-[#0668E1]"
+              className="shrink-0 text-lg font-bold text-[#1B1C17]"
             >
               {countText}
             </span>
@@ -206,12 +206,12 @@ export const BlogSection = ({ blogs }: { blogs: ResourceBlogCardData[] }) => {
 
                     <div className="flex flex-1 flex-col p-[clamp(18px,calc(26/1920*100vw),26px)]">
                       {blog.topic && (
-                        <span className="w-fit rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-3 py-0.5 text-lg font-bold text-[#0668E1]">
+                        <span className="w-fit rounded-full bg-[#EEF6FF] px-3 py-1 text-lg font-bold text-[#0668E1]">
                           {blog.topic}
                         </span>
                       )}
 
-                      <h3 className="exo-2 mt-3 text-h4 font-extrabold leading-snug text-[#1B1C17]">
+                      <h3 className="exo-2 mt-3 text-h5 font-extrabold leading-snug text-[#1B1C17]">
                         <Link href={href} className="hover:text-[#0668E1]">
                           {blog.title}
                         </Link>
@@ -231,7 +231,7 @@ export const BlogSection = ({ blogs }: { blogs: ResourceBlogCardData[] }) => {
 
                       <Link
                         href={href}
-                        className="mt-auto inline-flex items-center gap-1.5 text-lg font-bold text-[#0668E1] hover:underline"
+                        className="mt-auto inline-flex items-center gap-1.5 text-lg font-bold text-[#1B1C17] transition-colors hover:text-[#0668E1]"
                       >
                         <span>Read article</span>
                         <ArrowRight className="size-4" aria-hidden="true" />

@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react";
 import { HomeMotionConfig, Reveal } from "@/app/home/MotionReveal";
 import { GradientButton } from "@/components/common/Button/GradientButton";
+import { accentLastSentence } from "@/components/common/accentLastSentence";
 
 export const EMPLOYER_REGISTER_URL = "https://employer.connectec.app/register";
 const SMOOTH_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -76,8 +77,11 @@ const STEP_ACCENTS = [
   "bg-[#0668E1]",
 ];
 
-function splitDotLines(text: ReactNode) {
+function splitDotLines(text: ReactNode, accentLast = false) {
   if (typeof text !== "string") return text;
+  if (accentLast) {
+    return accentLastSentence(text);
+  }
   const parts = text.split(/(?<=\.)\s+(?=[A-Z])/);
   if (parts.length <= 1) return text;
   return parts.map((part, i) => (
@@ -158,7 +162,7 @@ export function EmployerHeroSection({
   );
 
   return (
-    <section className="w-full border-b border-[#DEEDFF] bg-[radial-gradient(circle_at_86%_16%,rgba(6,104,225,0.08)_0%,transparent_44%),linear-gradient(180deg,#FFFFFF_0%,#F2F8FF_100%)] py-[clamp(44px,calc(84/1920*100vw),84px)]">
+    <section className="w-full border-b border-white bg-white py-[clamp(44px,calc(84/1920*100vw),84px)]">
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
         <div
           className={`grid grid-cols-1 items-start gap-[clamp(24px,calc(52/1920*100vw),52px)] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] ${gridClass}`}
@@ -195,7 +199,7 @@ export function EmployerWidgetFrame({
         <strong className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
           {title}
         </strong>
-        <small className="rounded-sm border border-[#B2D0F6] bg-white px-2.5 py-0.5 text-lg font-bold text-[#0668E1]">
+        <small className="rounded-sm bg-[#EEF6FF] px-3 py-1 text-sm font-bold text-[#0668E1]">
           {badge}
         </small>
       </div>
@@ -220,11 +224,11 @@ export function EmployerChallengeSplit({
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
         <div className="grid grid-cols-1 items-center gap-lg px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[0.95fr_1.05fr]">
           <Reveal>
-            <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+            <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
               {eyebrow}
-            </p>
-            <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-              {splitDotLines(title)}
+            </span>
+            <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17] text-balance">
+              {splitDotLines(title, true)}
             </h2>
           </Reveal>
           <Reveal
@@ -258,11 +262,11 @@ export function EmployerChallengeCards({
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
         <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
           <Reveal className="w-full">
-            <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+            <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
               {eyebrow}
-            </p>
-            <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-              {splitDotLines(title)}
+            </span>
+            <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17] text-balance">
+              {splitDotLines(title, true)}
             </h2>
             <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
               {lead}
@@ -340,11 +344,11 @@ export function EmployerStepsSection({
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
         <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
           <Reveal className="w-full">
-            <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+            <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
               {eyebrow}
-            </p>
-            <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-              {title}
+            </span>
+            <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17] text-balance">
+              {accentLastSentence(title)}
             </h2>
             {lead && (
               <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
@@ -549,9 +553,9 @@ export function EmployerSuiteBar({
         <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
           <div className="flex flex-col items-start justify-between gap-3 md:flex-row md:items-end">
             <div>
-              <p className="mb-sm inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+              <span className="mb-sm inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                 Connect EC® · Employer Alignment System
-              </p>
+              </span>
               <h3 className="exo-2 mt-1 text-h3 font-extrabold text-[#1B1C17]">
                 Seven connected solutions across your hiring lifecycle
               </h3>
@@ -628,44 +632,61 @@ export function EmployerClosingSection({
   secondaryLabel?: string;
 }) {
   return (
-    <section className="footer-bg w-full border-t border-white/20 py-[clamp(44px,calc(84/1920*100vw),84px)] text-center text-white">
+    <section className="closing-cta-bg w-full border-t border-[#DEEDFF] py-[clamp(44px,calc(84/1920*100vw),84px)] text-center text-[#1B1C17]">
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-        <Reveal className="mx-auto max-w-[900px] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
-          <p className="mb-md inline-block rounded-full border border-white/30 bg-white/15 px-md py-1 text-xl font-bold uppercase tracking-widest text-white">
+        <Reveal className="w-full px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
+          <span className="mb-md inline-block rounded-full bg-white px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
             {eyebrow}
-          </p>
-          <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-white">
-            {splitDotLines(title)}
+          </span>
+          <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17] text-balance">
+            {title}
           </h2>
-          <p className="mx-auto mt-3 max-w-[680px] text-base font-medium leading-relaxed text-white">
+          <p className="mx-auto mt-3 max-w-[720px] text-base font-medium leading-relaxed text-[#303030]">
             {copy}
           </p>
 
           <div
             aria-hidden="true"
-            className="mx-auto my-6 h-px w-[min(420px,80%)] bg-white/25"
+            className="mx-auto my-6 h-px w-[min(560px,85%)] bg-[#B2D0F6]"
           />
 
-          <p className="exo-2 text-h5 font-extrabold text-white">
-            {principle}
-          </p>
+          <ul className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2.5">
+            {principle
+              .split(/(?<=\.)\s+(?=[A-Z])/)
+              .map((s) => s.trim())
+              .filter(Boolean)
+              .map((item) => (
+                <li
+                  key={item}
+                  className="flex items-center gap-2.5 text-xl font-bold text-[#1B1C17]"
+                >
+                  <img
+                    src="/icons/tick-gradient-icon.svg"
+                    alt=""
+                    aria-hidden="true"
+                    className="size-5 shrink-0 object-contain"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+          </ul>
 
-          <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+          <div className="mt-7 flex flex-col items-stretch justify-center gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
             <GradientButton
               text="Create an Employer Account"
               link={EMPLOYER_REGISTER_URL}
-              variant="white"
+              variant="primary"
               className="w-full sm:w-fit"
             />
             <GradientButton
               text={secondaryLabel}
               link="/employer-alignment-system"
-              variant="ghostDark"
-              className="w-full sm:w-fit"
+              variant="outline"
+              className="w-full bg-white/35 hover:bg-white/70 sm:w-fit"
             />
           </div>
 
-          <small className="mt-4 block text-xl font-medium text-white">
+          <small className="mt-4 block text-lg font-medium text-[#1B1C17]">
             Free account registration · Feature access depends on your plan.
           </small>
         </Reveal>

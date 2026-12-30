@@ -182,20 +182,27 @@ export default function FooterClient({
           </div>
 
           {/* Horizontal Divider */}
-          <hr className="my-[clamp(24px,calc(36/1920*100vw),36px)] border-t border-white/55" />
+          <hr className="mt-[clamp(24px,calc(36/1920*100vw),36px)] mb-3 border-t border-white/55" />
 
           {/* Bottom Copyright & Legal */}
           <div className="text-left text-lg font-medium leading-relaxed text-white/90">
-            <p className="text-lg font-medium">
-              <Link
-                href="https://primethic.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:underline"
-              >
-                © {new Date().getFullYear()} Primethic Private Limited.
-              </Link>
-            </p>
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+              <p className="text-lg font-medium">
+                <Link
+                  href="https://primethic.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:underline"
+                >
+                  © {new Date().getFullYear()} Primethic Private Limited.
+                </Link>
+              </p>
+              {children && (
+                <div className="text-sm text-white/85 sm:text-right">
+                  {children}
+                </div>
+              )}
+            </div>
             <p className="mt-1 text-lg font-medium">
               Alignment Continuity, the Theory of Alignment Continuity and the
               proprietary Alignment Architecture are developed by Primethic
@@ -205,9 +212,6 @@ export default function FooterClient({
               Unauthorized reproduction, adaptation, distribution or commercial
               exploitation is prohibited.
             </p>
-            {children && (
-              <div className="mt-2 text-sm text-white/85">{children}</div>
-            )}
           </div>
         </div>
       </div>

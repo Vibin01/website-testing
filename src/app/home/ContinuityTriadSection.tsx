@@ -455,7 +455,7 @@ export default function ContinuityTriadSection() {
               Begins Within. Continues Across.
               <span className="text-primary block"> Actively Sustained</span>
             </h2>
-            <p className="text-h6 font-medium mt-sm">Alignment is the structural condition that enables behavioural continuity to remain coherent through change.</p>
+            <p className="text-base font-medium mt-sm">Alignment is the structural condition that enables behavioural continuity to remain coherent through change.</p>
           </Reveal>
 
           <div className="grid grid-cols-1 items-start gap-[clamp(20px,3vw,32px)] lg:grid-cols-[0.85fr_1.15fr]">
@@ -730,7 +730,7 @@ export default function ContinuityTriadSection() {
                   {/* Inspector Card Directly Below Triangle */}
                   <div className="rounded-md border border-[#DEEDFF] bg-[#FFFFFF] p-[clamp(14px,1.8vw,20px)] shadow-web-mini transition-all duration-300">
                     <div className="mb-3 flex flex-col items-start justify-between gap-1 sm:flex-row sm:items-center sm:gap-4">
-                      <div className="shrink-0 whitespace-nowrap text-base font-extrabold uppercase tracking-wide text-[#0668E1]">
+                      <div className="shrink-0 whitespace-nowrap text-base font-extrabold tracking-wide text-[#0668E1]">
                         {inspector.title}
                       </div>
                       <span className="text-lg font-medium text-[#727272] sm:min-h-[1.4em] sm:text-right">

@@ -38,13 +38,13 @@ export const ResourcesPage = () => {
     <HomeMotionConfig>
       <main id="main" className="overflow-x-clip bg-white text-[#1B1C17]">
         {/* Section 1: Hero */}
-        <section className="w-full border-b border-[#DEEDFF] bg-[radial-gradient(circle_at_88%_16%,rgba(6,104,225,0.08)_0%,transparent_44%),linear-gradient(180deg,#FFFFFF_0%,#F2F8FF_100%)] py-[clamp(44px,calc(84/1920*100vw),84px)]">
+        <section className="w-full border-b border-white bg-white py-[clamp(44px,calc(84/1920*100vw),84px)]">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="grid grid-cols-1 items-start gap-[clamp(24px,calc(56/1920*100vw),56px)] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[1.06fr_0.94fr]">
               <Reveal immediate y={14}>
-                <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   Connect EC® · Insights &amp; Resources
-                </p>
+                </span>
                 <h1 className="text-h1 font-extrabold leading-[1.06] tracking-tight text-[#1B1C17]">
                   Understand the Gap.
                   <span className="block text-[#0668E1]">
@@ -79,10 +79,8 @@ export const ResourcesPage = () => {
                   <span className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                     The idea behind the insights
                   </span>
-                  <h3 className="mt-2 text-h5 font-extrabold leading-tight text-[#1B1C17]">
-                    Progress Depends on How
-                    <br />
-                    We Adapt to Change.
+                  <h3 className="exo-2 mt-2 text-h5 font-extrabold leading-tight text-[#1B1C17]">
+                    Progress Depends on How We Adapt to Change.
                   </h3>
 
                   <div className="mt-6 grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-2 sm:gap-3">
@@ -127,9 +125,9 @@ export const ResourcesPage = () => {
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="grid grid-cols-1 items-center gap-[clamp(32px,calc(120/1920*100vw),120px)] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[0.95fr_1.05fr]">
               <Reveal>
-                <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   Beyond best practices
-                </p>
+                </span>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
                   Questions that reveal what routine advice can miss.
                 </h2>
@@ -147,7 +145,7 @@ export const ResourcesPage = () => {
                   {INTRO_PILLS.map((pill) => (
                     <span
                       key={pill}
-                      className="rounded-full border border-[#B2D0F6] bg-[#EEF6FF] px-4 py-1.5 text-lg font-bold text-[#0668E1]"
+                      className="rounded-full bg-[#EEF6FF] px-4 py-1.5 text-lg font-bold text-[#0668E1]"
                     >
                       {pill}
                     </span>
@@ -165,12 +163,15 @@ export const ResourcesPage = () => {
         <section className="w-full bg-white py-[clamp(40px,calc(84/1920*100vw),84px)]">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
-              <Reveal className="max-w-[780px]">
-                <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+              <Reveal>
+                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   A Perspective for Every Actor
-                </p>
+                </span>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-                  One Hiring Journey. Different Points of View.
+                  One Hiring Journey.{" "}
+                  <span className="text-[#0668E1]">
+                    Different Points of View.
+                  </span>
                 </h2>
                 <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
                   Explore how Connect EC applies alignment to the decisions and
@@ -185,7 +186,7 @@ export const ResourcesPage = () => {
                       <span className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                         {card.eyebrow}
                       </span>
-                      <h3 className="exo-2 mt-2 text-h4 font-extrabold text-[#1B1C17]">
+                      <h3 className="exo-2 mt-2 text-h5 font-extrabold text-[#1B1C17]">
                         {card.title}
                       </h3>
                       <p className="mt-2.5 mb-5 text-xl font-medium leading-relaxed text-[#525252]">
@@ -193,7 +194,7 @@ export const ResourcesPage = () => {
                       </p>
                       <Link
                         href={card.href}
-                        className="mt-auto inline-flex items-center gap-1.5 text-lg font-bold text-[#0668E1] hover:underline"
+                        className="mt-auto inline-flex items-center gap-1.5 text-lg font-bold text-[#1B1C17] transition-colors hover:text-[#0668E1]"
                       >
                         <span>{card.cta}</span>
                         <ArrowRight className="size-4" aria-hidden="true" />
@@ -206,28 +207,29 @@ export const ResourcesPage = () => {
           </div>
         </section>
 
-        {/* Section 5: Home Primary Blue Closing CTA Banner */}
-        <section className="footer-bg w-full border-t border-white/20 py-[clamp(44px,calc(84/1920*100vw),84px)] text-center text-white">
+        {/* Section 5: Closing CTA Banner */}
+        <section className="closing-cta-bg w-full border-t border-[#DEEDFF] py-[clamp(44px,calc(84/1920*100vw),84px)] text-center text-[#1B1C17]">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <Reveal className="mx-auto max-w-[840px] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
-              <p className="mb-md inline-block rounded-full border border-white/30 bg-white/15 px-md py-1 text-xl font-bold uppercase tracking-widest text-white">
+            <Reveal className="w-full px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
+              <span className="mb-md inline-block rounded-full bg-white px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                 Connect EC® · The Hiring Alignment System™
-              </p>
-              <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-white">
-                Insight Makes the Gap Visible.
-                <span className="block text-white">
-                  Alignment Connects What Follows.
-                </span>
+              </span>
+              <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17] text-balance">
+                Insight Makes the Gap Visible. Alignment Connects What Follows.
               </h2>
-              <p className="mx-auto mt-4 max-w-[640px] text-base font-medium leading-relaxed text-white">
+              <p className="mx-auto mt-3 max-w-[680px] text-base font-medium leading-relaxed text-[#303030]">
                 See how Connect EC helps candidates, recruiters and employers
                 recognise changing conditions and respond with greater clarity.
               </p>
-              <div className="mt-7 flex justify-center">
+              <div
+                aria-hidden="true"
+                className="mx-auto my-6 h-px w-[min(560px,85%)] bg-[#B2D0F6]"
+              />
+              <div className="flex justify-center">
                 <GradientButton
                   text="Explore Connect EC"
                   link="/"
-                  variant="white"
+                  variant="primary"
                 />
               </div>
             </Reveal>

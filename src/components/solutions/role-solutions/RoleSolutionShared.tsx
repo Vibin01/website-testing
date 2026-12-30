@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { HomeMotionConfig, Reveal } from "@/app/home/MotionReveal";
 import { GradientButton } from "@/components/common/Button/GradientButton";
+import { accentLastSentence } from "@/components/common/accentLastSentence";
 
 export const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.primethic.connectec";
@@ -147,8 +148,11 @@ const STEP_ACCENTS = [
   "bg-[#0668E1]",
 ];
 
-function splitDotLines(text: ReactNode) {
+function splitDotLines(text: ReactNode, accentLast = false) {
   if (typeof text !== "string") return text;
+  if (accentLast) {
+    return accentLastSentence(text);
+  }
   const parts = text.split(/(?<=\.)\s+(?=[A-Z])/);
   if (parts.length <= 1) return text;
   return parts.map((part, i) => (
@@ -175,13 +179,13 @@ export default function RoleSolutionPageView({
     <HomeMotionConfig>
       <main id="top" className="overflow-x-clip bg-white text-[#1B1C17]">
         {/* Section 1: Home-Style Light Gradient Hero + Interactive Widget */}
-        <section className="w-full border-b border-[#DEEDFF] bg-[radial-gradient(circle_at_86%_16%,rgba(6,104,225,0.08)_0%,transparent_44%),linear-gradient(180deg,#FFFFFF_0%,#F2F8FF_100%)] py-[clamp(44px,calc(84/1920*100vw),84px)]">
+        <section className="w-full border-b border-white bg-white py-[clamp(44px,calc(84/1920*100vw),84px)]">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="grid grid-cols-1 items-start gap-[clamp(32px,calc(92/1920*100vw),92px)] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[0.96fr_1.04fr]">
               <Reveal immediate y={14}>
-                <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   {config.hero.eyebrow}
-                </p>
+                </span>
                 <h1 className="text-h1 font-extrabold leading-[1.06] tracking-tight text-[#1B1C17]">
                   {config.hero.titleLine1}
                   {config.hero.titleAccent === "Coordination, Aligned." ? (
@@ -230,13 +234,19 @@ export default function RoleSolutionPageView({
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <Reveal className="w-full">
-                <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   {config.challenge.eyebrow}
-                </p>
-                <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-                  {config.challenge.titleLine1}
-                  {config.challenge.titleLine2 && (
-                    <span className="block">{config.challenge.titleLine2}</span>
+                </span>
+                <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17] text-balance">
+                  {config.challenge.titleLine2 ? (
+                    <>
+                      {config.challenge.titleLine1}{" "}
+                      <span className="text-[#0668E1]">
+                        {config.challenge.titleLine2}
+                      </span>
+                    </>
+                  ) : (
+                    accentLastSentence(config.challenge.titleLine1)
                   )}
                 </h2>
                 <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
@@ -298,11 +308,11 @@ export default function RoleSolutionPageView({
             <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <div className="rounded-lg border border-[#B2D0F6] bg-white p-[clamp(20px,calc(44/1920*100vw),44px)] text-[#1B1C17] shadow-web-medium">
                 <Reveal className="w-full">
-                  <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+                  <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                     {config.workflow.eyebrow}
-                  </p>
-                  <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-                    {config.workflow.title}
+                  </span>
+                  <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17] text-balance">
+                    {accentLastSentence(config.workflow.title)}
                   </h2>
                   <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
                     {config.workflow.lead}
@@ -385,14 +395,14 @@ export default function RoleSolutionPageView({
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
-              <div className="grid grid-cols-1 items-center gap-[clamp(28px,calc(64/1920*100vw),64px)] lg:grid-cols-[1.05fr_0.95fr]">
+              <div className="grid grid-cols-1 items-start gap-[clamp(28px,calc(64/1920*100vw),64px)] lg:grid-cols-[1.05fr_0.95fr]">
                 {/* Left Column: Eyebrow, Heading & Lead */}
                 <Reveal className="min-w-0">
-                  <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+                  <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                     {config.sequence.eyebrow}
-                  </p>
-                  <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-                    {splitDotLines(config.sequence.title)}
+                  </span>
+                  <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17] text-balance">
+                    {splitDotLines(config.sequence.title, true)}
                   </h2>
                   <p className="mt-4 max-w-[560px] text-base font-medium leading-relaxed text-[#525252]">
                     {config.sequence.lead}
@@ -472,18 +482,18 @@ export default function RoleSolutionPageView({
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
-                <div className="max-w-[760px]">
-                  <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+                <div className="min-w-0 flex-1">
+                  <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                     {isRecruiter
                       ? "CONNECT EC® · RECRUITER ALIGNMENT SYSTEM"
                       : "CONNECT EC® · CANDIDATE ALIGNMENT SYSTEM"}
-                  </p>
+                  </span>
                   <h2
                     id="suite-heading"
-                    className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]"
+                    className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17] text-balance"
                   >
-                    Four Capabilities.
-                    <span className="block">
+                    Four Capabilities.{" "}
+                    <span className="text-[#0668E1]">
                       {isRecruiter
                         ? "One Connected Recruiting Flow."
                         : "One Connected Career Journey."}
@@ -569,46 +579,62 @@ export default function RoleSolutionPageView({
           </div>
         </section>
 
-        {/* Section 6: Home Primary Blue Closing Banner */}
-        <section className="footer-bg w-full border-t border-white/20 py-[clamp(44px,calc(84/1920*100vw),84px)] text-center text-white">
+        {/* Section 6: Closing CTA */}
+        <section className="closing-cta-bg w-full border-t border-[#DEEDFF] py-[clamp(44px,calc(84/1920*100vw),84px)] text-center text-[#1B1C17]">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <Reveal className="mx-auto max-w-[880px] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
-              <p className="mb-md inline-block rounded-full border border-white/30 bg-white/15 px-md py-1 text-xl font-bold uppercase tracking-widest text-white">
+            <Reveal className="w-full px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
+              <span className="mb-md inline-block rounded-full bg-white px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                 {config.closing.eyebrow}
-              </p>
-              <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-white">
-                {splitDotLines(config.closing.title)}
+              </span>
+              <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17] text-balance">
+                {config.closing.title}
               </h2>
-
-              <div
-                aria-hidden="true"
-                className="mx-auto my-6 h-[2px] w-[min(420px,80%)] bg-white/40"
-              />
-
-              <h3 className="exo-2 text-h5 font-extrabold leading-relaxed text-white">
-                {splitDotLines(config.closing.principle)}
-              </h3>
-
-              <p className="mx-auto mt-3 max-w-[660px] text-base font-medium leading-relaxed text-white">
+              <p className="mx-auto mt-3 max-w-[720px] text-base font-medium leading-relaxed text-[#303030]">
                 {config.closing.copy}
               </p>
 
-              <div className="mt-7 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+              <div
+                aria-hidden="true"
+                className="mx-auto my-6 h-px w-[min(560px,85%)] bg-[#B2D0F6]"
+              />
+
+              <ul className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2.5">
+                {config.closing.principle
+                  .split(/(?<=\.)\s+(?=[A-Z])/)
+                  .map((s) => s.trim())
+                  .filter(Boolean)
+                  .map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-center gap-2.5 text-xl font-bold text-[#1B1C17]"
+                    >
+                      <img
+                        src="/icons/tick-gradient-icon.svg"
+                        alt=""
+                        aria-hidden="true"
+                        className="size-5 shrink-0 object-contain"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+              </ul>
+
+              <div className="mt-7 flex flex-col items-stretch justify-center gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
                 <GradientButton
                   text="Unlock Connect EC for Free"
                   link={PLAY_STORE_URL}
-                  variant="white"
+                  variant="primary"
                   className="w-full sm:w-fit"
                 />
                 <GradientButton
                   text={config.closing.secondaryLabel}
                   link={config.closing.secondaryHref}
-                  variant="ghostDark"
-                  className="w-full sm:w-fit"
+                  variant="outline"
+                  className="w-full bg-white/35 hover:bg-white/70 sm:w-fit"
                 />
               </div>
 
-              <small className="mt-4 block text-xl font-medium text-white">
+              <small className="mt-4 block text-lg font-medium text-[#1B1C17]">
                 {config.closing.trust}
               </small>
             </Reveal>

@@ -94,7 +94,7 @@ const CAND_STAGE_CONFIG: Record<
   },
   interview: {
     label: "Interview",
-    company: "SILVER BOAT",
+    company: "Silver Boat",
     role: "Test profile 1",
     statuses: [
       "On Hold",
@@ -117,7 +117,7 @@ const CAND_STAGE_CONFIG: Record<
   },
   offer: {
     label: "Offer",
-    company: "SILVER BOAT",
+    company: "Silver Boat",
     role: "Test panel",
     statuses: ["On Hold", "Rejected", "Cancelled", "Confirmed"],
     defaultStatus: "On Hold",
@@ -188,7 +188,7 @@ export function CandidateEvaluatorWidget() {
         <b className="exo-2 text-h5 font-extrabold">
           Stage outcomes and feedback
         </b>
-        <span className="rounded-sm border border-[#B2D0F6] bg-white px-2.5 py-0.5 text-lg font-bold uppercase tracking-wider text-[#0668E1]">
+        <span className="rounded-sm bg-[#EEF6FF] px-3 py-1 text-sm font-bold uppercase tracking-wider text-[#0668E1]">
           Interactive preview
         </span>
       </div>
@@ -215,11 +215,10 @@ export function CandidateEvaluatorWidget() {
                 setSelectedReason("");
               }}
               onKeyDown={(e) => handleKey(e, idx)}
-              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-2 text-lg font-bold transition-colors sm:text-lg ${
-                isSel
-                  ? "bg-[#0668E1] text-white"
-                  : "text-[#525252] hover:bg-white hover:text-[#0668E1]"
-              }`}
+              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border h-[43px] min-h-0 text-lg font-bold leading-none transition-colors sm:text-lg ${isSel
+                ? "border-[#0668E1] bg-[#0668E1] text-white"
+                : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#0668E1] hover:text-[#0668E1]"
+                }`}
             >
               {CAND_STAGE_CONFIG[k].label}
             </button>
@@ -232,12 +231,12 @@ export function CandidateEvaluatorWidget() {
         aria-live="polite"
         className="space-y-2 p-[clamp(12px,calc(18/1920*100vw),18px)]"
       >
-        <div className="flex items-center justify-between gap-2 rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-2.5">
+        <div className="flex items-start justify-between gap-2 rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-2.5">
           <div>
-            <div className="text-sm font-bold uppercase tracking-wider text-[#0668E1]">
+            <div className="text-sm font-bold tracking-wider text-[#0668E1]">
               {cfg.company}
             </div>
-            <div className="mt-0.5 text-xl font-extrabold leading-snug text-[#1B1C17]">
+            <div className="mt-0.5 text-base font-extrabold leading-snug text-[#1B1C17]">
               {cfg.role}
             </div>
             <div className="mt-0.5 text-sm font-medium text-[#525252]">
@@ -245,7 +244,7 @@ export function CandidateEvaluatorWidget() {
             </div>
           </div>
           <div className="shrink-0 text-right">
-            <span className="inline-block rounded-full bg-white px-2.5 py-0.5 text-sm font-bold text-[#0668E1]">
+            <span className="block text-sm font-bold text-[#0668E1]">
               {currentStatus}
             </span>
             <span className="mt-1 block text-sm font-bold uppercase tracking-wider text-[#727272]">
@@ -265,7 +264,7 @@ export function CandidateEvaluatorWidget() {
 
         <div>
           <div className="flex items-center justify-between text-lg">
-            <strong className="text-[#1B1C17]">Stage outcome</strong>
+            <strong className="text-xl text-[#1B1C17]">Stage outcome</strong>
             <span className="text-[#727272]">
               Choose to view relevant context
             </span>
@@ -284,11 +283,10 @@ export function CandidateEvaluatorWidget() {
                   setSelectedStatuses((prev) => ({ ...prev, [stage]: st }));
                   setSelectedReason("");
                 }}
-                className={`card-hover-shadow inline-flex h-9 min-h-0 shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold ${
-                  currentStatus === st
-                    ? "border-[#0668E1] bg-[#0668E1] text-white"
-                    : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6]"
-                }`}
+                className={`card-hover-shadow inline-flex h-9 min-h-0 shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold ${currentStatus === st
+                  ? "border-[#0668E1] bg-[#0668E1] text-white"
+                  : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6]"
+                  }`}
               >
                 {st}
               </button>
@@ -297,48 +295,47 @@ export function CandidateEvaluatorWidget() {
         </div>
 
         <div className="min-h-[214px]">
-        {reasons.length > 0 ? (
-          <div className="space-y-2 rounded-md border border-[#DEEDFF] bg-[#F2F8FF] p-3">
-            <div className="flex items-center justify-between text-lg">
-              <strong className="text-[#1B1C17]">{cfg.reasonLabel}</strong>
-              <span className="font-bold text-[#0668E1]">
-                {reasons.length} reasons
-              </span>
-            </div>
-            <div
-              role="group"
-              aria-label={cfg.reasonLabel}
-              className="flex max-h-36 flex-wrap gap-1 overflow-y-auto pr-1"
-            >
-              {reasons.map((r) => (
-                <button
-                  key={r}
-                  type="button"
-                  aria-pressed={selectedReason === r}
-                  onClick={() => setSelectedReason(r)}
-                  className={`card-hover-shadow inline-flex h-8 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2.5 text-lg font-semibold leading-none ${
-                    selectedReason === r
+          {reasons.length > 0 ? (
+            <div className="space-y-2 rounded-md border border-[#DEEDFF] bg-[#F2F8FF] p-3">
+              <div className="flex items-center justify-between text-lg">
+                <strong className="text-[#1B1C17]">{cfg.reasonLabel}</strong>
+                <span className="font-bold text-[#0668E1]">
+                  {reasons.length} reasons
+                </span>
+              </div>
+              <div
+                role="group"
+                aria-label={cfg.reasonLabel}
+                className="flex max-h-36 flex-wrap gap-1 overflow-y-auto pr-1"
+              >
+                {reasons.map((r) => (
+                  <button
+                    key={r}
+                    type="button"
+                    aria-pressed={selectedReason === r}
+                    onClick={() => setSelectedReason(r)}
+                    className={`card-hover-shadow inline-flex h-8 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2.5 text-lg font-semibold leading-none ${selectedReason === r
                       ? "border-[#0668E1] bg-[#0668E1] text-white"
                       : "border-[#DEEDFF] bg-white text-[#303030] hover:border-[#B2D0F6]"
-                  }`}
-                >
-                  {r}
-                </button>
-              ))}
+                      }`}
+                  >
+                    {r}
+                  </button>
+                ))}
+              </div>
+              <p className="text-lg font-medium text-[#525252]">
+                Select a reason to preview the context a candidate may receive.
+                Actual feedback depends on the opportunity.
+              </p>
             </div>
-            <p className="text-lg font-medium text-[#525252]">
-              Select a reason to preview the context a candidate may receive.
-              Actual feedback depends on the opportunity.
-            </p>
-          </div>
-        ) : (
-          <div className="rounded-sm border border-[#B2D0F6] bg-[#EEF6FF] p-3 text-lg font-semibold text-[#1B1C17]">
-            <strong className="mb-1 block text-[#0668E1]">
-              What happens next
-            </strong>
-            {outcomeCopy}
-          </div>
-        )}
+          ) : (
+            <div className="rounded-sm border border-[#B2D0F6] bg-[#EEF6FF] p-3 text-lg font-semibold text-[#1B1C17]">
+              <strong className="mb-1 block text-[#0668E1]">
+                What happens next
+              </strong>
+              {outcomeCopy}
+            </div>
+          )}
         </div>
 
         <p className="text-lg font-medium text-[#727272]">
@@ -369,7 +366,7 @@ interface OfferItem {
 const INITIAL_OFFERS: OfferItem[] = [
   {
     id: "silver",
-    company: "SILVER BOAT",
+    company: "Silver Boat",
     role: "React Developer",
     status: "Offer received",
     decisionDays: 3,
@@ -378,7 +375,7 @@ const INITIAL_OFFERS: OfferItem[] = [
   },
   {
     id: "northstar",
-    company: "NORTHSTAR LABS",
+    company: "Northstar Labs",
     role: "UX Designer",
     status: "Offer received",
     decisionDays: 5,
@@ -387,7 +384,7 @@ const INITIAL_OFFERS: OfferItem[] = [
   },
   {
     id: "vertex",
-    company: "VERTEX SYSTEMS",
+    company: "Vertex Systems",
     role: "Data Analyst",
     status: "Offer received",
     decisionDays: 7,
@@ -524,7 +521,7 @@ export function CandidateFacilitatorWidget() {
           <b className="exo-2 text-h5 font-extrabold">
             Offer response and joining preview
           </b>
-          <span className="rounded-sm border border-[#B2D0F6] bg-white px-2.5 py-0.5 text-lg font-bold uppercase tracking-wider text-[#0668E1]">
+          <span className="rounded-sm bg-[#EEF6FF] px-3 py-1 text-sm font-bold uppercase tracking-wider text-[#0668E1]">
             Interactive preview
           </span>
         </div>
@@ -550,11 +547,10 @@ export function CandidateFacilitatorWidget() {
                 tabIndex={sel ? 0 : -1}
                 onClick={() => enabled && setStep(i)}
                 onKeyDown={(e) => handleTabKey(e, i)}
-                className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-2 text-lg font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-45 sm:text-lg ${
-                  sel
-                    ? "bg-[#0668E1] text-white"
-                    : "text-[#525252] hover:bg-white hover:text-[#0668E1]"
-                }`}
+                className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border h-[43px] min-h-0 text-lg font-bold leading-none transition-colors disabled:cursor-not-allowed disabled:opacity-45 sm:text-lg ${sel
+                  ? "border-[#0668E1] bg-[#0668E1] text-white"
+                  : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#0668E1] hover:text-[#0668E1]"
+                  }`}
               >
                 {lbl}
               </button>
@@ -569,10 +565,10 @@ export function CandidateFacilitatorWidget() {
         >
           {step === 0 && (
             <>
-              <span className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+              <span className="block text-lg font-bold tracking-wider text-[#0668E1]">
                 Your offers
               </span>
-              <h3 className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
+              <h3 className="exo-2 text-h6 font-extrabold text-[#1B1C17]">
                 Bring every offer into view.
               </h3>
               <p className="text-lg font-medium text-[#525252]">
@@ -598,13 +594,13 @@ export function CandidateFacilitatorWidget() {
                       }}
                       className="card-hover-shadow flex w-full cursor-pointer flex-col rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-2.5 text-left transition-shadow hover:shadow-web-medium disabled:cursor-not-allowed disabled:opacity-50"
                     >
-                      <span className="flex w-full items-center justify-between text-sm font-bold uppercase tracking-wider text-[#0668E1]">
+                      <span className="flex w-full items-center justify-between text-sm font-bold tracking-wider text-[#0668E1]">
                         <span>{o.company}</span>
-                        <span className="rounded-full bg-white px-2.5 py-0.5 text-sm font-bold text-[#0668E1]">
+                        <span className="text-sm font-semibold text-[#525252]">
                           {o.status}
                         </span>
                       </span>
-                      <span className="mt-0.5 text-xl font-extrabold leading-snug text-[#1B1C17]">
+                      <span className="mt-0.5 text-base font-extrabold leading-snug text-[#1B1C17]">
                         {o.role}
                       </span>
                       <span className="mt-0.5 flex flex-wrap gap-3 text-sm font-medium text-[#525252]">
@@ -621,11 +617,10 @@ export function CandidateFacilitatorWidget() {
               </div>
 
               <div
-                className={`rounded-sm border px-3 py-2 text-lg font-semibold ${
-                  declinedNotice
-                    ? "border-[#F59E0B]/40 bg-[#FFF4DF] text-[#895400]"
-                    : "border-[#DEEDFF] bg-[#F2F8FF] text-[#303030]"
-                }`}
+                className={`rounded-sm border px-3 py-2 text-lg font-semibold ${declinedNotice
+                  ? "border-[#F59E0B]/40 bg-[#E17F06]/10 text-[#895400]"
+                  : "border-[#DEEDFF] bg-[#F2F8FF] text-[#303030]"
+                  }`}
               >
                 {declinedNotice
                   ? "Your decline was recorded in this preview. Choose another offer or reset the example."
@@ -636,7 +631,7 @@ export function CandidateFacilitatorWidget() {
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 py-2 text-lg font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
+                  className="card-hover-shadow h-[43px] min-h-0 w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 text-lg font-bold leading-none text-[#0668E1] shadow-none! transition-colors hover:border-[#0668E1] hover:bg-[#EEF6FF] hover:shadow-none!"
                 >
                   Reset preview
                 </button>
@@ -646,10 +641,10 @@ export function CandidateFacilitatorWidget() {
 
           {step === 1 && (
             <>
-              <span className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+              <span className="block text-lg font-bold tracking-wider text-[#0668E1]">
                 Respond to this offer
               </span>
-              <h3 className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
+              <h3 className="exo-2 text-h6 font-extrabold text-[#1B1C17]">
                 Make your current intent visible.
               </h3>
               <p className="text-lg font-medium text-[#525252]">
@@ -657,13 +652,13 @@ export function CandidateFacilitatorWidget() {
               </p>
 
               <div className="rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-2.5">
-                <div className="flex items-center justify-between text-sm font-bold uppercase tracking-wider text-[#0668E1]">
+                <div className="flex items-center justify-between text-sm font-bold tracking-wider text-[#0668E1]">
                   <span>{current.company}</span>
-                  <span className="rounded-full bg-white px-2.5 py-0.5 text-sm font-bold text-[#0668E1]">
+                  <span className="text-sm font-semibold text-[#525252]">
                     {current.status}
                   </span>
                 </div>
-                <div className="mt-0.5 text-xl font-extrabold leading-snug text-[#1B1C17]">
+                <div className="mt-0.5 text-base font-extrabold leading-snug text-[#1B1C17]">
                   {current.role}
                 </div>
                 <div className="mt-0.5 flex flex-wrap gap-3 text-sm font-medium text-[#525252]">
@@ -685,21 +680,21 @@ export function CandidateFacilitatorWidget() {
                 <button
                   type="button"
                   onClick={() => handleOfferDecision("Accept")}
-                  className="card-hover-shadow inline-flex h-9 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-transparent bg-[#0668E1] text-lg font-bold leading-none text-white hover:bg-[#0668E1]"
+                  className="card-hover-shadow inline-flex h-[43px] min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
                 >
                   Accept
                 </button>
                 <button
                   type="button"
                   onClick={() => handleOfferDecision("Evaluate")}
-                  className="card-hover-shadow inline-flex h-9 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white text-lg font-bold leading-none text-[#0668E1] hover:bg-[#EEF6FF]"
+                  className="card-hover-shadow inline-flex h-[43px] min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 text-lg font-bold leading-none text-[#0668E1] shadow-none! transition-colors hover:border-[#0668E1] hover:bg-[#EEF6FF] hover:shadow-none!"
                 >
                   Evaluate
                 </button>
                 <button
                   type="button"
                   onClick={() => handleOfferDecision("Decline")}
-                  className="card-hover-shadow inline-flex h-9 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#DEEDFF] bg-white text-lg font-bold leading-none text-[#525252] hover:border-[#A83D35] hover:text-[#A83D35]"
+                  className="card-hover-shadow inline-flex h-[43px] min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#DEEDFF] bg-white px-3 text-lg font-bold leading-none text-[#525252] shadow-none! transition-colors hover:border-[#A83D35] hover:text-[#A83D35] hover:shadow-none!"
                 >
                   Decline
                 </button>
@@ -714,10 +709,10 @@ export function CandidateFacilitatorWidget() {
 
           {step === 2 && (
             <>
-              <span className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+              <span className="block text-lg font-bold tracking-wider text-[#0668E1]">
                 Compare and clarify
               </span>
-              <h3 className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
+              <h3 className="exo-2 text-h6 font-extrabold text-[#1B1C17]">
                 Ask the recruiter before you decide.
               </h3>
               <p className="text-lg font-medium text-[#525252]">
@@ -760,7 +755,7 @@ export function CandidateFacilitatorWidget() {
 
               <div className="rounded-md border border-[#DEEDFF] bg-[#F8FBFF] p-3 space-y-2">
                 <div className="flex items-center justify-between text-lg font-bold">
-                  <span className="text-[#0668E1]">Connect EC Chat</span>
+                  <span className="text-xl text-[#0668E1]">Connect EC Chat</span>
                   <small className="text-[#727272]">
                     Recruiter · {current.company}
                   </small>
@@ -849,14 +844,14 @@ export function CandidateFacilitatorWidget() {
                   <button
                     type="button"
                     onClick={() => handleOfferDecision("Accept")}
-                    className="card-hover-shadow inline-flex h-9 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-transparent bg-[#0668E1] text-lg font-bold leading-none text-white hover:bg-[#0668E1]"
+                    className="card-hover-shadow inline-flex h-[43px] min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
                   >
                     Accept
                   </button>
                   <button
                     type="button"
                     onClick={() => handleOfferDecision("Decline")}
-                    className="card-hover-shadow inline-flex h-9 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#DEEDFF] bg-white text-lg font-bold leading-none text-[#525252] hover:border-[#A83D35] hover:text-[#A83D35]"
+                    className="card-hover-shadow inline-flex h-[43px] min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#DEEDFF] bg-white px-3 text-lg font-bold leading-none text-[#525252] shadow-none! transition-colors hover:border-[#A83D35] hover:text-[#A83D35] hover:shadow-none!"
                   >
                     Decline
                   </button>
@@ -867,10 +862,10 @@ export function CandidateFacilitatorWidget() {
 
           {step === 3 && (
             <>
-              <span className="block text-lg font-bold uppercase tracking-widest text-[#19734A]">
+              <span className="block text-lg font-bold tracking-wider text-[#19734A]">
                 Accepted · Your joining journey
               </span>
-              <h3 className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
+              <h3 className="exo-2 text-h6 font-extrabold text-[#1B1C17]">
                 Stay connected as you prepare to join.
               </h3>
               <p className="text-lg font-medium text-[#525252]">
@@ -941,20 +936,19 @@ export function CandidateFacilitatorWidget() {
 
               <div className="rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] p-2.5 text-lg font-medium text-[#525252]">
                 {selectedAsset
-                  ? `Opened: ${
-                      {
-                        guide: "Joining guide · PDF",
-                        image: "Meet the team · Image",
-                        video: "Welcome message · Video",
-                      }[selectedAsset]
-                    }. Sample preview only.`
+                  ? `Opened: ${{
+                    guide: "Joining guide · PDF",
+                    image: "Meet the team · Image",
+                    video: "Welcome message · Video",
+                  }[selectedAsset]
+                  }. Sample preview only.`
                   : "Select a resource to preview the document, image, or video format."}
               </div>
 
               <button
                 type="button"
                 onClick={handleReset}
-                className="w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 py-2 text-lg font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
+                className="card-hover-shadow h-[43px] min-h-0 w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 text-lg font-bold leading-none text-[#0668E1] shadow-none! transition-colors hover:border-[#0668E1] hover:bg-[#EEF6FF] hover:shadow-none!"
               >
                 Reset preview
               </button>
@@ -1024,7 +1018,7 @@ export function CandidateReviewerWidget() {
         <b className="exo-2 text-h5 font-extrabold">
           Explore the difference insight can make
         </b>
-        <span className="rounded-sm border border-[#B2D0F6] bg-white px-2.5 py-0.5 text-lg font-bold uppercase tracking-wider text-[#0668E1]">
+        <span className="rounded-sm bg-[#EEF6FF] px-3 py-1 text-sm font-bold uppercase tracking-wider text-[#0668E1]">
           Interactive preview
         </span>
       </div>
@@ -1049,11 +1043,10 @@ export function CandidateReviewerWidget() {
                 setMode(m);
                 setChatOpen(false);
               }}
-              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border py-1.5 text-lg font-bold transition-colors sm:text-lg ${
-                mode === m
-                  ? "border-[#0668E1] bg-[#0668E1] text-white"
-                  : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6] hover:text-[#0668E1]"
-              }`}
+              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border h-[43px] min-h-0 px-3 text-lg font-bold leading-none transition-colors sm:text-lg ${mode === m
+                ? "border-[#0668E1] bg-[#0668E1] text-white"
+                : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6] hover:text-[#0668E1]"
+                }`}
             >
               {label}
             </button>
@@ -1062,11 +1055,11 @@ export function CandidateReviewerWidget() {
 
         <div aria-live="polite" className="min-h-[290px]">
           {mode === "without" ? (
-          <div className="space-y-2.5">
-              <span className="block text-lg font-bold uppercase tracking-wider text-[#895400]">
+            <div className="space-y-2.5">
+              <span className="block text-lg font-bold tracking-wider text-[#E17F06]">
                 Insight without verified context
               </span>
-              <h3 className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
+              <h3 className="exo-2 text-h6 font-extrabold text-[#1B1C17]">
                 You find reviews. The source is hard to assess.
               </h3>
               <p className="text-lg font-medium text-[#525252]">
@@ -1076,10 +1069,10 @@ export function CandidateReviewerWidget() {
 
               <div className="rounded-md border border-[#DEEDFF] bg-[#F8FBFF] p-3.5 space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <b className="text-lg font-extrabold text-[#1B1C17]">
+                  <b className="text-xl font-extrabold text-[#1B1C17]">
                     Employer interview review
                   </b>
-                  <span className="rounded-full bg-[#FFF2DB] px-2.5 py-0.5 text-lg font-bold text-[#8A5A00]">
+                  <span className="rounded-full bg-[#E17F06]/10 px-2.5 py-0.5 text-lg font-bold text-[#E17F06]">
                     Source unclear
                   </span>
                 </div>
@@ -1096,7 +1089,7 @@ export function CandidateReviewerWidget() {
                     key={q}
                     className="flex items-start gap-2 rounded-sm border border-[#DEEDFF] bg-white p-2 text-lg font-medium text-[#303030]"
                   >
-                    <b className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[#FFF2DB] text-[#8A5A00]">
+                    <b className="flex size-5 shrink-0 items-center justify-center rounded-full bg-[#E17F06]/10 text-[#E17F06]">
                       ?
                     </b>
                     <span>{q}</span>
@@ -1108,13 +1101,13 @@ export function CandidateReviewerWidget() {
                 You can find information, but assessing whether it applies to
                 your interview may take more work.
               </p>
-          </div>
+            </div>
           ) : (
-          <div className="space-y-2.5">
-              <span className="block text-lg font-bold uppercase tracking-wider text-[#0668E1]">
+            <div className="space-y-2.5">
+              <span className="block text-lg font-bold tracking-wider text-[#0668E1]">
                 Insight with Easy Reviewer
               </span>
-              <h3 className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
+              <h3 className="exo-2 text-h6 font-extrabold text-[#1B1C17]">
                 Assess the experience before you prepare.
               </h3>
               <p className="text-lg font-medium text-[#525252]">
@@ -1124,7 +1117,7 @@ export function CandidateReviewerWidget() {
 
               <article className="rounded-md border border-[#B2D0F6] bg-[#F2F8FF] p-3.5 space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
-                  <b className="text-lg font-extrabold text-[#1B1C17]">
+                  <b className="text-xl font-extrabold text-[#1B1C17]">
                     Verified interview experience
                   </b>
                   <span className="rounded-full bg-[#E8F7EF] px-2.5 py-0.5 text-lg font-bold text-[#19734A]">
@@ -1140,7 +1133,7 @@ export function CandidateReviewerWidget() {
                   is relevant to your preparation.
                 </p>
 
-                <div className="flex flex-wrap gap-1.5">
+                <div className="flex flex-wrap gap-2.5">
                   {[
                     "Interview structure",
                     "Question themes",
@@ -1150,7 +1143,7 @@ export function CandidateReviewerWidget() {
                   ].map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-full border border-[#B2D0F6] bg-white px-2.5 py-0.5 text-lg font-bold text-[#0668E1]"
+                      className="rounded-full bg-[#E5F1FF] px-4 py-1.5 text-sm font-bold text-[#0668E1]"
                     >
                       {tag}
                     </span>
@@ -1182,7 +1175,7 @@ export function CandidateReviewerWidget() {
                     type="button"
                     aria-expanded={chatOpen}
                     onClick={() => setChatOpen((p) => !p)}
-                    className="cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-2.5 py-1 text-lg font-bold text-white hover:bg-[#0668E1]"
+                    className="card-hover-shadow h-[43px] min-h-0 cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
                   >
                     {chatOpen ? "Close preview" : "Preview real-time chat"}
                   </button>
@@ -1204,7 +1197,7 @@ export function CandidateReviewerWidget() {
                   </p>
                 )}
               </div>
-          </div>
+            </div>
           )}
         </div>
       </div>
@@ -1237,7 +1230,7 @@ interface CandInvite {
 const INITIAL_INVITES: CandInvite[] = [
   {
     id: "silver",
-    company: "SILVER BOAT",
+    company: "Silver Boat",
     role: "React developer",
     offsetDays: 3,
     time: "4:29 PM",
@@ -1246,7 +1239,7 @@ const INITIAL_INVITES: CandInvite[] = [
   },
   {
     id: "northstar",
-    company: "NORTHSTAR LABS",
+    company: "Northstar Labs",
     role: "UX Designer",
     offsetDays: 6,
     time: "11:00 AM",
@@ -1255,7 +1248,7 @@ const INITIAL_INVITES: CandInvite[] = [
   },
   {
     id: "vertex",
-    company: "VERTEX SYSTEMS",
+    company: "Vertex Systems",
     role: "Data Analyst",
     offsetDays: 9,
     time: "2:15 PM",
@@ -1357,7 +1350,7 @@ export function CandidateSchedulerWidget() {
         <b className="exo-2 text-h5 font-extrabold">
           Interview coordination preview
         </b>
-        <span className="rounded-sm border border-[#B2D0F6] bg-white px-2.5 py-0.5 text-lg font-bold uppercase tracking-wider text-[#0668E1]">
+        <span className="rounded-sm bg-[#EEF6FF] px-3 py-1 text-sm font-bold uppercase tracking-wider text-[#0668E1]">
           Interactive preview
         </span>
       </div>
@@ -1383,11 +1376,10 @@ export function CandidateSchedulerWidget() {
               tabIndex={sel ? 0 : -1}
               onClick={() => goTo(i)}
               onKeyDown={handleKey}
-              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-1 py-2 text-lg font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
-                sel
-                  ? "border-[#0668E1] bg-[#0668E1] text-white"
-                  : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#0668E1] hover:text-[#0668E1]"
-              }`}
+              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border h-[43px] min-h-0 px-1 text-lg font-bold leading-none transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${sel
+                ? "border-[#0668E1] bg-[#0668E1] text-white"
+                : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#0668E1] hover:text-[#0668E1]"
+                }`}
             >
               {lbl}
             </button>
@@ -1402,10 +1394,10 @@ export function CandidateSchedulerWidget() {
       >
         {step === 0 && (
           <>
-            <span className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+            <span className="block text-lg font-bold tracking-wider text-[#0668E1]">
               Your upcoming interviews
             </span>
-            <h3 className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
+            <h3 className="exo-2 text-h6 font-extrabold text-[#1B1C17]">
               Choose an invitation to review.
             </h3>
             <p className="text-lg font-medium text-[#525252]">
@@ -1445,44 +1437,43 @@ export function CandidateSchedulerWidget() {
                         setStep(1);
                       }
                     }}
-                    className={`card-hover-shadow flex w-full cursor-pointer items-center justify-between gap-2 rounded-sm border p-2.5 text-left transition-shadow disabled:cursor-not-allowed disabled:opacity-50 ${
-                      selectedId === item.id
-                        ? "border-[#0668E1] bg-[#EEF6FF] hover:shadow-web-medium"
-                        : "border-[#DEEDFF] bg-[#F8FBFF] hover:shadow-web-medium"
-                    }`}
+                    className={`card-hover-shadow flex w-full cursor-pointer items-start justify-between gap-2 rounded-sm border p-2.5 text-left transition-shadow disabled:cursor-not-allowed disabled:opacity-50 ${selectedId === item.id
+                      ? "border-[#0668E1] bg-[#EEF6FF] hover:shadow-web-medium"
+                      : "border-[#DEEDFF] bg-[#F8FBFF] hover:shadow-web-medium"
+                      }`}
                   >
                     <div>
-                      <div className="text-sm font-bold uppercase tracking-wider text-[#0668E1]">
+                      <div className="text-sm font-bold tracking-wider text-[#0668E1]">
                         Interview invitation · {item.company}
                       </div>
-                      <div className="mt-0.5 text-xl font-extrabold leading-snug text-[#1B1C17]">
+                      <div className="mt-0.5 text-base font-extrabold leading-snug text-[#1B1C17]">
                         {item.role}
                       </div>
                       <div className="mt-0.5 text-sm font-medium text-[#525252]">
                         {displayedDate} · {item.location}
                       </div>
                     </div>
-                    <div className="shrink-0 text-right">
-                      <span className="block rounded-full bg-white px-2.5 py-0.5 text-sm font-bold text-[#0668E1]">
+                    <div className="flex shrink-0 flex-col items-end gap-1.5 text-right">
+                      <span className="text-sm font-semibold text-[#525252]">
                         {responseFor(item)}
                       </span>
-                      <span className="mt-1 inline-flex items-center gap-1 text-sm font-bold text-[#0668E1]">
-                        {disabled ? (
-                          "Closed"
-                        ) : (
-                          <>
-                            <span>
-                              {item.scheduleChanged
-                                ? "Open update"
-                                : "Review invitation"}
-                            </span>
-                            <ArrowRight
-                              className="size-4 shrink-0"
-                              aria-hidden="true"
-                            />
-                          </>
-                        )}
-                      </span>
+                      {disabled ? (
+                        <span className="text-sm font-bold text-[#727272]">
+                          Closed
+                        </span>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 rounded-sm border border-[#0668E1] bg-white px-3 py-1.5 text-sm font-bold text-[#0668E1]">
+                          <span>
+                            {item.scheduleChanged
+                              ? "Open update"
+                              : "Review invitation"}
+                          </span>
+                          <ArrowRight
+                            className="size-4 shrink-0"
+                            aria-hidden="true"
+                          />
+                        </span>
+                      )}
                     </div>
                   </button>
                 );
@@ -1491,11 +1482,10 @@ export function CandidateSchedulerWidget() {
 
             <div
               role="status"
-              className={`rounded-sm border px-3 py-2 text-lg font-semibold ${
-                allDeclined
-                  ? "border-[#F59E0B]/40 bg-[#FFF4DF] text-[#895400]"
-                  : "border-[#DEEDFF] bg-[#F2F8FF] text-[#303030]"
-              }`}
+              className={`rounded-sm border px-3 py-2 text-lg font-semibold ${allDeclined
+                ? "border-[#F59E0B]/40 bg-[#E17F06]/10 text-[#895400]"
+                : "border-[#DEEDFF] bg-[#F2F8FF] text-[#303030]"
+                }`}
             >
               {allDeclined
                 ? "All three invitations are declined. Reset the preview to start again."
@@ -1506,7 +1496,7 @@ export function CandidateSchedulerWidget() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] py-2 text-lg font-bold text-white hover:bg-[#0668E1]"
+                className="card-hover-shadow h-[43px] min-h-0 w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
               >
                 Reset invitations and start again
               </button>
@@ -1516,10 +1506,10 @@ export function CandidateSchedulerWidget() {
 
         {step === 1 && (
           <>
-            <span className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+            <span className="block text-lg font-bold tracking-wider text-[#0668E1]">
               Respond to the invitation
             </span>
-            <h3 className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
+            <h3 className="exo-2 text-h6 font-extrabold text-[#1B1C17]">
               Make your decision clear.
             </h3>
             <p className="text-lg font-medium text-[#525252]">
@@ -1527,12 +1517,12 @@ export function CandidateSchedulerWidget() {
               available once for an emergency.
             </p>
 
-            <div className="flex items-center justify-between gap-2 rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-2.5 text-left">
+            <div className="flex items-start justify-between gap-2 rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-2.5 text-left">
               <div>
-                <div className="text-sm font-bold uppercase tracking-wider text-[#0668E1]">
+                <div className="text-sm font-bold tracking-wider text-[#0668E1]">
                   Interview invitation · {current.company}
                 </div>
-                <div className="mt-0.5 text-xl font-extrabold leading-snug text-[#1B1C17]">
+                <div className="mt-0.5 text-base font-extrabold leading-snug text-[#1B1C17]">
                   {current.role}
                 </div>
                 <div className="mt-0.5 text-sm font-medium text-[#525252]">
@@ -1540,7 +1530,7 @@ export function CandidateSchedulerWidget() {
                   {current.location}
                 </div>
               </div>
-              <span className="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-sm font-bold text-[#0668E1]">
+              <span className="shrink-0 text-sm font-semibold text-[#525252]">
                 {responseFor(current)}
               </span>
             </div>
@@ -1566,11 +1556,11 @@ export function CandidateSchedulerWidget() {
                       prev.map((x) =>
                         x.id === current.id
                           ? {
-                              ...x,
-                              response: nextResp,
-                              clarification: "",
-                              updateReviewed: false,
-                            }
+                            ...x,
+                            response: nextResp,
+                            clarification: "",
+                            updateReviewed: false,
+                          }
                           : x
                       )
                     );
@@ -1586,11 +1576,10 @@ export function CandidateSchedulerWidget() {
                       setStep(2);
                     }
                   }}
-                  className={`inline-flex h-8 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3.5 text-sm font-bold leading-none ${
-                    dec === "Accept"
-                      ? "border-transparent bg-[#0668E1] text-white hover:bg-[#0668E1]"
-                      : "border-[#B2D0F6] bg-white text-[#1B1C17] hover:bg-[#EEF6FF]"
-                  }`}
+                  className={`card-hover-shadow inline-flex h-[43px] min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold leading-none shadow-none! transition-colors hover:shadow-none! ${dec === "Accept"
+                    ? "border-[#0668E1] bg-[#0668E1] text-white hover:bg-[#0558BF]"
+                    : "border-[#B2D0F6] bg-white text-[#1B1C17] hover:border-[#0668E1] hover:bg-[#EEF6FF]"
+                    }`}
                 >
                   {dec}
                 </button>
@@ -1606,10 +1595,10 @@ export function CandidateSchedulerWidget() {
 
         {step === 2 && (
           <>
-            <span className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+            <span className="block text-lg font-bold tracking-wider text-[#0668E1]">
               Clarify this interview
             </span>
-            <h3 className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
+            <h3 className="exo-2 text-h6 font-extrabold text-[#1B1C17]">
               Keep questions connected to the invitation.
             </h3>
             <p className="text-lg font-medium text-[#525252]">
@@ -1617,12 +1606,12 @@ export function CandidateSchedulerWidget() {
               interview.
             </p>
 
-            <div className="flex items-center justify-between gap-2 rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-2.5 text-left">
+            <div className="flex items-start justify-between gap-2 rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-2.5 text-left">
               <div>
-                <div className="text-sm font-bold uppercase tracking-wider text-[#0668E1]">
+                <div className="text-sm font-bold tracking-wider text-[#0668E1]">
                   Interview invitation · {current.company}
                 </div>
-                <div className="mt-0.5 text-xl font-extrabold leading-snug text-[#1B1C17]">
+                <div className="mt-0.5 text-base font-extrabold leading-snug text-[#1B1C17]">
                   {current.role}
                 </div>
                 <div className="mt-0.5 text-sm font-medium text-[#525252]">
@@ -1630,7 +1619,7 @@ export function CandidateSchedulerWidget() {
                   {current.location}
                 </div>
               </div>
-              <span className="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-sm font-bold text-[#0668E1]">
+              <span className="shrink-0 text-sm font-semibold text-[#525252]">
                 {responseFor(current)}
               </span>
             </div>
@@ -1657,11 +1646,10 @@ export function CandidateSchedulerWidget() {
                       )
                     );
                   }}
-                  className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2.5 py-1.5 text-lg font-bold ${
-                    clarification === q
-                      ? "border-[#0668E1] bg-[#0668E1] text-white"
-                      : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#B2D0F6]"
-                  }`}
+                  className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2.5 py-1.5 text-lg font-bold ${clarification === q
+                    ? "border-[#0668E1] bg-[#0668E1] text-white"
+                    : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#B2D0F6]"
+                    }`}
                 >
                   {q}
                 </button>
@@ -1680,7 +1668,7 @@ export function CandidateSchedulerWidget() {
                 <button
                   type="button"
                   onClick={() => goTo(3)}
-                  className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] py-2 text-lg font-bold text-white hover:bg-[#0668E1]"
+                  className="card-hover-shadow inline-flex h-[43px] min-h-0 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
                 >
                   <span>Show recruiter’s schedule change</span>
                   <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
@@ -1697,10 +1685,10 @@ export function CandidateSchedulerWidget() {
 
         {step === 3 && (
           <>
-            <span className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+            <span className="block text-lg font-bold tracking-wider text-[#0668E1]">
               Recruiter schedule update
             </span>
-            <h3 className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
+            <h3 className="exo-2 text-h6 font-extrabold text-[#1B1C17]">
               Review what changed.
             </h3>
             <p className="text-lg font-medium text-[#525252]">
@@ -1710,14 +1698,14 @@ export function CandidateSchedulerWidget() {
 
             <div className="rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-2.5 space-y-1">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-sm font-bold uppercase tracking-wider text-[#0668E1]">
+                <span className="text-sm font-bold tracking-wider text-[#0668E1]">
                   Interview invitation · {current.company}
                 </span>
-                <span className="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-sm font-bold text-[#0668E1]">
+                <span className="shrink-0 text-sm font-semibold text-[#525252]">
                   {responseFor(current)}
                 </span>
               </div>
-              <div className="text-xl font-extrabold leading-snug text-[#1B1C17]">
+              <div className="text-base font-extrabold leading-snug text-[#1B1C17]">
                 {current.role}
               </div>
               <div className="flex flex-wrap gap-3 text-sm font-medium text-[#525252]">
@@ -1743,22 +1731,20 @@ export function CandidateSchedulerWidget() {
                   )
                 )
               }
-              className={`w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] py-2 text-lg font-bold ${
-                current.updateReviewed
-                  ? "bg-[#19734A] text-white"
-                  : "bg-[#0668E1] text-white hover:bg-[#0668E1]"
-              }`}
+              className={`card-hover-shadow h-[43px] min-h-0 w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold leading-none shadow-none! transition-colors hover:shadow-none! ${current.updateReviewed
+                ? "border-[#19734A] bg-[#19734A] text-white"
+                : "border-[#0668E1] bg-[#0668E1] text-white hover:bg-[#0558BF]"
+                }`}
             >
               {current.updateReviewed ? "Reviewed" : "Review schedule change"}
             </button>
 
             <div
               role="status"
-              className={`rounded-sm border px-3 py-2 text-lg font-semibold ${
-                current.updateReviewed
-                  ? "border-[#19734A]/30 bg-[#E8F7EF] text-[#19734A]"
-                  : "border-[#F59E0B]/40 bg-[#FFF4DF] text-[#895400]"
-              }`}
+              className={`rounded-sm border px-3 py-2 text-lg font-semibold ${current.updateReviewed
+                ? "border-[#19734A]/30 bg-[#E8F7EF] text-[#19734A]"
+                : "border-[#F59E0B]/40 bg-[#E17F06]/10 text-[#895400]"
+                }`}
             >
               {current.updateReviewed
                 ? "You reviewed the updated interview time. No live schedule was changed."
@@ -1768,7 +1754,7 @@ export function CandidateSchedulerWidget() {
             <button
               type="button"
               onClick={() => goTo(0)}
-              className="w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white py-2 text-lg font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
+              className="card-hover-shadow h-[43px] min-h-0 w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 text-lg font-bold leading-none text-[#0668E1] shadow-none! transition-colors hover:border-[#0668E1] hover:bg-[#EEF6FF] hover:shadow-none!"
             >
               Return to upcoming interviews
             </button>

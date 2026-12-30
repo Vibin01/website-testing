@@ -42,10 +42,10 @@ export function RecruiterEvaluatorWidget() {
 
   const stepTabs = ["Collect", "Track", "Decide", "Communicate"];
   const stepKickers = [
-    "COLLECT PANEL FEEDBACK",
-    "TRACK EVALUATION PROGRESS",
-    "RECORD THE OUTCOME",
-    "PREVIEW CANDIDATE COMMUNICATION",
+    "Collect panel feedback",
+    "Track evaluation progress",
+    "Record the outcome",
+    "Preview candidate communication",
   ];
 
   const outcomeLabel =
@@ -113,7 +113,7 @@ export function RecruiterEvaluatorWidget() {
         <b className="exo-2 text-h5 font-extrabold">
           From panel input to candidate update
         </b>
-        <span className="rounded-sm border border-[#B2D0F6] bg-white px-2.5 py-0.5 text-lg font-bold uppercase tracking-wider text-[#0668E1]">
+        <span className="rounded-sm bg-[#EEF6FF] px-3 py-1 text-sm font-bold uppercase tracking-wider text-[#0668E1]">
           Interactive preview
         </span>
       </div>
@@ -141,9 +141,9 @@ export function RecruiterEvaluatorWidget() {
                 setCopied("idle");
               }}
               onKeyDown={(e) => handleTabKey(e, i)}
-              className={`flex cursor-pointer flex-col items-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] px-1.5 py-2 text-center transition-colors sm:flex-row sm:justify-center sm:gap-1.5 ${isSel
-                ? "bg-[#0668E1] text-white"
-                : "text-[#525252] hover:bg-white hover:text-[#0668E1]"
+              className={`flex h-[43px] min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-1.5 text-center text-lg font-bold leading-none transition-colors sm:gap-1.5 ${isSel
+                ? "border-[#0668E1] bg-[#0668E1] text-white"
+                : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#0668E1] hover:text-[#0668E1]"
                 }`}
             >
               <span className="text-lg font-bold sm:text-lg">{label}</span>
@@ -157,7 +157,7 @@ export function RecruiterEvaluatorWidget() {
         aria-live="polite"
         className="min-h-[390px] p-[clamp(12px,calc(18/1920*100vw),18px)]"
       >
-        <span className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+        <span className="block text-lg font-bold tracking-wider text-[#0668E1]">
           {stepKickers[step]}
         </span>
 
@@ -195,7 +195,7 @@ export function RecruiterEvaluatorWidget() {
               <div className="mt-3">
                 {step === 0 && (
                   <div className="space-y-3">
-                    <h3 className="exo-2 mt-0.5 text-h5 font-extrabold leading-tight text-[#1B1C17]">
+                    <h3 className="exo-2 mt-0.5 text-h6 font-extrabold leading-tight text-[#1B1C17]">
                       Bring panel feedback together.
                     </h3>
                     <p className="mt-1 text-lg font-medium leading-snug text-[#525252]">
@@ -246,7 +246,7 @@ export function RecruiterEvaluatorWidget() {
                     <div
                       role="status"
                       className={`rounded-sm border px-3 py-2 text-lg font-semibold ${pending
-                        ? "border-[#F59E0B]/50 bg-[#E17F06]/1 text-[#E17F06]"
+                        ? "border-[#F59E0B]/50 bg-[#E17F06]/10 text-[#E17F06]"
                         : "border-[#19734A]/30 bg-[#E8F7EF] text-[#19734A]"
                         }`}
                     >
@@ -258,7 +258,7 @@ export function RecruiterEvaluatorWidget() {
                     <button
                       type="button"
                       onClick={() => setStep(1)}
-                      className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-4 py-2 text-lg font-bold text-white hover:bg-[#0668E1]"
+                      className="card-hover-shadow inline-flex h-[43px] min-h-0 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
                     >
                       <span>Check evaluation progress</span>
                       <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
@@ -268,7 +268,7 @@ export function RecruiterEvaluatorWidget() {
 
                 {step === 1 && (
                   <div className="space-y-3">
-                    <h3 className="exo-2 mt-0.5 text-h5 font-extrabold leading-tight text-[#1B1C17]">
+                    <h3 className="exo-2 mt-0.5 text-h6 font-extrabold leading-tight text-[#1B1C17]">
                       Make pending feedback visible.
                     </h3>
                     <p className="mt-1 text-lg font-medium leading-snug text-[#525252]">
@@ -310,7 +310,7 @@ export function RecruiterEvaluatorWidget() {
                       <button
                         type="button"
                         onClick={() => setStep(0)}
-                        className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 py-2 text-lg font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
+                        className="inline-flex h-[43px] min-h-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 text-lg font-bold leading-none text-[#0668E1] hover:bg-[#EEF6FF]"
                       >
                         <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
                         <span>Review panel inputs</span>
@@ -318,7 +318,7 @@ export function RecruiterEvaluatorWidget() {
                       <button
                         type="button"
                         onClick={() => setStep(2)}
-                        className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-3 py-2 text-lg font-bold text-white hover:bg-[#0668E1]"
+                        className="card-hover-shadow inline-flex h-[43px] min-h-0 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
                       >
                         <span>Review outcome options</span>
                         <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
@@ -329,7 +329,7 @@ export function RecruiterEvaluatorWidget() {
 
                 {step === 2 && (
                   <div className="space-y-3">
-                    <h3 className="exo-2 mt-0.5 text-h5 font-extrabold leading-tight text-[#1B1C17]">
+                    <h3 className="exo-2 mt-0.5 text-h6 font-extrabold leading-tight text-[#1B1C17]">
                       Move the interview toward an outcome.
                     </h3>
                     <p className="mt-1 text-lg font-medium leading-snug text-[#525252]">
@@ -340,7 +340,7 @@ export function RecruiterEvaluatorWidget() {
                     <div>
                       <span
                         id="outcomeLabel"
-                        className="block text-lg font-bold uppercase tracking-wider text-[#525252]"
+                        className="block text-lg font-bold tracking-wider text-[#525252]"
                       >
                         Select an outcome
                       </span>
@@ -399,7 +399,7 @@ export function RecruiterEvaluatorWidget() {
                       </div>
                     )}
 
-                    <div className="rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-3 text-lg font-medium text-[#303030]">
+                    <div className="rounded-sm border border-[#DEEDFF] border-l-[4px] border-l-[#0668E1] bg-[#F8FBFF] p-3 text-lg font-medium text-[#303030]">
                       <strong className="block font-bold text-[#1B1C17]">
                         Decision readiness
                       </strong>
@@ -419,7 +419,7 @@ export function RecruiterEvaluatorWidget() {
                     <button
                       type="button"
                       onClick={() => setStep(3)}
-                      className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-4 py-2 text-lg font-bold text-white hover:bg-[#0668E1]"
+                      className="card-hover-shadow inline-flex h-[43px] min-h-0 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
                     >
                       <span>Preview candidate communication</span>
                       <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
@@ -432,7 +432,7 @@ export function RecruiterEvaluatorWidget() {
 
           {step === 3 && (
             <div className="space-y-2">
-              <h3 className="exo-2 mt-0.5 text-h5 font-extrabold leading-tight text-[#1B1C17]">
+              <h3 className="exo-2 mt-0.5 text-h6 font-extrabold leading-tight text-[#1B1C17]">
                 Communicate the outcome clearly.
               </h3>
               <p className="mt-1 text-lg font-medium leading-snug text-[#525252]">
@@ -486,7 +486,7 @@ export function RecruiterEvaluatorWidget() {
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 py-2 text-lg font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
+                className="card-hover-shadow inline-flex h-[43px] min-h-0 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 text-lg font-bold leading-none text-[#0668E1] shadow-none! transition-colors hover:border-[#0668E1] hover:bg-[#EEF6FF] hover:shadow-none!"
               >
                 <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
                 <span>Adjust outcome</span>
@@ -584,7 +584,7 @@ export function RecruiterFacilitatorWidget() {
         <b className="exo-2 text-h5 font-extrabold">
           Offer-to-joining follow-through
         </b>
-        <span className="rounded-sm border border-[#B2D0F6] bg-white px-2.5 py-0.5 text-lg font-bold uppercase tracking-wider text-[#0668E1]">
+        <span className="rounded-sm bg-[#EEF6FF] px-3 py-1 text-sm font-bold uppercase tracking-wider text-[#0668E1]">
           Interactive preview
         </span>
       </div>
@@ -602,7 +602,7 @@ export function RecruiterFacilitatorWidget() {
           <span
             className={`rounded-full px-2.5 py-0.5 text-sm font-bold ${activeState === "accepted"
               ? "bg-[#E8F7EF] text-[#19734A]"
-              : "bg-[#FFF4DF] text-[#895400]"
+              : "bg-[#E17F06]/10 text-[#E17F06]"
               }`}
           >
             {st.label}
@@ -620,7 +620,7 @@ export function RecruiterFacilitatorWidget() {
               type="button"
               aria-pressed={activeState === k}
               onClick={() => setActiveState(k)}
-              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border py-1.5 text-lg font-bold transition-colors ${activeState === k
+              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 h-[43px] min-h-0 text-lg font-bold leading-none transition-colors ${activeState === k
                 ? "border-[#0668E1] bg-[#0668E1] text-white"
                 : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6] hover:text-[#0668E1]"
                 }`}
@@ -676,7 +676,7 @@ export function RecruiterFacilitatorWidget() {
                   setActiveVault(v);
                   setSelected(false);
                 }}
-                className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border py-1.5 text-lg font-bold ${activeVault === v
+                className={`h-[43px] min-h-0 cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold leading-none ${activeVault === v
                   ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
                   : "border-[#DEEDFF] bg-white text-[#525252]"
                   }`}
@@ -691,16 +691,16 @@ export function RecruiterFacilitatorWidget() {
               <small className="block text-lg font-bold text-[#0668E1]">
                 {vaultItem[0]}
               </small>
-              <strong className="block truncate text-lg font-extrabold text-[#1B1C17]">
+              <strong className="block truncate text-xl font-extrabold text-[#1B1C17]">
                 {vaultItem[1]}
               </strong>
             </div>
             <button
               type="button"
               onClick={() => setSelected((s) => !s)}
-              className={`card-hover-shadow inline-flex h-9 min-h-0 shrink-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] px-4 text-lg font-bold leading-none ${selected
-                ? "bg-[#19734A] text-white"
-                : "bg-[#0668E1] text-white hover:bg-[#0668E1]"
+              className={`card-hover-shadow inline-flex h-[43px] min-h-0 shrink-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-4 text-lg font-bold leading-none shadow-none! transition-colors hover:shadow-none! ${selected
+                ? "border-[#19734A] bg-[#19734A] text-white"
+                : "border-[#0668E1] bg-[#0668E1] text-white hover:bg-[#0558BF]"
                 }`}
             >
               {selected ? "Sent" : "Send"}
@@ -810,17 +810,17 @@ export function RecruiterPredictorWidget() {
         <b className="exo-2 text-h5 font-extrabold">
           Interview participation preview
         </b>
-        <span className="rounded-sm border border-[#B2D0F6] bg-white px-2.5 py-0.5 text-lg font-bold uppercase tracking-wider text-[#0668E1]">
+        <span className="rounded-sm bg-[#EEF6FF] px-3 py-1 text-sm font-bold uppercase tracking-wider text-[#0668E1]">
           Interactive preview
         </span>
       </div>
 
       <div className="space-y-2.5 p-[clamp(12px,calc(18/1920*100vw),18px)]">
         <div>
-          <span className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+          <span className="block text-lg font-bold tracking-wider text-[#0668E1]">
             Interview status · Scheduled
           </span>
-          <h3 className="exo-2 mt-0.5 text-h5 font-extrabold text-[#1B1C17]">
+          <h3 className="exo-2 mt-0.5 text-h6 font-extrabold text-[#1B1C17]">
             The candidate intends to attend. Will they?
           </h3>
           <p className="mt-1 text-lg font-medium text-[#525252]">
@@ -842,7 +842,7 @@ export function RecruiterPredictorWidget() {
               setView("without");
               setRunKey((k) => k + 1);
             }}
-            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border py-1.5 text-lg font-bold transition-colors sm:text-lg ${view === "without"
+            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 h-[43px] min-h-0 text-lg font-bold leading-none transition-colors sm:text-lg ${view === "without"
               ? "border-[#0668E1] bg-[#0668E1] text-white"
               : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6] hover:text-[#0668E1]"
               }`}
@@ -854,7 +854,7 @@ export function RecruiterPredictorWidget() {
             role="tab"
             aria-selected={view === "with"}
             onClick={() => setView("with")}
-            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border py-1.5 text-lg font-bold transition-colors sm:text-lg ${view === "with"
+            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 h-[43px] min-h-0 text-lg font-bold leading-none transition-colors sm:text-lg ${view === "with"
               ? "border-[#0668E1] bg-[#0668E1] text-white"
               : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6] hover:text-[#0668E1]"
               }`}
@@ -895,8 +895,8 @@ export function RecruiterPredictorWidget() {
           {view === "without" ? (
             <div>
               {phase === "no-show" ? (
-                <div className="rounded-md border border-[#A83D35]/30 bg-[#FFF0EE] p-4">
-                  <span className="block text-lg font-bold uppercase tracking-wider text-[#A83D35]">
+                <div className="rounded-md border border-[#F59E0B]/50 bg-[#E17F06]/10 p-4">
+                  <span className="block text-lg font-bold uppercase tracking-wider text-[#E17F06]">
                     WITHOUT PREDICTOR · KNOWN AT INTERVIEW TIME
                   </span>
                   <h4 className="exo-2 mt-1 text-h6 font-extrabold text-[#1B1C17]">
@@ -906,24 +906,24 @@ export function RecruiterPredictorWidget() {
                     The recruiter discovers the no-show when the panel is ready,
                     after the scheduled time arrives.
                   </p>
-                  <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3 text-lg">
+                  <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3 text-lg font-medium">
                     <div className="rounded-sm bg-white/80 p-2">
-                      <b className="block text-[#A83D35]">INTERVIEW PANELS</b>
+                      <b className="block text-[#E17F06]">INTERVIEW PANELS</b>
                       Time lost · Schedule disrupted
                     </div>
                     <div className="rounded-sm bg-white/80 p-2">
-                      <b className="block text-[#A83D35]">RECRUITMENT TEAMS</b>
+                      <b className="block text-[#E17F06]">RECRUITMENT TEAMS</b>
                       More follow-up · Possible repeat sourcing
                     </div>
                     <div className="rounded-sm bg-white/80 p-2">
-                      <b className="block text-[#A83D35]">BUSINESS LEADERS</b>
+                      <b className="block text-[#E17F06]">BUSINESS LEADERS</b>
                       Vacancy and delivery priorities delayed
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={() => setRunKey((k) => k + 1)}
-                    className="mt-3 w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#A83D35] bg-white px-3 py-2 text-lg font-bold text-[#A83D35] hover:bg-[#FFF8F7]"
+                    className="card-hover-shadow mt-3 h-[43px] min-h-0 w-full cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#E17F06] bg-white px-3 text-lg font-bold leading-none text-[#E17F06] shadow-none! transition-colors hover:bg-[#E17F06]/10 hover:shadow-none!"
                   >
                     Replay 10-second preview
                   </button>
@@ -932,7 +932,7 @@ export function RecruiterPredictorWidget() {
                 <div className="space-y-2.5">
                   <div
                     className={`rounded-md border p-4 text-center ${phase === "not-present"
-                      ? "border-[#F59E0B]/45 bg-[#FFF4DF] text-[#895400]"
+                      ? "border-[#F59E0B]/50 bg-[#E17F06]/10 text-[#E17F06]"
                       : "border-[#DEEDFF] bg-[#F2F8FF] text-[#1B1C17]"
                       }`}
                   >
@@ -964,7 +964,7 @@ export function RecruiterPredictorWidget() {
               </h4>
 
               {/* Highlighted Intervention Window Readout ("1 day" highlighted prominently per Changes document) */}
-              <div className="rounded-md border-2 border-[#0668E1] bg-[linear-gradient(135deg,#FFFFFF_0%,#E6F1FF_100%)] p-3.5 shadow-web-mini">
+              <div className="rounded-md border-2 border-[#0668E1] bg-[#EEF6FF] p-3.5 shadow-web-mini">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-2 rounded-full bg-[#0668E1] px-3.5 py-1 text-h5 font-extrabold text-white shadow-xs">
                     {windowText}
@@ -1100,10 +1100,10 @@ export function RecruiterSchedulerWidget() {
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const stepTabs = ["Organize", "Track", "Capture", "Synchronize"];
   const stepKickers = [
-    "ORGANIZE THE INTERVIEW",
-    "TRACK THE RESPONSE",
-    "CAPTURE THE DECISION",
-    "SYNCHRONIZE THE CHANGE",
+    "Organize the interview",
+    "Track the response",
+    "Capture the decision",
+    "Synchronize the change",
   ];
 
   useEffect(() => {
@@ -1184,7 +1184,7 @@ export function RecruiterSchedulerWidget() {
     >
       <div className={PREVIEW_HEAD_CLS}>
         <b className="exo-2 text-h5 font-extrabold">Schedule an interview</b>
-        <span className="rounded-sm border border-[#B2D0F6] bg-white px-2.5 py-0.5 text-lg font-bold uppercase tracking-wider text-[#0668E1]">
+        <span className="rounded-sm bg-[#EEF6FF] px-3 py-1 text-sm font-bold uppercase tracking-wider text-[#0668E1]">
           Interactive preview
         </span>
       </div>
@@ -1208,9 +1208,9 @@ export function RecruiterSchedulerWidget() {
               tabIndex={isSel ? 0 : -1}
               onClick={() => setStep(i)}
               onKeyDown={(e) => handleTabKey(e, i)}
-              className={`flex cursor-pointer flex-col items-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] px-1.5 py-2 text-center transition-colors sm:flex-row sm:justify-center sm:gap-1.5 ${isSel
-                ? "bg-[#0668E1] text-white"
-                : "text-[#525252] hover:bg-white hover:text-[#0668E1]"
+              className={`flex h-[43px] min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-1.5 text-center text-lg font-bold leading-none transition-colors sm:gap-1.5 ${isSel
+                ? "border-[#0668E1] bg-[#0668E1] text-white"
+                : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#0668E1] hover:text-[#0668E1]"
                 }`}
             >
               <span className="text-lg font-bold sm:text-lg">{label}</span>
@@ -1224,14 +1224,14 @@ export function RecruiterSchedulerWidget() {
         aria-live="polite"
         className="min-h-[330px] p-[clamp(12px,calc(18/1920*100vw),18px)]"
       >
-        <span className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+        <span className="block text-lg font-bold tracking-wider text-[#0668E1]">
           {stepKickers[step]}
         </span>
 
         <div className="mt-2">
           {step === 0 && (
             <div className="space-y-3">
-              <h3 className="exo-2 mt-0.5 text-h5 font-extrabold leading-tight text-[#1B1C17]">
+              <h3 className="exo-2 mt-0.5 text-h6 font-extrabold leading-tight text-[#1B1C17]">
                 Start with the interview schedule.
               </h3>
               <p className="mt-1 text-lg font-medium leading-snug text-[#525252]">
@@ -1255,7 +1255,7 @@ export function RecruiterSchedulerWidget() {
                     onChange={(e) =>
                       setLevel(Math.max(1, Number(e.target.value) || 1))
                     }
-                    className="mt-1 w-full rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] px-2.5 py-2 font-bold text-[#1B1C17]"
+                    className="mt-1 w-full rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] px-2.5 py-2 font-medium text-[#0668E1]"
                   />
                 </div>
                 <div>
@@ -1280,7 +1280,7 @@ export function RecruiterSchedulerWidget() {
                         setDateWarning("");
                       }
                     }}
-                    className="mt-1 w-full rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] px-2.5 py-2 font-bold text-[#1B1C17]"
+                    className="mt-1 w-full rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] px-2.5 py-2 font-medium text-[#0668E1]"
                   />
                 </div>
                 <div>
@@ -1295,7 +1295,7 @@ export function RecruiterSchedulerWidget() {
                     type="time"
                     value={time}
                     onChange={(e) => setTime(e.target.value)}
-                    className="mt-1 w-full rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] px-2.5 py-2 font-bold text-[#1B1C17]"
+                    className="mt-1 w-full rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] px-2.5 py-2 font-medium text-[#0668E1]"
                   />
                 </div>
               </div>
@@ -1321,7 +1321,7 @@ export function RecruiterSchedulerWidget() {
                   }
                   setStep(1);
                 }}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-4 py-2 text-lg font-bold text-white hover:bg-[#0668E1]"
+                className="card-hover-shadow inline-flex h-[43px] min-h-0 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
               >
                 <span>Review candidate responses</span>
                 <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
@@ -1331,7 +1331,7 @@ export function RecruiterSchedulerWidget() {
 
           {step === 1 && (
             <div className="space-y-3">
-              <h3 className="exo-2 mt-0.5 text-h5 font-extrabold leading-tight text-[#1B1C17]">
+              <h3 className="exo-2 mt-0.5 text-h6 font-extrabold leading-tight text-[#1B1C17]">
                 Know who has responded.
               </h3>
               <p className="mt-1 text-lg font-medium leading-snug text-[#525252]">
@@ -1372,7 +1372,7 @@ export function RecruiterSchedulerWidget() {
                 className={`rounded-sm border px-3 py-2 text-lg font-semibold ${response === "Accepted"
                   ? "border-[#19734A]/30 bg-[#E8F7EF] text-[#19734A]"
                   : response === "Pending"
-                    ? "border-[#F59E0B]/40 bg-[#FFF4DF] text-[#895400]"
+                    ? "border-[#F59E0B]/40 bg-[#E17F06]/10 text-[#E17F06]"
                     : "border-[#DEEDFF] bg-[#F2F8FF] text-[#303030]"
                   }`}
               >
@@ -1387,7 +1387,7 @@ export function RecruiterSchedulerWidget() {
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-4 py-2 text-lg font-bold text-white hover:bg-[#0668E1]"
+                className="card-hover-shadow inline-flex h-[43px] min-h-0 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
               >
                 <span>Review candidate decision</span>
                 <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
@@ -1397,7 +1397,7 @@ export function RecruiterSchedulerWidget() {
 
           {step === 2 && (
             <div className="space-y-3">
-              <h3 className="exo-2 mt-0.5 text-h5 font-extrabold leading-tight text-[#1B1C17]">
+              <h3 className="exo-2 mt-0.5 text-h6 font-extrabold leading-tight text-[#1B1C17]">
                 Make every candidate decision visible.
               </h3>
               <p className="mt-1 text-lg font-medium leading-snug text-[#525252]">
@@ -1454,7 +1454,7 @@ export function RecruiterSchedulerWidget() {
               <button
                 type="button"
                 onClick={() => setStep(3)}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] px-4 py-2 text-lg font-bold text-white hover:bg-[#0668E1]"
+                className="card-hover-shadow inline-flex h-[43px] min-h-0 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#0668E1] bg-[#0668E1] px-3 text-lg font-bold leading-none text-white shadow-none! transition-colors hover:bg-[#0558BF] hover:shadow-none!"
               >
                 <span>Carry decision into schedule coordination</span>
                 <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
@@ -1464,7 +1464,7 @@ export function RecruiterSchedulerWidget() {
 
           {step === 3 && (
             <div className="space-y-3">
-              <h3 className="exo-2 mt-0.5 text-h5 font-extrabold leading-tight text-[#1B1C17]">
+              <h3 className="exo-2 mt-0.5 text-h6 font-extrabold leading-tight text-[#1B1C17]">
                 Move everyone with the change.
               </h3>
               <p className="mt-1 text-lg font-medium leading-snug text-[#525252]">
@@ -1474,7 +1474,7 @@ export function RecruiterSchedulerWidget() {
 
               <div className="rounded-sm border border-[#DEEDFF] bg-[#F8FBFF] p-3 text-lg">
                 <strong className="text-[#1B1C17]">{planSummary}</strong>
-                <span className="block text-[#0668E1]">
+                <span className="block text-xl font-bold text-[#0668E1]">
                   Candidate response:{" "}
                   {decision === "Reschedule"
                     ? "Reschedule requested"
@@ -1487,8 +1487,8 @@ export function RecruiterSchedulerWidget() {
               </div>
 
               <div className="rounded-md border border-[#DEEDFF] bg-[#F2F8FF] p-3 text-center">
-                <small className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
-                  TIME UNTIL INTERVIEW
+                <small className="block text-lg font-bold tracking-wider text-[#0668E1]">
+                  Time until interview
                 </small>
                 {countdown.valid ? (
                   <div className="mt-2 grid grid-cols-4 gap-1.5">
@@ -1558,7 +1558,7 @@ export function RecruiterSchedulerWidget() {
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 py-2 text-lg font-bold text-[#0668E1] hover:bg-[#EEF6FF]"
+                className="card-hover-shadow inline-flex h-[43px] min-h-0 w-full cursor-pointer items-center justify-center gap-1.5 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border border-[#B2D0F6] bg-white px-3 text-lg font-bold leading-none text-[#0668E1] shadow-none! transition-colors hover:border-[#0668E1] hover:bg-[#EEF6FF] hover:shadow-none!"
               >
                 <ArrowLeft className="size-4 shrink-0" aria-hidden="true" />
                 <span>Review candidate decision</span>

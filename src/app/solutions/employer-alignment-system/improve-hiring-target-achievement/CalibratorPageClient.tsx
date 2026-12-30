@@ -152,7 +152,7 @@ function CalibratorSimulatorWidget() {
     statusTone === "is-ok"
       ? "border-[#19734A]/30 bg-[#E8F7EF] text-[#19734A]"
       : statusTone === "is-warn"
-        ? "border-[#F59E0B]/40 bg-[#FFF4DF] text-[#895400]"
+        ? "border-[#F59E0B]/50 bg-[#E17F06]/10 text-[#E17F06]"
         : "border-[#B2D0F6] bg-[#EEF6FF] text-[#0668E1]";
 
   return (
@@ -359,9 +359,9 @@ export default function CalibratorPageClient() {
         <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
           <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
             <Reveal className="w-full">
-              <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+              <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                 Actions to reach target
-              </p>
+              </span>
               <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
                 Turn dashboard signals into a focused next action
               </h2>

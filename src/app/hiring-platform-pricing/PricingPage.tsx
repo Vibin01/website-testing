@@ -232,7 +232,7 @@ export default function PricingPage() {
     <HomeMotionConfig>
       <main className="overflow-x-clip bg-white text-[#1B1C17]">
         {/* Section 1: Hero */}
-        <section className="w-full border-b border-[#DEEDFF] bg-[radial-gradient(circle_at_88%_16%,rgba(6,104,225,0.08)_0%,transparent_44%),linear-gradient(180deg,#FFFFFF_0%,#F2F8FF_100%)] py-[clamp(44px,calc(84/1920*100vw),84px)]">
+        <section className="w-full border-b border-white bg-white py-[clamp(44px,calc(84/1920*100vw),84px)]">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="grid grid-cols-1 items-start gap-[clamp(24px,calc(56/1920*100vw),56px)] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[1.06fr_0.94fr]">
               <Reveal immediate y={14}>
@@ -347,7 +347,7 @@ export default function PricingPage() {
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
-              <Reveal className="mx-auto max-w-[780px] text-center">
+              <Reveal className="text-center">
                 <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   Employer subscription plans
                 </span>
@@ -521,7 +521,7 @@ export default function PricingPage() {
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
-              <Reveal className="max-w-[780px]">
+              <Reveal>
                 <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   Capabilities by tier
                 </span>
@@ -570,7 +570,7 @@ export default function PricingPage() {
                       </th>
                       <th
                         scope="col"
-                        className="w-[21%] border-b border-[#0668E1] bg-[#0668E1] px-1 py-3 text-center text-sm font-extrabold text-white md:w-auto md:px-5 md:py-4 md:text-h5"
+                        className="w-[21%] border-b border-white/35 bg-[#0668E1] px-1 py-3 text-center text-sm font-extrabold text-white md:w-auto md:px-5 md:py-4 md:text-h5"
                       >
                         Alignment
                         <small className="block text-xs font-bold text-white md:text-xl">
@@ -612,10 +612,11 @@ export default function PricingPage() {
                 <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   Easy Predictor · All Employer Tiers
                 </span>
-                <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-                  One Predictor.
-                  <br />
-                  Three Levels of Visibility.
+                <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17] text-balance">
+                  One Predictor.{" "}
+                  <span className="text-[#0668E1]">
+                    Three Levels of Visibility.
+                  </span>
                 </h2>
                 <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
                   Every employer workspace includes Easy Predictor. Higher tiers
@@ -730,12 +731,15 @@ export default function PricingPage() {
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
-              <Reveal className="mx-auto max-w-[780px] text-center">
+              <Reveal className="text-center">
                 <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   Who pays for Connect EC?
                 </span>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-                  One Connected Journey. Different Access Needs.
+                  One Connected Journey.{" "}
+                  <span className="text-[#0668E1]">
+                    Different Access Needs.
+                  </span>
                 </h2>
                 <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
                   Employer subscriptions expand organizational capabilities.
@@ -746,8 +750,8 @@ export default function PricingPage() {
               <div className="mt-[clamp(22px,calc(32/1920*100vw),32px)] grid grid-cols-1 gap-md lg:grid-cols-3">
                 {AUDIENCES.map((aud, i) => (
                   <Reveal key={aud.role} delay={i * 0.08} className="h-full">
-                    <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(20px,calc(28/1920*100vw),28px)] shadow-web-mini">
-                      <div className="flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#B2D0F6] bg-[#EEF6FF] p-0.5">
+                    <article className="relative flex h-full flex-col items-center overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(20px,calc(28/1920*100vw),28px)] text-center shadow-web-mini">
+                      <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#B2D0F6] bg-[#EEF6FF] p-0.5">
                         {aud.icon === "employer" && (
                           <img
                             src="/icons/employer-round-icon.svg"
@@ -796,7 +800,7 @@ export default function PricingPage() {
           className="scroll-mt-24 w-full bg-white py-[clamp(40px,calc(84/1920*100vw),84px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="mx-auto max-w-[920px] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
+            <div className="mx-auto max-w-[1100px] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <Reveal className="text-center">
                 <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   Pricing questions
@@ -856,30 +860,32 @@ export default function PricingPage() {
           </div>
         </section>
 
-        {/* Section 7: Closing CTA Banner (Home Primary Blue Gradient) */}
-        <section className="footer-bg w-full border-t border-white/20 py-[clamp(44px,calc(84/1920*100vw),84px)] text-center text-white">
+        {/* Section 7: Closing CTA Banner */}
+        <section className="closing-cta-bg w-full border-t border-[#DEEDFF] py-[clamp(44px,calc(84/1920*100vw),84px)] text-center text-[#1B1C17]">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <Reveal className="mx-auto max-w-[1160px] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
-              <span className="mb-md inline-block rounded-full border border-white/30 bg-white/15 px-md py-1 text-xl font-bold uppercase tracking-widest text-white">
+            <Reveal className="w-full px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
+              <span className="mb-md inline-block rounded-full bg-white px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                 Connect EC® · The Hiring Alignment System™
               </span>
-              <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-white">
-                Begin with Visibility.
-                <span className="block text-white">
-                  Build Toward Alignment.
-                </span>
+              <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17] text-balance">
+                Begin with Visibility. Build Toward Alignment.
               </h2>
-              <p className="mx-auto mt-4 max-w-[780px] text-base font-medium leading-relaxed text-white">
+              <p className="mx-auto mt-3 max-w-[780px] text-base font-medium leading-relaxed text-[#303030]">
                 Start with a connected hiring foundation. Expand diagnosis and
                 predictive visibility when the next level of hiring complexity
                 calls for it.
               </p>
 
-              <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
+              <div
+                aria-hidden="true"
+                className="mx-auto my-6 h-px w-[min(560px,85%)] bg-[#B2D0F6]"
+              />
+
+              <div className="flex flex-col items-center justify-center gap-3.5 sm:flex-row sm:flex-wrap">
                 <GradientButton
                   text="Start Free"
                   link={EMPLOYER_REGISTER_URL}
-                  variant="white"
+                  variant="primary"
                   className="h-btn-h w-full sm:w-[320px]"
                 />
                 <button
@@ -890,7 +896,7 @@ export default function PricingPage() {
                       "Discuss Your Hiring Alignment Requirements"
                     )
                   }
-                  className="inline-flex h-btn-h w-full cursor-pointer items-center justify-center gap-2 rounded-sm border-[2px] border-white bg-transparent px-[clamp(14px,calc(28/1920*100vw),28px)] py-2 text-xl font-bold text-white transition-colors hover:bg-white/15 sm:w-[320px]"
+                  className="inline-flex h-btn-h w-full cursor-pointer items-center justify-center gap-2 rounded-sm border-[2px] border-[#0668E1] bg-white/35 px-[clamp(14px,calc(28/1920*100vw),28px)] py-2 text-xl font-bold text-[#0668E1] transition-[color,background-color,border-color,box-shadow] duration-200 hover:bg-white/70 hover:shadow-[0_8px_25px_rgba(0,117,255,0.35)] sm:w-[320px]"
                 >
                   <span>Discuss Your Requirements</span>
                   <ArrowRight
@@ -900,9 +906,9 @@ export default function PricingPage() {
                 </button>
               </div>
 
-              <p className="mt-4 text-xl font-medium text-white">
+              <small className="mt-4 block text-lg font-medium text-[#1B1C17]">
                 Recruiter and candidate access remains free.
-              </p>
+              </small>
             </Reveal>
           </div>
         </section>

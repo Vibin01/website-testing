@@ -160,7 +160,7 @@ function ExplorerWidget() {
           activity and outcomes differ.
         </p>
 
-        <p className="mt-3 text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+        <p className="mt-3 text-lg font-bold tracking-wider text-[#1B1C17]">
           View
         </p>
         <div
@@ -179,7 +179,7 @@ function ExplorerWidget() {
               type="button"
               aria-pressed={view === k}
               onClick={() => setView(k)}
-              className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border py-1.5 text-lg font-bold transition-colors sm:text-lg ${
+              className={`h-[43px] min-h-0 cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border text-lg font-bold leading-none transition-colors sm:text-lg ${
                 view === k
                   ? "border-[#0668E1] bg-[#0668E1] text-white"
                   : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6] hover:text-[#0668E1]"
@@ -190,7 +190,7 @@ function ExplorerWidget() {
           ))}
         </div>
 
-        <p className="mt-3 text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+        <p className="mt-3 text-lg font-bold tracking-wider text-[#1B1C17]">
           Compare by
         </p>
         <div
@@ -216,7 +216,7 @@ function ExplorerWidget() {
         </div>
 
         <div className="mt-3.5 rounded-md border border-[#DEEDFF] bg-[#F8FBFF] p-3">
-          <p className="text-lg font-extrabold text-[#1B1C17]">{chartTitle}</p>
+          <p className="text-xl font-extrabold text-[#1B1C17]">{chartTitle}</p>
 
           <svg
             role="img"
@@ -445,11 +445,14 @@ export default function ExplorerPageClient() {
         <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
           <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
             <Reveal className="w-full">
-              <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+              <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                 What Explorer Helps You Examine
-              </p>
+              </span>
               <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-                Five indicators. One organization-wide view.
+                Five indicators.{" "}
+                <span className="text-[#0668E1]">
+                  One organization-wide view.
+                </span>
               </h2>
               <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
                 These five indicators describe the whole organization. The

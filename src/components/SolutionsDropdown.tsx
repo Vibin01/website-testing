@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 type SolutionLink = {
   title: string;
@@ -23,7 +24,7 @@ const SOLUTION_COLUMNS: SolutionColumn[] = [
     label: "Employers",
     subtitle: "Hiring Strategy, Aligned.",
     overviewHref: "/employer-alignment-system",
-    ctaLabel: "Explore Employers Solutions →",
+    ctaLabel: "Explore Employers Solutions",
     twoColumns: true,
     items: [
       {
@@ -61,7 +62,7 @@ const SOLUTION_COLUMNS: SolutionColumn[] = [
     label: "Recruiters",
     subtitle: "Talent Acquisition, Aligned.",
     overviewHref: "/recruiter-alignment-system",
-    ctaLabel: "Explore Recruiters Solutions →",
+    ctaLabel: "Explore Recruiters Solutions",
     items: [
       {
         title: "Easy Scheduler",
@@ -86,7 +87,7 @@ const SOLUTION_COLUMNS: SolutionColumn[] = [
     label: "Candidates",
     subtitle: "Career Progress, Aligned.",
     overviewHref: "/candidate-alignment-system",
-    ctaLabel: "Explore Candidates Solutions →",
+    ctaLabel: "Explore Candidates Solutions",
     items: [
       {
         title: "Easy Scheduler",
@@ -182,9 +183,10 @@ export default function SolutionsDropdown({ onClose }: SolutionsDropdownProps) {
             <Link
               href={col.overviewHref}
               onClick={onClose}
-              className="mt-3 inline-block text-xl font-bold text-[#0668E1] hover:underline"
+              className="mt-3 inline-flex items-center gap-1.5 text-xl font-bold text-[#0668E1] hover:underline"
             >
-              {col.ctaLabel}
+              <span>{col.ctaLabel}</span>
+              <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
             </Link>
           </section>
         ))}

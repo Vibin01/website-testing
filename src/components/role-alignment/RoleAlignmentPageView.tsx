@@ -13,6 +13,7 @@ import {
   Plus,
 } from "lucide-react";
 import { GradientButton } from "@/components/common/Button/GradientButton";
+import { accentLastSentence } from "@/components/common/accentLastSentence";
 import { HomeMotionConfig, Reveal } from "@/app/home/MotionReveal";
 import ClosingRolePreview from "./ClosingRolePreview";
 import type {
@@ -23,13 +24,7 @@ import type {
 const SMOOTH_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 function splitDotLines(text: string) {
-  const parts = text.split(/(?<=\.)\s+(?=[A-Z])/);
-  if (parts.length <= 1) return text;
-  return parts.map((part, i) => (
-    <span key={i} className="block">
-      {part}
-    </span>
-  ));
+  return accentLastSentence(text);
 }
 
 /** Uniform primary blue tokens for stage pills, badges, and bars. */
@@ -208,15 +203,15 @@ export default function RoleAlignmentPageView({
         {/* Section 1: Hero + Interactive Stage Continuity Widget */}
         <section
           aria-labelledby="role-hero-title"
-          className="relative w-full overflow-hidden border-b border-[#DEEDFF] bg-[radial-gradient(circle_at_86%_16%,rgba(6,104,225,0.08)_0%,transparent_44%),linear-gradient(180deg,#FFFFFF_0%,#F2F8FF_100%)] py-[clamp(44px,calc(84/1920*100vw),84px)]"
+          className="relative w-full overflow-hidden border-b border-white bg-white py-[clamp(44px,calc(84/1920*100vw),84px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="grid grid-cols-1 items-start gap-[clamp(24px,calc(52/1920*100vw),52px)] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[1.02fr_0.98fr]">
               {/* Left Copy Column (Outside Box -> larger text-base / text-xl eyebrow) */}
               <Reveal immediate y={14}>
-                <p className="mb-md inline-flex items-center gap-2 rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+                <span className="mb-md inline-flex items-center gap-2 rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   {data.hero.eyebrow}
-                </p>
+                </span>
 
                 <h1
                   id="role-hero-title"
@@ -306,7 +301,11 @@ export default function RoleAlignmentPageView({
                                 src={HERO_STAGE_ICON_MAP[stage.label.toLowerCase()]}
                                 alt=""
                                 aria-hidden="true"
-                                className={`size-full object-contain ${isActive ? "brightness-0 invert" : ""
+                                className={`size-full object-contain transition-opacity duration-200 ${isActive
+                                  ? "brightness-0 invert"
+                                  : isCompleted
+                                    ? "opacity-100"
+                                    : "opacity-50"
                                   }`}
                               />
                             ) : (
@@ -314,7 +313,7 @@ export default function RoleAlignmentPageView({
                             )}
                           </span>
                           <span
-                            className={`w-full break-words text-lg font-bold leading-tight transition-colors duration-200 sm:text-xl ${isActive ? "text-[#0668E1]" : "text-[#525252]"
+                            className={`w-full break-words text-lg font-bold leading-tight transition-colors duration-200 sm:text-xl ${isActive || isCompleted ? "text-[#0668E1]" : "text-[#525252]"
                               }`}
                           >
                             {stage.label}
@@ -327,7 +326,7 @@ export default function RoleAlignmentPageView({
                   {/* Active Stage Detail Box */}
                   <div
                     aria-live="polite"
-                    className="min-h-[146px] rounded-md border border-[#DEEDFF] bg-[linear-gradient(135deg,#F2F8FF_0%,#EEF6FF_100%)] p-[clamp(14px,calc(18/1920*100vw),18px)]"
+                    className="min-h-[146px] rounded-md border border-[#DEEDFF] bg-[#F2F8FF] p-[clamp(14px,calc(18/1920*100vw),18px)]"
                   >
                     <AnimatePresence mode="wait">
                       <motion.div
@@ -373,23 +372,11 @@ export default function RoleAlignmentPageView({
                 </span>
                 <h2
                   id="reality-title"
-                  className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]"
+                  className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17] text-balance"
                 >
-                  {(() => {
-                    const parts = data.reality.title.split(
-                      /(?<=\.)\s+(?=[^.]+\.$)/,
-                    );
-                    return parts.length === 2 ? (
-                      <>
-                        <span className="md:block md:whitespace-nowrap">{parts[0]}</span>{" "}
-                        <span className="md:block">{parts[1]}</span>
-                      </>
-                    ) : (
-                      data.reality.title
-                    );
-                  })()}
+                  {accentLastSentence(data.reality.title)}
                 </h2>
-                <p className="mt-3 max-w-[820px] text-base font-medium leading-relaxed text-[#525252]">
+                <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
                   {data.reality.lead}
                 </p>
               </Reveal>
@@ -466,7 +453,7 @@ export default function RoleAlignmentPageView({
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
-              <Reveal className="max-w-[840px]">
+              <Reveal>
                 <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   {data.continuity.eyebrow}
                 </span>
@@ -512,28 +499,32 @@ export default function RoleAlignmentPageView({
                           tabIndex={isSelected ? 0 : -1}
                           onClick={() => setContinuityIndex(index)}
                           onKeyDown={(e) => handleContinuityKeyDown(e, index)}
-                          className={`flex cursor-pointer flex-col items-start rounded-sm border px-4 py-3.5 text-left transition-colors duration-200 ${isSelected
+                          className={`flex cursor-pointer flex-row items-center gap-3.5 rounded-sm border px-4 py-3.5 text-left transition-colors duration-200 ${isSelected
                             ? "border-[#0668E1] bg-[#0668E11A]"
                             : "border-[#DEEDFF] bg-white hover:border-[#B2D0F6]"
                             }`}
                         >
                           <span
-                            className={`text-lg font-bold tracking-widest ${isSelected ? "text-[#0668E1]" : "text-[#727272]"
+                            className={`flex size-10 shrink-0 items-center justify-center rounded-sm text-lg font-extrabold tracking-wide transition-colors duration-200 ${isSelected
+                              ? "bg-[#0668E1] text-white"
+                              : "bg-[#EEF6FF] text-[#0668E1]"
                               }`}
                           >
                             {tab.tabNumber}
                           </span>
-                          <span
-                            className={`mt-0.5 text-base font-bold ${isSelected ? "text-[#0668E1]" : "text-[#1B1C17]"
-                              }`}
-                          >
-                            {tab.tabTitle}
-                          </span>
-                          <span
-                            className={`text-lg font-medium ${isSelected ? "text-[#303030]" : "text-[#525252]"
-                              }`}
-                          >
-                            {tab.tabSubtitle}
+                          <span className="flex min-w-0 flex-col">
+                            <span
+                              className={`text-base font-bold leading-snug ${isSelected ? "text-[#0668E1]" : "text-[#1B1C17]"
+                                }`}
+                            >
+                              {tab.tabTitle}
+                            </span>
+                            <span
+                              className={`text-lg font-medium leading-snug ${isSelected ? "text-[#303030]" : "text-[#525252]"
+                                }`}
+                            >
+                              {tab.tabSubtitle}
+                            </span>
                           </span>
                         </button>
                       );
@@ -560,10 +551,7 @@ export default function RoleAlignmentPageView({
                             }`}
                         >
                           <div>
-                            <span className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
-                              {state.stateOverline}
-                            </span>
-                            <h3 className="exo-2 mt-2 text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
+                            <h3 className="exo-2 text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
                               {splitDotLines(state.title)}
                             </h3>
                             <p className="mt-3 text-xl font-medium leading-relaxed text-[#525252]">
@@ -582,27 +570,27 @@ export default function RoleAlignmentPageView({
                           </div>
 
                           {/* Diagram Frame */}
-                          <div className="min-w-0 rounded-md border border-[#DEEDFF] bg-[radial-gradient(circle_at_85%_15%,rgba(6,104,225,0.06),transparent_60%),#F2F8FF] p-[clamp(16px,calc(24/1920*100vw),24px)]">
+                          <div className="min-w-0 rounded-md border border-[#DEEDFF] bg-[#F2F8FF] p-[clamp(16px,calc(24/1920*100vw),24px)]">
                             <span className="mb-4 block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                               {state.diagramLabel}
                             </span>
 
                             {state.kind === "risk-rows" ? (
-                              <div className="space-y-2.5">
+                              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                                 {state.rows.map((row) => (
                                   <div
                                     key={row.step}
-                                    className="grid grid-cols-[1fr] items-center gap-x-2.5 gap-y-1.5 rounded-sm border border-[#DEEDFF] bg-white p-3 sm:grid-cols-[1fr_auto] sm:gap-3"
+                                    className="flex min-w-0 flex-col items-center justify-between gap-2 rounded-sm border border-[#DEEDFF] bg-white p-3 text-center"
                                   >
                                     <div className="min-w-0">
-                                      <strong className="block text-xl font-bold text-[#1B1C17]">
+                                      <strong className="block text-xl font-bold leading-snug text-[#1B1C17] sm:text-lg xl:text-xl">
                                         {row.transition}
                                       </strong>
-                                      <span className="block text-lg font-medium text-[#525252]">
+                                      <span className="mt-1 block text-lg font-medium leading-tight text-[#525252] sm:text-sm xl:text-lg">
                                         {row.detail}
                                       </span>
                                     </div>
-                                    <span className="justify-self-start rounded-sm border border-[#B2D0F6] bg-[#EEF6FF] px-2.5 py-1 text-lg font-bold text-[#0668E1] sm:justify-self-end">
+                                    <span className="rounded-sm border border-[#B2D0F6] bg-[#EEF6FF] px-2.5 py-1 text-lg font-bold text-[#0668E1] sm:text-sm xl:text-lg">
                                       {row.tag}
                                     </span>
                                   </div>
@@ -694,7 +682,7 @@ export default function RoleAlignmentPageView({
               <Reveal delay={0.14}>
                 <div className="mt-[clamp(28px,calc(44/1920*100vw),44px)] flex flex-col items-start gap-2">
                   <div>
-                    <span className="mb-1.5 inline-block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+                    <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                       {data.continuity.prioritiesEyebrow}
                     </span>
                     <h3 className="exo-2 mt-0 text-h2 font-extrabold leading-tight text-[#1B1C17]">
@@ -767,13 +755,13 @@ export default function RoleAlignmentPageView({
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <Reveal className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
-                <div className="max-w-[720px]">
+                <div className="min-w-0 flex-1">
                   <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                     {data.solutions.eyebrow}
                   </span>
                   <h2
                     id="solutions-section-title"
-                    className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]"
+                    className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17] text-balance"
                   >
                     {splitDotLines(data.solutions.title)}
                   </h2>
@@ -967,7 +955,7 @@ export default function RoleAlignmentPageView({
                 </span>
                 <h2
                   id="questions-section-title"
-                  className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]"
+                  className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17] text-balance"
                 >
                   {splitDotLines(data.questions.title)}
                 </h2>
@@ -1014,13 +1002,13 @@ export default function RoleAlignmentPageView({
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="grid grid-cols-1 items-end gap-[clamp(24px,calc(48/1920*100vw),48px)] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[1.05fr_0.95fr]">
               <Reveal className="py-[clamp(44px,calc(76/1920*100vw),76px)] text-left">
-                <span className="block text-xl font-bold text-[#0668E1]">
+                <span className="mb-md inline-block rounded-full bg-white px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   {data.closing.eyebrow}
                 </span>
 
                 <h2
                   id="role-closing-title"
-                  className="exo-2 mt-3 text-h1 font-extrabold leading-[1.08] tracking-tight text-[#1B1C17]"
+                  className="exo-2 mt-3 text-h2 font-extrabold leading-[1.08] tracking-tight text-[#1B1C17]"
                 >
                   {(() => {
                     const words = data.closing.title.split(" ");
@@ -1053,7 +1041,7 @@ export default function RoleAlignmentPageView({
                   ].map((item) => (
                     <li
                       key={item}
-                      className="flex items-center gap-3 text-xl font-bold text-[#1B1C17]"
+                      className="flex items-center gap-3 text-base font-bold text-[#1B1C17]"
                     >
                       <img
                         src="/icons/tick-gradient-icon.svg"

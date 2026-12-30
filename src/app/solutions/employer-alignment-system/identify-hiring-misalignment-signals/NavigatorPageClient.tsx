@@ -156,7 +156,7 @@ function NavigatorWidget() {
             type="button"
             aria-pressed={stage === s}
             onClick={() => setStage(s)}
-            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border py-1.5 text-lg font-bold transition-colors sm:text-lg ${
+            className={`h-[43px] min-h-0 cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border text-lg font-bold leading-none transition-colors sm:text-lg ${
               stage === s
                 ? "border-[#0668E1] bg-[#0668E1] text-white"
                 : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6] hover:text-[#0668E1]"
@@ -167,7 +167,7 @@ function NavigatorWidget() {
         ))}
       </div>
 
-      <span className="mt-3 block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+      <span className="mt-3 block text-lg font-bold tracking-wider text-[#0668E1]">
         View patterns by
       </span>
       <div
@@ -224,7 +224,7 @@ function NavigatorWidget() {
           ))}
         </div>
 
-        <p className="mt-3 rounded-sm border-l-4 border-[#0668E1] bg-white px-3 py-2 text-lg font-semibold leading-relaxed text-[#303030]">
+        <p className="mt-3 rounded-sm border border-[#DEEDFF] border-l-4 border-l-[#0668E1] bg-white px-3 py-2 text-lg font-semibold leading-relaxed text-[#303030]">
           {d.insight}
         </p>
       </div>
@@ -298,12 +298,14 @@ export default function NavigatorPageClient() {
         <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
           <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
             <Reveal className="w-full">
-              <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+              <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                 What Navigator helps you examine
-              </p>
+              </span>
               <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-                Four recorded misalignment drivers. A clearer direction for
-                review.
+                Four recorded misalignment drivers.{" "}
+                <span className="text-[#0668E1]">
+                  A clearer direction for review.
+                </span>
               </h2>
               <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
                 Explore the categories assigned to recorded interview and offer

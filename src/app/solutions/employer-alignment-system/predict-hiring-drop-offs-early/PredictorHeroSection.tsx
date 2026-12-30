@@ -189,7 +189,7 @@ export default function PredictorHeroSection({
               }}
               type="button"
               onClick={scrollToPredictor}
-              className="group flex justify-center cursor-pointer items-center font-bold border-2 border-[#0668E1] text-[#0668E1] text-xl w-fit h-btn-h rounded-md px-lg transition-all duration-500 ease-out hover:bg-[#F2F8FF] hover:shadow-[0_8px_25px_rgba(6,104,225,0.15)]"
+              className="group flex justify-center cursor-pointer items-center font-bold border-2 border-[#0668E1] text-[#0668E1] text-xl w-fit h-btn-h rounded-md px-lg transition-all duration-500 ease-out hover:bg-[#F2F8FF] hover:shadow-[0_8px_25px_rgba(0,117,255,0.35)]"
             >
               <span className="btn-text-sync inline-block text-center whitespace-nowrap">Calculate Intervention Time</span>
               <span className="inline-flex max-w-0 -translate-x-4 items-center overflow-hidden opacity-0 transition-all duration-500 ease-out group-hover:max-w-8 group-hover:ml-2 group-hover:translate-x-0 group-hover:opacity-100">

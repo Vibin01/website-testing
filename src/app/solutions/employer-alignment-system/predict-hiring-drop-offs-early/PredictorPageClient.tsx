@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ArrowRight } from "lucide-react";
 import {
   EmployerChallengeSplit,
   EmployerClosingSection,
@@ -126,7 +127,7 @@ export default function PredictorPageClient() {
             type="button"
             aria-pressed={stage === s}
             onClick={() => setStage(s)}
-            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border py-1.5 text-lg font-bold transition-colors sm:text-lg ${
+            className={`h-[43px] min-h-0 cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border text-lg font-bold leading-none transition-colors sm:text-lg ${
               stage === s
                 ? "border-[#0668E1] bg-[#0668E1] text-white"
                 : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6] hover:text-[#0668E1]"
@@ -171,7 +172,7 @@ export default function PredictorPageClient() {
         <output className="exo-2 mt-1 block text-h4 font-extrabold text-[#1B1C17]">
           {formatPreviewDuration(windowDays)}
         </output>
-        <span className="block text-lg font-bold uppercase tracking-wider text-[#525252]">
+        <span className="block text-lg font-bold tracking-wider text-[#525252]">
           Potential intervention time
         </span>
 
@@ -202,9 +203,10 @@ export default function PredictorPageClient() {
 
       <a
         href="#calculator"
-        className="mt-3 inline-block text-lg font-bold text-[#0668E1] hover:underline"
+        className="mt-3 inline-flex items-center gap-1.5 text-lg font-bold text-[#0668E1] hover:underline"
       >
-        Explore the detailed calculator ↓
+        <span>Explore the detailed calculator</span>
+        <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
       </a>
 
       <p className="mt-2 text-lg font-medium leading-relaxed text-[#727272]">
@@ -264,9 +266,9 @@ export default function PredictorPageClient() {
         <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
           <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
             <Reveal className="w-full">
-              <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+              <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                 Predictor signals
-              </p>
+              </span>
               <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
                 Which candidates need attention before the next milestone?
               </h2>
@@ -312,9 +314,9 @@ export default function PredictorPageClient() {
         <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
           <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
             <Reveal className="w-full">
-              <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+              <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                 Intervention window calculator
-              </p>
+              </span>
               <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
                 How much time remains for intervention?
               </h2>
@@ -340,7 +342,7 @@ export default function PredictorPageClient() {
                         type="button"
                         aria-pressed={stage === s}
                         onClick={() => setStage(s)}
-                        className={`card-hover-shadow inline-flex h-11 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold shadow-none! transition-colors hover:shadow-none! ${
+                        className={`card-hover-shadow inline-flex h-[43px] min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold leading-none shadow-none! transition-colors hover:shadow-none! ${
                           stage === s
                             ? "border-[#0668E1] bg-[#0668E1] text-white"
                             : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#0668E1] hover:bg-[#0668E11A] hover:text-[#0668E1]"
@@ -363,7 +365,7 @@ export default function PredictorPageClient() {
                         type="button"
                         aria-pressed={tier === i}
                         onClick={() => setTier(i)}
-                        className={`card-hover-shadow inline-flex h-11 min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold shadow-none! transition-colors hover:shadow-none! ${
+                        className={`card-hover-shadow inline-flex h-[43px] min-h-0 cursor-pointer items-center justify-center rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold leading-none shadow-none! transition-colors hover:shadow-none! ${
                           tier === i
                             ? "border-[#0668E1] bg-[#0668E1] text-white"
                             : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#0668E1] hover:bg-[#0668E11A] hover:text-[#0668E1]"

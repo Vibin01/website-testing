@@ -267,7 +267,7 @@ function RoleTrackerWidget() {
             type="button"
             aria-pressed={view === v}
             onClick={() => handleSelectView(v)}
-            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border py-1.5 text-lg font-bold transition-colors sm:text-lg ${
+            className={`h-[43px] min-h-0 cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border text-lg font-bold leading-none transition-colors sm:text-lg ${
               view === v
                 ? "border-[#0668E1] bg-[#0668E1] text-white"
                 : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6] hover:text-[#0668E1]"
@@ -342,7 +342,7 @@ function RoleTrackerWidget() {
         className="mt-3 rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] p-3"
       >
         <div className="flex items-center justify-between gap-2">
-          <strong className="exo-2 text-h5 font-extrabold text-[#1B1C17]">
+          <strong className="text-h6 font-extrabold text-[#1B1C17]">
             {activeRole.title}
           </strong>
           <span className="text-lg font-bold text-[#0668E1]">
@@ -352,32 +352,32 @@ function RoleTrackerWidget() {
         <div className="mt-2 flex min-h-[28px] flex-wrap items-start gap-1.5 text-lg font-semibold text-[#525252]">
           {view === "overview" ? (
             <>
-              <span className="rounded-sm bg-white px-2 py-0.5">
+              <span className="rounded-sm bg-white px-3 py-1">
                 {activeRole.code}
               </span>
-              <span className="rounded-sm bg-white px-2 py-0.5">
+              <span className="rounded-sm bg-white px-3 py-1">
                 {activeRole.recruiter}
               </span>
-              <span className="rounded-sm bg-white px-2 py-0.5">
+              <span className="rounded-sm bg-white px-3 py-1">
                 {activeRole.location}
               </span>
-              <span className="rounded-sm bg-white px-2 py-0.5">
+              <span className="rounded-sm bg-white px-3 py-1">
                 Posted {activeRole.posted}
               </span>
             </>
           ) : (
             <>
-              <span className="rounded-sm bg-white px-2 py-0.5">
+              <span className="rounded-sm bg-white px-3 py-1">
                 {activeRole.positions} positions
               </span>
-              <span className="rounded-sm bg-white px-2 py-0.5">
+              <span className="rounded-sm bg-white px-3 py-1">
                 {activeRole.days} days open
               </span>
-              <span className="rounded-sm bg-white px-2 py-0.5">
+              <span className="rounded-sm bg-white px-3 py-1">
                 {activeRole.close} days to close
               </span>
               {view === "active" && (
-                <span className="rounded-sm bg-white px-2 py-0.5">
+                <span className="rounded-sm bg-white px-3 py-1">
                   {activeRole.schedules} schedules
                 </span>
               )}
@@ -518,11 +518,14 @@ export default function RoleTrackerPageClient() {
         <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
           <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
             <Reveal className="w-full">
-              <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+              <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                 What the Dashboard Reveals
-              </p>
+              </span>
               <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-                Three views. Clearer visibility into role momentum.
+                Three views.{" "}
+                <span className="text-[#0668E1]">
+                  Clearer visibility into role momentum.
+                </span>
               </h2>
             </Reveal>
 

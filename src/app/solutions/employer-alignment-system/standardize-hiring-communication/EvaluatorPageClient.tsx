@@ -211,7 +211,7 @@ function EvaluatorWidget() {
             type="button"
             aria-pressed={mode === k}
             onClick={() => setMode(k)}
-            className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border py-1.5 text-lg font-bold transition-colors ${
+            className={`h-[43px] min-h-0 cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border text-lg font-bold leading-none transition-colors ${
               mode === k
                 ? "border-[#0668E1] bg-[#0668E1] text-white"
                 : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6] hover:text-[#0668E1]"
@@ -228,7 +228,7 @@ function EvaluatorWidget() {
           aria-label="Post-evaluation analysis preview"
           className="space-y-3"
         >
-          <p className="text-lg font-bold uppercase tracking-widest text-[#727272]">
+          <p className="text-lg font-bold tracking-wider text-[#727272]">
             Post-evaluation analysis · Sample data
           </p>
 
@@ -248,7 +248,7 @@ function EvaluatorWidget() {
                 type="button"
                 aria-pressed={stage === k}
                 onClick={() => setStage(k)}
-                className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 py-1.5 text-lg font-bold transition-colors ${
+                className={`h-[43px] min-h-0 cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold leading-none transition-colors ${
                   stage === k
                     ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
                     : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6]"
@@ -266,7 +266,7 @@ function EvaluatorWidget() {
             {currentAnalysis.outcomes.map((o) => (
               <div
                 key={o.label}
-                className="rounded-sm border border-[#DEEDFF] bg-[#F2F8FF] p-3"
+                className="rounded-sm border border-[#DEEDFF] bg-white p-3"
               >
                 <strong className="exo-2 block text-h5 font-extrabold text-[#1B1C17]">
                   {o.count}
@@ -286,7 +286,7 @@ function EvaluatorWidget() {
             aria-label="Illustrative outcome distribution"
             className="h-3 overflow-hidden rounded-full bg-[#EEF6FF]"
           >
-            <div className="flex h-full w-[90%] overflow-hidden rounded-full">
+            <div className="flex h-full w-full overflow-hidden rounded-full">
               {currentAnalysis.outcomes.map((o, idx) => (
                 <span
                   key={o.label}
@@ -379,7 +379,7 @@ function EvaluatorWidget() {
                 type="button"
                 aria-pressed={templateStage === k}
                 onClick={() => setTemplateStage(k)}
-                className={`cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 py-1.5 text-lg font-bold transition-colors ${
+                className={`h-[43px] min-h-0 cursor-pointer rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-lg font-bold leading-none transition-colors ${
                   templateStage === k
                     ? "border-[#0668E1] bg-[#EEF6FF] text-[#0668E1]"
                     : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6]"
@@ -491,11 +491,14 @@ export default function EvaluatorPageClient() {
         <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
           <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
             <Reveal className="w-full">
-              <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+              <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                 What the Dashboard Reveals
-              </p>
+              </span>
               <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-                Two analysis views. One communication template library.
+                Two analysis views.{" "}
+                <span className="text-[#0668E1]">
+                  One communication template library.
+                </span>
               </h2>
               <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
                 Understand completed resume and interview decisions, examine

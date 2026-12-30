@@ -259,7 +259,7 @@ export const Header = () => {
                       setShowSolutions(false);
                       setShowAccess((prev) => !prev);
                     }}
-                    className="cursor-pointer whitespace-nowrap rounded-sm bg-[#0668E1] px-4.5 py-2.5 text-xl font-bold leading-none text-white shadow-[0_6px_16px_rgba(6,104,225,0.16)] transition-colors hover:bg-[#0559bd]"
+                    className="cursor-pointer whitespace-nowrap rounded-sm bg-[#0668E1] px-4.5 py-2.5 text-xl font-bold leading-none text-white transition-[background-color,box-shadow] hover:bg-[#0559bd] hover:shadow-[0_8px_25px_rgba(0,117,255,0.35)]"
                   >
                     Get Started Free
                   </button>

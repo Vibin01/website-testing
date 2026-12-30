@@ -165,7 +165,7 @@ export default function AboutUsClient() {
     <HomeMotionConfig>
       <main id="main-content" className="overflow-x-clip bg-white text-[#1B1C17]">
         {/* Section 1: Home Light Hero */}
-        <section className="relative w-full overflow-hidden border-b border-[#DEEDFF] bg-[radial-gradient(circle_at_86%_16%,rgba(6,104,225,0.08)_0%,transparent_44%),linear-gradient(180deg,#FFFFFF_0%,#F2F8FF_100%)] py-[clamp(44px,calc(84/1920*100vw),84px)] text-[#1B1C17]">
+        <section className="relative w-full overflow-hidden border-b border-white bg-white py-[clamp(44px,calc(84/1920*100vw),84px)] text-[#1B1C17]">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="grid grid-cols-1 items-start gap-[clamp(28px,calc(60/1920*100vw),60px)] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[1.12fr_0.88fr]">
               <Reveal immediate y={14}>
@@ -195,7 +195,7 @@ export default function AboutUsClient() {
                 <div className="mt-[clamp(20px,calc(28/1920*100vw),28px)]">
                   <a
                     href="#hidden-movement"
-                    className="inline-flex min-h-btn-h items-center justify-center gap-2 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border-[2px] border-[#0668E1] bg-[#0668E1] px-[clamp(16px,calc(28/1920*100vw),28px)] py-2 text-xl font-bold text-white transition-all hover:brightness-105 hover:shadow-[0_8px_25px_rgba(0,117,255,0.28)]"
+                    className="inline-flex min-h-btn-h items-center justify-center gap-2 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border-[2px] border-[#0668E1] bg-[#0668E1] px-[clamp(16px,calc(28/1920*100vw),28px)] py-2 text-xl font-bold text-white transition-all hover:brightness-105 hover:shadow-[0_8px_25px_rgba(0,117,255,0.35)]"
                   >
                     <span>Discover why we built Connect EC</span>
                     <ArrowRight className="size-iconsize-sm shrink-0" aria-hidden="true" />
@@ -255,12 +255,13 @@ export default function AboutUsClient() {
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
-              <Reveal className="max-w-[780px]">
+              <Reveal>
                 <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   The unseen movement
                 </span>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-                  The Status Holds. The Conditions Move.
+                  The Status Holds.{" "}
+                  <span className="text-[#0668E1]">The Conditions Move.</span>
                 </h2>
                 <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
                   What is recorded may remain unchanged even while the
@@ -372,7 +373,7 @@ export default function AboutUsClient() {
         <section className="w-full border-b border-[#DEEDFF] bg-white py-[clamp(40px,calc(84/1920*100vw),84px)]">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
-              <Reveal className="max-w-[780px]">
+              <Reveal>
                 <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   Where continuity breaks
                 </span>
@@ -426,12 +427,13 @@ export default function AboutUsClient() {
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
-              <Reveal className="max-w-[780px]">
+              <Reveal>
                 <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   Our philosophy
                 </span>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-                  Change Is Inevitable. Disconnection Is Not.
+                  Change Is Inevitable.{" "}
+                  <span className="text-[#0668E1]">Disconnection Is Not.</span>
                 </h2>
                 <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
                   Progress depends on how people adapt when circumstances
@@ -484,7 +486,7 @@ export default function AboutUsClient() {
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
-              <Reveal className="max-w-[780px]">
+              <Reveal>
                 <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   Why Connect EC exists
                 </span>
@@ -534,12 +536,15 @@ export default function AboutUsClient() {
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
-              <Reveal className="max-w-[780px]">
+              <Reveal>
                 <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   One hiring system
                 </span>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-                  Different Goals. One Need for Continuity.
+                  Different Goals.{" "}
+                  <span className="text-[#0668E1]">
+                    One Need for Continuity.
+                  </span>
                 </h2>
                 <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
                   Each participant makes different decisions. Their progress
@@ -591,7 +596,10 @@ export default function AboutUsClient() {
                   The company behind Connect EC®
                 </span>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-                  Built by PRIMETHIC. Grounded in Alignment Continuity.
+                  Built by PRIMETHIC.{" "}
+                  <span className="text-[#0668E1]">
+                    Grounded in Alignment Continuity.
+                  </span>
                 </h2>
                 <p className="mt-4 text-base font-medium leading-relaxed text-[#303030]">
                   Connect EC® is a product of{" "}
@@ -638,33 +646,53 @@ export default function AboutUsClient() {
           </div>
         </section>
 
-        {/* Section 8: Closing CTA Banner (Home Primary Blue Gradient) */}
-        <section className="footer-bg w-full border-t border-white/20 py-[clamp(44px,calc(84/1920*100vw),84px)] text-center text-white">
+        {/* Section 8: Closing CTA Banner */}
+        <section className="closing-cta-bg w-full border-t border-[#DEEDFF] py-[clamp(44px,calc(84/1920*100vw),84px)] text-center text-[#1B1C17]">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <Reveal className="mx-auto max-w-[920px] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
-              <span className="mb-md inline-block rounded-full border border-white/30 bg-white/15 px-md py-1 text-xl font-bold uppercase tracking-widest text-white">
+            <Reveal className="w-full px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
+              <span className="mb-md inline-block rounded-full bg-white px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                 Why Connect EC exists
               </span>
-              <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-white">
-                We Don&rsquo;t Make People Behave Like Systems.{" "}
-                <span className="text-white">
-                  We Build Systems That Respond When People Change.
-                </span>
+              <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17] text-balance">
+                We Don&rsquo;t Make People Behave Like Systems. We Build Systems
+                That Respond When People Change.
               </h2>
-              <p className="mx-auto mt-4 max-w-[660px] text-base font-medium leading-relaxed text-white">
-                See change earlier. Adapt the next action. Protect what follows.
-              </p>
-
-              <p className="mt-5 text-h5 font-extrabold text-white">
+              <p className="mx-auto mt-3 max-w-[720px] text-base font-medium leading-relaxed text-[#303030]">
                 Alignment Preserves Hiring Continuity.
               </p>
+
+              <div
+                aria-hidden="true"
+                className="mx-auto my-6 h-px w-[min(560px,85%)] bg-[#B2D0F6]"
+              />
+
+              <ul className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2.5">
+                {[
+                  "See change earlier.",
+                  "Adapt the next action.",
+                  "Protect what follows.",
+                ].map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-center gap-2.5 text-xl font-bold text-[#1B1C17]"
+                  >
+                    <img
+                      src="/icons/tick-gradient-icon.svg"
+                      alt=""
+                      aria-hidden="true"
+                      className="size-5 shrink-0 object-contain"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
 
               <div className="mt-7 flex justify-center">
                 <button
                   type="button"
                   id="about-get-started"
                   onClick={() => setAccessOpen(true)}
-                  className="inline-flex min-h-btn-h cursor-pointer items-center justify-center gap-2 rounded-[clamp(6px,calc(8/1920*100vw),8px)] border-[2px] border-white bg-white px-[clamp(18px,calc(30/1920*100vw),30px)] py-2 text-xl font-bold text-[#0668E1] shadow-web-mini transition-colors hover:bg-[#F2F8FF]"
+                  className="inline-flex min-h-btn-h cursor-pointer items-center justify-center gap-2 rounded-sm border-[2px] border-[#0668E1] bg-[linear-gradient(203.87deg,#0075FF_15.37%,#0668E1_84.69%)] px-[clamp(18px,calc(30/1920*100vw),30px)] py-2 text-xl font-bold text-white transition-[color,background-color,border-color,box-shadow,filter] duration-200 hover:brightness-105 hover:shadow-[0_8px_25px_rgba(0,117,255,0.35)]"
                 >
                   <span>Unlock Connect EC for Free</span>
                   <ArrowRight className="size-iconsize-sm shrink-0" aria-hidden="true" />

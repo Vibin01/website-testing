@@ -16,7 +16,7 @@ export const HeroSection = () => {
           </span>
         </p>
 
-        <h1 className="font-extrabold text-h1 pb-lg leading-tight">
+        <h1 className="font-extrabold text-[clamp(30px,calc(62_/_1920*100vw,80px)] pb-lg leading-tight">
           Alignment Preserves
           <br /><span className="text-[#0668E1]"> Hiring Continuity</span>
         </h1>

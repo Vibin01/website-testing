@@ -163,7 +163,7 @@ export default function AlignmentInPracticeSection() {
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
         <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
           {/* Header */}
-          <Reveal className="mx-auto mb-[clamp(20px,calc(32/1920*100vw),32px)] max-w-[790px] text-center">
+          <Reveal className="mx-auto mb-[clamp(20px,calc(32/1920*100vw),32px)] text-center">
             <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
               Alignment in Practice
             </span>

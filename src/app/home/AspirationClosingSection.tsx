@@ -70,7 +70,7 @@ export default function AspirationClosingSection() {
                     <strong className="mb-sm block text-h5 font-bold text-[#0668E1]">
                       {step.label}
                     </strong>
-                    <span className="block text-h6 font-bold leading-snug text-[#1B1C17]">
+                    <span className="block text-base font-bold leading-snug text-[#1B1C17]">
                       {step.lines.map((line) => (
                         <span key={line} className="block whitespace-nowrap">
                           {line}
@@ -98,7 +98,7 @@ export default function AspirationClosingSection() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className="group flex h-btn-h items-center justify-between gap-2 rounded-sm border border-[#DEEDFF] bg-white px-md text-left text-xl font-bold text-[#1B1C17] transition-colors duration-200 hover:border-[#0668E1] hover:bg-[#0668E1] hover:text-white focus-visible:border-[#0668E1] focus-visible:bg-[#0668E1] focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0668E1]"
+                    className="group flex h-btn-h items-center justify-between gap-2 rounded-sm border border-[#DEEDFF] bg-white px-md text-left text-xl font-bold text-[#1B1C17] transition-[color,background-color,border-color,box-shadow] duration-200 hover:border-[#0668E1] hover:bg-[#0668E1] hover:text-white hover:shadow-[0_8px_25px_rgba(0,117,255,0.35)] focus-visible:border-[#0668E1] focus-visible:bg-[#0668E1] focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0668E1]"
                   >
                     <span>{link.label}</span>
                     <ArrowRight

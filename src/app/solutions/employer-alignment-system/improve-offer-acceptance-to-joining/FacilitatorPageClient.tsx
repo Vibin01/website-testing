@@ -210,7 +210,7 @@ const VAULT_CARDS = [
 function VaultArtwork({ type, title }: { type: VaultKey; title: string }) {
   if (type === "pix") {
     return (
-      <div className="flex h-36 w-full flex-col items-center justify-center rounded-md border border-[#B2D0F6] bg-[radial-gradient(circle_at_80%_20%,#FFF4DF_0%,#DCEEFF_60%,#C3DFFF_100%)] p-3 text-center">
+      <div className="flex h-36 w-full flex-col items-center justify-center rounded-md border border-[#B2D0F6] bg-[#EEF6FF] p-3 text-center">
         <div className="flex size-12 items-center justify-center rounded-full bg-white text-[#0668E1] shadow-web-mini">
           <ImageIcon className="size-6" aria-hidden="true" />
         </div>
@@ -304,11 +304,11 @@ function FacilitatorVaultWidget() {
 
         <div className="p-[clamp(14px,calc(20/1920*100vw),20px)]">
           {/* Toolbar */}
-          <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-col items-start gap-2">
             <div
               role="group"
               aria-label="Choose an employer content vault"
-              className="inline-flex gap-1.5"
+              className="grid w-full grid-cols-3 gap-1.5"
             >
               {(["doc", "pix", "vid"] as const).map((k) => {
                 const v = VAULT_DATA[k];
@@ -319,7 +319,7 @@ function FacilitatorVaultWidget() {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => handleSelectVault(k)}
-                    className={`card-hover-shadow inline-flex h-8 min-h-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-2.5 text-sm font-bold leading-none transition-colors ${
+                    className={`card-hover-shadow inline-flex h-[43px] min-h-0 w-full cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[clamp(6px,calc(8/1920*100vw),8px)] border px-3 text-sm font-bold leading-none transition-colors ${
                       isSelected
                         ? "border-[#0668E1] bg-[#0668E1] text-white"
                         : "border-[#DEEDFF] bg-white text-[#525252] hover:border-[#B2D0F6] hover:text-[#0668E1]"
@@ -331,13 +331,13 @@ function FacilitatorVaultWidget() {
                 );
               })}
             </div>
-            <span className="text-lg font-medium text-[#727272]">
+            <span className="block w-full text-lg font-medium text-[#727272]">
               Illustrative files · Preview the vault experience
             </span>
           </div>
 
-          {/* 2-Column Vault Workspace */}
-          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)]">
+          {/* Stacked Vault Workspace (matches mobile layout across all viewports) */}
+          <div className="mt-4 grid grid-cols-1 gap-4">
             <aside
               aria-label="Sample vault files"
               className="min-w-0 overflow-hidden rounded-md border border-[#DEEDFF] bg-[#F8FBFF] p-3"
@@ -455,18 +455,18 @@ function FacilitatorVaultWidget() {
                 })}
               </div>
 
-              <div className="mt-2.5 flex min-h-[68px] flex-wrap content-start gap-1.5 text-lg font-bold text-[#525252]">
-                <span className="inline-flex items-center gap-1 rounded-sm bg-white px-2 py-0.5">
+              <div className="mt-2.5 flex flex-wrap content-start gap-2 text-lg font-bold text-[#525252]">
+                <span className="inline-flex items-center gap-1.5 rounded-sm bg-white px-3 py-1">
                   <span className="size-1.5 rounded-full bg-[#19734A]" />
                   Approved sample
                 </span>
-                <span className="rounded-sm bg-white px-2 py-0.5">
+                <span className="rounded-sm bg-white px-3 py-1">
                   {file.type}
                 </span>
-                <span className="rounded-sm bg-white px-2 py-0.5">
+                <span className="rounded-sm bg-white px-3 py-1">
                   {file.size}
                 </span>
-                <span className="rounded-sm bg-white px-2 py-0.5">
+                <span className="rounded-sm bg-white px-3 py-1">
                   {file.added}
                 </span>
               </div>
@@ -600,11 +600,14 @@ export default function FacilitatorPageClient() {
         <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
           <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
             <Reveal className="w-full">
-                <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+                <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   What the Dashboard Reveals
-                </p>
+                </span>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-                  Four Views. One Connected Post-Offer Picture.
+                  Four Views.{" "}
+                  <span className="text-[#0668E1]">
+                    One Connected Post-Offer Picture.
+                  </span>
                 </h2>
                 <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
                   Each view connects a practical follow-up need to the information
@@ -661,11 +664,14 @@ export default function FacilitatorPageClient() {
         <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
           <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
             <Reveal className="w-full">
-              <p className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+              <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                 Shared Employer Content
-              </p>
+              </span>
               <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-                Approved Employer Content. Relevant Recruiter Follow-Through.
+                Approved Employer Content.{" "}
+                <span className="text-[#0668E1]">
+                  Relevant Recruiter Follow-Through.
+                </span>
               </h2>
             </Reveal>
 
