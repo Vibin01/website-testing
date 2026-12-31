@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { RiMenu5Fill } from "react-icons/ri";
-import { Minus, Plus, X } from "lucide-react";
+import { ArrowUpRight, Minus, Plus, X } from "lucide-react";
 import Image from "next/image";
 import { FaChevronDown } from "react-icons/fa";
 import ProgressiveSvgImage from "@/components/common/ProgressiveSvgImage";
@@ -11,22 +11,21 @@ import ProgressiveSvgImage from "@/components/common/ProgressiveSvgImage";
 const authOptions = [
   {
     label: "Employer",
+    subtitle: "Start your free employer workspace",
     icon: "/icons/employer-round-icon.svg",
-    login: "https://employer.connectec.app/login",
-    register: "https://employer.connectec.app/register",
+    href: "https://employer.connectec.app/register",
   },
   {
     label: "Recruiter",
+    subtitle: "Get the free Connect EC app",
     icon: "/icons/recruiters-round-icon.svg",
-    login: "https://recruiter.connectec.app/login",
-    register: "https://recruiter.connectec.app/register",
+    href: "https://play.google.com/store/apps/details?id=com.primethic.connectec",
   },
   {
     label: "Candidate",
+    subtitle: "Get the free Connect EC app",
     icon: "/icons/candidate-round-icon.svg",
-    login:
-      "https://play.google.com/store/apps/details?id=com.primethic.connectec",
-    register: "https://candidate.connectec.app/register",
+    href: "https://play.google.com/store/apps/details?id=com.primethic.connectec",
   },
 ];
 
@@ -76,7 +75,7 @@ export default function MobileMenu({
 
       {/* Mobile Menu */}
       <div
-        className={`fixed left-0 top-0 z-[99999] h-[100dvh] w-full overflow-y-auto bg-[#F8F8F8] transition-all duration-300 lg:hidden ${isMenuOpen
+        className={`fixed left-0 top-0 z-[99999] flex h-[100dvh] w-full flex-col overflow-y-auto bg-[#F8F8F8] transition-all duration-300 lg:hidden ${isMenuOpen
             ? "translate-y-0 opacity-100"
             : "-translate-y-full opacity-0"
           }`}
@@ -107,7 +106,9 @@ export default function MobileMenu({
 
         {/* Menu */}
         <div
-          className={`px-[clamp(16px,calc(24/1920*100vw),24px)] ${showAuthSheet && "pointer-events-none  bg-black/10 "}`}
+          className={`flex-1 px-[clamp(16px,calc(24/1920*100vw),24px)] ${
+            showAuthSheet ? "pointer-events-none" : ""
+          }`}
         >
           <nav className="flex flex-col">
             {/* Home */}
@@ -448,49 +449,80 @@ export default function MobileMenu({
           <div className="px-[clamp(16px,calc(24/1920*100vw),24px)]">
             <button
               onClick={() => setShowAuthSheet(true)}
-              className="mt-xl w-full rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] py-sm text-xl font-semibold text-white"
+              className="mt-xl w-full rounded-[clamp(6px,calc(8/1920*100vw),8px)] bg-[#0668E1] py-sm text-base font-semibold text-white"
             >
               Get Started Free
             </button>
           </div>
         )}
+        {/* Backdrop for Auth Bottom Sheet */}
+        <div
+          aria-hidden="true"
+          onClick={() => setShowAuthSheet(false)}
+          className={`fixed inset-0 z-[999998] bg-black/25 transition-opacity duration-500 ${
+            showAuthSheet
+              ? "opacity-100 pointer-events-auto"
+              : "opacity-0 pointer-events-none"
+          }`}
+        />
+
         {/* Auth Bottom Sheet */}
         <div
-          className={`fixed bottom-0 left-0 z-[999999] w-full rounded-t-xl bg-white transition-all duration-300 ${showAuthSheet
-              ? " translate-y-0 opacity-100"
-              : "hidden! translate-y-full opacity-0"
+          aria-hidden={!showAuthSheet}
+          className={`fixed bottom-0 left-0 z-[999999] w-full rounded-t-xl bg-white shadow-web-large transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${showAuthSheet
+              ? "translate-y-0 opacity-100 pointer-events-auto"
+              : "translate-y-full opacity-0 pointer-events-none"
             }`}
         >
-          <div className="flex items-center justify-between border-b border-[#E5E5E5] px-[clamp(16px,calc(24/1920*100vw),24px)] py-[clamp(14px,calc(20/1920*100vw),20px)]">
-            <h2 className="text-base font-bold text-[#1B1C17]">
-              Get Started Free
-            </h2>
+          <div className="flex items-start justify-between gap-2 border-b border-[#E5E5E5] px-4 py-3">
+            <div>
+              <h2 className="exo-2 text-h5 font-extrabold leading-tight text-[#1B1C17]">
+                Choose your access
+              </h2>
+              <p className="mt-0.5 text-base font-medium leading-snug text-[#525252]">
+                Connect to the workspace or app that fits your role.
+              </p>
+            </div>
 
             <button
               type="button"
               onClick={() => setShowAuthSheet(false)}
               aria-label="Close get started options"
-              className="p-1 rounded-[clamp(6px,calc(8/1920*100vw),8px)] cursor-pointer text-[#B3B3B3] hover:text-[#1B1C17]"
+              className="rounded-sm p-1 cursor-pointer text-[#B3B3B3] hover:text-[#1B1C17]"
             >
-              <X className="size-[clamp(24px,6vw,32px)]" />
+              <X className="size-5" />
             </button>
           </div>
 
-          <div className="flex flex-col gap-sm p-md">
-            {authOptions.map((item, index) => (
+          <div className="flex flex-col gap-2 px-4 py-3">
+            {authOptions.map((item) => (
               <Link
                 key={item.label}
-                href={item.login}
-                aria-label={`Log in as ${item.label}`}
-                className={`flex items-center gap-[clamp(10px,calc(16/1920*100vw),16px)] rounded-md border p-[clamp(10px,calc(16/1920*100vw),16px)] transition hover:border hover:border-[#B9D8FF] hover:bg-[#F4F8FF]  border-transparent`}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${item.label} — ${item.subtitle}`}
+                className="flex items-center justify-between gap-2.5 rounded-md border border-[#DEEDFF] bg-white px-3 py-2.5 text-[#1B1C17] transition hover:border-[#B2D0F6] hover:bg-[#EEF6FF] hover:text-[#0668E1]"
               >
-                <ProgressiveSvgImage
-                  src={item.icon}
-                  alt={item.label}
-                  className="size-iconsize-md object-contain"
+                <div className="flex items-center gap-3">
+                  <ProgressiveSvgImage
+                    src={item.icon}
+                    alt={item.label}
+                    className="size-iconsize-md shrink-0 object-contain"
+                  />
+                  <span>
+                    <span className="block text-base font-bold leading-snug">
+                      {item.label}
+                    </span>
+                    <small className="block text-xl font-medium text-[#525252]">
+                      {item.subtitle}
+                    </small>
+                  </span>
+                </div>
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="size-4 shrink-0 text-[#0668E1]"
                 />
-
-                <span className={`text-xl font-semibold `}>{item.label}</span>
               </Link>
             ))}
           </div>

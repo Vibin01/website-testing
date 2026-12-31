@@ -182,24 +182,29 @@ export const ResourcesPage = () => {
               <div className="mt-[clamp(22px,calc(32/1920*100vw),32px)] grid grid-cols-1 gap-md lg:grid-cols-3">
                 {ACTOR_CARDS.map((card, i) => (
                   <Reveal key={card.eyebrow} delay={i * 0.08} className="h-full">
-                    <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(20px,calc(28/1920*100vw),28px)] shadow-web-mini">
-                      <span className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
-                        {card.eyebrow}
-                      </span>
-                      <h3 className="exo-2 mt-2 text-h5 font-extrabold text-[#1B1C17]">
-                        {card.title}
-                      </h3>
-                      <p className="mt-2.5 mb-5 text-xl font-medium leading-relaxed text-[#525252]">
-                        {card.copy}
-                      </p>
-                      <Link
-                        href={card.href}
-                        className="mt-auto inline-flex items-center gap-1.5 text-lg font-bold text-[#1B1C17] transition-colors hover:text-[#0668E1]"
-                      >
-                        <span>{card.cta}</span>
-                        <ArrowRight className="size-4" aria-hidden="true" />
-                      </Link>
-                    </article>
+                    <Link
+                      href={card.href}
+                      className="group block h-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0668E1] rounded-md"
+                    >
+                      <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(20px,calc(28/1920*100vw),28px)] shadow-web-mini transition-all duration-200 group-hover:border-[#0668E1] group-hover:shadow-web-medium">
+                        <span className="text-lg font-bold uppercase tracking-widest text-[#0668E1]">
+                          {card.eyebrow}
+                        </span>
+                        <h3 className="exo-2 mt-2 text-h5 font-extrabold text-[#1B1C17] transition-colors duration-200 group-hover:text-[#0668E1]">
+                          {card.title}
+                        </h3>
+                        <p className="mt-2.5 mb-5 text-xl font-medium leading-relaxed text-[#525252]">
+                          {card.copy}
+                        </p>
+                        <span className="mt-auto inline-flex items-center gap-1.5 text-lg font-bold text-[#1B1C17] transition-colors duration-200 group-hover:text-[#0668E1]">
+                          <span>{card.cta}</span>
+                          <ArrowRight
+                            className="size-4 transition-transform duration-200 group-hover:translate-x-0.5"
+                            aria-hidden="true"
+                          />
+                        </span>
+                      </article>
+                    </Link>
                   </Reveal>
                 ))}
               </div>

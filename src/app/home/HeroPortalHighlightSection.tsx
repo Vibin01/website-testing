@@ -64,7 +64,7 @@ export default function HeroPortalHighlightSection() {
               <img
                 src="/icons/tm-badge.svg"
                 alt="TM"
-                className="ml-0.5 inline size-[0.65em] -translate-y-1.5"
+                className="ml-0.5 inline size-[0.8em] -translate-y-1.5"
               />
             </p>
 
