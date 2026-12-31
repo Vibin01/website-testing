@@ -69,7 +69,7 @@ export default function Blog0001() {
         </h3>
       </div>
 
-<div className="w-full border border-[#DEEDFF] my-[7%]" />
+<div className="w-full border border-[#DEEDFF] my-[clamp(24px,3vw,40px)]" />
 
       {/* SECTION 2: The Same Pattern Appears in Hiring */}
       <h3 className="text-h5 font-bold pb-sm">
@@ -206,7 +206,7 @@ export default function Blog0001() {
         </h3>
       </div>
 
-<div className="w-full border border-[#DEEDFF] my-[7%]" />
+<div className="w-full border border-[#DEEDFF] my-[clamp(24px,3vw,40px)]" />
 
       {/* SECTION 4: A Reminder Can Work Without Producing Action */}
       <h3 className="text-h5 font-bold pb-sm">
@@ -274,7 +274,7 @@ export default function Blog0001() {
 
       <p className="text-xl font-medium">Awareness is not action.</p>
 
-<div className="w-full border border-[#DEEDFF] my-[7%]" />
+<div className="w-full border border-[#DEEDFF] my-[clamp(24px,3vw,40px)]" />
 
 
       {/* SECTION 5: When Another Reminder Repeats the Same Problem */}
@@ -339,7 +339,7 @@ export default function Blog0001() {
         When awareness has already returned, however, the next step is to understand why the action remains pending.
       </p>
 
-<div className="w-full border border-[#DEEDFF] my-[7%]" />
+<div className="w-full border border-[#DEEDFF] my-[clamp(24px,3vw,40px)]" />
 
 
       {/* SECTION 6: The Missing Connection: Continuity */}
@@ -445,7 +445,7 @@ export default function Blog0001() {
         The visible outcome is an unconfirmed interview. The missing connection is the movement that should have carried awareness into a decision and response.
       </p>
 
-<div className="w-full border border-[#DEEDFF] my-[7%]" />
+<div className="w-full border border-[#DEEDFF] my-[clamp(24px,3vw,40px)]" />
 
       {/* SECTION 7: Where Alignment Matters */}
       <h3 className="text-h5 font-extrabold pb-sm">
@@ -518,7 +518,7 @@ export default function Blog0001() {
 
       <p className="text-xl font-medium">That is how Alignment helps preserve Continuity.</p>
 
-<div className="w-full border border-[#DEEDFF] my-[7%]" />
+<div className="w-full border border-[#DEEDFF] my-[clamp(24px,3vw,40px)]" />
 
 
       {/* SECTION 8: The Connect EC Perspective */}
@@ -606,7 +606,7 @@ export default function Blog0001() {
         Every stage needs to remain connected to what follows.
       </p>
 
-<div className="w-full border border-[#DEEDFF] my-[7%]" />
+<div className="w-full border border-[#DEEDFF] my-[clamp(24px,3vw,40px)]" />
 
 
       {/* FINAL ENDING SECTION (Ending Image) */}

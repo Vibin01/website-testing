@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { RiMenu5Fill } from "react-icons/ri";
-import { X } from "lucide-react";
+import { Minus, Plus, X } from "lucide-react";
 import Image from "next/image";
 import { FaChevronDown } from "react-icons/fa";
 import ProgressiveSvgImage from "@/components/common/ProgressiveSvgImage";
@@ -161,33 +161,38 @@ export default function MobileMenu({
                   Solutions
                 </span>
 
-                <span
-                  className={`text-base transition-transform duration-300 ${openDropdown === "Solutions"
-                      ? "rotate-180 text-[#0668E1]"
-                      : ""
-                    }`}
-                >
-                  <FaChevronDown className="size-iconsize-sm" />
+                <span className="text-[#0668E1]">
+                  {openDropdown === "Solutions" ? (
+                    <Minus className="size-4.5" aria-hidden="true" />
+                  ) : (
+                    <Plus className="size-4.5" aria-hidden="true" />
+                  )}
                 </span>
               </div>
 
               {/* FIRST PAGE */}
               {openDropdown === "Solutions" && (
-                <div className="pb-4">
-                  {/* Employer */}
-                  <details className="group">
-                    <summary className="group-open:text-[#0668E1] flex cursor-pointer items-center justify-between py-3 text-xl font-medium text-[#1B1C17] list-none">
-                      Employer
-                      <span className="transition-transform group-open:text-[#0668E1] group-open:rotate-180">
-                        <FaChevronDown className="size-iconsize-sm" />
+                <div className="flex flex-col gap-2.5 pb-4 pt-1">
+                  {/* Employers */}
+                  <details className="group rounded-lg border border-[#DEEDFF] bg-white">
+                    <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3.5 text-base font-bold text-[#1B1C17] group-open:text-[#0668E1]">
+                      <span>Employers</span>
+                      <span className="flex items-center gap-2.5">
+                        <span className="text-lg font-medium text-[#727272]">
+                          7 solutions
+                        </span>
+                        <span className="text-[#0668E1]">
+                          <Plus className="size-4 group-open:hidden" aria-hidden="true" />
+                          <Minus className="hidden size-4 group-open:block" aria-hidden="true" />
+                        </span>
                       </span>
                     </summary>
 
-                    <div className="mt-2 flex flex-col gap-2 pl-4">
+                    <div className="flex flex-col gap-1 border-t border-[#DEEDFF] px-4 py-2.5">
                       <Link
                         href="/solutions/employer-alignment-system/improve-hiring-target-achievement"
                         onClick={handleCloseMenu}
-                        className="py-2 text-xl font-medium"
+                        className="py-1.5 text-xl font-medium text-[#303030] hover:text-[#0668E1]"
                       >
                         Easy Calibrator
                       </Link>
@@ -195,7 +200,7 @@ export default function MobileMenu({
                       <Link
                         onClick={handleCloseMenu}
                         href="/solutions/employer-alignment-system/analyze-hiring-workload-and-velocity"
-                        className="py-2 text-xl font-medium"
+                        className="py-1.5 text-xl font-medium text-[#303030] hover:text-[#0668E1]"
                       >
                         Easy Explorer
                       </Link>
@@ -203,7 +208,7 @@ export default function MobileMenu({
                       <Link
                         onClick={handleCloseMenu}
                         href="/solutions/employer-alignment-system/identify-hiring-misalignment-signals"
-                        className="py-2 text-xl font-medium"
+                        className="py-1.5 text-xl font-medium text-[#303030] hover:text-[#0668E1]"
                       >
                         Easy Navigator
                       </Link>
@@ -211,7 +216,7 @@ export default function MobileMenu({
                       <Link
                         href="/solutions/employer-alignment-system/track-hiring-progress-and-bottlenecks"
                         onClick={handleCloseMenu}
-                        className="py-2 text-xl font-medium"
+                        className="py-1.5 text-xl font-medium text-[#303030] hover:text-[#0668E1]"
                       >
                         Easy Role Tracker
                       </Link>
@@ -219,7 +224,7 @@ export default function MobileMenu({
                       <Link
                         href="/solutions/employer-alignment-system/standardize-hiring-communication"
                         onClick={handleCloseMenu}
-                        className="py-2 text-xl font-medium"
+                        className="py-1.5 text-xl font-medium text-[#303030] hover:text-[#0668E1]"
                       >
                         Easy Evaluator
                       </Link>
@@ -227,7 +232,7 @@ export default function MobileMenu({
                       <Link
                         onClick={handleCloseMenu}
                         href="/solutions/employer-alignment-system/improve-offer-acceptance-to-joining"
-                        className="py-2 text-xl font-medium"
+                        className="py-1.5 text-xl font-medium text-[#303030] hover:text-[#0668E1]"
                       >
                         Easy Facilitator
                       </Link>
@@ -235,27 +240,33 @@ export default function MobileMenu({
                       <Link
                         onClick={handleCloseMenu}
                         href="/solutions/employer-alignment-system/predict-hiring-drop-offs-early"
-                        className="py-2 text-xl font-medium"
+                        className="py-1.5 text-xl font-medium text-[#303030] hover:text-[#0668E1]"
                       >
                         Easy Predictor
                       </Link>
                     </div>
                   </details>
 
-                  {/* Recruiter */}
-                  <details className="group">
-                    <summary className="group-open:text-[#0668E1] flex cursor-pointer items-center justify-between py-3 text-xl font-medium text-[#1B1C17] list-none">
-                      Recruiter
-                      <span className="transition-transform group-open:text-[#0668E1] group-open:rotate-180">
-                        <FaChevronDown className="size-iconsize-sm" />
+                  {/* Recruiters */}
+                  <details className="group rounded-lg border border-[#DEEDFF] bg-white">
+                    <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3.5 text-base font-bold text-[#1B1C17] group-open:text-[#0668E1]">
+                      <span>Recruiters</span>
+                      <span className="flex items-center gap-2.5">
+                        <span className="text-lg font-medium text-[#727272]">
+                          4 solutions
+                        </span>
+                        <span className="text-[#0668E1]">
+                          <Plus className="size-4 group-open:hidden" aria-hidden="true" />
+                          <Minus className="hidden size-4 group-open:block" aria-hidden="true" />
+                        </span>
                       </span>
                     </summary>
 
-                    <div className="mt-2 flex flex-col gap-2 pl-4">
+                    <div className="flex flex-col gap-1 border-t border-[#DEEDFF] px-4 py-2.5">
                       <Link
                         href="/solutions/recruiter-alignment-system/manage-interview-scheduling"
                         onClick={handleCloseMenu}
-                        className="py-2 text-xl font-medium"
+                        className="py-1.5 text-xl font-medium text-[#303030] hover:text-[#0668E1]"
                       >
                         Easy Scheduler
                       </Link>
@@ -263,7 +274,7 @@ export default function MobileMenu({
                       <Link
                         href="/solutions/recruiter-alignment-system/predict-interview-no-shows"
                         onClick={handleCloseMenu}
-                        className="py-2 text-xl font-medium"
+                        className="py-1.5 text-xl font-medium text-[#303030] hover:text-[#0668E1]"
                       >
                         Easy Predictor
                       </Link>
@@ -271,7 +282,7 @@ export default function MobileMenu({
                       <Link
                         href="/solutions/recruiter-alignment-system/collect-interview-feedback"
                         onClick={handleCloseMenu}
-                        className="py-2 text-xl font-medium"
+                        className="py-1.5 text-xl font-medium text-[#303030] hover:text-[#0668E1]"
                       >
                         Easy Evaluator
                       </Link>
@@ -279,28 +290,34 @@ export default function MobileMenu({
                       <Link
                         href="/solutions/recruiter-alignment-system/improve-offer-to-joining-conversion"
                         onClick={handleCloseMenu}
-                        className="py-2 text-xl font-medium"
+                        className="py-1.5 text-xl font-medium text-[#303030] hover:text-[#0668E1]"
                       >
                         Easy Facilitator
                       </Link>
                     </div>
                   </details>
 
-                  {/* Candidate */}
-                  <details className="group">
-                    <summary className=" group-open:text-[#0668E1] flex cursor-pointer items-center justify-between py-3 text-xl font-medium text-[#1B1C17] list-none">
-                      Candidate
-                      <span className="transition-transform group-open:text-[#0668E1] group-open:rotate-180">
-                        <FaChevronDown className="size-iconsize-sm" />
+                  {/* Candidates */}
+                  <details className="group rounded-lg border border-[#DEEDFF] bg-white">
+                    <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3.5 text-base font-bold text-[#1B1C17] group-open:text-[#0668E1]">
+                      <span>Candidates</span>
+                      <span className="flex items-center gap-2.5">
+                        <span className="text-lg font-medium text-[#727272]">
+                          4 solutions
+                        </span>
+                        <span className="text-[#0668E1]">
+                          <Plus className="size-4 group-open:hidden" aria-hidden="true" />
+                          <Minus className="hidden size-4 group-open:block" aria-hidden="true" />
+                        </span>
                       </span>
                     </summary>
 
                     {/* SECOND PAGE */}
-                    <div className="mt-2 flex flex-col gap-2 pl-4">
+                    <div className="flex flex-col gap-1 border-t border-[#DEEDFF] px-4 py-2.5">
                       <Link
                         href="/solutions/candidate-alignment-system/manage-interview-schedule"
                         onClick={handleCloseMenu}
-                        className="py-2 text-xl font-medium"
+                        className="py-1.5 text-xl font-medium text-[#303030] hover:text-[#0668E1]"
                       >
                         Easy Scheduler
                       </Link>
@@ -308,7 +325,7 @@ export default function MobileMenu({
                       <Link
                         href="/solutions/candidate-alignment-system/verified-employer-interview-insights"
                         onClick={handleCloseMenu}
-                        className="py-2 text-xl font-medium"
+                        className="py-1.5 text-xl font-medium text-[#303030] hover:text-[#0668E1]"
                       >
                         Easy Reviewer
                       </Link>
@@ -316,7 +333,7 @@ export default function MobileMenu({
                       <Link
                         href="/solutions/candidate-alignment-system/interview-feedback-for-candidates"
                         onClick={handleCloseMenu}
-                        className="py-2 text-xl font-medium"
+                        className="py-1.5 text-xl font-medium text-[#303030] hover:text-[#0668E1]"
                       >
                         Easy Evaluator
                       </Link>
@@ -324,7 +341,7 @@ export default function MobileMenu({
                       <Link
                         href="/solutions/candidate-alignment-system/manage-job-offers"
                         onClick={handleCloseMenu}
-                        className="py-2 text-xl font-medium"
+                        className="py-1.5 text-xl font-medium text-[#303030] hover:text-[#0668E1]"
                       >
                         Easy Facilitator
                       </Link>

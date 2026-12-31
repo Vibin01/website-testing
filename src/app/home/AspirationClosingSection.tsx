@@ -35,7 +35,7 @@ export default function AspirationClosingSection() {
       <div className="relative z-10 mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
         <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
           {/* Top Row: Left Headline & Copy + Right 3 White Cards */}
-          <div className="grid grid-cols-1 items-center gap-[clamp(24px,calc(48/1920*100vw),48px)] lg:grid-cols-[0.9fr_1.1fr]">
+          <div className="grid grid-cols-1 items-center gap-[clamp(24px,calc(48/1920*100vw),48px)] lg:grid-cols-[0.82fr_1.18fr]">
             {/* Left Intro */}
             <Reveal className="min-w-0 text-left">
               <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
@@ -59,15 +59,15 @@ export default function AspirationClosingSection() {
             </Reveal>
 
             {/* Right 3 White Cards */}
-            <div className="grid w-full grid-cols-1 gap-md sm:grid-cols-3 lg:ml-auto lg:max-w-[600px]">
+            <div className="grid w-full grid-cols-1 justify-items-center gap-[clamp(10px,calc(18/1920*100vw),18px)] sm:grid-cols-3 sm:justify-items-stretch lg:ml-auto lg:max-w-[740px]">
               {ASPIRATION_FLOW.map((step, index) => (
                 <Reveal
                   key={step.label}
                   delay={0.06 + index * 0.08}
-                  className="h-full"
+                  className="h-full w-[175px] sm:w-full"
                 >
-                  <article className="flex h-full min-h-[clamp(190px,calc(240/1920*100vw),240px)]- flex-col justify-between rounded-md border border-[#DEEDFF] bg-white p-[clamp(20px,calc(32/1920*100vw),32px)] text-left shadow-web-mini">
-                    <strong className="mb-sm block text-h5 font-bold text-[#0668E1]">
+                  <article className="flex h-full w-full flex-col justify-between rounded-md border border-[#DEEDFF] bg-white p-[clamp(14px,calc(24/1920*100vw),24px)] text-left shadow-web-mini">
+                    <strong className="mb-sm block text-[clamp(15px,calc(22/1920*100vw),22px)] font-bold text-[#0668E1]">
                       {step.label}
                     </strong>
                     <span className="block text-base font-bold leading-snug text-[#1B1C17]">

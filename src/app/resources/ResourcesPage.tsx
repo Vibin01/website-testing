@@ -160,7 +160,7 @@ export const ResourcesPage = () => {
         <BlogSection blogs={blogs} />
 
         {/* Section 4: A Perspective for Every Actor */}
-        <section className="w-full bg-white py-[clamp(40px,calc(84/1920*100vw),84px)]">
+        <section className="w-full bg-[#F2F8FF] py-[clamp(40px,calc(84/1920*100vw),84px)]">
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">
               <Reveal>

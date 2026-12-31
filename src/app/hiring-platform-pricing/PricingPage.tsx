@@ -797,7 +797,7 @@ export default function PricingPage() {
         {/* Section 6: Pricing FAQ */}
         <section
           id="faq"
-          className="scroll-mt-24 w-full bg-white py-[clamp(40px,calc(84/1920*100vw),84px)]"
+          className="scroll-mt-24 w-full bg-[#F2F8FF] py-[clamp(40px,calc(84/1920*100vw),84px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
             <div className="mx-auto max-w-[1100px] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">

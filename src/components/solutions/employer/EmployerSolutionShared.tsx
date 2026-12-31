@@ -547,7 +547,7 @@ export function EmployerSuiteBar({
   return (
     <section
       aria-label="Employer Alignment System solutions"
-      className="w-full border-t border-[#DEEDFF] bg-white py-[clamp(36px,calc(64/1920*100vw),64px)]"
+      className="w-full border-t border-[#DEEDFF] bg-[#F2F8FF] py-[clamp(36px,calc(64/1920*100vw),64px)]"
     >
       <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
         <div className="px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)]">

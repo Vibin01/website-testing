@@ -94,7 +94,7 @@ const APPROACH_CARDS = [
 
 const AUDIENCES = [
   {
-    num: "01",
+    icon: "/icons/employer-round-icon.svg",
     role: "Employers",
     subtitle: "Hiring Strategy, Aligned.",
     copy: "Keep priorities, execution conditions, evaluations and hiring outcomes connected as business realities change.",
@@ -102,7 +102,7 @@ const AUDIENCES = [
     href: "/employer-alignment-system",
   },
   {
-    num: "02",
+    icon: "/icons/recruiters-round-icon.svg",
     role: "Recruiters",
     subtitle: "Talent Acquisition, Aligned.",
     copy: "Keep scheduling, participation, feedback and candidate commitment connected across hiring stages.",
@@ -110,7 +110,7 @@ const AUDIENCES = [
     href: "/recruiter-alignment-system",
   },
   {
-    num: "03",
+    icon: "/icons/candidate-round-icon.svg",
     role: "Candidates",
     subtitle: "Career Progress, Aligned.",
     copy: "Keep interview responses, employer insights, shared feedback and offer decisions connected across opportunities.",
@@ -174,8 +174,10 @@ export default function AboutUsClient() {
                 </span>
 
                 <h1 className="text-h1 font-extrabold leading-[1.08] tracking-tight text-[#1B1C17]">
-                  We Optimized the System.{" "}
-                  <span className="text-[#0668E1]">Hiring Still Breaks.</span>
+                  We Optimized the System.
+                  <span className="block text-[#0668E1]">
+                    Hiring Still Breaks.
+                  </span>
                 </h1>
 
                 <p className="mt-4 max-w-[600px] text-base font-medium leading-relaxed text-[#303030]">
@@ -188,9 +190,9 @@ export default function AboutUsClient() {
                   a decision has been made.
                 </p>
 
-                <p className="mt-4 inline-block rounded-r-md border-l-[2px] border-[#0668E1] bg-[#EEF6FF] px-3.5 py-2 text-xl font-bold text-[#0668E1]">
+                <span className="mt-4 block text-h5 font-bold text-[#0668E1]">
                   Alignment Preserves Hiring Continuity.
-                </p>
+                </span>
 
                 <div className="mt-[clamp(20px,calc(28/1920*100vw),28px)]">
                   <a
@@ -215,7 +217,7 @@ export default function AboutUsClient() {
                       className="size-3.5 shrink-0 rounded-full bg-[#4ADE80] shadow-[0_0_0_6px_rgba(74,222,128,0.24)]"
                     />
                     <div>
-                      <strong className="block text-h5 font-bold text-white">
+                      <strong className="exo-2 block text-h5 font-bold text-white">
                         Interview Confirmed
                       </strong>
                       <small className="block text-lg font-medium text-white/90">
@@ -230,7 +232,7 @@ export default function AboutUsClient() {
                   />
 
                   <div className="rounded-md border border-[#F59E0B]/60 bg-[#E17F06]/10 px-5 py-4 text-[#1B1C17]">
-                    <b className="block text-lg font-bold uppercase tracking-widest text-[#B45309]">
+                    <b className="block text-lg font-bold uppercase tracking-widest text-[#E17F06]">
                       Conditions changed
                     </b>
                     <p className="mt-1.5 text-h6 font-semibold text-[#1B1C17]">
@@ -238,7 +240,7 @@ export default function AboutUsClient() {
                     </p>
                   </div>
 
-                  <div className="mt-5 border-t border-[#DEEDFF] pt-4 text-center text-lg font-medium leading-relaxed text-[#525252]">
+                  <div className="mt-5 border-t border-[#DEEDFF] pt-4 text-left text-lg font-medium leading-relaxed text-[#525252]">
                     The record can stay the same while the circumstances behind
                     it move.
                   </div>
@@ -289,9 +291,9 @@ export default function AboutUsClient() {
                       aria-selected={isActive}
                       onClick={() => setScenario(key)}
                       onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                      className={`card-hover-shadow inline-flex h-10 cursor-pointer items-center justify-center rounded-full border px-5 text-lg font-bold shadow-web-mini transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0668E1] ${isActive
-                          ? "border-[#0668E1] bg-[#0668E1] text-white"
-                          : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#B2D0F6] hover:bg-[#F2F8FF] hover:text-[#0668E1]"
+                      className={`card-hover-shadow inline-flex h-10 cursor-pointer items-center justify-center rounded-full border px-5 text-lg font-bold shadow-none! transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0668E1] ${isActive
+                        ? "border-[#0668E1] bg-[#0668E1] text-white"
+                        : "border-[#DEEDFF] bg-white text-[#1B1C17] hover:border-[#B2D0F6] hover:bg-[#F2F8FF] hover:text-[#0668E1]"
                         }`}
                     >
                       {SCENARIOS[key].label}
@@ -322,13 +324,13 @@ export default function AboutUsClient() {
                       </span>
                       <h3
                         id="scenario-status"
-                        className="exo-2 mt-2 text-h3 font-extrabold text-[#1B1C17]"
+                        className="exo-2 mt-2 text-h5 font-extrabold text-[#1B1C17]"
                       >
                         {activeScenario.status}
                       </h3>
                       <p
                         id="scenario-status-copy"
-                        className="mt-3 text-xl font-medium leading-relaxed text-[#525252]"
+                        className="mb-5 mt-3 text-xl font-medium leading-relaxed text-[#525252]"
                       >
                         {activeScenario.statusCopy}
                       </p>
@@ -343,13 +345,13 @@ export default function AboutUsClient() {
                       </span>
                       <h3
                         id="scenario-change"
-                        className="exo-2 mt-2 text-h3 font-extrabold text-white"
+                        className="exo-2 mt-2 text-h5 font-extrabold text-white"
                       >
                         {activeScenario.change}
                       </h3>
                       <p
                         id="scenario-change-copy"
-                        className="mt-3 text-xl font-medium leading-relaxed text-white"
+                        className="mb-5 mt-3 text-xl font-medium leading-relaxed text-white"
                       >
                         {activeScenario.changeCopy}
                       </p>
@@ -361,9 +363,17 @@ export default function AboutUsClient() {
                 </AnimatePresence>
               </div>
 
-              <div className="mt-5 rounded-r-md border-l-[2px] border-[#0668E1] bg-white px-5 py-4 text-xl font-bold text-[#1B1C17] shadow-web-mini">
-                Status shows what was recorded. Changing conditions influence
-                what happens next.
+              <div className="mt-6 flex items-start gap-3 rounded-md border border-[#B2D0F6] border-l-[4px] border-l-[#0668E1] bg-[#EEF6FF] p-[clamp(14px,calc(20/1920*100vw),20px)] sm:items-center">
+                <span
+                  aria-hidden="true"
+                  className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#0668E1] text-white"
+                >
+                  <ArrowUpRight className="size-4" />
+                </span>
+                <p className="text-xl font-semibold leading-relaxed text-[#1B1C17]">
+                  Status shows what was recorded. Changing conditions influence
+                  what happens next.
+                </p>
               </div>
             </div>
           </div>
@@ -390,17 +400,12 @@ export default function AboutUsClient() {
               <div className="mt-[clamp(22px,calc(32/1920*100vw),32px)] grid grid-cols-1 gap-md sm:grid-cols-2 lg:grid-cols-4">
                 {JOURNEY_STEPS.map((step, i) => (
                   <Reveal key={step.title} delay={i * 0.08} className="h-full">
-                    <article
-                      className={`relative flex h-full flex-col justify-between overflow-hidden rounded-md border p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini ${step.isHighlight
-                          ? "border-[#B2D0F6] bg-[#EEF6FF]"
-                          : "border-[#DEEDFF] bg-white"
-                        }`}
-                    >
+                    <article className="relative flex h-full flex-col justify-between overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(18px,calc(26/1920*100vw),26px)] shadow-web-mini">
                       <div>
                         <span className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                           {step.num}
                         </span>
-                        <h3 className="exo-2 mt-2 text-h4 font-extrabold text-[#1B1C17]">
+                        <h3 className="exo-2 mt-2 text-h5 font-extrabold text-[#1B1C17]">
                           {step.title}
                         </h3>
                         <p className="mt-2 text-xl font-medium leading-relaxed text-[#525252]">
@@ -412,7 +417,7 @@ export default function AboutUsClient() {
                 ))}
               </div>
 
-              <p className="mt-6 text-center text-base font-semibold text-[#0668E1]">
+              <p className="mt-6 text-center text-base font-semibold text-[#1B1C17]">
                 Earlier visibility creates an opportunity to adapt before
                 continuity breaks.
               </p>
@@ -441,25 +446,25 @@ export default function AboutUsClient() {
                 </p>
               </Reveal>
 
-              <div className="mt-[clamp(24px,calc(36/1920*100vw),36px)] grid grid-cols-1 items-stretch gap-md rounded-lg border border-[#B2D0F6] bg-white p-[clamp(18px,calc(32/1920*100vw),32px)] shadow-web-medium lg:grid-cols-[1.1fr_0.9fr]">
-                <Reveal className="flex flex-col justify-between rounded-md border border-[#DEEDFF] bg-white p-[clamp(20px,calc(32/1920*100vw),32px)] text-[#1B1C17] shadow-web-mini">
+              <div className="mt-[clamp(36px,calc(60/1920*100vw),60px)] grid grid-cols-1 items-start gap-xl lg:grid-cols-[1.1fr_0.9fr] lg:gap-[clamp(64px,calc(120/1920*100vw),120px)]">
+                <Reveal className="flex max-w-[500px] flex-col text-[#1B1C17]">
                   <div>
                     <span className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                       The alignment definition
                     </span>
-                    <blockquote className="exo-2 mt-3 rounded-r-md border-l-[2px] border-[#0668E1] bg-[#F2F8FF] py-2 pl-4 pr-3 text-h4 font-bold leading-snug text-[#1B1C17]">
+                    <blockquote className="exo-2 mt-5 text-h5 font-bold leading-snug text-[#1B1C17]">
                       Alignment is the structural condition that enables
                       behavioural continuity to remain coherent through change.
                     </blockquote>
                   </div>
-                  <p className="mt-5 text-xl font-medium leading-relaxed text-[#525252]">
+                  <p className="mt-8 text-xl font-medium leading-relaxed text-[#525252]">
                     It does not stop change. It enables understanding,
                     intentions and actions to remain coherent as conditions
                     evolve.
                   </p>
                 </Reveal>
 
-                <Reveal delay={0.1} className="grid gap-3">
+                <Reveal delay={0.1} className="grid w-full gap-3 lg:max-w-[440px] lg:justify-self-end">
                   {ALIGNMENT_STEPS.map((item) => (
                     <div
                       key={item.num}
@@ -507,7 +512,7 @@ export default function AboutUsClient() {
                       <span className="block text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                         {card.num}
                       </span>
-                      <h3 className="exo-2 mt-2 text-h4 font-extrabold text-[#1B1C17]">
+                      <h3 className="exo-2 mt-2 text-h5 font-extrabold text-[#1B1C17]">
                         {card.title}
                       </h3>
                       <p className="mt-2 text-xl font-medium leading-relaxed text-[#525252]">
@@ -518,12 +523,20 @@ export default function AboutUsClient() {
                 ))}
               </div>
 
-              <div className="mt-6 rounded-r-md border-l-[2px] border-[#0668E1] bg-[#F2F8FF] px-5 py-4 text-xl font-medium leading-relaxed text-[#1B1C17]">
-                <strong className="font-bold text-[#0668E1]">
-                  Human judgment stays in control.
-                </strong>{" "}
-                Connect EC brings visibility and opportunities to act; it does
-                not guarantee attendance, acceptance or joining.
+              <div className="mt-6 flex items-start gap-3 rounded-md border border-[#B2D0F6] border-l-[4px] border-l-[#0668E1] bg-[#EEF6FF] p-[clamp(14px,calc(20/1920*100vw),20px)] sm:items-center">
+                <span
+                  aria-hidden="true"
+                  className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#0668E1] text-white"
+                >
+                  <ArrowUpRight className="size-4" />
+                </span>
+                <p className="text-xl font-semibold leading-relaxed text-[#1B1C17]">
+                  <strong className="font-bold text-[#0668E1]">
+                    Human judgment stays in control.
+                  </strong>{" "}
+                  Connect EC brings visibility and opportunities to act; it does
+                  not guarantee attendance, acceptance or joining.
+                </p>
               </div>
             </div>
           </div>
@@ -557,10 +570,15 @@ export default function AboutUsClient() {
                 {AUDIENCES.map((aud, i) => (
                   <Reveal key={aud.role} delay={i * 0.08} className="h-full">
                     <article className="relative flex h-full flex-col overflow-hidden rounded-md border border-[#DEEDFF] bg-white p-[clamp(20px,calc(28/1920*100vw),28px)] shadow-web-mini">
-                      <div className="flex size-10 items-center justify-center rounded-sm border border-[#B2D0F6] bg-[#EEF6FF] text-lg font-extrabold text-[#0668E1]">
-                        {aud.num}
+                      <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#B2D0F6] bg-[#EEF6FF] p-0.5">
+                        <img
+                          src={aud.icon}
+                          alt=""
+                          aria-hidden="true"
+                          className="size-full rounded-full object-contain"
+                        />
                       </div>
-                      <h3 className="exo-2 mt-4 text-h4 font-extrabold text-[#1B1C17]">
+                      <h3 className="exo-2 mt-4 text-h5 font-extrabold text-[#1B1C17]">
                         {aud.role}
                       </h3>
                       <h4 className="mt-1 text-xl font-bold text-[#0668E1]">
@@ -571,7 +589,7 @@ export default function AboutUsClient() {
                       </p>
                       <Link
                         href={aud.href}
-                        className="mt-auto inline-flex items-center gap-1.5 text-lg font-bold text-[#0668E1] hover:underline"
+                        className="mt-auto inline-flex items-center gap-1.5 text-lg font-bold text-[#1B1C17] transition-colors hover:text-[#0668E1]"
                       >
                         <span>{aud.linkLabel}</span>
                         <ArrowRight className="size-4" aria-hidden="true" />
@@ -590,14 +608,14 @@ export default function AboutUsClient() {
           className="w-full bg-[#EEF6FF] py-[clamp(40px,calc(84/1920*100vw),84px)]"
         >
           <div className="mx-auto w-full max-w-[1900px] min-[1900px]:px-[60px]">
-            <div className="grid grid-cols-1 items-center gap-lg px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[1.15fr_0.85fr]">
-              <Reveal>
+            <div className="grid grid-cols-1 items-center gap-lg px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] lg:grid-cols-[1.05fr_0.95fr] lg:gap-[clamp(64px,calc(120/1920*100vw),120px)]">
+              <Reveal className="max-w-[560px]">
                 <span className="mb-md inline-block rounded-full bg-[#E5F1FF] px-md py-sm text-lg font-bold uppercase tracking-widest text-[#0668E1]">
                   The company behind Connect EC®
                 </span>
                 <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17]">
-                  Built by PRIMETHIC.{" "}
-                  <span className="text-[#0668E1]">
+                  <span className="text-[#0668E1]">Built by PRIMETHIC.</span>
+                  <span className="block text-[#1B1C17]">
                     Grounded in Alignment Continuity.
                   </span>
                 </h2>
@@ -627,8 +645,8 @@ export default function AboutUsClient() {
                 </div>
               </Reveal>
 
-              <Reveal delay={0.1}>
-                <div className="flex flex-col justify-between rounded-lg border border-[#0668E1] bg-[#0668E1] p-[clamp(28px,calc(44/1920*100vw),44px)] text-white shadow-web-medium">
+              <Reveal delay={0.1} className="w-full lg:ml-auto lg:w-[calc(100%-10px)]">
+                <div className="flex flex-col justify-between rounded-lg border border-[#0668E1] bg-[#0668E1] p-[clamp(20px,calc(34/1920*100vw),34px)] text-white shadow-web-medium">
                   <small className="text-lg font-bold uppercase tracking-widest text-[#E5F1FF]">
                     THE FOUNDATION
                   </small>

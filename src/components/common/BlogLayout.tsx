@@ -66,7 +66,7 @@ export default function BlogLayout({
         {/* Recent Blogs (Circular Next Blogs) */}
         {displayBlogs.length > 0 && (
           <section className="mt-xl mb-xl pt-lg md:mx-0">
-            <h3 className="text-h4 font-bold text-[#2C2C2C] mb-lg">
+            <h3 className="exo-2 text-h5 font-bold text-[#2C2C2C] mb-lg">
               Recent Blogs
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-xl">

@@ -80,7 +80,7 @@ export default function HeroPortalHighlightSection() {
           {/* Horizontal Actor Portal Strip */}
           <div
             aria-label="Employer, Recruiter, and Candidate portals"
-            className="mx-auto mb-[clamp(14px,calc(20/1920*100vw),20px)] flex max-w-[540px] items-start justify-center gap-[clamp(8px,calc(24/1920*100vw),24px)]"
+            className="mx-auto mb-[clamp(6px,calc(10/1920*100vw),10px)] flex max-w-[600px] items-start justify-center gap-[clamp(16px,calc(40/1920*100vw),40px)]"
           >
             {portalActors.map((actor, index) => (
               <Reveal
@@ -120,15 +120,17 @@ export default function HeroPortalHighlightSection() {
 
           <Reveal immediate delay={0.22} y={14}>
             {/* Aligned Status */}
-            <div className="my-1 inline-flex items-center gap-2 text-h3 font-extrabold tracking-tight text-[#0668E1]">
+            <div className="mb-1 mt-0 inline-flex items-center gap-2 text-h4 font-extrabold tracking-tight text-[#0668E1]">
 
               <span>Aligned</span>
             </div>
 
             {/* Brand Attribution */}
-            <p className="mt-1 text-xl font-semibold text-[#727272]">Powered by</p>
+            <p className="mt-7 text-xl font-semibold text-[#727272]">Powered by</p>
             <h2 className="mb-[clamp(18px,calc(26/1920*100vw),26px)] mt-0.5 inline-flex items-start justify-center gap-0.5 text-h2 font-extrabold leading-tight tracking-tight text-[#0668E1]">
-              <span>Connect EC</span>
+              <span>
+                <span className="text-[#1B1C17]">Connect</span> EC
+              </span>
               <sup className="mt-2.5 text-h3 font-bold leading-none">®</sup>
             </h2>
 

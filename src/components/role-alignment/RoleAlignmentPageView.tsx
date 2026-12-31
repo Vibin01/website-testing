@@ -301,7 +301,7 @@ export default function RoleAlignmentPageView({
                                 src={HERO_STAGE_ICON_MAP[stage.label.toLowerCase()]}
                                 alt=""
                                 aria-hidden="true"
-                                className={`size-full object-contain transition-opacity duration-200 ${isActive
+                                className={`size-6 object-contain transition-opacity duration-200 sm:size-7 ${isActive
                                   ? "brightness-0 invert"
                                   : isCompleted
                                     ? "opacity-100"
@@ -1091,7 +1091,14 @@ export default function RoleAlignmentPageView({
                 </small>
               </Reveal>
 
-              <Reveal delay={0.1} className="min-w-0 self-end">
+              <Reveal
+                delay={0.1}
+                className={
+                  data.roleId === "employer"
+                    ? "min-w-0 self-center"
+                    : "min-w-0 self-end"
+                }
+              >
                 <ClosingRolePreview roleId={data.roleId} />
               </Reveal>
             </div>

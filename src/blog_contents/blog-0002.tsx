@@ -52,7 +52,7 @@ export default function Blog0002() {
 
       <p className="text-xl font-medium">But the movement has stopped.</p>
 
-      <div className="w-full border border-[#DEEDFF] my-[7%]" />
+      <div className="w-full border border-[#DEEDFF] my-[clamp(24px,3vw,40px)]" />
 
       {/* SECTION 2: The Same Pattern Appears Across Careers and Hiring */}
       <h3 className="text-h5 font-bold pb-sm">
@@ -126,7 +126,7 @@ export default function Blog0002() {
         </h3>
       </div>
 
-      <div className="w-full border border-[#DEEDFF] my-[7%]" />
+      <div className="w-full border border-[#DEEDFF] my-[clamp(24px,3vw,40px)]" />
 
       {/* SECTION 3: Starting Is Not the Same as Continuing */}
       <h3 className="text-h5 font-bold pb-sm">
@@ -181,7 +181,7 @@ export default function Blog0002() {
 
       <p className="text-xl font-medium">And that is where Continuity matters.</p>
 
-      <div className="w-full border border-[#DEEDFF] my-[7%]" />
+      <div className="w-full border border-[#DEEDFF] my-[clamp(24px,3vw,40px)]" />
 
       {/* SECTION 4: What Happens When Circumstances Change? */}
       <h3 className="text-h5 font-bold pb-sm">
@@ -241,7 +241,7 @@ export default function Blog0002() {
 
       <p className="text-xl font-medium">That connection is Continuity.</p>
 
-      <div className="w-full border border-[#DEEDFF] my-[7%]" />
+      <div className="w-full border border-[#DEEDFF] my-[clamp(24px,3vw,40px)]" />
 
       {/* SECTION 5: The Missing Connection: Continuity */}
       <h3 className="text-h5 font-extrabold pb-sm">
@@ -424,7 +424,7 @@ export default function Blog0002() {
         </p>
       </div>
 
-      <div className="w-full border border-[#DEEDFF] my-[7%]" />
+      <div className="w-full border border-[#DEEDFF] my-[clamp(24px,3vw,40px)]" />
 
       {/* SECTION 7: Where Alignment Matters */}
       <h3 className="text-h5 font-extrabold pb-sm">
@@ -495,7 +495,7 @@ export default function Blog0002() {
         That is how Alignment helps preserve Continuity.
       </p>
 
-      <div className="w-full border border-[#DEEDFF] my-[7%]" />
+      <div className="w-full border border-[#DEEDFF] my-[clamp(24px,3vw,40px)]" />
 
       {/* SECTION 8: The Connect EC Perspective */}
       <h3 className="text-h5 font-extrabold pb-sm">
@@ -574,7 +574,7 @@ export default function Blog0002() {
         And that changes how we think about hiring.
       </p>
 
-      <div className="w-full border border-[#DEEDFF] my-[7%]" />
+      <div className="w-full border border-[#DEEDFF] my-[clamp(24px,3vw,40px)]" />
 
       {/* SECTION 9: Every Stage Needs to Remain Connected */}
       <h3 className="text-h5 font-extrabold pb-sm">

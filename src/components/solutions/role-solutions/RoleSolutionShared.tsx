@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { HomeMotionConfig, Reveal } from "@/app/home/MotionReveal";
 import { GradientButton } from "@/components/common/Button/GradientButton";
-import { accentClosingTitle, accentLastSentence } from "@/components/common/accentLastSentence";
+import { accentLastSentence } from "@/components/common/accentLastSentence";
 
 export const PLAY_STORE_URL =
   "https://play.google.com/store/apps/details?id=com.primethic.connectec";
@@ -312,7 +312,7 @@ export default function RoleSolutionPageView({
                     {config.workflow.eyebrow}
                   </span>
                   <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17] text-balance">
-                    {accentClosingTitle(config.workflow.title)}
+                    {config.workflow.title}
                   </h2>
                   <p className="mt-3 text-base font-medium leading-relaxed text-[#525252]">
                     {config.workflow.lead}
@@ -608,7 +608,7 @@ export default function RoleSolutionPageView({
                 {config.closing.eyebrow}
               </span>
               <h2 className="text-h2 font-extrabold leading-tight tracking-tight text-[#1B1C17] text-balance">
-                {accentClosingTitle(config.closing.title)}
+                {config.closing.title}
               </h2>
               <p className="mx-auto mt-3 max-w-[720px] text-base font-medium leading-relaxed text-[#303030]">
                 {config.closing.copy}

@@ -113,7 +113,7 @@ export default function Blog0003() {
 
       <p className="text-xl font-medium">The same thing happens in hiring.</p>
 
-      <div className="w-full border border-[#DEEDFF] my-[7%]" />
+      <div className="w-full border border-[#DEEDFF] my-[clamp(24px,3vw,40px)]" />
 
       {/* SECTION 2: The Same Pattern Appears Across Hiring */}
       <h3 className="text-h5 font-bold pb-sm">
@@ -318,7 +318,7 @@ export default function Blog0003() {
         If the approach worked before, what has changed between then and now?
       </p>
 
-      <div className="w-full border border-[#DEEDFF] my-[7%]" />
+      <div className="w-full border border-[#DEEDFF] my-[clamp(24px,3vw,40px)]" />
 
       {/* SECTION 3: Success Makes Repetition Easier */}
       <h3 className="text-h5 font-bold pb-sm">
@@ -376,7 +376,7 @@ export default function Blog0003() {
         The approach remains familiar. What may have changed is the situation in which we are using it.
       </p>
 
-      <div className="w-full border border-[#DEEDFF] my-[7%]" />
+      <div className="w-full border border-[#DEEDFF] my-[clamp(24px,3vw,40px)]" />
 
       {/* SECTION 4: What Changes When the Approach Stays the Same? */}
       <h3 className="text-h5 font-bold pb-sm">
@@ -450,7 +450,7 @@ export default function Blog0003() {
         A declining outcome does not automatically prove that the approach is wrong. It is, however, a reason to look again at what the situation now requires.
       </p>
 
-      <div className="w-full border border-[#DEEDFF] my-[7%]" />
+      <div className="w-full border border-[#DEEDFF] my-[clamp(24px,3vw,40px)]" />
 
       {/* SECTION 5: When Continuity Needs to Adapt */}
       <h3 className="text-h5 font-bold pb-sm">
@@ -549,7 +549,7 @@ export default function Blog0003() {
         The goal is not to abandon a successful approach whenever conditions change. It is to avoid repeating it simply because it succeeded before.
       </p>
 
-      <div className="w-full border border-[#DEEDFF] my-[7%]" />
+      <div className="w-full border border-[#DEEDFF] my-[clamp(24px,3vw,40px)]" />
 
       {/* SECTION 7: Where Alignment Matters */}
       <h3 className="text-h5 font-extrabold pb-sm">
@@ -624,7 +624,7 @@ export default function Blog0003() {
         That is how Alignment helps preserve Continuity without allowing it to become repetition for its own sake.
       </p>
 
-      <div className="w-full border border-[#DEEDFF] my-[7%]" />
+      <div className="w-full border border-[#DEEDFF] my-[clamp(24px,3vw,40px)]" />
 
       {/* SECTION 8: The Connect EC Perspective */}
       <h3 className="text-h5 font-extrabold pb-sm">
@@ -711,7 +711,7 @@ export default function Blog0003() {
         Experience should carry progress forward — not keep us tied to conditions that no longer apply.
       </p>
 
-      <div className="w-full border border-[#DEEDFF] my-[7%]" />
+      <div className="w-full border border-[#DEEDFF] my-[clamp(24px,3vw,40px)]" />
 
       {/* FINAL SUMMARY TRIAD CARD */}
       <div className="rounded-md border border-[#0668E1] bg-[#F2F8FF] p-md my-lg">
