@@ -249,7 +249,7 @@ export default function QuoteDialogModal({
 
               <div className="mt-2 flex flex-col items-center justify-between gap-3 sm:flex-row">
                 <a
-                  href={`mailto:hello@connectec.app?subject=${encodeURIComponent(
+                  href={`https://mail.google.com/mail/?view=cm&fs=1&to=hello@connectec.app&su=${encodeURIComponent(
                     mailSubject
                   )}`}
                   target="_blank"

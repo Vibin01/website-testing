@@ -25,7 +25,7 @@ export const HeroData = {
       icon: "/recruiters/icons/closure-icon.svg",
     },
   ],
-  button_text: "Unlock Connect EC for Free",
+  button_text: "Download Connect EC for Free",
   button_link: "https://play.google.com/store/apps/details?id=com.primethic.connectec",
 
 };

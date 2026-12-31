@@ -205,7 +205,7 @@ export default function RoleSolutionPageView({
 
                 <div className="mt-[clamp(20px,calc(28/1920*100vw),28px)] flex flex-col items-stretch gap-3 sm:max-w-[380px]">
                   <GradientButton
-                    text="Unlock Connect EC for Free"
+                    text="Download Connect EC for Free"
                     link={PLAY_STORE_URL}
                     className="w-full"
                   />
@@ -642,7 +642,7 @@ export default function RoleSolutionPageView({
 
               <div className="mt-7 flex flex-col items-stretch justify-center gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
                 <GradientButton
-                  text="Unlock Connect EC for Free"
+                  text="Download Connect EC for Free"
                   link={PLAY_STORE_URL}
                   variant="primary"
                   className="w-full sm:w-fit"

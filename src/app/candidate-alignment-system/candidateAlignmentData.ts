@@ -11,7 +11,7 @@ export const candidateAlignmentPageData: RoleAlignmentPageData = {
     titleAccent: "Aligned.",
     lead: "Keep interview coordination, employer insights, feedback and offer decisions connected as opportunities and priorities change.",
     primaryCta: {
-      label: "Unlock Connect EC for Free",
+      label: "Download Connect EC for Free",
       href: PLAY_STORE_URL,
       external: true,
     },
@@ -350,7 +350,7 @@ export const candidateAlignmentPageData: RoleAlignmentPageData = {
     highlightBottom: "Keep Career Progress Moving.",
     highlightAriaLabel: "Candidate alignment closing message",
     primaryCta: {
-      label: "Unlock Connect EC for Free",
+      label: "Download Connect EC for Free",
       href: PLAY_STORE_URL,
       external: true,
     },

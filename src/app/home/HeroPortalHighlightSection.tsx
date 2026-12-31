@@ -59,12 +59,12 @@ export default function HeroPortalHighlightSection() {
         <div className="mx-auto max-w-[960px] px-[16px] md:px-[clamp(64px,calc(168/1920*100vw),168px)] text-center">
           {/* Kicker + Main Display Heading */}
           <Reveal immediate y={16}>
-            <p className="mb-[clamp(10px,calc(16/1920*100vw),16px)] inline-flex items-center justify-center gap-xs text-h5 font-extrabold text-[#0668E1]">
+            <p className="mb-[clamp(10px,calc(16/1920*100vw),16px)] inline-flex items-center justify-center text-h5 font-extrabold text-[#0668E1]">
               <span>The Hiring Alignment System</span>
               <img
                 src="/icons/tm-badge.svg"
                 alt="TM"
-                className="inline size-iconsize-sm scale-90"
+                className="ml-0.5 inline size-[0.65em] -translate-y-1.5"
               />
             </p>
 

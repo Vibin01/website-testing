@@ -370,7 +370,7 @@ export function generateMailSendTemplate({
                     </div>
                   </td>
                   <td valign="top" align="right" style="font-size: 13px; color: #334155; line-height: 22px; font-family: Arial, Helvetica, sans-serif;">
-                    Contact us at : <a href="mailto:hello@connectec.app" style="color: #0668E1; text-decoration: none; font-weight: 600;">hello@connectec.app</a><br />
+                    Contact us at : <a href="https://mail.google.com/mail/?view=cm&fs=1&to=hello@connectec.app" target="_blank" rel="noopener noreferrer" style="color: #0668E1; text-decoration: none; font-weight: 600;">hello@connectec.app</a><br />
                     Phone : +91 9499045851
                   </td>
                 </tr>

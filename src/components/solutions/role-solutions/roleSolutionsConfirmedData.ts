@@ -796,7 +796,8 @@ export const ROLE_SOLUTIONS_CONFIRMED: Record<
             title: "Keep Commitment Connected Through Joining.",
             copy: "After acceptance, stay connected with the recruiter as the journey continues toward Day One.",
             see: [
-              "Post-offer communication · Shared content",
+              "Post-offer communication",
+              "Shared content",
               "Joining date · Joining status",
             ],
             act: [

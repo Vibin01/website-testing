@@ -303,7 +303,9 @@ color:#2C2C2C;
 Contact us at :
 
 <a
-href="mailto:hello@connectec.app"
+href="https://mail.google.com/mail/?view=cm&fs=1&to=hello@connectec.app"
+target="_blank"
+rel="noopener noreferrer"
 style="
 color:#0668E1;
 text-decoration:none;

@@ -135,7 +135,7 @@ export default function FooterClient({
               <p className="mt-4 text-xl font-medium text-white/95">
                 Email :{" "}
                 <a
-                  href="mailto:hello@connectec.app"
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=hello@connectec.app"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:underline"
