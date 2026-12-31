@@ -133,7 +133,6 @@ export default function FooterClient({
             <div className="lg:pt-5">
               <h3 className="text-xl font-bold text-white">Contact us</h3>
               <p className="mt-4 text-xl font-medium text-white/95">
-                Email :{" "}
                 <a
                   href="https://mail.google.com/mail/?view=cm&fs=1&to=hello@connectec.app"
                   target="_blank"
